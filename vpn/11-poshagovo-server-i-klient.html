@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 11 · Сервер и клиент пошагово</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0E13;--surface:#111823;--surface2:#18212E;--line:#232F3F;--ink:#E8EEF4;--muted:#8A97A4;--accent:#35E0A1;--accent-dim:rgba(53,224,161,.14);--exposed:#FF7A6B;--exposed-dim:rgba(255,122,107,.13);--packet:#58A6FF;--radius:14px;--font-head:'Unbounded',system-ui,sans-serif;--font-body:'Golos Text',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#04120C}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#BFD4E6}
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(53,224,161,.22)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-top:20px}
+.step-num{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.step h3{font-size:18.5px;margin:8px 0 10px}
+.step p{color:var(--muted);font-size:15px;margin-top:10px}
+.step p b,.step p strong{color:var(--ink)}
+.step ul{margin:10px 0 0 20px;color:var(--muted);font-size:14.5px}
+.step ul li{margin-bottom:7px}
+.step ul b{color:var(--ink)}
+.code-wrap{position:relative;margin-top:16px}
+pre.code{background:#0D141D;border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.65;color:#BFD4E6}
+.copy{position:absolute;top:10px;right:10px;font-size:12.5px;padding:6px 12px;border-radius:8px}
+.ok-block{background:rgba(53,224,161,.06);border:1px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:14px}
+.ok-block .cap{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.ok-block pre{font-family:var(--font-mono);font-size:13px;color:#BFD4E6;overflow-x:auto;line-height:1.6}
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+.info-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.info-cards.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:980px){.info-cards,.info-cards.three{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards,.info-cards.three{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.table-wrap{overflow-x:auto;margin-top:22px}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+.cmp th{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;background:var(--surface2)}
+.cmp td{color:var(--muted)}
+.cmp td:first-child{color:var(--ink);font-weight:600}
+.cmp code{font-size:.92em}
+ul.plain{margin:16px 0 0 22px;color:var(--muted)}
+ul.plain li{margin-bottom:10px}
+ul.plain b{color:var(--ink)}
+.part-tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--accent);border:1px solid var(--accent);background:var(--accent-dim);border-radius:999px;padding:7px 18px;margin-bottom:22px;width:max-content}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(53,224,161,.25)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#ADCBFF}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero"></a><a href="#need" data-s="need"></a><a href="#server" data-s="server"></a><a href="#client" data-s="client"></a><a href="#check" data-s="check"></a><a href="#errors" data-s="errors"></a><a href="#hygiene" data-s="hygiene"></a>
+</nav>
+<main>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Курс «VPN: как это работает» · <b>Модуль 11</b> / 11</div>
+  <h1>Свой сервер и клиент:<br>команда за командой</h1>
+  <p class="lead">Железобетонная инструкция: WireGuard-сервер на VPS с Ubuntu 24.04 и клиент на телефоне/компьютере. Команды копируются одной кнопкой, у каждого шага — ожидаемый результат, в конце — разбор всех типичных ошибок.</p>
+  <div class="hero-games"><span>⚙️ 13 шагов</span><span>✅ ожидаемые результаты</span><span>🧯 10 граблей с лечением</span></div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Поехали — сервер сам себя не поднимет</div>
+</section>
+
+<!-- ============ NEED ============ -->
+<section id="need" class="reveal">
+  <div class="kicker">Подготовка</div>
+  <h2>Что понадобится</h2>
+  <div class="info-cards three">
+    <div class="icard"><h3>🖥 VPS с Ubuntu 24.04</h3><p>VPS (Virtual Private Server — арендованный сервер в дата-центре) с root-доступом. Хватит 1 vCPU / 512 МБ RAM / 10 ГБ диска. Критерии выбора — в модуле 10.</p></div>
+    <div class="icard"><h3>🔑 SSH-клиент</h3><p>SSH (Secure Shell — удалённое управление по шифрованному каналу) встроен в macOS и Linux (<code>ssh</code> в терминале); в Windows — PowerShell или PuTTY.</p></div>
+    <div class="icard"><h3>⏱ 20–30 минут</h3><p>Команды копируются целиком, но два значения в конфигах нужно заменить на свои — они помечены ⚠️. Части А–Б: 13 шагов, часть В: проверка.</p></div>
+  </div>
+  <div class="note"><b>Договорённость по тексту:</b> <code>VPS_IP</code> — публичный IP (Internet Protocol — адрес в интернете) твоего сервера, <code>ИНТЕРФЕЙС</code> — имя его внешнего сетевого интерфейса (узнаем в шаге 3). Все команды части А — <b>на сервере</b> (root или sudo), части Б — <b>на сервере и твоих устройствах</b>.</div>
+</section>
+
+<!-- ============ SERVER ============ -->
+<section id="server" class="reveal">
+  <div class="part-tag">⚙️ Часть А · Сервер на VPS</div>
+  <h2>Поднимаем WireGuard-сервер</h2>
+
+  <div class="step">
+    <span class="step-num">Шаг 1</span>
+    <h3>Подключение и обновление</h3>
+    <p>Подключись к серверу и обнови пакеты:</p>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">ssh root@VPS_IP</pre></div>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">apt update &amp;&amp; apt upgrade -y</pre></div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">Шаг 2</span>
+    <h3>Установка WireGuard и инструментов</h3>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">apt install -y wireguard iptables ufw qrencode curl</pre></div>
+    <p>На Ubuntu 24.04 WireGuard ставится из стандартного репозитория: пакет <code>wireguard</code> тянет утилиты (<code>wg</code>, <code>wg-quick</code>), а сам протокол встроен в ядро Linux. <code>iptables</code> — для правил NAT (Network Address Translation — подмена адреса источника, модуль 04), <code>qrencode</code> — для QR-кода клиентского конфига, <code>ufw</code> — файрвол.</p>
+  </div>
+
+  <div class="step">
+    <span class="step-num">Шаг 3</span>
+    <h3>Узнать внешний интерфейс</h3>
+    <p>Правила NAT должны указывать на интерфейс, через который сервер выходит в интернет. Чаще всего это <code>eth0</code>, но бывает <code>ens3</code>, <code>enp1s0</code>. Проверяем:</p>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">ip route get 1.1.1.1</pre></div>
+    <div class="ok-block"><span class="cap">Ожидаемый результат (пример)</span>
+      <pre>1.1.1.1 via 65.21.120.1 dev eth0 src 95.217.10.42 uid 0</pre></div>
+    <p>Значение после <code>dev</code> — твой <b>ИНТЕРФЕЙС</b>. Он подставляется в шаг 5.</p>
+  </div>
+
+  <div class="step">
+    <span class="step-num">Шаг 4</span>
+    <h3>Сгенерировать ключи сервера</h3>
+    <p>WireGuard не использует сертификаты — только пары ключей (модуль 05):</p>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">wg genkey | tee /etc/wireguard/server_private.key | wg pubkey &gt; /etc/wireguard/server_public.key
+chmod 600 /etc/wireguard/server_private.key /etc/wireguard/server_public.key
+cat /etc/wireguard/server_public.key</pre></div>
+    <p>Последняя команда выведет публичный ключ сервера — он понадобится клиенту (шаг 11). Приватный ключ не показывай никому и никуда не копируй, кроме конфига сервера.</p>
+  </div>
+
+  <div class="step">
+    <span class="step-num">Шаг 5</span>
+    <h3>Конфиг сервера wg0.conf</h3>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">nano /etc/wireguard/wg0.conf</pre></div>
+    <p>Содержимое (⚠️ замени <code>SERVER_PRIVATE_KEY</code> на вывод <code>cat /etc/wireguard/server_private.key</code>, а <code>eth0</code> в двух строках — на свой <b>ИНТЕРФЕЙС</b> из шага 3):</p>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">[Interface]
+Address = 10.8.0.1/24
+ListenPort = 51820
+PrivateKey = SERVER_PRIVATE_KEY
+
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PreDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE</pre></div>
+    <p>Сохрани: <code>Ctrl+O</code>, <code>Enter</code>, выйди: <code>Ctrl+X</code>. Закрой доступ посторонним: <code>chmod 600 /etc/wireguard/wg0.conf</code>.</p>
+    <ul>
+      <li><b>Address = 10.8.0.1/24</b> — адрес сервера внутри туннельной сети; клиентам раздадим соседние (.2, .3, …).</li>
+      <li><b>ListenPort = 51820</b> — UDP-порт (User Datagram Protocol — транспорт «без квитанций») WireGuard. Стандартный; блокируют — меняй на любой свободный (и не забудь файрвол).</li>
+      <li><b>%i</b> — wg-quick сам подставит имя интерфейса (<code>wg0</code>).</li>
+      <li><b>PostUp</b> — выполнится при поднятии туннеля: разрешить пересылку пакетов из туннеля (FORWARD) и включить маскарадинг — NAT наружу через твой ИНТЕРФЕЙС. Без этих правил сервер принимает трафик, но не выпускает его в интернет.</li>
+      <li><b>PreDown</b> — снять те же правила при остановке (симметрия обязательна, иначе правила накапливаются).</li>
+    </ul>
+    <div class="note warn"><b>Формат строгий:</b> <code>Ключ = Значение</code>, команды в PostUp/PreDown разделяются <code>; </code> (точка с запятой + пробел), значение — одна строка без переносов. Опечатки — главная причина «Line unrecognized» (часть Г).</div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">Шаг 6</span>
+    <h3>Включить IP-передачу (forwarding)</h3>
+    <p>По умолчанию Linux не пересылает пакеты между интерфейсами — сервер должен это уметь:</p>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">echo 'net.ipv4.ip_forward = 1' &gt; /etc/sysctl.d/99-wireguard.conf
+sysctl --system &gt; /dev/null
+sysctl net.ipv4.ip_forward</pre></div>
+    <div class="ok-block"><span class="cap">Ожидаемый результат</span>
+      <pre>net.ipv4.ip_forward = 1</pre></div>
+    <p>Файл в <code>/etc/sysctl.d/</code> гарантирует, что настройка переживёт перезагрузку.</p>
+  </div>
+
+  <div class="step">
+    <span class="step-num">Шаг 7</span>
+    <h3>Файрвол: сначала SSH, потом всё остальное</h3>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">ufw allow OpenSSH
+ufw allow 51820/udp
+ufw enable</pre></div>
+    <p>На вопрос при <code>enable</code> ответь <code>y</code>. <b>⚠️ Порядок критичен:</b> если включить файрвол до разрешения SSH — тебя выкинет из сессии, и заходить придётся через веб-консоль (VNC — Virtual Network Computing — удалённый «экран» сервера) хостера. Если у хостера есть ещё и внешний файрвол (панель управления) — открой UDP 51820 и там.</p>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">ufw status verbose</pre></div>
+    <div class="ok-block"><span class="cap">Ожидаемый результат</span>
+      <pre>Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+
+To                         Action      From
+--                         ------      ----
+OpenSSH                    ALLOW IN    Anywhere
+51820/udp                  ALLOW IN    Anywhere
+OpenSSH (v6)               ALLOW IN    Anywhere (v6)
+51820/udp (v6)             ALLOW IN    Anywhere (v6)</pre></div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">Шаг 8</span>
+    <h3>Запуск и автозапуск</h3>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">systemctl enable --now wg-quick@wg0
+wg show</pre></div>
+    <div class="ok-block"><span class="cap">Ожидаемый результат</span>
+      <pre>interface: wg0
+  public key: 3Xic3a...= (твой публичный ключ сервера)
+  private key: (hidden)
+  listening port: 51820</pre></div>
+    <p>Пиры (peers) пока не перечислены — клиентов ещё нет, это нормально. <code>systemctl enable</code> поднимет туннель автоматически после каждой перезагрузки VPS.</p>
+    <div class="note"><b>Сервер готов ✅</b> Часть А закончена — переходи к клиенту.</div>
+  </div>
+</section>
+
+<!-- ============ CLIENT ============ -->
+<section id="client" class="reveal">
+  <div class="part-tag">📱 Часть Б · Клиент</div>
+  <h2>Подключаем устройства</h2>
+
+  <div class="step">
+    <span class="step-num">Шаг 9</span>
+    <h3>Ключи клиента (генерируем на сервере)</h3>
+    <p>Проще всего выпустить конфиг клиента прямо на сервере и перенести его на устройство через QR-код — ключи не покидают твой контроль:</p>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">cd /etc/wireguard
+wg genkey | tee client1_private.key | wg pubkey &gt; client1_public.key
+chmod 600 client1_private.key client1_public.key</pre></div>
+  </div>
+
+  <div class="step">
+    <span class="step-num">Шаг 10</span>
+    <h3>Зарегистрировать клиента на сервере</h3>
+    <p>Добавь в конец <code>/etc/wireguard/wg0.conf</code> блок пира (⚠️ замени <code>CLIENT1_PUBLIC_KEY</code> на вывод <code>cat /etc/wireguard/client1_public.key</code>):</p>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">[Peer]
+PublicKey = CLIENT1_PUBLIC_KEY
+AllowedIPs = 10.8.0.2/32</pre></div>
+    <p><code>AllowedIPs = 10.8.0.2/32</code> на сервере означает: «с этим ключом приходит трафик от адреса 10.8.0.2». Каждому следующему устройству — свой блок со своим адресом (.3, .4, …). Перезапусти туннель и проверь:</p>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">systemctl restart wg-quick@wg0
+wg show</pre></div>
+    <div class="ok-block"><span class="cap">Ожидаемый результат</span>
+      <pre>interface: wg0
+  public key: 3Xic3a...=
+  private key: (hidden)
+  listening port: 51820
+
+peer: AbCdEf...= (публичный ключ клиента)
+  allowed ips: 10.8.0.2/32</pre></div>
+    <p>Строки <code>latest handshake</code> пока нет — клиент ещё не подключался.</p>
+  </div>
+
+  <div class="step">
+    <span class="step-num">Шаг 11</span>
+    <h3>Конфиг клиента</h3>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">nano /etc/wireguard/client1.conf</pre></div>
+    <p>Содержимое (⚠️ три замены: <code>CLIENT1_PRIVATE_KEY</code> — из <code>cat /etc/wireguard/client1_private.key</code>; <code>SERVER_PUBLIC_KEY</code> — из <code>cat /etc/wireguard/server_public.key</code>; <code>VPS_IP</code> — адрес твоего сервера):</p>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">[Interface]
+PrivateKey = CLIENT1_PRIVATE_KEY
+Address = 10.8.0.2/32
+DNS = 1.1.1.1
+
+[Peer]
+PublicKey = SERVER_PUBLIC_KEY
+Endpoint = VPS_IP:51820
+AllowedIPs = 0.0.0.0/0
+PersistentKeepalive = 25</pre></div>
+    <ul>
+      <li><b>Address = 10.8.0.2/32</b> — адрес этого устройства в туннеле (ровно тот, что в AllowedIPs пира на сервере).</li>
+      <li><b>DNS = 1.1.1.1</b> — <b>обязательная строка</b>: DNS (Domain Name System — «телефонная книга интернета») пойдёт через туннель к Cloudflare. Без неё запросы останутся у домашнего провайдера — та самая DNS-утечка из модуля 09.</li>
+      <li><b>Endpoint = VPS_IP:51820</b> — куда стучаться.</li>
+      <li><b>AllowedIPs = 0.0.0.0/0</b> — «весь IPv4-трафик через туннель» (полный туннель, модуль 03).</li>
+      <li><b>PersistentKeepalive = 25</b> — пакеты-«пинги» каждые 25 секунд: без них NAT роутера или мобильной сети «забудет» туннель, и он отвалится.</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <span class="step-num">Шаг 12</span>
+    <h3>QR-код и установка на устройства</h3>
+    <p>QR (Quick Response — «быстрый отклик», квадратный штрихкод) — самый удобный способ перенести конфиг на телефон, не пересылая ключи через мессенджеры:</p>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">qrencode -t ansiutf8 &lt; /etc/wireguard/client1.conf</pre></div>
+    <ul>
+      <li><b>iPhone / iPad:</b> WireGuard из App Store → «+» → «Сканировать QR-код».</li>
+      <li><b>Android:</b> WireGuard из Play Market или F-Droid → «+» → «Сканировать из QR-кода».</li>
+      <li><b>macOS:</b> вариант 1 — приложение WireGuard из App Store (импорт файла .conf или zip). Вариант 2 — CLI (Command Line Interface — командная строка): <code>brew install wireguard-tools</code>, затем <code>sudo wg-quick up ~/client1.conf</code> (выключение: <code>sudo wg-quick down ~/client1.conf</code>; файл скопируй с сервера через scp — secure copy, копирование поверх SSH).</li>
+      <li><b>Windows:</b> установщик с wireguard.com/install → «Add Tunnel» → вставить содержимое client1.conf → Activate.</li>
+      <li><b>Linux:</b> <code>apt install -y wireguard</code>, затем <code>sudo wg-quick up ./client1.conf</code>. Если DNS не подхватился — докупи <code>apt install -y resolvconf</code> (wg-quick применяет строку DNS = через него).</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <span class="step-num">Шаг 13</span>
+    <h3>Подключение</h3>
+    <p>В приложении — переключатель в положение «включено». В терминале:</p>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code">sudo wg-quick up ~/client1.conf   # macOS/Linux CLI
+wg show                            # статус</pre></div>
+    <div class="ok-block"><span class="cap">Ожидаемый результат (wg show на клиенте)</span>
+      <pre>interface: wg0
+  public key: ...
+  private key: (hidden)
+  listening port: ...
+
+peer: 3Xic3a...=
+  endpoint: VPS_IP:51820
+  allowed ips: 0.0.0.0/0
+  latest handshake: 12 seconds ago
+  transfer: 1.2 MiB received, 340 KiB sent</pre></div>
+    <p>Ключевой признак здоровья — <code>latest handshake</code> с недавним временем (обновляется каждые ~2 минуты) и ненулевой <code>transfer</code>.</p>
+  </div>
+</section>
+
+<!-- ============ CHECK ============ -->
+<section id="check" class="reveal">
+  <div class="part-tag">✅ Часть В · Проверка</div>
+  <h2>Работает — не значит правильно</h2>
+  <p>Проверяем по чек-листу модуля 09 — все пять пунктов:</p>
+  <div class="step">
+    <span class="step-num">Проверка 1</span>
+    <h3>IP подменился?</h3>
+    <div class="code-wrap"><button class="btn ghost copy" type="button">⧉ Копировать</button>
+      <pre class="code"># с клиента при включённом VPN — должен показать IP твоего VPS
+curl ifconfig.me</pre></div>
+    <p>С включённым туннелем — IP твоего VPS, с выключенным — IP домашнего провайдера. Совпало с VPS — ты «из дата-центра» (модуль 04).</p>
+  </div>
+  <div class="step">
+    <span class="step-num">Проверки 2–5</span>
+    <h3>Утечки, рукопожатия, скорость</h3>
+    <ul>
+      <li><b>DNS не протекает:</b> browserleaks.com/dns с включённым VPN — резолвер определяется как Cloudflare (1.1.1.1), а не твой провайдер.</li>
+      <li><b>WebRTC молчит:</b> browserleaks.com/webrtc — публичный IP равен адресу VPS (или пусто), локальные — вида <code>*.local</code>.</li>
+      <li><b>Туннель жив с обеих сторон:</b> на сервере <code>wg show</code> — у пира появились <code>latest handshake</code> и <code>transfer</code>.</li>
+      <li><b>Скорость приемлемая:</b> любой спидтест. Просадка 10–30% — норма (шифрование и лишний прыжок), в разы медленнее — смотри MTU и локацию VPS (часть Г).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ERRORS ============ -->
+<section id="errors" class="reveal">
+  <div class="part-tag">🧯 Часть Г · Типичные ошибки</div>
+  <h2>Симптом → причина → лечение</h2>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Симптом</th><th>Причина</th><th>Лечение</th></tr></thead>
+      <tbody>
+        <tr><td><code>Line unrecognized: PostUp=...</code> при запуске</td><td>строки PostUp/PreDown повреждены при копировании (слиплись пробелы, перенос строки внутри значения)</td><td>перепиши строки вручную: <code>PostUp = iptables ...; iptables -t nat ...</code> — ровно как в шаге 5</td></tr>
+        <tr><td><code>Warning: AllowedIP has nonzero host part: 10.8.0.2/24</code></td><td>неверная маска: для одного устройства нужен /32, а не /24</td><td>на сервере <code>AllowedIPs = 10.8.0.2/32</code>; у клиента <code>Address = 10.8.0.2/32</code></td></tr>
+        <tr><td>Клиент подключён (handshake есть), но сайты не открываются</td><td>не включён forwarding или NAT указан не для того интерфейса</td><td><code>sysctl net.ipv4.ip_forward</code> должно быть <code>= 1</code>; в PostUp стоит твой ИНТЕРФЕЙС из шага 3 (<code>ip route get 1.1.1.1</code>)</td></tr>
+        <tr><td>handshake не появляется вообще</td><td>UDP-порт не доходит до сервера</td><td><code>ufw status</code>; внешний файрвол в панели хостера; провайдер режет UDP → поменяй ListenPort (например, 443/udp) и добавь его в ufw</td></tr>
+        <tr><td>После <code>ufw enable</code> SSH отвалился</td><td>файрвол включён до разрешения SSH</td><td>веб-консоль (VNC) хостера → <code>ufw disable</code> → <code>ufw allow OpenSSH</code> → <code>ufw enable</code></td></tr>
+        <tr><td>Сайты работают, но browserleaks/dns показывает провайдера</td><td>в конфиге клиента нет строки <code>DNS =</code></td><td>добавь <code>DNS = 1.1.1.1</code> в [Interface] клиента, переподключи туннель</td></tr>
+        <tr><td>Часть трафика идёт мимо VPN</td><td>дома есть IPv6, а туннель только IPv4</td><td>выключи IPv6 на адаптере (macOS: System Settings → Wi-Fi → Details → TCP/IP → Configure IPv6 → Link-local only; Windows: свойства адаптера → снять галку IPv6) или настрой IPv6-туннель отдельной задачей</td></tr>
+        <tr><td>Страницы подвисают, большие загрузки рвутся</td><td>MTU (Maximum Transmission Unit — максимальный размер пакета) туннеля 1420 не влезает в канал</td><td>в [Interface] клиента добавь <code>MTU = 1280</code>, переподключи</td></tr>
+        <tr><td>После ребута VPS туннель не поднялся</td><td>не включён автозапуск</td><td><code>systemctl enable wg-quick@wg0</code>; диагностика: <code>systemctl status wg-quick@wg0</code>, <code>journalctl -u wg-quick@wg0 -n 30</code></td></tr>
+        <tr><td>Работало, потом отвалилось на мобильном</td><td>NAT оператора «забыл» туннель</td><td>в конфиге клиента <code>PersistentKeepalive = 25</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ HYGIENE ============ -->
+<section id="hygiene" class="reveal">
+  <div class="part-tag">🔐 Финал</div>
+  <h2>Гигиена и безопасность</h2>
+  <ul class="plain">
+    <li><b>Права:</b> <code>chmod 600</code> на все файлы в <code>/etc/wireguard/</code> — приватные ключи читаются только root.</li>
+    <li><b>Бэкап:</b> сохрани <code>/etc/wireguard/</code> (ключи + конфиги) в зашифрованный архив вне сервера. Потеряешь приватный ключ сервера — пересоздавай всё.</li>
+    <li><b>Каждому устройству — своя пара ключей.</b> Общий ключ на телефон и ноутбук «чтобы быстрее» ломает учёт (AllowedIPs привязан к ключу) и гигиену отзыва.</li>
+    <li><b>Отзыв устройства:</b> <code>wg set wg0 peer &lt;ПУБЛИЧНЫЙ_КЛЮЧ&gt; remove</code> плюс удалить его блок [Peer] из wg0.conf (иначе вернётся при рестарте).</li>
+    <li><b>Обновления:</b> <code>unattended-upgrades</code> в Ubuntu Server включены по умолчанию; раз в месяц заглядывай: <code>apt update &amp;&amp; apt upgrade -y</code>.</li>
+    <li><b>Приватный ключ клиента</b> — на устройстве и больше нигде: ни в облаке, ни в чатах, ни «поддержке».</li>
+  </ul>
+  <div class="note"><b>Итог:</b> ты повторил весь курс руками — сгенерировал ключи (модуль 05), поднял туннель на UDP (модуль 06), построил «road warrior» (модуль 07), включил NAT на выходе (модуль 04) и проверил утечки (модуль 09). Твой единственный посредник теперь — ты сам. Осталось настроить остальные устройства по шагам 9–12: каждому — свой адрес и своя пара ключей. Курс завершён 🎓</div>
+</section>
+
+<footer>
+  <a class="next-link" href="./01-chto-takoe-vpn.html">Курс пройден 🎓 — начать сначала <span>→</span></a>
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>WireGuard Quickstart: <a href="https://www.wireguard.com/quickstart/">wireguard.com/quickstart</a></li>
+      <li>WireGuard Install (официальные приложения): <a href="https://www.wireguard.com/install/">wireguard.com/install</a></li>
+      <li>wg-quick(8) — man page: <a href="https://man.archlinux.org/man/wg-quick.8.en">man.archlinux.org</a></li>
+      <li>wg(8) — man page: <a href="https://man.archlinux.org/man/wg.8.en">man.archlinux.org</a></li>
+      <li>WireGuard — ArchWiki: <a href="https://wiki.archlinux.org/title/WireGuard">wiki.archlinux.org</a></li>
+      <li>WireGuard — Wikipedia: <a href="https://en.wikipedia.org/wiki/WireGuard">en.wikipedia.org</a></li>
+      <li>BrowserLeaks: <a href="https://browserleaks.com/dns">DNS test</a> · <a href="https://browserleaks.com/webrtc">WebRTC test</a></li>
+      <li>ifconfig.me: <a href="https://ifconfig.me">«какой у меня IP»</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / vpn · модуль 11 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== reveal / progress / dots ===== */
+/* threshold 0: секции-гиганты (длинные пошаговые части) выше вьюпорта —
+   порог 0.12 для них недостижим, reveal обязан срабатывать от первого пикселя */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+/* ===== copy buttons ===== */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.copy');
+  if (!b) return;
+  const wrap = b.closest('.code-wrap');
+  const pre = wrap ? wrap.querySelector('pre') : null;
+  if (!pre) return;
+  const txt = pre.innerText;
+  const done = () => { b.textContent = '✓ Скопировано'; setTimeout(() => { b.textContent = '⧉ Копировать'; }, 1500); };
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (err) { b.textContent = '⌘C / Ctrl+C'; setTimeout(() => { b.textContent = '⧉ Копировать'; }, 1500); }
+    ta.remove();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done, fallback);
+  } else { fallback(); }
+});
+
+/* ===== hero background ===== */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox','0 0 1060 600'); svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+  for (let i = 0; i < 14; i++){
+    const y = 30 + Math.random() * 540, dur = 9 + Math.random() * 14, delay = -Math.random() * dur;
+    const r = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    r.setAttribute('x','-30'); r.setAttribute('y', y); r.setAttribute('width', 16 + Math.random()*22);
+    r.setAttribute('height','5'); r.setAttribute('rx','2.5');
+    r.setAttribute('fill', Math.random() < .3 ? 'var(--accent)' : 'var(--line)');
+    r.style.opacity = .25 + Math.random()*.4;
+    const a = document.createElementNS('http://www.w3.org/2000/svg','animate');
+    a.setAttribute('attributeName','x'); a.setAttribute('from','-40'); a.setAttribute('to','1100');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount','indefinite');
+    r.appendChild(a); svg.appendChild(r);
+  }
+})();
+</script>
+</body>
+</html>

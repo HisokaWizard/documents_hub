@@ -9,7 +9,10 @@
 #  3. focus_css           — в стилях есть :focus-visible (кастомный фокус вместо системного)
 #  4. pkt_selfmotion      — сценные пакеты НЕ двигаются сами без клика (transform до/после 2.2с)
 #  5. card_sel_persist    — клик по узлу схемы даёт СТОЙКОЕ выделение карточки (.sel)
-#  6. stepnav             — степ-навигация journey-игры делает шаг (счётчик != «шаг 0»)
+#  6. stepnav       — степ-навигация journey-игры делает шаг (счётчик != «шаг 0»)
+#
+# Гайд-модули (10+) — без игр и квиза по решению пользователя: отсутствие
+# #quizBox (quiz == -1) для них НЕ ошибка; ошибка — пустой quizBox (quiz == 0).
 import os, json, time
 
 # Скрипт рассчитан на запуск ВНУТРИ browser_exec (Hermes): хелперы js/cdp/goto_url/
@@ -90,7 +93,7 @@ for fn in files:
     r['focus_css'] = J("""[...document.querySelectorAll('style')].some(s => s.textContent.includes('focus-visible'))""")
 
     # 4. пакеты не летают сами
-    pkt_ids = "['packetG','cityPkt','hijackPkt','natPkt','tlsPkt','routePkt','racePkt','hsPkt','archPkt','mitmPkt']"
+    pkt_ids = "['packetG','cityPkt','hijackPkt','natPkt','tlsPkt','routePkt','racePkt','hsPkt','archPkt','mitmPkt','leakPkt']"
     t1 = J(f"""(() => {{
       const el = {pkt_ids}.map(i => document.getElementById(i)).find(Boolean);
       return el ? el.id + '|' + el.getAttribute('transform') : 'none';
@@ -118,11 +121,11 @@ for fn in files:
     r['card_sel_persist'] = f"{node}: sel={sel_count}" + (" OK" if (node == 'no-node' or sel_count >= 1) else " FAIL")
 
     # 6. степ-навигация
-    has_step = J("['cityNext','hijackNext','tripNext','hsNext','raceNext','archNext','mitmNext'].some(i => document.getElementById(i))")
+    has_step = J("['cityNext','hijackNext','tripNext','hsNext','raceNext','archNext','mitmNext','leakNext'].some(i => document.getElementById(i))")
     if has_step:
-        J("""(() => { const nx = ['cityNext','hijackNext','tripNext','hsNext','raceNext','archNext','mitmNext'].map(i=>document.getElementById(i)).find(Boolean); nx.click(); return 1; })()""")
+        J("""(() => { const nx = ['cityNext','hijackNext','tripNext','hsNext','raceNext','archNext','mitmNext','leakNext'].map(i=>document.getElementById(i)).find(Boolean); nx.click(); return 1; })()""")
         time.sleep(1.8)
-        counter = J("(() => { const c = ['cityStep','hijackStep','tripStep','hsStep','raceStep','archStep','mitmStep'].map(i=>document.getElementById(i)).find(Boolean); return c ? c.textContent : ''; })()")
+        counter = J("(() => { const c = ['cityStep','hijackStep','tripStep','hsStep','raceStep','archStep','mitmStep','leakStep'].map(i=>document.getElementById(i)).find(Boolean); return c ? c.textContent : ''; })()")
         r['stepnav'] = counter + (" OK" if counter and 'шаг 0' not in counter else " FAIL")
     else:
         r['stepnav'] = 'n/a'
@@ -132,7 +135,7 @@ for fn in files:
 print(json.dumps(results, ensure_ascii=False, indent=1))
 fails = []
 for fn, r in results.items():
-    if not r['script_alive']['quiz'] > 0: fails.append(f"{fn}: quiz dead")
+    if r['script_alive']['quiz'] == 0: fails.append(f"{fn}: quiz dead")
     if r['script_alive']['hero'] == 0: fails.append(f"{fn}: hero dead")
     if r['invisible_focus']: fails.append(f"{fn}: invisible focusables {r['invisible_focus']}")
     if not r['focus_css']: fails.append(f"{fn}: no focus-visible css")

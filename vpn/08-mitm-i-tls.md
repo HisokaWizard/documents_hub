@@ -1,7 +1,7 @@
 ---
 title: "Перехват и «мутация» запросов: MITM"
 module: 8
-status: draft
+status: final
 language: ru
 tags: [vpn, mitm, tls, certificates, pki, security, course]
 created: 2026-11-23

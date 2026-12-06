@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 10 · Практика: свой VPN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0E13;--surface:#111823;--surface2:#18212E;--line:#232F3F;--ink:#E8EEF4;--muted:#8A97A4;--accent:#35E0A1;--accent-dim:rgba(53,224,161,.14);--exposed:#FF7A6B;--exposed-dim:rgba(255,122,107,.13);--packet:#58A6FF;--radius:14px;--font-head:'Unbounded',system-ui,sans-serif;--font-body:'Golos Text',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#04120C}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#BFD4E6}
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(53,224,161,.22)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.code-wrap{position:relative;margin-top:16px}
+pre.code{background:#0D141D;border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.65;color:#BFD4E6}
+.copy{position:absolute;top:10px;right:10px;font-size:12.5px;padding:6px 12px;border-radius:8px}
+.ok-block{background:rgba(53,224,161,.06);border:1px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:14px}
+.ok-block .cap{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.ok-block pre{font-family:var(--font-mono);font-size:13px;color:#BFD4E6;overflow-x:auto;line-height:1.6}
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+.info-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.info-cards.three{grid-template-columns:repeat(3,1fr)}
+.info-cards.two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:980px){.info-cards,.info-cards.three,.info-cards.two{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards,.info-cards.three,.info-cards.two{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.table-wrap{overflow-x:auto;margin-top:22px}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.5px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+.cmp th{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;background:var(--surface2)}
+.cmp td{color:var(--muted)}
+.cmp td:first-child{color:var(--ink);font-weight:600}
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px}
+.scene-svg{width:100%;height:auto;display:block}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.wire.tun{stroke:var(--accent);stroke-dasharray:6 5}
+.node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire-lbl{font-family:var(--font-mono);font-size:10.5px;fill:#ADCBFF;text-anchor:middle}
+ul.plain{margin:16px 0 0 22px;color:var(--muted)}
+ul.plain li{margin-bottom:10px}
+ul.plain b{color:var(--ink)}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(53,224,161,.25)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#ADCBFF}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero"></a><a href="#why" data-s="why"></a><a href="#vps" data-s="vps"></a><a href="#stack" data-s="stack"></a><a href="#arch" data-s="arch"></a><a href="#sec" data-s="sec"></a><a href="#checks" data-s="checks"></a><a href="#pitfalls" data-s="pitfalls"></a>
+</nav>
+<main>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Курс «VPN: как это работает» · <b>Модуль 10</b> / 11</div>
+  <h1>Практика: поднимаем<br>свой VPN</h1>
+  <p class="lead">Хватит теории — строим своего единственного посредника, которому можно доверять: себе. В этом модуле — решения (какой VPS, какая ОС, какой протокол, как защитить), а все команды до последней — в следующем, одиннадцатом.</p>
+  <div class="hero-games"><span>🧭 выбор VPS и стека</span><span>🛡 безопасность сервера</span><span>✅ чек-лист проверки</span></div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай — сервер сам себя не поднимет</div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section id="why" class="reveal">
+  <div class="kicker">Мотивация</div>
+  <h2>Зачем свой сервер</h2>
+  <p>Весь курс вёл сюда: VPN не убирает посредника, которому ты доверяешь, а <span class="term">заменяет</span> его. Коммерческий провайдер — это «no-logs» на словах, юрисдикция и чужие решения. Свой сервер меняет сделку:</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Критерий</th><th>Коммерческий VPN</th><th>Свой сервер</th></tr></thead>
+      <tbody>
+        <tr><td>Кому доверяешь</td><td>компании с её политикой и юрисдикцией</td><td>себе + хостеру VPS</td></tr>
+        <tr><td>Логи</td><td>обещания и аудиты</td><td>твои настройки: хочешь — вообще никаких</td></tr>
+        <tr><td>Цена</td><td>подписка $3–15/мес</td><td>VPS от ~$3–5/мес, без лимита устройств</td></tr>
+        <tr><td>IP-адрес</td><td>общий, иногда «грязный» (капча, блокировки)</td><td>выделенный, только твой</td></tr>
+        <tr><td>Настройка</td><td>приложение с кнопкой</td><td>своими руками (мы всё разжуём)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note warn"><b>Честные минусы:</b> ты сам себе админ (обновления, бэкапы, поломки — на тебе); один постоянный IP проще заблокировать, чем пулы большого провайдера; хостер VPS знает, что сервер твой. Но трафик внутри туннеля виден только тебе — ключи-то твои (модуль 05).</div>
+</section>
+
+<!-- ============ VPS ============ -->
+<section id="vps" class="reveal">
+  <div class="kicker">Фундамент</div>
+  <h2>Выбор VPS: на что смотреть</h2>
+  <p>VPS (Virtual Private Server — арендованный виртуальный сервер в дата-центре) — фундамент всей конструкции. Критерии по важности:</p>
+  <div class="info-cards three">
+    <div class="icard"><h3>🖥 Виртуализация KVM</h3><p>KVM (Kernel-based Virtual Machine — полноценная виртуальная машина) работает с ядерным WireGuard предсказуемо. OpenVZ-подобные контейнеры — лотерея.</p></div>
+    <div class="icard"><h3>📍 Локация</h3><p>Ближе к тебе — ниже пинг; либо там, где нужен контент (обход гео-ограничений). Для «просто приватности» — любая комфортная юрисдикция.</p></div>
+    <div class="icard"><h3>⚖️ Юрисдикция и репутация</h3><p>Насколько легко в стране хостера блокируют серверы по жалобам и изымают железо. В идеале хостеру ты доверяешь больше, чем домашнему провайдеру.</p></div>
+    <div class="icard"><h3>💳 Оплата из твоей страны</h3><p>Международные карты, карты РФ или крипта — этот критерий часто сужает выбор сильнее всех технических.</p></div>
+    <div class="icard"><h3>📦 Характеристики</h3><p>WireGuard неприхотлив: 1 vCPU (virtual CPU — виртуальное ядро), 512 МБ RAM (Random Access Memory — оперативная память), 10 ГБ диска — хватит на всю семью. Трафик: 1–4 ТБ/мес норма.</p></div>
+    <div class="icard"><h3>🖥 Веб-консоль (VNC)</h3><p>VNC (Virtual Network Computing — удалённый «экран» сервера) спасёт, если случайно заблокируешь себе SSH файрволом. Такой сценарий в модуле 11 есть — и защита от него тоже.</p></div>
+  </div>
+  <div class="note"><b>Где обычно поднимают</b> (не реклама, а ориентир): Hetzner, DigitalOcean, Vultr, OVH — международные; Timeweb Cloud, Aeza и подобные — с оплатой картами РФ.</div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section id="stack" class="reveal">
+  <div class="kicker">Стек</div>
+  <h2>ОС и протокол: Ubuntu LTS + WireGuard</h2>
+  <p><b style="color:var(--ink)">ОС (операционная система):</b> Ubuntu 24.04 LTS (Long-Term Support — версия с поддержкой на годы вперёд) или Debian 12. Причина банальна: свежая документация, WireGuard ставится одной командой из стандартного репозитория. Гайд модуля 11 написан под Ubuntu 24.04 — на Debian 12 отличия минимальны.</p>
+  <p><b style="color:var(--ink)">Протокол:</b> WireGuard — и это вывод модуля 06, а не вкусовщина:</p>
+  <ul class="plain">
+    <li><b>~4000 строк кода ядра</b> против сотен тысяч у OpenVPN — меньше поверхность для ошибок;</li>
+    <li><b>современная криптография из коробки</b> — Noise-рукопожатие и ChaCha20-Poly1305 (модуль 05);</li>
+    <li><b>один UDP-порт</b> (User Datagram Protocol — транспорт «без квитанций») и никаких сертификатов — только пара ключей на устройство;</li>
+    <li><b>встроен в ядро Linux</b> — ничего не «докрашивать».</li>
+  </ul>
+  <div class="note warn"><b>Когда WireGuard не подходит:</b> провайдер/цензор глушит UDP или распознаёт протокол по подписи (DPI — Deep Packet Inspection, модуль 06). Тогда смотрят на маскирующиеся решения: AmneziaWG, VLESS/Reality (Xray). Здесь — классический WireGuard: он закрывает 95% бытовых сценариев.</div>
+</section>
+
+<!-- ============ ARCH ============ -->
+<section id="arch" class="reveal">
+  <div class="kicker">Архитектура</div>
+  <h2>Что мы построим</h2>
+  <p>Классический «road warrior» из модуля 07: один сервер, несколько твоих устройств, каждому — своя пара ключей и свой адрес в туннельной сети.</p>
+  <div class="scene-wrap">
+    <svg class="scene-svg" viewBox="0 0 960 260" role="img" aria-label="Схема: устройства подключаются по туннелю к VPS, который выпускает трафик в интернет">
+      <path class="wire tun" d="M 200 70 L 410 120"/>
+      <path class="wire tun" d="M 200 190 L 410 140"/>
+      <path class="wire" d="M 550 130 H 790"/>
+      <text class="wire-lbl" x="295" y="80">UDP:51820 🔒</text>
+      <text class="wire-lbl" x="295" y="185">UDP:51820 🔒</text>
+      <text class="wire-lbl" x="670" y="120">NAT → твой новый IP</text>
+      <g>
+        <rect class="node-box" x="60" y="30" width="140" height="80" rx="12"/>
+        <text class="node-label" x="130" y="66">Телефон 📱</text>
+        <text class="node-sub" x="130" y="88">10.8.0.2</text>
+      </g>
+      <g>
+        <rect class="node-box" x="60" y="150" width="140" height="80" rx="12"/>
+        <text class="node-label" x="130" y="186">Ноутбук 💻</text>
+        <text class="node-sub" x="130" y="208">10.8.0.3</text>
+      </g>
+      <g>
+        <rect class="node-box" x="410" y="80" width="140" height="100" rx="12" style="stroke:var(--accent)"/>
+        <text class="node-label" x="480" y="118" style="fill:var(--accent)">VPS + WireGuard 🛡</text>
+        <text class="node-sub" x="480" y="140">интерфейс wg0</text>
+        <text class="node-sub" x="480" y="156">10.8.0.1 · VPS_IP</text>
+      </g>
+      <g>
+        <rect class="node-box" x="790" y="90" width="140" height="80" rx="12"/>
+        <text class="node-label" x="860" y="126">Интернет 🌍</text>
+        <text class="node-sub" x="860" y="148">видит только VPS_IP</text>
+      </g>
+    </svg>
+  </div>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Участник</th><th>Адрес в туннеле</th><th>Роль</th></tr></thead>
+      <tbody>
+        <tr><td>Сервер (интерфейс wg0)</td><td>10.8.0.1/24</td><td>точка входа и выхода</td></tr>
+        <tr><td>Клиент 1 (телефон)</td><td>10.8.0.2/32</td><td>первое устройство</td></tr>
+        <tr><td>Клиент 2 (ноутбук)</td><td>10.8.0.3/32</td><td>второе устройство</td></tr>
+        <tr><td>Следующие</td><td>10.8.0.4/32, …</td><td>каждому — свой адрес и пара ключей</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>Почему 10.8.0.x:</b> это приватная сеть — такие адреса не ходят по большому интернету (как 192.168.x.x у твоего роутера, модуль 02). Сервер делает NAT (Network Address Translation — подмена адреса источника, модуль 04): весь трафик устройств выходит наружу под одним адресом — VPS_IP.</div>
+</section>
+
+<!-- ============ SECURITY ============ -->
+<section id="sec" class="reveal">
+  <div class="kicker">До того, как поднимать VPN</div>
+  <h2>Безопасность сервера: SSH, файрвол, обновления</h2>
+  <p>Сервер в интернете сканируют боты — подбор паролей начинается в первые минуты. Закрываем базовые дыры:</p>
+  <ul class="plain">
+    <li><b>1. SSH (Secure Shell — удалённое управление по шифрованному каналу) — только по ключам.</b> Парольные логины выключаем:</li>
+  </ul>
+  <div class="code-wrap">
+    <button class="btn ghost copy" type="button">⧉ Копировать</button>
+    <pre class="code"># на своём компьютере: создать ключ и скопировать его на сервер
+ssh-keygen -t ed25519
+ssh-copy-id root@VPS_IP
+
+# на сервере: запретить вход по паролю
+# /etc/ssh/sshd_config:
+#   PasswordAuthentication no
+#   PermitRootLogin prohibit-password
+sudo systemctl restart ssh</pre>
+  </div>
+  <ul class="plain">
+    <li><b>2. Файрвол (ufw):</b> разрешено только нужное — SSH и UDP-порт WireGuard. Золотое правило: <b style="color:var(--ink)">сначала разрешить SSH, потом включать файрвол</b>, иначе отрежешь себя от сервера (лечится только веб-консолью хостера).</li>
+    <li><b>3. Автообновления безопасности:</b></li>
+  </ul>
+  <div class="code-wrap">
+    <button class="btn ghost copy" type="button">⧉ Копировать</button>
+    <pre class="code">apt install -y unattended-upgrades</pre>
+  </div>
+  <ul class="plain">
+    <li><b>4. Гигиена ключей WireGuard:</b> приватные ключи живут только на своих устройствах, права на файлы — 600, никаких пересылок ключей в мессенджерах и облаках. Скомпрометированный ключ = доступ в твой туннель; лечение — удалить пира и выпустить новый.</li>
+  </ul>
+</section>
+
+<!-- ============ CHECKS ============ -->
+<section id="checks" class="reveal">
+  <div class="kicker">Чек-лист</div>
+  <h2>Проверка после настройки</h2>
+  <p>Поднял — не значит работает. После настройки (точные шаги и ожидаемые результаты — часть В модуля 11) проверь:</p>
+  <ul class="plain">
+    <li>✅ <code>wg show</code> на сервере: интерфейс <code>wg0</code> поднят, у пира виден <code>latest handshake</code> с недавним временем;</li>
+    <li>✅ IP подменился:</li>
+  </ul>
+  <div class="code-wrap">
+    <button class="btn ghost copy" type="button">⧉ Копировать</button>
+    <pre class="code"># с клиента при включённом VPN — должен показать IP твоего VPS
+curl ifconfig.me</pre>
+  </div>
+  <ul class="plain">
+    <li>✅ <b>DNS не протекает:</b> browserleaks.com/dns показывает резолвер, отличный от домашнего провайдера (иначе в конфиге клиента забыта строка <code>DNS =</code>);</li>
+    <li>✅ <b>WebRTC молчит:</b> browserleaks.com/webrtc не светит настоящий IP;</li>
+    <li>✅ <b>Скорость приемлема:</b> просадка 10–30% — норма, в разы медленнее — смотри MTU и локацию VPS;</li>
+    <li>✅ <b>Поведение при обрыве понятно:</b> на своём сервере kill switch настраивается на стороне клиента (в официальных приложениях есть опция блокировки трафика без туннеля, либо вручную файрволом устройства) — помни урок модуля 09 про голые секунды при обрыве.</li>
+  </ul>
+</section>
+
+<!-- ============ PITFALLS ============ -->
+<section id="pitfalls" class="reveal">
+  <div class="kicker">Обзор</div>
+  <h2>Типичные грабли</h2>
+  <p>Кратко — полная расшифровка с лечением в части Г модуля 11:</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Симптом</th><th>Типичная причина</th></tr></thead>
+      <tbody>
+        <tr><td>Клиент «подключён», но интернета нет</td><td>не включён IP-forwarding, или NAT прописан не для того сетевого интерфейса</td></tr>
+        <tr><td>handshake не появляется</td><td>UDP-порт закрыт: файрвол сервера, файрвол хостера или провайдер режет UDP</td></tr>
+        <tr><td>SSH отвалился после ufw enable</td><td>файрвол включили до разрешения SSH; лечение — веб-консоль хостера</td></tr>
+        <tr><td>Сайты работают, но провайдер видит домены</td><td>в конфиге клиента нет строки DNS =</td></tr>
+        <tr><td>Часть трафика идёт мимо</td><td>дома есть IPv6, а туннель только IPv4 (утечка из модуля 09)</td></tr>
+        <tr><td>Страницы подвисают, загрузки рвутся</td><td>MTU (Maximum Transmission Unit — максимальный размер пакета) туннеля больше, чем вмещает канал</td></tr>
+        <tr><td>После ребута VPS VPN мёртв</td><td>не включён автозапуск: systemctl enable wg-quick@wg0</td></tr>
+        <tr><td>Line unrecognized при старте</td><td>опечатка в конфиге: пробелы вокруг «=» или кривая маска в AllowedIPs</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <a class="next-link" href="./11-poshagovo-server-i-klient.html">Дальше: сервер и клиент пошагово <span>→</span></a>
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>WireGuard — официальный сайт: <a href="https://www.wireguard.com/">wireguard.com</a></li>
+      <li>WireGuard Whitepaper (PDF): <a href="https://www.wireguard.com/papers/wireguard.pdf">wireguard.com/papers/wireguard.pdf</a></li>
+      <li>WireGuard — ArchWiki: <a href="https://wiki.archlinux.org/title/WireGuard">wiki.archlinux.org</a></li>
+      <li>WireGuard — Wikipedia: <a href="https://en.wikipedia.org/wiki/WireGuard">en.wikipedia.org</a></li>
+      <li>RFC 4193 — приватные IPv6-адреса: <a href="https://datatracker.ietf.org/doc/html/rfc4193">datatracker.ietf.org/doc/html/rfc4193</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / vpn · модуль 10 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== reveal / progress / dots ===== */
+/* threshold 0: надёжный reveal для узких вьюпортов, где секции выше экрана */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+/* ===== copy buttons ===== */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.copy');
+  if (!b) return;
+  const wrap = b.closest('.code-wrap');
+  const pre = wrap ? wrap.querySelector('pre') : null;
+  if (!pre) return;
+  const txt = pre.innerText;
+  const done = () => { b.textContent = '✓ Скопировано'; setTimeout(() => { b.textContent = '⧉ Копировать'; }, 1500); };
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (err) { b.textContent = '⌘C / Ctrl+C'; setTimeout(() => { b.textContent = '⧉ Копировать'; }, 1500); }
+    ta.remove();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done, fallback);
+  } else { fallback(); }
+});
+
+/* ===== hero background ===== */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox','0 0 1060 600'); svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+  for (let i = 0; i < 14; i++){
+    const y = 30 + Math.random() * 540, dur = 9 + Math.random() * 14, delay = -Math.random() * dur;
+    const r = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    r.setAttribute('x','-30'); r.setAttribute('y', y); r.setAttribute('width', 16 + Math.random()*22);
+    r.setAttribute('height','5'); r.setAttribute('rx','2.5');
+    r.setAttribute('fill', Math.random() < .3 ? 'var(--accent)' : 'var(--line)');
+    r.style.opacity = .25 + Math.random()*.4;
+    const a = document.createElementNS('http://www.w3.org/2000/svg','animate');
+    a.setAttribute('attributeName','x'); a.setAttribute('from','-40'); a.setAttribute('to','1100');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount','indefinite');
+    r.appendChild(a); svg.appendChild(r);
+  }
+})();
+</script>
+</body>
+</html>

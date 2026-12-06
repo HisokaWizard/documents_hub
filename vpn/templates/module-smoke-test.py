@@ -11,7 +11,8 @@
 #  3. sections_revealed — все .reveal-секции видимы после поэтапной прокрутки
 #  4. controls_clicked  — сколько видимых .btn/.chip было кликнуто (должно быть > 0),
 #                         страница после этого жива (квиз на месте)
-#  5. quiz_answerable   — ответ на первый вопрос квиза засчитывается (.q.answered)
+#  5. quiz_answerable   — ответ на первый вопрос квиза засчитывается (.q.answered);
+#                         для гайд-модулей без квиза — 'n/a' (не ошибка)
 #  6. speech_present    — есть хотя бы одна реплика .speech (игры разговаривают)
 #  7. screenshot_nonempty — скриншот страницы непустой (> 10 КБ)
 #
@@ -102,10 +103,16 @@ for fn in files:
       return els.length;
     })()""")
     time.sleep(2.0)
-    r['alive_after_clicks'] = J("document.querySelectorAll('#quizBox .q').length")
+    r['alive_after_clicks'] = J("""(() => {
+      const q = document.getElementById('quizBox');
+      if (q) return q.querySelectorAll('.q').length;
+      const hb = document.getElementById('hero-bg');
+      return hb ? hb.children.length : 0;
+    })()""")
 
-    # 5. квиз отвечает
+    # 5. квиз отвечает (гайд-модули без квиза → 'n/a')
     r['quiz_answerable'] = J("""(() => {
+      if (!document.getElementById('quizBox')) return 'n/a';
       const inp = document.querySelector('#quizBox .q label input');
       if (!inp) return 'no-input';
       inp.click();
@@ -132,14 +139,14 @@ fails = []
 warns = []
 for fn, r in results.items():
     if r['js_errors']: fails.append(f"{fn}: JS errors {r['js_errors']}")
-    if not r['script_alive']['quiz'] > 0: fails.append(f"{fn}: quiz dead")
+    if r['script_alive']['quiz'] == 0: fails.append(f"{fn}: quiz dead")
     if r['script_alive']['hero'] == 0: fails.append(f"{fn}: hero dead")
     a, b = str(r['sections_revealed']).split('/')
     if a != b: fails.append(f"{fn}: sections revealed {r['sections_revealed']}")
     if not r['controls_clicked']: fails.append(f"{fn}: no clickable controls")
     if not r['alive_after_clicks']: fails.append(f"{fn}: dead after clicks")
-    if r['quiz_answerable'] != 'OK': fails.append(f"{fn}: quiz {r['quiz_answerable']}")
-    if not r['speech_present']: warns.append(f"{fn}: no speech strips (модуль старше конвенции?)")
+    if r['quiz_answerable'] not in ('OK', 'n/a'): fails.append(f"{fn}: quiz {r['quiz_answerable']}")
+    if not r['speech_present']: warns.append(f"{fn}: no speech strips (гайд-модуль без игр или модуль старше конвенции)")
     if r['screenshot_nonempty'] != 'OK': fails.append(f"{fn}: screenshot {r['screenshot_nonempty']}")
 print("\n=== ИТОГ:", "ALL PASS ✅" if not fails else "FAILURES ❌ " + "; ".join(fails))
 if warns:

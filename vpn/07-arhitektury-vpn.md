@@ -1,7 +1,7 @@
 ---
 title: "Архитектуры VPN: клиент-сервер, site-to-site, mesh"
 module: 7
-status: draft
+status: final
 language: ru
 tags: [vpn, architecture, site-to-site, mesh, tailscale, split-tunnel, course]
 created: 2026-11-23

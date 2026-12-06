@@ -1,7 +1,7 @@
 ---
 title: "Протоколы VPN: OpenVPN, WireGuard, IPsec/IKEv2, Shadowsocks/VLESS"
 module: 6
-status: draft
+status: final
 language: ru
 tags: [vpn, wireguard, openvpn, ipsec, ikev2, shadowsocks, vless, reality, dpi, course]
 created: 2026-11-21

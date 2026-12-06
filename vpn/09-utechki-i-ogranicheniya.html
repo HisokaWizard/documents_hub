@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 09 · Утечки и мифы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0E13;--surface:#111823;--surface2:#18212E;--line:#232F3F;--ink:#E8EEF4;--muted:#8A97A4;--accent:#35E0A1;--accent-dim:rgba(53,224,161,.14);--exposed:#FF7A6B;--exposed-dim:rgba(255,122,107,.13);--packet:#58A6FF;--radius:14px;--font-head:'Unbounded',system-ui,sans-serif;--font-body:'Golos Text',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#04120C}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#BFD4E6}
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .3s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}.node-g.sel .node-box{fill:#16211C}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.wire.leak{stroke:var(--exposed);stroke-dasharray:5 6;opacity:.6}
+.node-g.dead .node-box{stroke:var(--exposed);opacity:.45}
+.node-g.hidden-node{pointer-events:none;opacity:0}
+.pkt-lbl{font-family:var(--font-mono);font-size:9.5px;fill:#ADCBFF;text-anchor:middle}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(53,224,161,.35))}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(53,224,161,.22)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+.info-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.info-cards.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:980px){.info-cards,.info-cards.three{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards,.info-cards.three{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:#16211C}
+.icard.flash{animation:flash .55s ease}
+@keyframes flash{0%{background:var(--accent-dim)}100%{background:var(--surface)}}
+.builder{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:860px){.slots{grid-template-columns:1fr 1fr}}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:16px 12px;min-height:110px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s,background .3s}
+.slot .hint{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.slot .filled{font-size:13.5px;color:var(--ink);font-family:var(--font-mono);background:var(--surface2);border-radius:8px;padding:8px 10px;word-break:break-all}
+.slot.done{border-color:var(--accent);border-style:solid;background:var(--accent-dim)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-family:var(--font-mono);font-size:13.5px;background:var(--surface2);color:#BFD4E6;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:border-color .25s,transform .2s,opacity .25s}
+.chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+.chip:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.chip.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.builder-done{display:none;margin-top:20px;border-top:1px dashed var(--line);padding-top:18px;font-size:14.5px;color:var(--muted)}
+.builder-done.show{display:block}
+.builder-done b{color:var(--ink)}
+.chain{display:flex;align-items:stretch;gap:0;margin-top:16px;flex-wrap:wrap}
+.chain .hop{flex:1;min-width:150px;border:2px solid var(--line);border-radius:12px;padding:14px;text-align:center;background:var(--surface2)}
+.chain .hop.fake{border-color:var(--exposed)}
+.chain .hop.real{border-color:var(--accent)}
+.chain .hop .cap{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-bottom:6px}
+.chain .hop .core{font-family:var(--font-mono);font-size:12.5px;color:#ADCBFF}
+.chain .arr{display:flex;align-items:center;padding:0 10px;color:var(--muted);font-size:20px}
+.mini-track{position:relative;height:52px;margin-top:16px;border-bottom:2px solid var(--line);overflow:hidden}
+.mini-pkt{position:absolute;left:-40px;top:12px;width:34px;height:22px;border-radius:6px;background:var(--packet);opacity:0}
+.mini-pkt.go{opacity:1;animation:run 1.6s ease-in forwards}
+@keyframes run{0%{left:-40px}100%{left:105%}}
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+.table-wrap{overflow-x:auto;margin-top:22px}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.5px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+.cmp th{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;background:var(--surface2)}
+.cmp td{color:var(--muted)}
+.cmp td:first-child{color:var(--ink);font-weight:600}
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(53,224,161,.25)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#ADCBFF}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero"></a><a href="#leaks" data-s="leaks"></a><a href="#provider" data-s="provider"></a><a href="#tor" data-s="tor"></a><a href="#defense" data-s="defense"></a><a href="#myths" data-s="myths"></a><a href="#quiz" data-s="quiz"></a>
+</nav>
+<main>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Курс «VPN: как это работает» · <b>Модуль 09</b> / 10</div>
+  <h1>VPN — не шапка-невидимка</h1>
+  <p class="lead">Туннель собран, шифрование работает, посредники ослеплены. Пора искать щели: DNS сбегает мимо туннеля, WebRTC выдаёт твой настоящий IP, а обрыв связи раздевает трафик за две секунды. Плюс — честный разговор о доверии и мифах.</p>
+  <div class="hero-games"><span>🕳 охота на утечки · 3 режима</span><span>🛡 конструктор защиты</span><span>🧠 мифы и квиз</span></div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай — где-то уже капает</div>
+</section>
+
+<!-- ============ LEAK HUNT JOURNEY ============ -->
+<section id="leaks" class="reveal">
+  <div class="kicker">Игра 1 · Охота на утечки</div>
+  <h2>Где протекает твой туннель</h2>
+  <p>Выбери режим утечки и пройди путь пакета по шагам: «Авто» или стрелки «‹ Назад» / «Шаг ›». В каждом режиме своя дыра — и своё лечение. Кликай по узлам — ниже открываются карточки.</p>
+
+  <div class="btn-row" id="leakModeRow" role="group" aria-label="Выбор режима утечки">
+    <button class="btn ghost" data-mode="dns">📮 DNS-утечка</button>
+    <button class="btn ghost" data-mode="webrtc">🕳 WebRTC-утечка</button>
+    <button class="btn ghost" data-mode="drop">💥 Обрыв туннеля</button>
+  </div>
+
+  <div class="scene-wrap">
+    <svg class="scene-svg" viewBox="0 0 960 360" role="img" aria-label="Сцена утечек: путь пакета через туннель и мимо него">
+      <path class="wire" d="M 100 150 H 860"/>
+      <path class="wire leak" id="dnsWire" d="M 100 150 L 480 294"/>
+      <path class="wire leak" id="stunWire" d="M 100 150 L 250 294" style="display:none"/>
+      <g class="node-g" data-node="you" tabindex="0" role="button" aria-label="Вы">
+        <rect class="node-box" x="30" y="106" width="140" height="88" rx="12"/>
+        <text class="node-label" x="100" y="144">Вы 🏠</text>
+        <text class="node-sub" x="100" y="164">браузер + VPN-клиент</text>
+        <text class="node-sub" x="100" y="178">настоящий IP: 91.223.x.x</text>
+      </g>
+      <g class="node-g" data-node="vpn" tabindex="0" role="button" aria-label="VPN-сервер">
+        <rect class="node-box" id="vpnBox" x="410" y="106" width="140" height="88" rx="12" style="stroke:var(--accent)"/>
+        <text class="node-label" x="480" y="144" style="fill:var(--accent)">VPN-сервер 🛡</text>
+        <text class="node-sub" x="480" y="164">туннель + точка выхода</text>
+        <text class="node-sub" x="480" y="178">IP наружу: 45.9.x.x</text>
+      </g>
+      <g class="node-g" data-node="site" tabindex="0" role="button" aria-label="Сайт">
+        <rect class="node-box" x="790" y="106" width="140" height="88" rx="12"/>
+        <text class="node-label" x="860" y="144">Сайт 🏦</text>
+        <text class="node-sub" x="860" y="164">bank.ru</text>
+        <text class="node-sub" x="860" y="178">ждет ваш запрос</text>
+      </g>
+      <g class="node-g hidden-node" data-node="ispdns" tabindex="-1" aria-hidden="true" role="button" aria-label="DNS-сервер провайдера" style="opacity:0">
+        <rect class="node-box" x="410" y="250" width="140" height="88" rx="12" style="stroke:var(--exposed)"/>
+        <text class="node-label" x="480" y="288" style="fill:var(--exposed)">DNS провайдера 📡</text>
+        <text class="node-sub" x="480" y="308">резолвер, UDP-порт 53</text>
+        <text class="node-sub" x="480" y="322">пишет каждый домен</text>
+      </g>
+      <g class="node-g hidden-node" data-node="stun" tabindex="-1" aria-hidden="true" role="button" aria-label="STUN-сервер" style="opacity:0">
+        <rect class="node-box" x="180" y="250" width="140" height="88" rx="12" style="stroke:var(--exposed)"/>
+        <text class="node-label" x="250" y="288" style="fill:var(--exposed)">STUN-сервер 🕳</text>
+        <text class="node-sub" x="250" y="308">«как я выгляжу снаружи?»</text>
+        <text class="node-sub" x="250" y="322">отвечает настоящим IP</text>
+      </g>
+      <g id="ksShield" transform="translate(300,150)" style="opacity:0" aria-hidden="true">
+        <circle r="21" fill="var(--exposed-dim)" stroke="var(--exposed)" stroke-width="1.5"/>
+        <text x="0" y="7" text-anchor="middle" font-size="18">🧯</text>
+      </g>
+      <g id="leakPkt" transform="translate(100,122)" style="opacity:0">
+        <rect id="leakShell" x="-26" y="-17" width="52" height="34" rx="9" fill="rgba(53,224,161,.15)" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4" style="opacity:0"/>
+        <rect id="leakBody" x="-15" y="-11" width="30" height="22" rx="6" fill="var(--packet)"/>
+        <text id="leakLock" x="0" y="4.5" text-anchor="middle" font-size="11" fill="#04120C" style="opacity:0">🔒</text>
+        <text class="pkt-lbl" id="leakLbl" x="0" y="-24"></text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn" id="leakGo">🕳 Авто</button>
+    <button class="btn ghost" id="leakPrev" disabled>‹ Назад</button>
+    <button class="btn ghost" id="leakNext">Шаг ›</button>
+    <span class="score" id="leakStep"></span>
+  </div>
+  <div class="speech" id="leakSpeech">
+    <span class="ava">🕳</span>
+    <span><span class="who">Инспектор</span><span class="say">Туннель-то у тебя есть. А вот дырки в нём — есть? Выбери режим утечки наверху и посмотрим, куда утекает приватность.</span></span>
+  </div>
+
+  <div class="info-cards" id="leakCards"></div>
+
+  <div class="note"><b>Ключевая мысль:</b> VPN защищает дорогу, но у дороги есть стыки: телефонная книга (DNS — Domain Name System), болтливый попутчик (WebRTC — звонки и видео прямо в браузере) и моменты, когда броня слетает (обрыв). Все три дыры закрываются настройками — и проверяются тестами за пять минут.</div>
+</section>
+
+<!-- ============ PROVIDER ============ -->
+<section id="provider" class="reveal">
+  <div class="kicker">Главное ограничение</div>
+  <h2>Тот, кто видит всё — твой VPN-провайдер</h2>
+  <p>VPN не убирает посредника, который видит твой трафик, — он <span class="term">заменяет</span> его. Вместо провайдера и злого Wi-Fi в кресло единственного всевидящего садится VPN-сервер (мы разбирали это в модуле 08):</p>
+  <ul style="margin:16px 0 0 22px;color:var(--muted)">
+    <li style="margin-bottom:8px"><b style="color:var(--ink)">домены</b> — все, если DNS резолвится через него;</li>
+    <li style="margin-bottom:8px"><b style="color:var(--ink)">содержимое HTTP</b> (HyperText Transfer Protocol — открытый протокол веба) — целиком (поэтому HTTPS — HTTP поверх TLS (Transport Layer Security) — везде не опция);</li>
+    <li style="margin-bottom:8px"><b style="color:var(--ink)">содержимое HTTPS</b> — нет, но видны адрес сервера, объёмы и тайминги;</li>
+    <li><b style="color:var(--ink)">твой настоящий IP</b> — туннель-то приходит от тебя.</li>
+  </ul>
+  <div class="note warn"><b>«No-logs» — это обещание, а не технология.</b> Проверяй независимыми аудитами, смотри на юрисдикцию (суд может обязать логировать), а бесплатный VPN почти всегда платит за серверы твоим трафиком. Хочешь контролировать доверие сам — подними свой сервер (модуль 10).</div>
+  <div class="note"><b>Плюс общего IP:</b> за одним адресом выхода сидят тысячи людей. Провайдер VPN знает, кто ты, но сайту и наблюдателю снаружи вычленить тебя из толпы гораздо сложнее.</div>
+</section>
+
+<!-- ============ TOR ============ -->
+<section id="tor" class="reveal">
+  <div class="kicker">Альтернативная конструкция</div>
+  <h2>VPN vs Tor: одна цель, разные сделки</h2>
+  <p>Tor (The Onion Router) решает ту же задачу — «скрыть, кто ты и куда ходишь», — но вместо одного доверенного сервера строит <span class="term">цепочку из трёх случайных узлов</span>, которые держат волонтёры. Сообщение шифруется трижды, как луковица 🧅: каждый узел снимает свой слой и знает только соседей.</p>
+
+  <div class="chain">
+    <div class="hop"><div class="cap">шифрует в 3 слоя</div><div class="core">ты 🏠</div></div>
+    <div class="arr">→</div>
+    <div class="hop"><div class="cap">знает ТЕБЯ, не знает сайт</div><div class="core">входной узел 🎩</div></div>
+    <div class="arr">→</div>
+    <div class="hop"><div class="cap">не знает ничего полезного</div><div class="core">средний узел 🔀</div></div>
+    <div class="arr">→</div>
+    <div class="hop fake"><div class="cap">знает САЙТ, не знает тебя<br>и видит HTTP-трафик!</div><div class="core">выходной узел 🚪</div></div>
+    <div class="arr">→</div>
+    <div class="hop real"><div class="cap">видит IP выходного узла</div><div class="core">сайт 🏦</div></div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>Критерий</th><th>VPN</th><th>Tor</th></tr></thead>
+      <tbody>
+        <tr><td>Конструкция</td><td>один туннель к одному серверу</td><td>цепочка из 3 узлов, новая на каждую сессию</td></tr>
+        <tr><td>Кто держит серверы</td><td>провайдер (или ты сам)</td><td>волонтёры по всему миру</td></tr>
+        <tr><td>Доверие</td><td>одному оператору целиком</td><td>что три случайных узла не сговорились</td></tr>
+        <tr><td>Скорость</td><td>почти как без VPN</td><td>заметно медленнее: 3 прыжка + чужие каналы</td></tr>
+        <tr><td>Что видит твой провайдер</td><td>«туннель куда-то»</td><td>«подключение к Tor» — сам факт не скрывается</td></tr>
+        <tr><td>Зачем</td><td>приватность каждый день, удалённый доступ, обход блокировок</td><td>сильная анонимность: журналисты, активисты, расследования</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note warn"><b>Выходной узел Tor — тот же exit node.</b> Без HTTPS последний волонтёр в цепочке читает твой трафик как открытку (привет, модуль 08). И да: через Tor неудобно ходить каждый день — медленно, сайты блокируют выходные узлы, капчи замучают. Это инструмент для случаев, когда анонимность важнее удобства.</div>
+</section>
+
+<!-- ============ DEFENSE BUILDER ============ -->
+<section id="defense" class="reveal">
+  <div class="kicker">Игра 2 · Конструктор</div>
+  <h2>Собери защиту от утечек</h2>
+  <p>Четыре дыры — четыре заплатки. Собери полный комплект защиты из пяти деталей. Одна деталь здесь — чистый маркетинг: найдёшь её?</p>
+
+  <div class="builder">
+    <div class="slots">
+      <div class="slot" data-slot="dns"><span class="hint">1 · Телефонная книга</span></div>
+      <div class="slot" data-slot="ks"><span class="hint">2 · Аварийный сценарий</span></div>
+      <div class="slot" data-slot="webrtc"><span class="hint">3 · Болтливый попутчик</span></div>
+      <div class="slot" data-slot="https"><span class="hint">4 · Точка выхода</span></div>
+    </div>
+    <div class="chips" id="defChips">
+      <button class="chip" data-target="dns">📮 DNS через туннель — резолвер VPN или DoH/DoT</button>
+      <button class="chip" data-target="ks">🧯 kill switch — нет туннеля, нет трафика</button>
+      <button class="chip" data-target="webrtc">📵 WebRTC на поводок — отключить в браузере</button>
+      <button class="chip" data-target="https">🔒 HTTPS везде — выход не прочитает почту</button>
+      <button class="chip" data-target="incognito">🕶 режим «инкогнито» — сделает невидимым для всех</button>
+    </div>
+    <div class="speech" id="defSpeech" style="margin-top:18px">
+      <span class="ava">🛠</span>
+      <span><span class="who">Параноик-настройщик</span><span class="say">Привет. Я тот самый человек, который читает логи ради удовольствия. Собери со мной полный комплект защиты — а пятую деталь можешь попробовать, но я бы не советовал 😏</span></span>
+    </div>
+    <div class="builder-done" id="defDone">
+      <b>Защита собрана! 🛡</b> Все три классические утечки закрыты, а точка выхода не может прочитать содержимое. Вот как теперь выглядит твой путь:
+      <div class="chain">
+        <div class="hop"><div class="cap">DNS ✓ · KS ✓ · WebRTC ✓ · HTTPS ✓</div><div class="core">ты 🏠</div></div>
+        <div class="arr">⇄</div>
+        <div class="hop real"><div class="cap">туннель 🔒 без дырок</div><div class="core">VPN-сервер 🛡</div></div>
+        <div class="arr">⇄</div>
+        <div class="hop real"><div class="cap">только HTTPS-шум</div><div class="core">сайт 🏦</div></div>
+      </div>
+      <div class="mini-track"><div class="mini-pkt" id="defMini"></div></div>
+      <div class="btn-row">
+        <button class="btn" id="defSend">Пропустить трафик 🚀</button>
+        <button class="btn ghost" id="defReset">Собрать заново</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="note"><b>Проверь себя:</b> browserleaks.com/dns — чей резолвер отвечает на твои запросы; browserleaks.com/webrtc — не светит ли браузер настоящий IP; выдерни шнур туннеля (выключи Wi-Fi на секунду) — трафик должен встать намертво, если kill switch включён.</div>
+</section>
+
+<!-- ============ MYTHS ============ -->
+<section id="myths" class="reveal">
+  <div class="kicker">Без иллюзий</div>
+  <h2>Чего VPN НЕ скрывает</h2>
+  <p>Даже когда туннель идеален, утечек нет, а провайдер кристально честен — VPN не делает тебя анонимным. Он прячет <span class="term">дорогу</span>, но не твоё <span class="term">лицо</span>:</p>
+
+  <div class="info-cards">
+    <div class="icard"><h3>🍪 Куки и аккаунты</h3><p>Залогинен в Google, ВК или банк? Тебя узнают по сессии, а не по IP. VPN меняет «адрес дома», но не твоё «лицо».</p></div>
+    <div class="icard"><h3>🔍 Отпечаток браузера</h3><p>User-agent, экран, шрифты, canvas — набор почти уникален, как отпечаток пальца. Сайты различают людей без всякого IP.</p></div>
+    <div class="icard"><h3>💳 Платежи и анкеты</h3><p>Чем ты заплатил и что ввёл в форму — эти данные уже у сайта. Туннель задним числом ничего не спрячет.</p></div>
+    <div class="icard"><h3>📊 Метаданные</h3><p>Объёмы, время, частота соединений. Шифротекст молчит о содержимом, но режим дня выдаёт с головой.</p></div>
+  </div>
+
+  <div class="note"><b>Миф: «Инкогнито = анонимность».</b> Нет: режим инкогнито лишь не сохраняет историю локально. Провайдер, сайт и работодатель видят всё как обычно.</div>
+  <div class="note"><b>Миф: «Двойной VPN — невидимость ×2».</b> Два прыжка медленнее, а отпечаток и аккаунты никуда не деваются. Иногда полезно для разных юрисдикций — но магии не жди.</div>
+  <div class="note"><b>Миф: «Включил VPN — можно всё».</b> Юридически ты по-прежнему ты: аккаунты, платежи и устройство остались при тебе. VPN защищает приватность, а не от ответственности.</div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз: все дыры залатаны?</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <a class="next-link" href="./10-praktika-svoi-vpn.html">Дальше: практика — поднимаем свой VPN <span>→</span></a>
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>RFC 8484 — DNS over HTTPS (DoH): <a href="https://datatracker.ietf.org/doc/html/rfc8484">datatracker.ietf.org/doc/html/rfc8484</a></li>
+      <li>RFC 7858 — DNS over TLS (DoT): <a href="https://datatracker.ietf.org/doc/html/rfc7858">datatracker.ietf.org/doc/html/rfc7858</a></li>
+      <li>RFC 8445 — ICE (кандидаты WebRTC): <a href="https://datatracker.ietf.org/doc/html/rfc8445">datatracker.ietf.org/doc/html/rfc8445</a></li>
+      <li>Tor: The Second-Generation Onion Router: <a href="https://css.csail.mit.edu/6.5660/2026/readings/tor-design.pdf">css.csail.mit.edu (зеркало курса MIT)</a></li>
+      <li>Tor (network) — Wikipedia: <a href="https://en.wikipedia.org/wiki/Tor_(network)">en.wikipedia.org</a></li>
+      <li>Исходники Tor Project: <a href="https://github.com/torproject">github.com/torproject</a></li>
+      <li>Arch Wiki — WireGuard (kill switch на nftables): <a href="https://wiki.archlinux.org/title/WireGuard">wiki.archlinux.org</a></li>
+      <li>Kill switch — Wikipedia: <a href="https://en.wikipedia.org/wiki/Kill_switch">en.wikipedia.org</a></li>
+      <li>BrowserLeaks — DNS leak test: <a href="https://browserleaks.com/dns">browserleaks.com/dns</a></li>
+      <li>BrowserLeaks — WebRTC leak test: <a href="https://browserleaks.com/webrtc">browserleaks.com/webrtc</a></li>
+      <li>MDN — WebRTC API: <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API">developer.mozilla.org</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / vpn · модуль 09 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+/* ===== reveal / progress / dots ===== */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+/* ===== helpers ===== */
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ===== game 1: leak hunt (multi-mode journey) ===== */
+(function leakGame(){
+  const pkt = document.getElementById('leakPkt');
+  const shell = document.getElementById('leakShell');
+  const body = document.getElementById('leakBody');
+  const lock = document.getElementById('leakLock');
+  const lbl = document.getElementById('leakLbl');
+  const btn = document.getElementById('leakGo');
+  const prevBtn = document.getElementById('leakPrev');
+  const nextBtn = document.getElementById('leakNext');
+  const counter = document.getElementById('leakStep');
+  const strip = document.getElementById('leakSpeech');
+  const cardsBox = document.getElementById('leakCards');
+  const vpnNode = document.querySelector('#leaks .node-g[data-node="vpn"]');
+  const ksShield = document.getElementById('ksShield');
+  const START = [100,122];
+  let running = false, autoCancel = false, busy = false, idx = -1, cur = START.slice();
+  let mode = null, steps = [];
+
+  const SCRIPTS = {
+    dns: [
+      { p:[100,122], l:'bank.ru?', sh:false, lk:false, bad:false, ava:'🏠', who:'Вы',
+        say:'Открываю bank.ru. Но сначала браузер спрашивает телефонную книгу интернета — DNS: «а где это вообще?»' },
+      { p:[480,266], l:'bank.ru? 📮 открытым текстом', sh:false, lk:false, bad:true, ava:'📡', who:'DNS провайдера',
+        say:'Слышу! Запрос пришёл ко мне — мимо туннеля, открытым текстом, на 53-й порт. Записываю: ищет bank.ru, время 14:32.' },
+      { p:[100,122], l:'адрес: 185.… получен', sh:false, lk:false, bad:false, ava:'🏠', who:'Вы',
+        say:'Адрес получил. Теперь основной трафик пойдёт честно — через туннель, зашифрованный.' },
+      { p:[480,122], l:'внутри туннеля 🔒', sh:true, lk:true, bad:false, ava:'🛡', who:'VPN-сервер',
+        say:'Посылка завёрнута, несу её на сайт. Всё отлично… ну, почти всё.' },
+      { p:[860,122], l:'IP = адрес VPN', sh:true, lk:true, bad:false, ava:'🏦', who:'Сайт',
+        say:'Ко мне запрос пришёл с IP VPN-сервера. Кто за ним сидит — без понятия.' },
+      { p:[480,266], l:'📋 список твоих доменов', sh:false, lk:false, bad:true, ava:'📡', who:'DNS провайдера',
+        say:'А вот и вишенка: я видел ВСЕ домены, которые ты спрашивал сегодня. Содержимое зашифровано, да. Но список сайтов с таймстампами — это 90% картины твоей жизни.' },
+      { p:[100,122], l:'😱', sh:false, lk:false, bad:true, ava:'🎓', who:'Мораль',
+        say:'Бронеавтомобиль, из окна которого кричат адреса. Лечение: DNS должен ходить через туннель — резолвер VPN-сервера или шифрованные DoH (DNS over HTTPS) / DoT (DNS over TLS). Проверка — browserleaks.com/dns.' }
+    ],
+    webrtc: [
+      { p:[100,122], l:'открываю страницу', sh:true, lk:true, bad:false, ava:'🏠', who:'Вы',
+        say:'VPN включён, открываю страницу с видеозвонком. Или просто сайт, где владелец подсунул хитрый JavaScript.' },
+      { p:[250,266], l:'STUN: как я выгляжу снаружи?', sh:false, lk:false, bad:true, ava:'🕳', who:'STUN-сервер',
+        say:'Браузер сам спросил у меня: «какой у меня адрес снаружи?» Отвечаю честно: «Снаружи ты — 91.223.x.x». Это твой настоящий IP от провайдера.' },
+      { p:[100,122], l:'кандидаты: локальный + публичный', sh:false, lk:false, bad:true, ava:'🏠', who:'Браузер (JavaScript)',
+        say:'WebRTC собирает кандидатов для прямого соединения: локальный 192.168.1.5 и публичный 91.223.x.x. Скрипт на странице читает их сам — без всякого запроса к серверу.' },
+      { p:[480,122], l:'основной трафик 🔒', sh:true, lk:true, bad:false, ava:'🛡', who:'VPN-сервер',
+        say:'Основной трафик идёт через меня как положено. Но этот разговор со STUN состоялся за моей спиной — я его даже не видел.' },
+      { p:[860,122], l:'сайт знает настоящий IP', sh:true, lk:true, bad:true, ava:'🏦', who:'Сайт',
+        say:'Спасибо, JS! «VPN-адрес» пользователя 45.9.x.x, а настоящий — 91.223.x.x. Привяжу его сессию к реальному IP и буду узнавать, даже когда он переключит сервер.' },
+      { p:[100,122], l:'😱', sh:false, lk:false, bad:true, ava:'🎓', who:'Мораль',
+        say:'WebRTC создан для прямых звонков и честно выкапывает твои адреса. Лечение: отключить его в браузере (Firefox — media.peerconnection.enabled=false; Chrome — политика или расширение). Проверка — любой «WebRTC leak test».' }
+    ],
+    drop: [
+      { p:[100,122], l:'всё через туннель 🔒', sh:true, lk:true, bad:false, ava:'🏠', who:'Вы',
+        say:'Кафе, публичный Wi-Fi, VPN включён. Трафик идёт через туннель — местный подслушиватель видит только шум.' },
+      { p:[480,122], l:'несу, всё ок', sh:true, lk:true, bad:false, ava:'🛡', who:'VPN-сервер',
+        say:'Несу всё в лучшем виде. Жизнь прекрасна.' },
+      { p:[480,122], l:'💥 туннель упал', sh:false, lk:false, bad:true, dead:true, ava:'⚡', who:'Событие',
+        say:'Ты закрыл крышку ноутбука. Или переключился с Wi-Fi на LTE. Или сервер моргнул. Туннель порвался — и ОС (операционная система) молча вернула приложения на прямой маршрут. Спрашивать VPN она не будет.' },
+      { p:[860,122], l:'настоящий IP + открытый DNS ☠️', sh:false, lk:false, bad:true, dead:true, ava:'🏠', who:'Ваши приложения',
+        say:'Мессенджер продолжает отправлять, браузер продолжает грузить — приложения ничего не заметили. А снаружи: настоящий IP, DNS-запросы открытым текстом, все соединения как на ладони.' },
+      { p:[480,122], l:'📡 снова вижу его', sh:false, lk:false, bad:true, dead:true, ava:'🎯', who:'Наблюдатель у провайдера',
+        say:'Двух секунд хватило: вот он, настоящий IP, вот его домены. Если я ждал момента, чтобы связать анонима с реальным человеком, — я его получил.' },
+      { p:[100,122], l:'переподключаюсь…', sh:false, lk:false, bad:false, ava:'🏠', who:'VPN-клиент',
+        say:'Клиент переподключается, туннель снова жив. Но тот момент уже в чужих логах — обратно его не вернуть.' },
+      { p:[272,122], l:'🚫 нет туннеля — нет трафика', sh:false, lk:false, bad:false, ks:true, ava:'🎓', who:'Мораль',
+        say:'Kill switch — правило в системном файрволе: пока туннель не работает, трафик не идёт ВООБЩЕ. Лучше две секунды без интернета, чем две секунды голым на публичном Wi-Fi. У Mullvad это звучит так: «No working tunnel — no traffic».' }
+    ]
+  };
+
+  const CARDS = {
+    dns: [
+      { node:'you', title:'🏠 Вы', text:'Каждое открытие сайта начинается с вопроса «где это?» — DNS-запроса. Если телефонная книга осталась провайдерской, список твоих сайтов утекает мимо туннеля.' },
+      { node:'ispdns', title:'📡 DNS провайдера', text:'Системный резолвер по умолчанию: запросы приходят к нему открытым текстом на UDP-порт 53 (User Datagram Protocol — транспорт «без квитанций»). Видит каждый домен, который ты спрашиваешь, — с таймстампами. Именно сюда утекают запросы при DNS-лике.' },
+      { node:'vpn', title:'🛡 VPN-сервер', text:'Честно несёт зашифрованный трафик и не видит, какие домены ты спрашивал «на стороне». Правильная настройка уводит DNS внутрь туннеля — к своему резолверу.' },
+      { node:'site', title:'🏦 Сайт', text:'Видит IP VPN-сервера и не подозревает о дыре. Утечка DNS бьёт не по сайту — по твоим отношениям с провайдером.' }
+    ],
+    webrtc: [
+      { node:'you', title:'🏠 Вы', text:'Твой браузер честно выполняет чужой JavaScript. А WebRTC внутри браузера умеет выкапывать локальный и публичный IP (Internet Protocol — адрес в интернете) — для «прямых звонков».' },
+      { node:'stun', title:'🕳 STUN-сервер', text:'Сервис «как я выгляжу снаружи»: отвечает публичным IP (srflx-кандидат, RFC 8445). Безобиден сам по себе — опасен тем, что ответ читает любой скрипт на странице.' },
+      { node:'vpn', title:'🛡 VPN-сервер', text:'Основной трафик идёт через него, но STUN-диалог браузера исторически мог ходить мимо системного туннеля — своим сетевым путём.' },
+      { node:'site', title:'🏦 Сайт', text:'Получает кандидатов через JavaScript и узнаёт твой настоящий IP даже при включённом VPN. Потом — баннерная магия и привязка сессий.' }
+    ],
+    drop: [
+      { node:'you', title:'🏠 Вы', text:'Сон ноутбука, смена сети, моргнувший сервер — туннель не вечен. В момент обрыва ОС сама возвращает приложения на прямой маршрут, и никто не спрашивает разрешения.' },
+      { node:'vpn', title:'🛡 VPN-сервер (мёртв)', text:'Пока клиент переподключается, защиты нет вообще: несколько секунд настоящего IP и открытых DNS-запросов. Kill switch закрывает это окно на уровне системного файрвола.' },
+      { node:'site', title:'🏦 Сайт', text:'В момент обрыва видит твой настоящий IP. А наблюдатель у провайдера получает корреляцию: «вот этот аноним — вот этот человек».' }
+    ]
+  };
+
+  const NODE_VIS = {
+    dns:    { you:1, vpn:1, site:1, ispdns:1, stun:0 },
+    webrtc: { you:1, vpn:1, site:1, ispdns:0, stun:1 },
+    drop:   { you:1, vpn:1, site:1, ispdns:0, stun:0 }
+  };
+
+  function renderCards(m){
+    cardsBox.innerHTML = '';
+    cardsBox.className = 'info-cards' + (CARDS[m].length === 3 ? ' three' : '');
+    CARDS[m].forEach(c => {
+      const d = document.createElement('div');
+      d.className = 'icard'; d.dataset.for = c.node;
+      const h = document.createElement('h3'); h.textContent = c.title;
+      const p = document.createElement('p'); p.textContent = c.text;
+      d.appendChild(h); d.appendChild(p);
+      cardsBox.appendChild(d);
+    });
+  }
+  function setVis(el, on){
+    if (!el) return;
+    if (el.classList.contains('node-g')){
+      el.classList.toggle('hidden-node', !on);
+      el.setAttribute('tabindex', on ? '0' : '-1');
+      if (on) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true');
+      el.style.opacity = on ? '' : '0';
+      el.classList.remove('sel');
+    } else {
+      el.style.display = on ? '' : 'none';
+    }
+  }
+  function applyStep(i){
+    const st = steps[i];
+    speak(strip, st.ava, st.who, st.say, st.bad);
+    lbl.textContent = st.l;
+    shell.style.opacity = st.sh ? 1 : 0;
+    lock.style.opacity = st.lk ? 1 : 0;
+    shell.setAttribute('stroke', st.bad ? 'var(--exposed)' : 'var(--accent)');
+    body.setAttribute('fill', st.bad ? 'var(--exposed)' : 'var(--packet)');
+    vpnNode.classList.toggle('dead', !!st.dead);
+    ksShield.style.opacity = st.ks ? 1 : 0;
+    counter.textContent = `шаг ${i+1} из ${steps.length}`;
+    prevBtn.disabled = i <= 0;
+    nextBtn.disabled = i >= steps.length - 1;
+  }
+  function resetToStart(){
+    idx = -1; cur = START.slice();
+    pkt.setAttribute('transform', `translate(${cur[0]},${cur[1]})`);
+    pkt.style.opacity = 0;
+    shell.style.opacity = 0; lock.style.opacity = 0; lbl.textContent = '';
+    shell.setAttribute('stroke', 'var(--accent)');
+    body.setAttribute('fill', 'var(--packet)');
+    vpnNode.classList.remove('dead');
+    ksShield.style.opacity = 0;
+    counter.textContent = steps.length ? `шаг 0 из ${steps.length}` : '';
+    prevBtn.disabled = true; nextBtn.disabled = !steps.length;
+    btn.disabled = !steps.length;
+  }
+  async function goto(i){
+    busy = true;
+    pkt.style.opacity = 1;
+    await movePkt(pkt, cur, steps[i].p, 950, () => autoCancel);
+    cur = steps[i].p.slice();
+    if (autoCancel){ busy = false; return; }
+    idx = i; busy = false;
+    applyStep(i);
+  }
+  async function arrow(dir){
+    if (running) autoCancel = true;
+    while (busy || running) await sleep(60);
+    autoCancel = false;
+    const t = idx + dir;
+    if (t < 0 || t >= steps.length) return;
+    await goto(t);
+  }
+  prevBtn.addEventListener('click', () => arrow(-1));
+  nextBtn.addEventListener('click', () => arrow(1));
+
+  async function applyMode(m){
+    if (running) autoCancel = true;
+    while (busy || running) await sleep(60);
+    running = false; autoCancel = false; btn.disabled = false;
+    document.querySelectorAll('#leakModeRow .btn').forEach(x => x.classList.add('ghost'));
+    const active = document.querySelector(`#leakModeRow .btn[data-mode="${m}"]`);
+    if (active) active.classList.remove('ghost');
+    mode = m;
+    steps = SCRIPTS[m];
+    const vis = NODE_VIS[m];
+    Object.keys(vis).forEach(n => setVis(document.querySelector(`#leaks .node-g[data-node="${n}"]`), !!vis[n]));
+    setVis(document.getElementById('dnsWire'), m === 'dns');
+    setVis(document.getElementById('stunWire'), m === 'webrtc');
+    renderCards(m);
+    resetToStart();
+    const intros = {
+      dns: 'Режим: 📮 DNS-утечка. Туннель включён, трафик зашифрован… но телефонная книга осталась у провайдера. Жми «Авто» или листай шаги стрелками.',
+      webrtc: 'Режим: 🕳 WebRTC-утечка. Звонилка в браузере очень хочет знать твои настоящие адреса — и готова поделиться ими с любым скриптом. Жми «Авто» или листай шаги стрелками.',
+      drop: 'Режим: 💥 Обрыв туннеля. Самая банальная утечка не требует ни DNS, ни WebRTC — достаточно закрыть крышку ноутбука. Жми «Авто» или листай шаги стрелками.'
+    };
+    speak(strip, '🕳', 'Инспектор', intros[m]);
+    btn.textContent = '🕳 Авто';
+  }
+  document.querySelectorAll('#leakModeRow .btn').forEach(b => {
+    b.addEventListener('click', () => applyMode(b.dataset.mode));
+  });
+
+  document.querySelectorAll('#leaks .node-g[data-node]').forEach(g => {
+    const act = () => {
+      if (g.classList.contains('hidden-node')) return;
+      document.querySelectorAll('#leaks .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      const card = document.querySelector(`#leakCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        document.querySelectorAll('#leakCards .icard.sel').forEach(x => x.classList.remove('sel'));
+        card.classList.add('sel');
+        card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+        card.scrollIntoView({ block:'nearest', behavior:'smooth' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); act(); } });
+  });
+
+  btn.addEventListener('click', async () => {
+    if (running || !steps.length) return;
+    if (idx >= steps.length - 1) resetToStart();
+    running = true; autoCancel = false; btn.disabled = true;
+    while (!autoCancel && idx < steps.length - 1){
+      await goto(idx + 1);
+      if (autoCancel) break;
+      for (let w = 0; w < 2000 && !autoCancel; w += 60) await sleep(60);
+    }
+    running = false; btn.disabled = false;
+    btn.textContent = idx >= steps.length - 1 ? '🕳 Ещё разок' : '🕳 Авто';
+    prevBtn.disabled = idx <= 0; nextBtn.disabled = idx >= steps.length - 1;
+  });
+
+  /* дефолт: DNS-утечка */
+  applyMode('dns');
+})();
+
+/* ===== game 2: defense builder ===== */
+(function defenseBuilder(){
+  const strip = document.getElementById('defSpeech');
+  const done = document.getElementById('defDone');
+  const chips = [...document.querySelectorAll('#defChips .chip')];
+  let filled = 0;
+
+  const GOOD = {
+    dns:      'Заплатка №1: DNS через туннель. Резолвер VPN-сервера или шифрованные DoH/DoT — провайдер больше не собирает список твоих сайтов. Дыра с телефонной книгой закрыта.',
+    ks:       'Заплатка №2: kill switch. Правило живёт в системном файрволе (WFP в Windows, nftables в Linux, PF в macOS) и переживёт даже падение VPN-приложения: нет туннеля — нет трафика. Дыра обрыва закрыта.',
+    webrtc:   'Заплатка №3: WebRTC на поводке. Отключён в браузере — никакой скрипт на странице не вытащит твой настоящий IP через STUN-кандидатов. Дыра болтливого попутчика закрыта.',
+    https:    'Заплатка №4: HTTPS везде. Точка выхода (VPN-сервер или узел Tor) видит только адрес сервера и шифротекст — содержимое ей недоступно. Последняя открытая книга закрыта.'
+  };
+
+  chips.forEach(c => c.addEventListener('click', () => {
+    const t = c.dataset.target;
+    if (t === 'incognito'){
+      c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+      speak(strip, '🕶', 'Инкогнито?', 'Ха! Инкогнито лишь не сохраняет историю ЛОКАЛЬНО. Провайдер, сайт и работодатель видят всё как обычно. К утечкам это не имеет никакого отношения — чистый маркетинг 😄', true);
+      return;
+    }
+    const slot = document.querySelector(`.slot[data-slot="${t}"]`);
+    if (!slot || slot.classList.contains('done')) return;
+    slot.classList.add('done');
+    const d = document.createElement('div'); d.className = 'filled'; d.textContent = c.textContent.replace(/^[^\s]+\s/, '');
+    slot.appendChild(d);
+    c.disabled = true; filled++;
+    speak(strip, '🧩', 'Заплатка на месте', GOOD[t]);
+    if (filled === 4){
+      done.classList.add('show');
+      speak(strip, '🛠', 'Параноик-настройщик', 'Комплект собран! Все три классические утечки закрыты, точка выхода ослеплена. Жми «Пропустить трафик» — посмотрим, как это работает вместе.');
+    }
+  }));
+
+  document.getElementById('defSend').addEventListener('click', () => {
+    const p = document.getElementById('defMini');
+    p.classList.remove('go'); void p.offsetWidth; p.classList.add('go');
+    speak(strip, '🚀', 'Трафик пошёл', 'DNS — в туннеле, WebRTC — молчит, обрыв — заблокирован файрволом, содержимое — в HTTPS. Снаружи видно только шум туннеля и адрес сервера. Красота!');
+  });
+
+  document.getElementById('defReset').addEventListener('click', () => {
+    filled = 0;
+    document.querySelectorAll('#defense .slot').forEach(s => { s.classList.remove('done'); s.querySelector('.filled')?.remove(); });
+    chips.forEach(c => c.disabled = false);
+    done.classList.remove('show');
+    document.getElementById('defMini').classList.remove('go');
+    speak(strip, '🛠', 'Параноик-настройщик', 'Привет. Я тот самый человек, который читает логи ради удовольствия. Собери со мной полный комплект защиты — а пятую деталь можешь попробовать, но я бы не советовал 😏');
+  });
+})();
+
+/* ===== quiz ===== */
+(function quiz(){
+  const QUIZ = [
+    { q: 'Что такое DNS-утечка при включённом VPN?',
+      a: ['VPN-сервер слишком медленно отвечает', 'DNS-запросы уходят мимо туннеля провайдерскому резолверу — и тот видит каждый домен, который ты открываешь', 'Сайт узнаёт твой настоящий IP из заголовков запроса'], right: 1,
+      ex: 'Содержимое зашифровано, но список доменов с таймстампами утекает в открытом виде (UDP-53). Лечение: DNS через туннель, DoH/DoT, kill switch. Проверка: dnsleaktest.com.' },
+    { q: 'Как WebRTC выдаёт твой настоящий IP?',
+      a: ['Он шифрует трафик слабее, чем VPN', 'JavaScript страницы читает STUN-кандидатов — а в них настоящий публичный IP, даже когда VPN включён', 'WebRTC пересылает историю браузера сайтам'], right: 1,
+      ex: 'Браузер спрашивает у STUN-сервера «как я выгляжу снаружи» для прямых звонков, а любой скрипт на странице читает ответ локально. Лечение: отключить WebRTC в браузере.' },
+    { q: 'Что делает kill switch?',
+      a: ['Перезапускает VPN-клиент при обрыве', 'Удаляет историю соединений при отключении', 'Правилом в системном файрволе полностью блокирует трафик, пока туннель не работает'], right: 2,
+      ex: 'При обрыве туннеля ОС молча возвращает приложения на прямой маршрут. Kill switch не даёт им выйти наружу: «No working tunnel — no traffic». Лучше пауза, чем голый трафик.' },
+    { q: 'Чем Tor отличается от VPN по конструкции доверия?',
+      a: ['Tor вообще не требует доверия — он полностью анонимен', 'VPN доверяет одному серверу целиком, а Tor распределяет знание между тремя узлами: никто не знает обоих концов сразу', 'Tor быстрее VPN, потому что у него больше узлов'], right: 1,
+      ex: 'Входной узел знает тебя, но не сайт; выходной — сайт, но не тебя (и видит HTTP!); средний — ничего полезного. Цена: скорость и заметность самого факта использования Tor.' },
+    { q: 'Ты включил VPN, залез в инкогнито, отключил WebRTC. Что ВСЁ ЕЩЁ выдаёт тебя сайтам?',
+      a: ['Ничего — комплект полный', 'Куки и аккаунты: залогиненные сессии, отпечаток браузера, платёжные данные', 'Только настоящий IP — но он ведь скрыт'], right: 1,
+      ex: 'VPN прячет дорогу, а не лицо. Сессия Google узнаётся по кукам, устройство — по отпечатку (экран, шрифты, canvas), а платёжные данные уже у сайта. Инкогнито лишь не сохраняет историю локально.' }
+  ];
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+})();
+
+/* ===== hero background ===== */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox','0 0 1060 600'); svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+  for (let i = 0; i < 14; i++){
+    const y = 30 + Math.random() * 540, dur = 9 + Math.random() * 14, delay = -Math.random() * dur;
+    const r = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    r.setAttribute('x','-30'); r.setAttribute('y', y); r.setAttribute('width', 16 + Math.random()*22);
+    r.setAttribute('height','5'); r.setAttribute('rx','2.5');
+    r.setAttribute('fill', Math.random() < .3 ? 'var(--accent)' : 'var(--line)');
+    r.style.opacity = .25 + Math.random()*.4;
+    const a = document.createElementNS('http://www.w3.org/2000/svg','animate');
+    a.setAttribute('attributeName','x'); a.setAttribute('from','-40'); a.setAttribute('to','1100');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount','indefinite');
+    r.appendChild(a); svg.appendChild(r);
+  }
+})();
+</script>
+</body>
+</html>
