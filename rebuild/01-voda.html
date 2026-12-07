@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 01 · Вода — топливо цивилизации №1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#58A6FF; --accent-dim:rgba(88,166,255,.14);    /* blue — вода */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13); /* coral — опасность */
+  --drop:#7FE7FF;                                          /* капля */
+  --foe-mud:#9C8E7A; --foe-par:#FFB454; --foe-bac:#7ED957; --foe-vir:#C792EA;
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#06131F}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#BFD4E6}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#14202E}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.foe{transition:opacity .6s}
+.foe-lbl{font-family:var(--font-mono);font-size:9px;fill:var(--muted);text-anchor:middle}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(88,166,255,.35))}
+.cable-g:focus{outline:none}
+.cable-g:focus-visible .out-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(88,166,255,.35))}
+.diagram-lbl{font-family:var(--font-body);font-size:13px;fill:var(--ink)}
+.diagram-sub{font-family:var(--font-mono);font-size:10.5px;fill:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(88,166,255,.22)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+.icard.flash{animation:flash .55s ease}
+@keyframes flash{0%{background:var(--accent-dim)}100%{background:var(--surface)}}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(150px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+.rt-row.hl{color:var(--accent)}
+.rt-row.hl .dst{color:var(--accent)}
+.rt-row.dead{opacity:.38;text-decoration:line-through}
+.rt-row.new{animation:pop .45s ease}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.cable-g{cursor:pointer}
+.cable-hit{stroke:transparent;stroke-width:30;fill:none}
+.cable{stroke:var(--line);stroke-width:2.5;fill:none;transition:stroke .25s}
+.cable-g:hover .cable,.cable-g.ok .cable{stroke:var(--accent)}
+.cable-g.err .cable{stroke:var(--exposed)}
+.cable-g.err{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.out-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .25s}
+.cable-g:hover .out-box{stroke:var(--accent)}
+.cable-g.ok .out-box{stroke:var(--accent)}
+.cable-lbl{font-family:var(--font-body);font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(88,166,255,.25)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#ADCBFF}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#enemies" data-s="enemies" aria-label="Враги"></a>
+  <a href="#journey" data-s="journey" aria-label="Путь капли"></a>
+  <a href="#methods" data-s="methods" aria-label="Методы"></a>
+  <a href="#dispatch" data-s="dispatch" aria-label="Диспетчер"></a>
+  <a href="#bsf" data-s="bsf" aria-label="Биофильтр"></a>
+  <a href="#sources-water" data-s="sources-water" aria-label="Где взять воду"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Хаб «Rebuild: цивилизация с нуля» · <b>Модуль 01</b> / 11</div>
+  <h1>ВОДА — ТОПЛИВО<br>ЦИВИЛИЗАЦИИ №1</h1>
+  <p class="lead">Без еды человек держится недели. Без воды — три дня. А от грязной воды умирали чаще, чем от войн: этот модуль научит превращать лужу из реки в питьевую воду — без фильтра из магазина, без интернета, вообще без ничего.</p>
+  <div class="hero-games">
+    <span>💧 путь грязной капли</span><span>🚰 диспетчер обеззараживания</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="enemies" class="reveal">
+  <div class="kicker">Разведка</div>
+  <h2>Кто живёт в грязной воде</h2>
+  <p>Грязная вода — это коктейль. В нём четыре группы «гостей», и от каждой нужен свой приём. Запомни их размеры: именно размер решает, кто застрянет в фильтре, а кто пройдёт насквозь.</p>
+  <div class="info-cards">
+    <div class="icard"><h3>🟤 Муть и частицы</h3><p>Песок, ил, органика. Сами по себе не убивают, но ЗАЩИЩАЮТ микробов: в мутной воде хлор и солнце работают вдвое хуже. Убирается отстаиванием и фильтрацией.</p></div>
+    <div class="icard"><h3>🟠 Паразиты (простейшие)</h3><p>Лямблии (~1–10 мкм), криптоспоридии (~5 мкм). Вызывают тяжелейшую диарею. Крупные — их ловит любой честный фильтр с порами ≤1 мкм. Криптоспоридию НЕ берёт обычный хлор — только кипячение или диоксид хлора.</p></div>
+    <div class="icard"><h3>🟢 Бактерии</h3><p>Холера, дизентерия, брюшной тиф (~0,5–5 мкм). Главные убийцы в истории человечества. Убиваются кипячением, хлором, солнцем; биоплёнка фильтра съедает до 99%.</p></div>
+    <div class="icard"><h3>🟣 Вирусы</h3><p>Гепатит А, ротавирус (~0,02–0,3 мкм). Самые маленькие — СКВОЗЬ большинство фильтров проходят как через пустую комнату. Зато легко гибнут от кипячения, хлора и ультрафиолета (UV, ultraviolet — ультрафиолет).</p></div>
+  </div>
+  <div class="rt">
+    <div class="rt-title">Шкала размеров — кто от чего застрянет</div>
+    <div class="rt-row"><span class="dst">🟤 муть</span><span>1–1000 мкм — застревает в ткани, песке, оседает сама</span></div>
+    <div class="rt-row"><span class="dst">🟠 паразиты</span><span>5–15 мкм — застрянут в песке и ткани; фильтр ≤1 мкм — гарантия</span></div>
+    <div class="rt-row"><span class="dst">🟢 бактерии</span><span>0,5–5 мкм — ткань НЕ спасает; нужен биофильтр или дезинфекция</span></div>
+    <div class="rt-row"><span class="dst">🟣 вирусы</span><span>0,02–0,3 мкм — только дезинфекция: нагрев, химия, UV</span></div>
+  </div>
+  <div class="note warn"><b>Главное правило модуля:</b> фильтрация и обеззараживание — РАЗНЫЕ вещи. Фильтр убирает муть и крупных тварей, дезинфекция убивает мелких. Идеальная цепочка — сначала фильтр, потом дезинфекция. Одна только фильтрация «от вирусов не спасает».</div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 1 · путь с репликами</div>
+  <h2>💧 Путь грязной капли</h2>
+  <p>Проведи каплю из реки через все станции очистки до запечатанной канистры. На каждой станции кто-то из попутчиков капли выбывает. Кликай по станциям — под сценой раскроются карточки с практическими деталями. Есть «Авто» и ручной режим: «‹ Назад» / «Шаг ›».</p>
+  <div class="scene-wrap">
+    <svg id="dropScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Схема станций очистки воды">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nSource" data-node="source" tabindex="0" role="button" aria-label="Станция: источник">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">🌊 Река</text>
+        <text class="node-sub" x="70" y="214">источник</text>
+      </g>
+      <g class="node-g" id="nSettle" data-node="settle" tabindex="0" role="button" aria-label="Станция: отстаивание">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">🪣 Отстой</text>
+        <text class="node-sub" x="250" y="214">часы покоя</text>
+      </g>
+      <g class="node-g" id="nCloth" data-node="cloth" tabindex="0" role="button" aria-label="Станция: тканевый фильтр">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">🧣 Ткань</text>
+        <text class="node-sub" x="430" y="214">грубый фильтр</text>
+      </g>
+      <g class="node-g" id="nBio" data-node="bio" tabindex="0" role="button" aria-label="Станция: биопесочный фильтр">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">⏳ Биопесок</text>
+        <text class="node-sub" x="610" y="214">schmutzdecke</text>
+      </g>
+      <g class="node-g" id="nDis" data-node="dis" tabindex="0" role="button" aria-label="Станция: обеззараживание">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">🔥 Кипячение</text>
+        <text class="node-sub" x="790" y="214">хлор / солнце</text>
+      </g>
+      <g class="node-g" id="nStore" data-node="store" tabindex="0" role="button" aria-label="Станция: хранение">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">🛢️ Канистра</text>
+        <text class="node-sub" x="970" y="214">чистое хранение</text>
+      </g>
+      <g id="dropPkt" transform="translate(70,172)">
+        <ellipse rx="9" ry="11" fill="var(--drop)" opacity=".92"></ellipse>
+        <circle id="enMud" class="foe" cx="-26" cy="-26" r="6" fill="var(--foe-mud)"></circle>
+        <text class="foe-lbl" x="-26" y="-36">муть</text>
+        <circle id="enPar" class="foe" cx="-9" cy="-32" r="6" fill="var(--foe-par)"></circle>
+        <text class="foe-lbl" x="-9" y="-42">паразиты</text>
+        <circle id="enBac" class="foe" cx="9" cy="-32" r="6" fill="var(--foe-bac)"></circle>
+        <text class="foe-lbl" x="9" y="-42">бактерии</text>
+        <circle id="enVir" class="foe" cx="26" cy="-26" r="6" fill="var(--foe-vir)"></circle>
+        <text class="foe-lbl" x="26" y="-36">вирусы</text>
+      </g>
+    </svg>
+    <div class="speech" id="dropSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="dropAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="dropPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="dropNext" type="button">Шаг ›</button>
+      <span class="step-count" id="dropStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="dropCards">
+    <div class="icard" data-for="source"><h3>🌊 Источник</h3><p>Чем выше по течению от людей и скота — тем чище. Родник лучше реки, река лучше пруда. Вода с запахом топлива или химии не лечится НИКАКИМ кипячением — ищи другой источник.</p></div>
+    <div class="icard" data-for="settle"><h3>🪣 Отстаивание</h3><p>Дай мутной воде постоять несколько часов в закрытой ёмкости: песок и ил осядут сами. Аккуратно слей верхний прозрачный слой. Нулевая стоимость, нулевые технологии — работает.</p></div>
+    <div class="icard" data-for="cloth"><h3>🧣 Тканевый фильтр</h3><p>Сложенная в 4–8 слоёв чистая хлопковая ткань (футболка, марля) задерживает муть и КРУПНЫХ паразитов. Это первый барьер перед хлором и кипячением: в прозрачной воде дезинфекция работает сильнее.</p></div>
+    <div class="icard" data-for="bio"><h3>⏳ Биопесочный фильтр</h3><p>Медленный песочный фильтр с живой биоплёнкой (schmutzdecke — «грязное одеяло») на поверхности песка. Съедает 90–99,9% бактерий и почти всех паразитов. Строится из бочки, песка и гравия — чертёж ниже по странице.</p></div>
+    <div class="icard" data-for="dis"><h3>🔥 Обеззараживание</h3><p>Финальный удар по вирусам и выжившим бактериям: бурное кипячение 1 минуту (в горах выше ~2000 м — 3 минуты), ИЛИ хлор (2 капли «Белизны» 5% на литр, ждать 30 минут), ИЛИ солнце (SODIS: прозрачная PET-бутылка на солнце 6 часов).</p></div>
+    <div class="icard" data-for="store"><h3>🛢️ Хранение</h3><p>Чистая вода в грязном ведре снова станет грязной. Храни в закрытой ёмкости с краником (чтобы не лазить кружкой), в тени. Переливание из ёмкости в ёмкость возвращает кипячёной воде вкус — она «плоская» без воздуха.</p></div>
+  </div>
+</section>
+
+<section id="methods" class="reveal">
+  <div class="kicker">Справочник</div>
+  <h2>Методы обеззараживания: точные цифры</h2>
+  <p>Это та страница, которую стоит распечатать и прибить над раковиной. Все дозировки — из рекомендаций CDC (Centers for Disease Control and Prevention — Центры по контролю заболеваний, США) и WHO (World Health Organization — Всемирная организация здравоохранения).</p>
+  <div class="rt">
+    <div class="rt-title">Что чем убивается</div>
+    <div class="rt-row"><span class="dst">🔥 Кипячение</span><span>бактерии ✔ · вирусы ✔ · паразиты ✔ (включая криптоспоридию) · муть ✖ (остаётся) · химия ✖</span></div>
+    <div class="rt-row"><span class="dst">🧪 Хлор («Белизна»)</span><span>бактерии ✔ · вирусы ✔ · паразиты ~ (криптоспоридию НЕ убивает) · муть ✖ · в мутной воде дозу удваивают</span></div>
+    <div class="rt-row"><span class="dst">☀️ SODIS (солнце)</span><span>бактерии ✔ · вирусы ✔ · паразиты частично · только для ПРОЗРАЧНОЙ воды в PET-бутылках ≤2 л</span></div>
+    <div class="rt-row"><span class="dst">🧣 Фильтрация</span><span>муть ✔ · паразиты ✔ (поры ≤1 мкм) · бактерии ~ (поры ≤0,3 мкм) · вирусы ✖ — после фильтра воду всё равно обеззараживают</span></div>
+    <div class="rt-row"><span class="dst">💊 Йод</span><span>бактерии ✔ · вирусы ✔ · криптоспоридия ✖ · НЕ беременным, НЕ при болезнях щитовидки, НЕ дольше нескольких недель</span></div>
+  </div>
+  <h3 style="margin-top:26px">🔥 Кипячение — золотой стандарт</h3>
+  <p>Мутную воду сначала процеди через ткань или дай отстояться. Доведи до БУРНОГО кипения (ключом, а не «пузырьки появились») и держи <b>1 минуту</b>; на высоте выше ~2000 м — <b>3 минуты</b>. Остуди, храни закрытой. Плоский вкус лечится переливанием между ёмкостями и щепоткой соли на литр.</p>
+  <h3 style="margin-top:22px">🧪 Хлорирование бытовой «Белизной»</h3>
+  <p>Годится обычный отбеливатель без отдушек и добавок, активное вещество — гипохлорит натрия (sodium hypochlorite) 4–9%. На <b>1 литр прозрачной воды — 2 капли (0,1 мл)</b>. Размешать, ждать <b>минимум 30 минут</b>. Вода мутная, цветная или ледяная — <b>дозу удвоить</b>. Лёгкий запах хлора после ожидания — признак, что доза сработала; запаха нет вообще — добавить ещё дозу и подождать снова.</p>
+  <div class="note warn"><b>Не любая «Белизна» подходит:</b> только простой гипохлоритный отбеливатель. С ароматизаторами, «для цвета», с добавками ПАВ — нельзя. И да: воду с топливом, пестицидами или радиацией не спасает ни хлор, ни кипячение — только другой источник.</div>
+  <h3 style="margin-top:22px">☀️ SODIS — солнечное обеззараживание</h3>
+  <p>Метод швейцарского института Eawag, рекомендован WHO. Прозрачную воду налей в чистые PET-бутылки объёмом <b>до 2 литров</b>, положи ГОРИЗОНТАЛЬНО на солнце (лучше на тёмную поверхность — нагреваются сильнее). Держи <b>6 часов</b> в ясный день или <b>2 дня</b> при облачности. Ультрафиолет солнца + нагрев убивают бактерии и вирусы. Мутная вода не работает — частицы «прячут» микробов в тени.</p>
+  <h3 style="margin-top:22px">💧 После похода за водой</h3>
+  <p>Храни готовую воду в отдельной чистой ёмкости с крышкой и, в идеале, с краником: кружка, которую макают в ведро, — главный способ загрязнить весь запас обратно. Руки перед контактом с питьевой водой — мыть (да, даже в apocalypse-режиме).</p>
+</section>
+
+<section id="dispatch" class="reveal">
+  <div class="kicker">Игра 2 · диспетчер</div>
+  <h2>🚰 Диспетчер: чем обеззаразить?</h2>
+  <p>Ты — дежурный по воде. Приходит ситуация, ты выбираешь один из трёх методов («дверей»). Шпаргалка — над сценой: читай ситуацию, находи в таблице подходящий метод, кликай дверь. Самая точная строка таблицы побеждает. Таймера нет — кликай дверь, когда готов.</p>
+  <div class="rt" id="cheatTable">
+    <div class="rt-title">Шпаргалка диспетчера</div>
+    <div class="rt-row" id="rowBoil"><span class="dst">🔥 Кипячение</span><span>нужен огонь и посуда · убивает всё живое · муть остаётся</span></div>
+    <div class="rt-row" id="rowChlor"><span class="dst">🧪 Хлор 2 капли/л</span><span>нужна «Белизна» · ждать 30 мин · мутную — сначала процедить, доза ×2</span></div>
+    <div class="rt-row" id="rowSodis"><span class="dst">☀️ SODIS 6 часов</span><span>нужны солнце и прозрачные PET-бутылки · только прозрачная вода</span></div>
+    <div class="rt-row" id="rowOther"><span class="dst">🚱 Другой источник</span><span>если в воде химия или топливо — не лечится ничем, уходи искать новую воду</span></div>
+  </div>
+  <div class="scene-wrap">
+    <div class="speech" id="dSpeech"></div>
+    <svg id="dScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Три двери методов обеззараживания">
+      <line class="wire" x1="60" y1="60" x2="1000" y2="60"></line>
+      <g class="cable-g" id="door0" tabindex="0" role="button" aria-label="Вариант 1">
+        <path class="cable-hit" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <path class="cable" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <rect class="out-box" x="95" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="doorLbl0" x="200" y="187">дверь 1</text>
+      </g>
+      <g class="cable-g" id="door1" tabindex="0" role="button" aria-label="Вариант 2">
+        <path class="cable-hit" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <path class="cable" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <rect class="out-box" x="425" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="doorLbl1" x="530" y="187">дверь 2</text>
+      </g>
+      <g class="cable-g" id="door2" tabindex="0" role="button" aria-label="Вариант 3">
+        <path class="cable-hit" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <path class="cable" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <rect class="out-box" x="755" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="doorLbl2" x="860" y="187">дверь 3</text>
+      </g>
+      <text class="node-sub" x="60" y="34" style="font-size:12px">ситуация →</text>
+    </svg>
+    <div class="btn-row">
+      <span class="score" id="dScore">счёт: 0</span>
+      <button class="btn" id="dContinue" type="button" style="display:none">Понятно, продолжить ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="bsf" class="reveal">
+  <div class="kicker">Мастерская</div>
+  <h2>⏳ Строим биопесочный фильтр (biosand filter)</h2>
+  <p>Это единственная система очистки, которую можно построить ВЕЧНО: из бочки, песка и гравия, без единой покупной детали. Фильтрует 90–99,9% бактерий и почти всех паразитов. Секрет — не в песке, а в живой биоплёнке сверху.</p>
+  <div class="scene-wrap">
+    <svg class="scene-svg" viewBox="0 0 1060 380" role="img" aria-label="Разрез биопесочного фильтра">
+      <rect x="380" y="30" width="300" height="310" rx="8" fill="none" stroke="var(--line)" stroke-width="3"></rect>
+      <rect x="383" y="33" width="294" height="45" fill="#1B2A3D" opacity=".7"></rect>
+      <text class="diagram-lbl" x="700" y="52">слой воды ~5 см</text>
+      <text class="diagram-sub" x="700" y="70">дышит кислородом — кормит биоплёнку</text>
+      <rect x="383" y="78" width="294" height="16" fill="#3A5E3A"></rect>
+      <text class="diagram-lbl" x="700" y="90">биоплёнка schmutzdecke (живёт 1–3 недели)</text>
+      <text class="diagram-sub" x="700" y="108">ест бактерий и паразитов, главный рабочий слой</text>
+      <rect x="383" y="94" width="294" height="140" fill="#4A4238"></rect>
+      <text class="diagram-lbl" x="700" y="160">мелкий песок ~55–60 см</text>
+      <text class="diagram-sub" x="700" y="178">фракция 0,15–0,3 мм, промытый</text>
+      <rect x="383" y="234" width="294" height="45" fill="#5A5A64"></rect>
+      <text class="diagram-lbl" x="700" y="256">крупный песок ~10 см</text>
+      <rect x="383" y="279" width="294" height="58" fill="#6E6E78"></rect>
+      <text class="diagram-lbl" x="700" y="302">гравий ~12–15 см (крупный снизу)</text>
+      <rect x="660" y="300" width="60" height="16" fill="#33414F"></rect>
+      <path d="M 720 308 L 790 308" stroke="var(--accent)" stroke-width="3" fill="none" marker-end="url(#arr)"></path>
+      <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="var(--accent)"></path></marker></defs>
+      <text class="diagram-lbl" x="700" y="330" style="fill:var(--accent)">выход чистой воды (труба у дна)</text>
+      <text class="diagram-sub" x="330" y="52" text-anchor="end">грязная вода льётся СВЕРХУ,</text>
+      <text class="diagram-sub" x="330" y="70" text-anchor="end">диффузор (тарелка) гасит струю,</text>
+      <text class="diagram-sub" x="330" y="88" text-anchor="end">чтобы не размыть биоплёнку</text>
+      <path d="M 345 40 C 370 40, 380 44, 396 52" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#arr)"></path>
+    </svg>
+    <p style="color:var(--muted);font-size:14px;margin-top:12px">Слои снизу вверх: гравий (крупный → мелкий) → крупный песок → мелкий песок → биоплёнка → вода. Бочка/бетонный короб высотой ~1 м.</p>
+  </div>
+  <div class="rt">
+    <div class="rt-title">Правила эксплуатации</div>
+    <div class="rt-row"><span class="dst">созревание</span><span>первые 1–3 недели биоплёнка только растёт: эффективность ~60% → до 99%+. Первую неделю воду после фильтра лучше ещё и кипятить</span></div>
+    <div class="rt-row"><span class="dst">слой воды 5 см</span><span>ВСЕГДА держи воду над песком: без неё биоплёнка задохнётся и умрёт, фильтр станет бесполезным песком</span></div>
+    <div class="rt-row"><span class="dst">пауза</span><span>фильтр любит работать ежедневно; пересох или простаивал без воды — биоплёнке нужно снова 1–2 недели</span></div>
+    <div class="rt-row"><span class="dst">чистка</span><span>поток замедлился — аккуратно снять верхние 1–2 см песка (взбаламутить и слить), НЕ тереть биоплёнку глубоко; она восстановится за несколько дней</span></div>
+    <div class="rt-row"><span class="dst">химия</span><span>фильтр НЕ убирает химикаты, соль и топливо — только биологию и муть</span></div>
+  </div>
+  <div class="note"><b>Зачем два слоя (песок + биоплёнка)?</b> Механически песок ловит только то, что крупнее промежутков между песчинками (~60% бактерий). Остальное делает schmutzdecke — живая плёнка из полезных микробов в верхних сантиметрах: она СЪЕДАЕТ патогены. Поэтому свежий фильтр слабый, а «созревший» — машина для убийства бактерий.</div>
+</section>
+
+<section id="sources-water" class="reveal">
+  <div class="kicker">Поиск</div>
+  <h2>🗺️ Где взять воду, когда кран молчит</h2>
+  <p>Порядок предпочтения — от лучшего к худшему. Любую воду из этого списка, кроме дождевой в чистом регионе, нужно обеззараживать.</p>
+  <div class="rt">
+    <div class="rt-title">Рейтинг источников</div>
+    <div class="rt-row"><span class="dst">1. Родник / скважина</span><span>вода прошла через грунт — естественный фильтр; всё равно обеззараживать</span></div>
+    <div class="rt-row"><span class="dst">2. Дождевая вода</span><span>собрать с чистой крыши в чистую ёмкость; самая мягкая и изначально чистая (вдали от заводов)</span></div>
+    <div class="rt-row"><span class="dst">3. Река выше по течению</span><span>как можно дальше выше посёлков, ферм и сбросов; брать не у берега</span></div>
+    <div class="rt-row"><span class="dst">4. Снег и лёд</span><span>топить, не есть: холодная вода бьёт по температуре тела, да и чистота обманчива</span></div>
+    <div class="rt-row"><span class="dst">5. Пруд, болото</span><span>последняя очередь: муть, органика, паразиты; обязательна полная цепочка (отстой → фильтр → дезинфекция)</span></div>
+  </div>
+  <h3 style="margin-top:26px">☀️ Солнечный дистиллятор: вода из земли</h3>
+  <p>Если открытой воды нет вообще, её можно «выдоить» из грунта. Выкопай яму ~1 м диаметром и 60 см глубиной, поставь в центр ёмкость, накрой яму плёнкой, прижми края землёй, в центр плёнки над ёмкостью положи камешек (конус вниз). Солнце нагревает грунт, влага испаряется, оседает на плёнке каплями и стекает в ёмкость. За день — 0,5–1,5 л. Бонус: дистиллят чист даже от химии и соли (но минералов в нём нет — долго на таком не жить, добавляй щепотку соли или смешивай с другой водой).</p>
+  <div class="note warn"><b>Чего НЕ делать никогда:</b> пить воду из радиаторов и бойлеров отопления (антифриз и технические присадки — яд), из луж с радужной плёнкой топлива, ниже сбросов ферм и заводов. Токсины не убиваются ни кипячением, ни хлором, ни солнцем.</div>
+  <div class="note"><b>Норма на человека:</b> 2–4 литра питья в день (в жару больше) + 2–5 литров на гигиену и готовку. Планируя лагерь/поселение, сначала считают воду: 20 литров на человека в день — скромный, но реалистичный минимум цивилизации.</div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <a class="next-link" href="./02-ogon.html">Дальше: 🔥 Огонь — первый двигатель цивилизации <span>→</span></a>
+  <a class="next-link" href="./hub.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">Хаб «Rebuild»</a>
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>CDC — How to Make Water Safe in an Emergency: <a href="https://portugues.cdc.gov/water-emergency/about/">cdc.gov</a></li>
+      <li>CDC Yellow Book — Water Disinfection for Travelers: <a href="https://portugues.cdc.gov/yellow-book/hcp/preparing-international-travelers/water-disinfection-for-travelers.html">ссылка</a></li>
+      <li>WHO — Drinking-water: <a href="https://www.who.int/news-room/questions-and-answers/item/drinking-water">ссылка</a></li>
+      <li>SODIS — швейцарский институт Eawag: <a href="https://www.sodis.ch">sodis.ch</a></li>
+      <li>Biosand filter — Wikipedia: <a href="https://en.wikipedia.org/wiki/Biosand_filter">ссылка</a></li>
+      <li>Slow-sand water filter: design and sustainability — PMC: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3560774/">ссылка</a></li>
+      <li>Biofiltration for removal of waterborne pathogens — PMC: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7153332/">ссылка</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / rebuild · модуль 01 · статус: final</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+/* reveal + progress + dots (threshold 0 — секции-гиганты выше вьюпорта недостижимы для 0.12) */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+/* реплика персонажа */
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+/* линейное перемещение агента между точками SVG; cancelFn — отмена (степ-режим) */
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ================= ИГРА A: ПУТЬ ГРЯЗНОЙ КАПЛИ ================= */
+(function dropGame(){
+  const pkt = document.getElementById('dropPkt');
+  const speech = document.getElementById('dropSpeech');
+  const counter = document.getElementById('dropStep');
+  const btnAuto = document.getElementById('dropAuto');
+  const btnPrev = document.getElementById('dropPrev');
+  const btnNext = document.getElementById('dropNext');
+  const foes = {
+    mud: document.getElementById('enMud'),
+    par: document.getElementById('enPar'),
+    bac: document.getElementById('enBac'),
+    vir: document.getElementById('enVir')
+  };
+  const HIDDEN_AT = { mud: 0, par: 1, bac: 2, vir: 3 };
+  const POS = {
+    source: [70, 172], settle: [250, 172], cloth: [430, 172],
+    bio: [610, 172], dis: [790, 172], store: [970, 172]
+  };
+  const intro = ['💧', 'Капля', 'Привет! Я капля из реки. Внутри меня — муть, паразиты, бактерии и вирусы. Проведи меня по станциям очистки: жми «Шаг ›» или «Авто».'];
+  const STEPS = [
+    { to: 'settle', ava: '👩‍🔬', who: 'Инструктор', say: 'Отстаивание: вода часами стоит в покое, и тяжёлая муть оседает на дно сама. Верхний слой сливают — он уже заметно прозрачнее. Дёшево, сердито, работает.' },
+    { to: 'cloth', ava: '💧', who: 'Капля', say: 'Меня процедили через сложенную вчетверо ткань! Муть осталась на тряпке, а заодно — крупные паразиты. Я всё ещё не безопасна, но уже не «бульон с песком».' },
+    { to: 'bio', ava: '👩‍🔬', who: 'Инструктор', say: 'Биопесочный фильтр: в верхних сантиметрах песка живёт биоплёнка schmutzdecke. Она ловит и съедает 90–99,9% бактерий и почти всех паразитов. Вирусы, увы, проскакивают.' },
+    { to: 'dis', ava: '👩‍🔬', who: 'Инструктор', say: 'Обеззараживание: кипячение 1 минуту, хлор (2 капли «Белизны» на литр, 30 минут) или солнце (SODIS, 6 часов). Вирусы и выжившие бактерии гибнут. Химия воду не испортит — доза безопасна.' },
+    { to: 'store', ava: '👩‍🔬', who: 'Инструктор', say: 'Финиш! Чистая вода попадает в закрытую ёмкость с краником. Теперь главное — не залезть в неё грязной кружкой или руками, иначе всё насмарку.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+
+  function curPos(){ return idx < 0 ? POS.source : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    Object.keys(foes).forEach(k => {
+      foes[k].style.opacity = (i >= HIDDEN_AT[k]) ? '0' : '1';
+    });
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    Object.keys(foes).forEach(k => { foes[k].style.opacity = '1'; });
+    pkt.setAttribute('transform', `translate(${POS.source[0]},${POS.source[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.source : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  /* кликабельные станции → стойкая подсветка карточек */
+  document.querySelectorAll('#dropScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#dropScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#dropCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#dropCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ================= ИГРА C: ДИСПЕТЧЕР ОБЕЗЗАРАЖИВАНИЯ ================= */
+(function dispatcher(){
+  const speech = document.getElementById('dSpeech');
+  const scoreEl = document.getElementById('dScore');
+  const continueBtn = document.getElementById('dContinue');
+  const sodisRow = document.getElementById('rowSodis');
+  const doors = [document.getElementById('door0'), document.getElementById('door1'), document.getElementById('door2')];
+  const lbls = [document.getElementById('doorLbl0'), document.getElementById('doorLbl1'), document.getElementById('doorLbl2')];
+  const rounds = [
+    {
+      sit: ['🌊', 'Разведчик', 'Раунд 1. У реки: вода мутная после дождя, но есть костёр, котелок и кусок футболки. Что делаешь?'],
+      opts: ['🔥 Процедить через ткань и кипятить 1 минуту', '🧪 Капнуть «Белизну» прямо в мутную воду', '☀️ Налить в PET-бутылки и положить на солнце'],
+      right: 0,
+      ok: 'Верно! Мутную воду сначала Процеживают или отстаивают, потом кипятят: бурное кипение 1 минута убивает всё живое, включая криптоспоридию.',
+      err: 'Подсказка: муть защищает микробов — от хлора и солнца. А огонь у тебя есть. Что надёжнее всего и убирает всю биологию?'
+    },
+    {
+      sit: ['🏡', 'Разведчик', 'Раунд 2. Дачный колодец, вода прозрачная. Огня нет, зато есть бутылка «Белизны» 5% без отдушек. Твои действия?'],
+      opts: ['☀️ SODIS: бутылки на солнце на 6 часов', '🧪 2 капли «Белизны» на литр, размешать, ждать 30 минут', '🚰 Пить как есть — колодец же чистый'],
+      right: 1,
+      ok: 'Верно! Доза CDC: 2 капли (0,1 мл) гипохлорита 5% на литр прозрачной воды, контакт минимум 30 минут. Лёгкий запах хлора — признак сработавшей дозы.',
+      err: 'Подсказка: «прозрачная» не значит «стерильная» — бактерии и вирусы невидимы. Солнце сработает, но у хлорки есть одно жирное преимущество перед 6 часами ожидания…'
+    },
+    {
+      sit: ['⛰️', 'Разведчик', 'Раунд 3. Горы, палящее солнце, прозрачный ручей. Ни огня, ни химии — только пустые PET-бутылки из-под газировки. Что выбираешь?'],
+      opts: ['🧣 Профильтровать через футболку и пить', '🚰 Пить прямо из ручья', '☀️ SODIS: бутылки горизонтально на солнце, 6 часов'],
+      right: 2,
+      ok: 'Верно! SODIS: прозрачные бутылки до 2 литров, горизонтально (лучше на тёмной поверхности), 6 часов ясного солнца. UV + нагрев убивают бактерии и вирусы.',
+      err: 'Подсказка: футболка не ловит бактерии и вирусы, а в ручье выше по склону пасутся козы… У тебя в руках бутылки и целое небо солнца.'
+    },
+    {
+      event: ['🌧️', 'Диспетчерская', 'СОБЫТИЕ: зарядили дожди на неделю. Солнца нет — метод SODIS больше не работает до конца раунда. Шпаргалка обновлена: строка SODIS вычеркнута.'],
+      sit: ['🌧️', 'Разведчик', 'Раунд 4. Паводок: вода из реки мутная. Огня нет. Есть ткань и «Белизна» 5%. Как поступишь?'],
+      opts: ['🧪 Сразу залить «Белизну»: 2 капли на литр', '🧣 Процедить через ткань, затем хлор в ДВОЙНОЙ дозе', '☀️ SODIS, подожду просвета в тучах'],
+      right: 1,
+      ok: 'Верно! Мутную воду сначала Процеживают, а дозу хлора удваивают: муть и холод «съедают» часть хлора. Ждать 30 минут.',
+      err: 'Подсказка: посмотри в шпаргалку — что там написано про мутную воду и хлор? SODIS в дождь мёртв, а стандартная доза в мутной воде не сработает.'
+    },
+    {
+      sit: ['⛽', 'Разведчик', 'Раунд 5. Лужа у разрушенной заправки: вода пахнет бензином, на поверхности радужная плёнка. Кипятильник, «Белизна» и солнце — всё есть. Выбирай!'],
+      opts: ['🔥 Прокипятить подольше — 10 минут', '🧪 Хлорировать двойной дозой', '🚱 Не пить: искать другой источник'],
+      right: 2,
+      ok: 'Верно! Топливо и химикаты НЕ убираются ни кипячением, ни хлором, ни солнцем — это не биология, а вещества. Такую воду нельзя пить вообще, ищи другой источник.',
+      err: 'Подсказка: кипячение и хлор убивают ЖИВОЕ. Бензин — не живой. Он никуда не денется ни при каких дозах.'
+    }
+  ];
+  let r = 0, score = 0, locked = false;
+
+  function waitContinue(){
+    return new Promise(res => {
+      continueBtn.style.display = 'inline-flex';
+      continueBtn.onclick = () => { continueBtn.style.display = 'none'; res(); };
+    });
+  }
+  function setDoorLabel(i, text){
+    const t = lbls[i];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const cand = cur ? cur + ' ' + w : w;
+      if (cand.length > 26 && cur){ lines.push(cur); cur = w; } else { cur = cand; }
+    });
+    if (cur) lines.push(cur);
+    const n = lines.length;
+    lines.forEach((ln, k) => {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', t.getAttribute('x'));
+      ts.setAttribute('y', String(187 - (n - 1) * 8.5 + k * 17));
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+  }
+  function paintRound(){
+    const rd = rounds[r];
+    rd.opts.forEach((o, i) => {
+      setDoorLabel(i, o);
+      doors[i].classList.remove('ok', 'err');
+    });
+    speak(speech, rd.sit[0], rd.sit[1], rd.sit[2], false);
+    locked = false;
+  }
+  function clickDoor(i){
+    if (locked || r >= rounds.length) return;
+    const rd = rounds[r];
+    if (i === rd.right){
+      locked = true;
+      score++; scoreEl.textContent = `счёт: ${score} из ${rounds.length}`;
+      doors[i].classList.add('ok');
+      speak(speech, '✅', 'Диспетчерская', rd.ok, false);
+      setTimeout(async () => {
+        r++;
+        if (r < rounds.length){
+          if (rounds[r].event){
+            speak(speech, rounds[r].event[0], rounds[r].event[1], rounds[r].event[2], true);
+            sodisRow.classList.add('dead');
+            await waitContinue();
+          }
+          await sleep(RM ? 300 : 2200);
+          paintRound();
+        } else {
+          speak(speech, '🏆', 'Диспетчерская', `Смена окончена! Твой счёт: ${score} из ${rounds.length}. Если 5 из 5 — ты готов быть водным диспетчером маленького поселения. Если меньше — перечитай шпаргалку и начни заново: обнови страницу.`, false);
+        }
+      }, RM ? 300 : 2400);
+    } else {
+      const d = doors[i];
+      d.classList.add('err');
+      speak(speech, '⚠️', 'Диспетчерская', rd.err, true);
+      setTimeout(() => d.classList.remove('err'), 600);
+    }
+  }
+  doors.forEach((d, i) => {
+    d.addEventListener('click', () => clickDoor(i));
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickDoor(i); } });
+  });
+  paintRound();
+})();
+
+/* ================= КВИЗ ================= */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Сколько минут нужно бурно кипятить воду на обычной высоте (до ~2000 м)?',
+    a: ['10 секунд — этого хватит', '1 минуту', '1 час'], right: 1,
+    ex: 'CDC: бурное («ключом») кипячение 1 минуту; выше ~2000 м — 3 минуты. Кипячение убивает всё живое, включая криптоспоридию.' },
+  { q: 'Доза обычной «Белизны» (гипохлорит 5%, без отдушек) на 1 литр ПРОЗРАЧНОЙ воды:',
+    a: ['2 столовые ложки', '20 капель', '2 капли (0,1 мл), ждать 30 минут'], right: 2,
+    ex: '2 капли на литр, контакт минимум 30 минут. Вода мутная или ледяная — дозу удваивают.' },
+  { q: 'Что НЕ убирают ни кипячение, ни хлорирование, ни SODIS?',
+    a: ['Бактерии холеры', 'Вирус гепатита А', 'Бензин и пестициды в воде'], right: 2,
+    ex: 'Все три метода убивают ЖИВЫЕ патогены. Химикаты и топливо — вещества: их не уничтожить нагревом или хлором. Нужен другой источник или дистилляция.' },
+  { q: 'Метод SODIS — это…',
+    a: ['Прозрачная PET-бутылка (≤2 л) с водой горизонтально на солнце: 6 часов ясно / 2 дня облачно', 'Кипячение воды на солнце в чёрном баке', 'Специальный йодный раствор'], right: 0,
+    ex: 'Солнечное обеззараживание от института Eawag, рекомендовано WHO. Работает только для ПРОЗРАЧНОЙ воды: муть создаёт микробам тень.' },
+  { q: 'Что такое schmutzdecke в биопесочном фильтре?',
+    a: ['Слой грязи, который надо каждый день счищать', 'Живая биоплёнка на поверхности песка: ловит и съедает патогены', 'Марка кварцевого песка'], right: 1,
+    ex: '«Грязное одеяло» — колония полезных микроорганизмов в верхних сантиметрах песка. Растёт 1–3 недели и поднимает эффективность фильтра с ~60% до 99%+. Без постоянного слоя воды над ней — погибает.' }
+]);
+
+/* ================= HERO: ДОЖДЬ ================= */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  for (let i = 0; i < 26; i++){
+    const x = Math.random() * 1080;
+    const dur = 2.2 + Math.random() * 3.4;
+    const delay = -Math.random() * dur;
+    const len = 12 + Math.random() * 16;
+    const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    r.setAttribute('x', x); r.setAttribute('y', '-30');
+    r.setAttribute('width', '2.6'); r.setAttribute('height', len); r.setAttribute('rx', '1.3');
+    r.setAttribute('fill', Math.random() < .35 ? 'var(--accent)' : 'var(--line)');
+    r.style.opacity = .2 + Math.random() * .4;
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'y'); a.setAttribute('from', '-30'); a.setAttribute('to', '620');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    r.appendChild(a); svg.appendChild(r);
+  }
+})();
+</script>
+</body>
+</html>

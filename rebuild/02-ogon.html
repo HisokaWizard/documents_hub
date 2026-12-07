@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 02 · Огонь — первый двигатель цивилизации</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#FF9E42; --accent-dim:rgba(255,158,66,.13);   /* amber — огонь */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13);
+  --ember:#FF5A36; --flame:#FFD28A;
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#1A0D02}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#BFD4E6}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#241A10}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(255,158,66,.35))}
+.flame-g{transition:opacity .6s}
+.flame-g .flicker{transform-origin:center bottom;animation:flick 1.1s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:scaleY(1) scaleX(1)}50%{transform:scaleY(1.12) scaleX(.94)}100%{transform:scaleY(.94) scaleX(1.06)}}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(255,158,66,.22)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(150px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.toggle-row{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.switch{position:relative;width:64px;height:34px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
+.slider{position:absolute;inset:0;background:var(--surface2);border:1px solid var(--line);border-radius:999px;transition:.35s}
+.slider::before{content:'';position:absolute;width:24px;height:24px;left:4px;top:4px;border-radius:50%;background:var(--muted);transition:.35s}
+.switch input:checked+.slider{background:var(--accent-dim);border-color:var(--accent)}
+.switch input:checked+.slider::before{transform:translateX(30px);background:var(--accent)}
+.switch input:focus-visible+.slider{outline:2px solid var(--accent);outline-offset:3px}
+.toggle-label{font-family:var(--font-mono);font-size:14px;color:var(--muted);transition:color .3s}
+.toggle-label.on{color:var(--accent)}
+
+.builder{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:860px){.slots{grid-template-columns:1fr 1fr}}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:16px 12px;min-height:110px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s,background .3s}
+.slot .hint{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.slot .filled{font-size:13.5px;color:var(--ink);font-family:var(--font-mono);background:var(--surface2);border-radius:8px;padding:8px 10px;word-break:break-word}
+.slot.done{border-color:var(--accent);border-style:solid;background:var(--accent-dim)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-family:var(--font-mono);font-size:13.5px;background:var(--surface2);color:#BFD4E6;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:border-color .25s,transform .2s,opacity .25s}
+.chip:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px)}
+.chip:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.chip.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.builder-done{display:none;margin-top:20px;border-top:1px dashed var(--line);padding-top:18px;font-size:14.5px;color:var(--muted)}
+.builder-done.show{display:block}
+.builder-done b{color:var(--ink)}
+.flame-demo{font-size:44px;text-align:center;margin-top:10px;opacity:0;transition:opacity .8s}
+.flame-demo.lit{opacity:1;animation:flick 1.1s ease-in-out infinite alternate}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(255,158,66,.25)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#ADCBFF}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#triangle" data-s="triangle" aria-label="Треугольник огня"></a>
+  <a href="#journey" data-s="journey" aria-label="Путь уголька"></a>
+  <a href="#prep" data-s="prep" aria-label="Подготовка"></a>
+  <a href="#builder" data-s="builder" aria-label="Конструктор"></a>
+  <a href="#ignition" data-s="ignition" aria-label="Добыча огня"></a>
+  <a href="#firetypes" data-s="firetypes" aria-label="Типы костров"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Хаб «Rebuild: цивилизация с нуля» · <b>Модуль 02</b> / 11</div>
+  <h1>ОГОНЬ — ПЕРВЫЙ<br>ДВИГАТЕЛЬ ЦИВИЛИЗАЦИИ</h1>
+  <p class="lead">Огонь — это отопление, кухня, свет, защита, кипячёная вода, керамика и металлургия в одном флаконе. Этот модуль: как добыть огонь голыми руками без спичек, как вырастить его из искры в костёр и как не спалить при этом лагерь.</p>
+  <div class="hero-games">
+    <span>🔺 треугольник огня</span><span>🔥 путь уголька</span><span>🪵 конструктор костра</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="triangle" class="reveal">
+  <div class="kicker">Игра 1 · тумблеры</div>
+  <h2>🔺 Треугольник огня</h2>
+  <p>Огонь живёт, только когда на месте ВСЕ три ингредиента: топливо, кислород и тепло. Убери любой — костёр погаснет. Это и есть принцип добычи (собрать треугольник) и принцип тушения (сломать его). Подёргай тумблеры и смотри на пламя:</p>
+  <div class="scene-wrap">
+    <svg id="triScene" class="scene-svg" viewBox="0 0 1060 260" role="img" aria-label="Пламя и три тумблера">
+      <g id="flameG" class="flame-g" transform="translate(530,60)">
+        <g class="flicker">
+          <path d="M0,140 C-34,110 -30,70 -8,34 C-2,52 4,60 10,54 C6,84 26,96 30,120 C32,132 18,142 0,140 Z" fill="var(--ember)" opacity=".85"></path>
+          <path d="M0,140 C-18,120 -16,92 -2,64 C2,84 12,92 14,104 C16,124 10,134 0,140 Z" fill="var(--flame)" opacity=".9"></path>
+        </g>
+        <rect x="-70" y="142" width="140" height="14" rx="7" fill="#5A4632"></rect>
+      </g>
+    </svg>
+    <div class="speech" id="triSpeech"></div>
+    <div class="toggle-row">
+      <label class="switch"><input type="checkbox" id="tgFuel" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblFuel">🪵 Топливо</span>
+      <label class="switch"><input type="checkbox" id="tgO2" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblO2">💨 Кислород</span>
+      <label class="switch"><input type="checkbox" id="tgHeat" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblHeat">🌡️ Тепло</span>
+    </div>
+  </div>
+  <div class="note"><b>Как это работает в жизни:</b> вода тушит огонь, потому что забирает ТЕПЛО; одеяло или земля — потому что перекрывают КИСЛОРОД; минерализованная полоса (вспаханная земля вокруг костра) — потому что убирает ТОПЛИВО на пути огня. Все три приёма — один и тот же треугольник.</div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 2 · путь с репликами</div>
+  <h2>🔥 Путь уголька</h2>
+  <p>Огонь не добывают «сразу большим». Его выращивают: крошечный уголёк → гнездо из трута → раздувание → растопка → дрова. Проведи уголёк по станциям («Авто» или «‹ Назад» / «Шаг ›»), кликай по станциям — откроются карточки с деталями.</p>
+  <div class="scene-wrap">
+    <svg id="sparkScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции выращивания огня">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nEmber" data-node="ember" tabindex="0" role="button" aria-label="Станция: уголёк">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">🟠 Уголёк</text>
+        <text class="node-sub" x="70" y="214">из-под сверла</text>
+      </g>
+      <g class="node-g" id="nNest" data-node="nest" tabindex="0" role="button" aria-label="Станция: гнездо трута">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">🪺 Гнездо</text>
+        <text class="node-sub" x="250" y="214">трут из пуха</text>
+      </g>
+      <g class="node-g" id="nBlow" data-node="blow" tabindex="0" role="button" aria-label="Станция: раздувание">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">💨 Раздувание</text>
+        <text class="node-sub" x="430" y="214">кислород + тепло</text>
+      </g>
+      <g class="node-g" id="nTwi" data-node="twi" tabindex="0" role="button" aria-label="Станция: растопка">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">🌿 Растопка</text>
+        <text class="node-sub" x="610" y="214">со спичку</text>
+      </g>
+      <g class="node-g" id="nLog" data-node="log" tabindex="0" role="button" aria-label="Станция: дрова">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">🪵 Дрова</text>
+        <text class="node-sub" x="790" y="214">с палец и толще</text>
+      </g>
+      <g class="node-g" id="nFire" data-node="fire" tabindex="0" role="button" aria-label="Станция: костёр">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">🔥 Костёр</text>
+        <text class="node-sub" x="970" y="214">готов кормить</text>
+      </g>
+      <g id="sparkPkt" transform="translate(70,172)">
+        <circle id="emberCore" r="5" fill="var(--ember)"></circle>
+        <circle id="emberGlow" r="10" fill="var(--ember)" opacity=".25"></circle>
+        <g id="emberFlame" class="flame-g" opacity="0" transform="translate(0,-4)">
+          <path d="M0,4 C-7,-2 -6,-12 -1,-20 C1,-14 4,-12 5,-15 C6,-6 5,0 0,4 Z" fill="var(--flame)"></path>
+        </g>
+      </g>
+    </svg>
+    <div class="speech" id="sparkSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="sparkAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="sparkPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="sparkNext" type="button">Шаг ›</button>
+      <span class="step-count" id="sparkStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="sparkCards">
+    <div class="icard" data-for="ember"><h3>🟠 Уголёк</h3><p>Горячая чёрная пылинка размером с кончик карандаша, родившаяся от трения в выемке дощечки. Это ещё НЕ огонь — это зародыш. Он живёт минуты и боится ветра: неси его в гнездо сразу.</p></div>
+    <div class="icard" data-for="nest"><h3>🪺 Гнездо из трута</h3><p>Пучок самого легко воспламеняемого: обугленная ткань (char cloth), сухой мох, пух рогоза, стружка коры бересты, распушённое внутреннее волокно липы/ивы/кедра. Гнездо размером с два кулака, с углублением в центре под уголёк.</p></div>
+    <div class="icard" data-for="blow"><h3>💨 Раздувание</h3><p>Уголёк в центре гнезда, гнездо сложено вокруг него. Дуй длинными ровными выдохами (как на деньрожденские свечи), поднимая гнездо повыше — дым идёт вверх, не в глаза. Дым густеет и белеет — дуй сильнее. Вспыхнуло — неси к растопке.</p></div>
+    <div class="icard" data-for="twi"><h3>🌿 Растопка</h3><p>Горящее гнездо кладут в заранее сложенный шалашик из веточек ТОЛЩИНОЙ СО СПИЧКУ. Огонь слабый — толстое бревно он не подожжёт никогда, поэтому начинают с самого тонкого и сухого.</p></div>
+    <div class="icard" data-for="log"><h3>🪵 Дрова</h3><p>Когда растопка гудит пламенем, добавляй ветки с карандаш, потом с палец, потом с руку. Правило простое: каждый следующий размер — вдвое толще предыдущего, и только когда предыдущий уверенно горит.</p></div>
+    <div class="icard" data-for="fire"><h3>🔥 Костёр</h3><p>Устойчивое пламя на толстых дровах — теперь можно кипятить воду (<a href="./01-voda.html" style="color:#ADCBFF">модуль 01</a>), готовить, греться и жечь до утра. Ночью переходи на долгоиграющие раскладки (см. ниже) и не оставляй огонь без присмотра.</p></div>
+  </div>
+</section>
+
+<section id="prep" class="reveal">
+  <div class="kicker">Подготовка</div>
+  <h2>🧺 Всё готовят ДО первой искры</h2>
+  <p>Главная причина провала — не «не смог высверлить уголёк», а «высверлил, а некуда положить». Когда в руках тлеющая пылинка, времени на сбор веточек уже нет. До начала работы собери и разложи рядом:</p>
+  <div class="rt">
+    <div class="rt-title">Чек-лист до старта (всё сухое!)</div>
+    <div class="rt-row"><span class="dst">1. Гнездо трута</span><span>пух/мох/обугленная ткань, распушено, с углублением в центре — лежит на сухой дощечке или листе коры</span></div>
+    <div class="rt-row"><span class="dst">2. Растопка</span><span>пучок веточек толщиной со спичку — сухая нижняя лапника, щепа, сухая трава</span></div>
+    <div class="rt-row"><span class="dst">3. Средние ветки</span><span>с карандаш и с палец толщиной — охапка</span></div>
+    <div class="rt-row"><span class="dst">4. Дрова</span><span>с руку и толще — столько, чтобы не бегать ночью</span></div>
+    <div class="rt-row"><span class="dst">5. Площадка</span><span>очищена до земли ~1 м вокруг, кольцо из камней, сверху ничего нависающего (ветки!)</span></div>
+  </div>
+  <div class="note"><b>Тест на сухость:</b> ветка ломается с резким щелчком — сухая, годится. Гнётся и мочалится — сырая. Сырое дерево шипит, дымит и не горит: трение вообще не поднимет температуру, если древесина влажная. После дождя ищи сухое ВНУТРИ мёртвых стоячих деревьев и под нависающими скалами/лапами елей.</div>
+  <div class="note warn"><b>Обугленная ткань (char cloth)</b> — лучший трут цивилизации: кусок хлопка, обугленный без доступа воздуха (в закрытой банке на углях ~30 минут, пока не перестанет дымить). Ловит искру мгновенно и тлеет долго. Сделай запас заранее — это «спичка многоразового использования».</div>
+</section>
+
+<section id="builder" class="reveal">
+  <div class="kicker">Игра 3 · конструктор</div>
+  <h2>🪵 Собери костёр правильно</h2>
+  <p>Перетащи (кликни) материалы в правильные слои — снизу вверх, от самого тонкого к самому толстому. В куче чипов есть то, чему в костре НЕ место — конструктор это проверит.</p>
+  <div class="builder">
+    <div class="slots">
+      <div class="slot" id="slot0"><span class="hint">слой 1 · центр</span></div>
+      <div class="slot" id="slot1"><span class="hint">слой 2</span></div>
+      <div class="slot" id="slot2"><span class="hint">слой 3</span></div>
+      <div class="slot" id="slot3"><span class="hint">слой 4 · снаружи</span></div>
+    </div>
+    <div class="chips" id="chipsRow"></div>
+    <div class="speech" id="builderSpeech" style="margin-top:18px"></div>
+    <div class="builder-done" id="builderDone">
+      <div class="flame-demo" id="flameDemo">🔥</div>
+      <b>Костёр собран!</b> Трут в центре ловит уголёк, спичечные веточки вспыхивают от него, карандашные поддерживают пламя, а толстые дрова дают долгий жар. Огонь растёт СНИЗУ ВВЕРХ и ОТ ТОНКОГО К ТОЛСТОМУ — ровно в обратном порядке он не разгорается никогда.
+    </div>
+  </div>
+</section>
+
+<section id="ignition" class="reveal">
+  <div class="kicker">Мастер-класс</div>
+  <h2>⚒️ Добыча огня без спичек</h2>
+  <h3>Способ 1: луковое сверло (bow drill) — трение</h3>
+  <p>Самый надёжный первобытный метод. Комплект из четырёх деревянных деталей + шнурок:</p>
+  <div class="rt">
+    <div class="rt-title">Комплект bow drill</div>
+    <div class="rt-row"><span class="dst">лук (bow)</span><span>палка ~60 см с неэластичным шнурком (паракорд, кожаная полоса, лыко)</span></div>
+    <div class="rt-row"><span class="dst">сверло (spindle)</span><span>прямая сухая палочка 20–25 см, ~2 см толщиной, один конец скруглён</span></div>
+    <div class="rt-row"><span class="dst">дощечка (hearth board)</span><span>плоская сухая дощечка мягкой породы (липа, ива, тополь), с выемкой и V-прорезью (~1/8 круга) к центру</span></div>
+    <div class="rt-row"><span class="dst">прижим (bearing block)</span><span>кусок твёрдого дерева/камня/кости с ямкой под верхний конец сверла</span></div>
+  </div>
+  <p>Порядок: шнурок один раз обернуть вокруг сверла → сверло остриём в выемку дощечки, прижим сверху в ладонь → прижать дощечку ногой, предплечье прижать к голени для устойчивости → пилить луком ДЛИННЫМИ ровными движениями на всю длину. Сначала медленно — выемка наполняется светло-коричневой пылью. Когда пошёл дым — ускориться и давить сильнее, ещё 10–20 мощных движений. Остановиться, подождать 10–30 секунд: если пыль в прорези дымит САМА — родился уголёк. Листом коры поддеть его в гнездо трута — и раздувать.</p>
+  <h3 style="margin-top:22px">Способ 2: кремень + сталь (искра)</h3>
+  <p>Кресало (кусок высокоуглеродистой стали) и твёрдый камень (кремень, кварцит). Скользящий удар кромкой стали по острому краю камня срезает стружку металла — она сгорает в полёте, это и есть искры. Бей ВНУТРЬ от рук, на лежащий трут (char cloth ловит искру идеально и тлеет минутами). Метод быстрее трения, но требует кресала — держи его в тревожном рюкзаке вместе с запасом char cloth.</p>
+  <h3 style="margin-top:22px">Способ 3: линза (солнце)</h3>
+  <p>Любая собирающая линза: лупа, очки (плюсовые!), объектив фотоаппарата, даже прозрачный пакет с водой или отполированная до зеркального блеска донышко банки (шоколадной пастой или зубной пастой — абразивы). Заячья точка света на тёмном труте → дым → уголёк → гнездо. Работает только с солнцем, зато почти без усилий.</p>
+  <div class="note warn"><b>Честное предупреждение:</b> bow drill с нуля на улице в первый раз почти наверняка НЕ получится — нужны сухая древесина, правильные породы, поставленное давление и десятки попыток. Тренируйся СЕЙЧАС, в комфортных условиях: это навык-велосипед, его нельзя прочитать, только накатать. И никогда не лей бензин/спирт в костёр для «быстрого старта» — вспышка паров обжигает лицо и руки.</div>
+</section>
+
+<section id="firetypes" class="reveal">
+  <div class="kicker">Раскладки</div>
+  <h2>🏕️ Типы костров: какой зачем</h2>
+  <div class="info-cards">
+    <div class="icard"><h3>⛺ Шалаш</h3><p>Поленья ставятся конусом вокруг растопки. Быстро разгорается, жаркое направленное пламя — идеально для готовки в котелке и быстрого света. Минус: прогорает быстро, дрова подкидывают часто.</p></div>
+    <div class="icard"><h3>🪵 Колодец</h3><p>Поленья складываются срубом (клеткой). Ровный жар со всех сторон, много углей — лучший костёр для готовки на углях и для сушки вещей вокруг. Горит дольше шалаша.</p></div>
+    <div class="icard"><h3>🕯️ Финская свеча</h3><p>Одно толстое бревно, надрубленное крестом сверху (или просверленное насквозь вертикально), горит изнутри. Компактная «плита»: сверху ставится котелок, горит 2–4 часа, дров надо минимум. Идеален для одиночки.</p></div>
+    <div class="icard"><h3>🌙 Нодья</h3><p>Таёжный ночной костёр: 2–3 толстых сухих бревна укладываются вдоль друг на друга на прокладки, поджигаются по всей длине с одной стороны. Тлеет-горит 6–10 часов без подкидывания — тепло всю ночь. Классика зимовья.</p></div>
+    <div class="icard"><h3>⭐ Звёздный</h3><p>Брёвна кладутся концами в общий центр звездой и по мере сгорания поддвигаются к середине. Экономный: горит ровно столько, сколько подвигаешь. Хорош для дежурного костра у лагеря.</p></div>
+    <div class="icard"><h3>🏺 Перенос огня</h3><p>Огонь дороже спичек: неси угли в глиняном горшке/берестяном туесе, пересыпанные золой (зола = теплоизолятор, угли тлеют часами). На новом месте — растопка, угли в центр, раздуть. Так огонь кочевал между поселениями тысячелетиями.</p></div>
+  </div>
+  <div class="note warn"><b>Тушение — часть мастерства:</b> залей водой, перемешай палкой (жар прячется ВНУТРИ), потрогай золу тыльной стороной руки — холодная. Не холодная — лей ещё. «Почти потушенный» костёр — причина большинства лесных пожаров от человека. Уголь в золе способен тлеть сутками и оживать от ветра.</div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <a class="next-link" href="./03-pishcha.html">Дальше: 🍞 Пища — добыть и не потерять <span>→</span></a>
+  <a class="next-link" href="./hub.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">Хаб «Rebuild»</a>
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>Fire triangle — Wikipedia: <a href="https://en.wikipedia.org/wiki/Fire_triangle">ссылка</a></li>
+      <li>U.S. National Park Service — Wildland Fire Facts (треугольник огня): <a href="https://www.nps.gov/articles/wildlandfire-facts-fuel-heat-oxygen.htm">nps.gov</a></li>
+      <li>Feathersticks — Bow Drill Fire, step by step (размеры, техника, уголёк): <a href="https://feathersticks.com/fire/bow-drill/">ссылка</a></li>
+      <li>Forest Fundamentals — Bow drill bushcraft guide: <a href="https://forestfundamentals.com/blogs/forestfundamentalsfieldnotes/bow-drill-friction-fire-hearth-spindle-tinder-part-1">ссылка</a></li>
+      <li>PSR Expert — Bow drill: steps & materials: <a href="https://psr.expert/guide/fire/bow-drill/">ссылка</a></li>
+      <li>wikiHow — Start a Fire With a Bow Drill: <a href="https://www.wikihow.com/Start-a-Fire-With-a-Bow-Drill">ссылка</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / rebuild · модуль 02 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+/* reveal + progress + dots (threshold 0 — длинные секции недостижимы для 0.12) */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА E: ТРЕУГОЛЬНИК ОГНЯ ============ */
+(function triangleGame(){
+  const flame = document.getElementById('flameG');
+  const speech = document.getElementById('triSpeech');
+  const tgs = {
+    fuel: { el: document.getElementById('tgFuel'), lbl: document.getElementById('lblFuel'), name: 'топливо' },
+    o2: { el: document.getElementById('tgO2'), lbl: document.getElementById('lblO2'), name: 'кислород' },
+    heat: { el: document.getElementById('tgHeat'), lbl: document.getElementById('lblHeat'), name: 'тепло' }
+  };
+  const offMsg = {
+    fuel: ['🪵', 'Костёр', 'Нет топлива — гореть нечему. Так работает минерализованная полоса: огонь упирается во вспаханную землю и останавливается.'],
+    o2: ['💨', 'Костёр', 'Нет кислорода — горение задыхается. Так работают вода, земля и пожарное одеяло: они перекрывают воздух.'],
+    heat: ['🌡️', 'Костёр', 'Нет тепла — температура падает ниже точки воспламенения. Так работает вода: она забирает тепло, испаряясь.']
+  };
+  const onMsg = ['🔥', 'Костёр', 'Все три на месте — треугольник собран, огонь горит. Запомни: чтобы РАЗВЕСТИ огонь — собери треугольник, чтобы ПОТУШИТЬ — убери любой угол.'];
+  function update(){
+    const offs = Object.keys(tgs).filter(k => !tgs[k].el.checked);
+    Object.keys(tgs).forEach(k => tgs[k].lbl.classList.toggle('on', tgs[k].el.checked));
+    if (offs.length === 0){
+      flame.style.opacity = '1';
+      speak(speech, onMsg[0], onMsg[1], onMsg[2], false);
+    } else {
+      flame.style.opacity = '0';
+      const m = offMsg[offs[0]];
+      speak(speech, m[0], m[1], m[2], true);
+    }
+  }
+  Object.keys(tgs).forEach(k => tgs[k].el.addEventListener('change', update));
+  update();
+})();
+
+/* ============ ИГРА A: ПУТЬ УГОЛЬКА ============ */
+(function sparkGame(){
+  const pkt = document.getElementById('sparkPkt');
+  const core = document.getElementById('emberCore');
+  const glow = document.getElementById('emberGlow');
+  const eflame = document.getElementById('emberFlame');
+  const speech = document.getElementById('sparkSpeech');
+  const counter = document.getElementById('sparkStep');
+  const btnAuto = document.getElementById('sparkAuto');
+  const btnPrev = document.getElementById('sparkPrev');
+  const btnNext = document.getElementById('sparkNext');
+  const POS = {
+    ember: [70, 172], nest: [250, 172], blow: [430, 172],
+    twi: [610, 172], log: [790, 172], fire: [970, 172]
+  };
+  const intro = ['🟠', 'Уголёк', 'Я — крошечный уголёк из-под сверла, размером с кончик карандаша. Во мне 300 градусов, но жизни на пару минут. Проведи меня до большого костра: жми «Шаг ›».'];
+  const STEPS = [
+    { to: 'nest', r: 6, flame: 0, ava: '🪺', who: 'Гнездо', say: 'Меня поддели листом коры и опустили в углубление гнезда из трута — пуха, мха и обугленной ткани. Гнездо обнимают вокруг, но не сдавливают: мне нужен воздух.' },
+    { to: 'blow', r: 8, flame: 1, ava: '💨', who: 'Инструктор', say: 'Раздувание: длинные ровные выдохи, гнездо поднято вверх. Дым густеет, белеет — и ВСПЫШКА! Трут занялся открытым пламенем. Не дуй рывками: уголёк остывает от порывов.' },
+    { to: 'twi', r: 10, flame: 1, ava: '🌿', who: 'Инструктор', say: 'Горящее гнездо — в центр шалашика из веточек толщиной СО СПИЧКУ. Они сухие, тонкие, вспыхивают за секунды и кормят друг друга пламенем.' },
+    { to: 'log', r: 12, flame: 1, ava: '🪵', who: 'Инструктор', say: 'Растопка гудит — подкидываем ветки с карандаш, потом с палец. Каждый следующий размер вдвое толще, и только когда предыдущий уверенно горит.' },
+    { to: 'fire', r: 14, flame: 1, ava: '🔥', who: 'Инструктор', say: 'Готово! Устойчивый костёр на толстых дровах: можно кипятить воду, готовить и греться. Из уголька за пять минут вырос костёр — так же его выращивали 300 тысяч лет.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.ember : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    core.setAttribute('r', String(st.r));
+    glow.setAttribute('r', String(st.r + 6));
+    eflame.style.opacity = String(st.flame);
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    core.setAttribute('r', '5'); glow.setAttribute('r', '10');
+    eflame.style.opacity = '0';
+    pkt.setAttribute('transform', `translate(${POS.ember[0]},${POS.ember[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.ember : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#sparkScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#sparkScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#sparkCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#sparkCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА B: КОНСТРУКТОР КОСТРА ============ */
+(function builderGame(){
+  const speech = document.getElementById('builderSpeech');
+  const done = document.getElementById('builderDone');
+  const flameDemo = document.getElementById('flameDemo');
+  const chipsRow = document.getElementById('chipsRow');
+  const right = [
+    { slot: 0, text: '🪺 Гнездо трута с углублением' },
+    { slot: 1, text: '🌿 Веточки со спичку' },
+    { slot: 2, text: '🪵 Ветки с карандаш и с палец' },
+    { slot: 3, text: '🪵 Толстые дрова с руку' }
+  ];
+  const fakes = [
+    { text: '⛽ Канистра бензина', msg: 'Ага, щас. Бензиновая вспышка — это ожог лица и рук: пары горят быстрее, чем ты успеешь отдёрнуть руку. В костре ему не место.' },
+    { text: '🪨 Булыжник с реки', msg: 'Камень не горит, а речной булыжник от жара ещё и ВЗРЫВАЕТСЯ: вода внутри превращается в пар и рвёт камень осколками. Убери.' },
+    { text: '🌲 Сырая еловая лапа', msg: 'Сырое дерево шипит, дымит и гасит уголёк вместо того чтобы гореть. Сухое — с щелчком ломается, сырое — гнётся. Ищем сухое.' }
+  ];
+  const shuffled = right.map((r, i) => ({...r, kind: 'right', id: i})).concat(fakes.map((f, i) => ({...f, kind: 'fake', id: i})));
+  for (let i = shuffled.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = t;
+  }
+  let filled = 0;
+  speak(speech, '🪵', 'Инструктор', 'Собираем костёр слоями: кликни чип, а потом нужный слот — или просто кликай чипы, они сами найдут место, если подходят. Три чипа здесь лишние.', false);
+  shuffled.forEach(item => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = item.text;
+    b.addEventListener('click', () => {
+      if (item.kind === 'fake'){
+        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        speak(speech, '⚠️', 'Инструктор', item.msg, true);
+        return;
+      }
+      const slot = document.getElementById('slot' + item.slot);
+      if (slot.classList.contains('done')) return;
+      slot.classList.add('done');
+      const f = document.createElement('div'); f.className = 'filled'; f.textContent = item.text;
+      slot.appendChild(f);
+      b.disabled = true;
+      filled++;
+      const praise = [
+        'Трут в центре — он ловит уголёк. Дальше самое тонкое!',
+        'Спичечные веточки поверх трута — они вспыхнут первыми.',
+        'Средние ветки поддержат пламя, пока займутся дрова.',
+        'Толстые дрова снаружи — теперь костёр будет жить долго.'
+      ];
+      speak(speech, '🪵', 'Инструктор', praise[item.slot], false);
+      if (filled === 4){
+        done.classList.add('show');
+        flameDemo.classList.add('lit');
+        speak(speech, '🔥', 'Костёр', 'Занялось! Правильный костёр всегда один: ТОНКОЕ → ТОЛСТОЕ, снизу вверх. Переверни порядок — получишь кучу дров и ноль огня.', false);
+      }
+    });
+    chipsRow.appendChild(b);
+  });
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Три обязательных элемента «треугольника огня»:',
+    a: ['Дрова, бензин, спички', 'Топливо, кислород, тепло', 'Дым, пламя, угли'], right: 1,
+    ex: 'Топливо + кислород + тепло. Убери любой угол — огонь погаснет: на этом построено ВСЕ тушение (вода — тепло, земля/одеяло — кислород, вспаханная полоса — топливо).' },
+  { q: 'Зачем в дощечке bow drill выпиливают V-прорезь к центру выемки?',
+    a: ['Чтобы сверло не соскальзывало', 'Чтобы дощечка легче ломалась', 'Чтобы горячая чёрная пыль сыпалась вниз и собиралась в один тлеющий уголёк'], right: 2,
+    ex: 'Прорезь направляет раскалённую древесную пыль наружу, где она собирается в кучку и спекается в уголёк. Пыль светлая — рано, чёрная и дымящая сама по себе — уголёк готов.' },
+  { q: 'Правильный порядок сборки костра:',
+    a: ['Толстые дрова → растопка → трут', 'Трут → ветки со спичку → с карандаш → с палец → дрова', 'Сразу всё вместе и поджечь'], right: 1,
+    ex: 'Огонь выращивают от тонкого к толстому: каждый следующий размер вдвое толще предыдущего. Уголёк не подожжёт бревно — физика.' },
+  { q: 'Уголёк из-под сверла родился. Твои первые действия?',
+    a: ['Подуть на него посильнее прямо на дощечке', 'Перенести в готовое гнездо трута и раздувать длинными ровными выдохами', 'Положить в карман до завтра'], right: 1,
+    ex: 'Уголёк живёт минуты и боится ветра. Всё (гнездо, растопка, дрова) должно быть собрано ДО — тогда уголёк переезжает в гнездо, и начинается ровное раздувание.' },
+  { q: 'Как проверить, что костёр потушен окончательно?',
+    a: ['Не видно пламени — значит готово', 'Полить ведром и уйти', 'Перемешать золу, полить и потрогать тыльной стороной ладони: должно быть холодно'], right: 2,
+    ex: 'Жар прячется внутри углей и тлеет сутками, оживая от ветра. Перемешал + полил + потрогал (холодно) — только тогда костёр потушен.' }
+]);
+
+/* ============ HERO: ИСКРЫ ВВЕРХ ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  for (let i = 0; i < 20; i++){
+    const x = Math.random() * 1080;
+    const dur = 3 + Math.random() * 5;
+    const delay = -Math.random() * dur;
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', '620');
+    c.setAttribute('r', String(1.4 + Math.random() * 2.4));
+    c.setAttribute('fill', Math.random() < .5 ? 'var(--accent)' : '#FFD28A');
+    c.style.opacity = String(.18 + Math.random() * .4);
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'cy'); a.setAttribute('from', '620'); a.setAttribute('to', '-20');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    c.appendChild(a); svg.appendChild(c);
+  }
+})();
+</script>
+</body>
+</html>

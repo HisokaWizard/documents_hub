@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 03 · Пища: добыча и хранение</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#B8D94F; --accent-dim:rgba(184,217,79,.12);   /* olive — еда */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13);
+  --meat:#C96F5A;
+  --foe-flies:#8A97A4; --foe-bact:#FF6B8A; --foe-mold:#C792EA; --foe-moist:#58A6FF;
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#141A05}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#BFD4E6}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#1C2410}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.foe{transition:opacity .6s}
+.foe-lbl{font-family:var(--font-mono);font-size:9px;fill:var(--muted);text-anchor:middle}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(184,217,79,.35))}
+.cable-g:focus{outline:none}
+.cable-g:focus-visible .out-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(184,217,79,.35))}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(184,217,79,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+.rt-row.dead{opacity:.38;text-decoration:line-through}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.toggle-row{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.switch{position:relative;width:64px;height:34px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
+.slider{position:absolute;inset:0;background:var(--surface2);border:1px solid var(--line);border-radius:999px;transition:.35s}
+.slider::before{content:'';position:absolute;width:24px;height:24px;left:4px;top:4px;border-radius:50%;background:var(--muted);transition:.35s}
+.switch input:checked+.slider{background:var(--accent-dim);border-color:var(--accent)}
+.switch input:checked+.slider::before{transform:translateX(30px);background:var(--accent)}
+.switch input:focus-visible+.slider{outline:2px solid var(--accent);outline-offset:3px}
+.toggle-label{font-family:var(--font-mono);font-size:14px;color:var(--muted);transition:color .3s}
+.toggle-label.on{color:var(--accent)}
+.mold-spot{transition:opacity .6s}
+
+.cable-g{cursor:pointer}
+.cable-hit{stroke:transparent;stroke-width:30;fill:none}
+.cable{stroke:var(--line);stroke-width:2.5;fill:none;transition:stroke .25s}
+.cable-g:hover .cable,.cable-g.ok .cable{stroke:var(--accent)}
+.cable-g.err .cable{stroke:var(--exposed)}
+.cable-g.err{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.out-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .25s}
+.cable-g:hover .out-box{stroke:var(--accent)}
+.cable-g.ok .out-box{stroke:var(--accent)}
+.cable-lbl{font-family:var(--font-body);font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(184,217,79,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#ADCBFF}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#spoilage" data-s="spoilage" aria-label="Почему еда портится"></a>
+  <a href="#journey" data-s="journey" aria-label="Путь куска мяса"></a>
+  <a href="#edible" data-s="edible" aria-label="Что можно есть"></a>
+  <a href="#dispatch" data-s="dispatch" aria-label="Диспетчер"></a>
+  <a href="#methods" data-s="methods" aria-label="Методы"></a>
+  <a href="#storage" data-s="storage" aria-label="Хранение"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Хаб «Rebuild: цивилизация с нуля» · <b>Модуль 03</b> / 11</div>
+  <h1>ПИЩА: ДОБЫТЬ<br>И НЕ ПОТЕРЯТЬ</h1>
+  <p class="lead">Без еды человек держится недели — время подумать есть. Настоящий враг не голод, а порча: добытое сегодня мясо к завтрашнему вечеру становится ядом. Этот модуль — про то, как еду найти, а потом сохранить на недели и месяцы без холодильника: солью, дымом, солнцем и бактериями-союзниками.</p>
+  <div class="hero-games">
+    <span>🦠 треугольник порчи</span><span>🥩 путь куска мяса</span><span>🧂 диспетчер консервации</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="spoilage" class="reveal">
+  <div class="kicker">Игра 1 · тумблеры</div>
+  <h2>🦠 Треугольник порчи</h2>
+  <p>Еда портится, потому что в ней живут и размножаются микробы. Микробы есть ВСЕГДА — их не выключить. Но для бешеного размножения им нужны три условия: влага, тепло и время. Убери ЛЮБОЕ — еда хранится. Вся консервация без исключения — это атака на один из трёх углов. Подёргай тумблеры:</p>
+  <div class="scene-wrap">
+    <svg id="rotScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Рыба, которая портится или не портится">
+      <ellipse cx="530" cy="150" rx="150" ry="16" fill="#0D1219"></ellipse>
+      <g id="fishG" transform="translate(530,110)">
+        <path d="M-90,0 C-60,-42 40,-46 84,-8 L112,-30 L104,2 L112,32 L84,10 C40,46 -60,42 -90,0 Z" fill="#9FB4C4" stroke="#6E8496" stroke-width="2"></path>
+        <circle cx="-58" cy="-8" r="5" fill="#0D1219"></circle>
+        <path d="M-20,-24 C-6,-30 14,-28 26,-20" stroke="#6E8496" stroke-width="2" fill="none"></path>
+        <g id="moldG" class="mold-spot">
+          <circle cx="-10" cy="6" r="12" fill="#6BBF59" opacity=".8"></circle>
+          <circle cx="18" cy="-4" r="9" fill="#8ED97A" opacity=".8"></circle>
+          <circle cx="44" cy="10" r="13" fill="#59A346" opacity=".8"></circle>
+          <circle cx="62" cy="-12" r="7" fill="#8ED97A" opacity=".7"></circle>
+        </g>
+      </g>
+      <text id="rotStatus" x="530" y="205" class="node-sub" style="font-size:13px">состояние: портится</text>
+    </svg>
+    <div class="speech" id="rotSpeech"></div>
+    <div class="toggle-row">
+      <label class="switch"><input type="checkbox" id="tgMoist" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblMoist">💧 Влага</span>
+      <label class="switch"><input type="checkbox" id="tgWarm" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblWarm">🌡️ Тепло</span>
+      <label class="switch"><input type="checkbox" id="tgTime" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblTime">⏳ Время</span>
+    </div>
+  </div>
+  <div class="rt">
+    <div class="rt-title">Какой метод какой угол ломает</div>
+    <div class="rt-row"><span class="dst">💧 Влага</span><span>сушка, вяление, посол (соль ВЫТЯГИВАЕТ воду), копчение, сахар, жир-конфи</span></div>
+    <div class="rt-row"><span class="dst">🌡️ Тепло</span><span>погреб, лёд и снег, холодная вода ручья, зима</span></div>
+    <div class="rt-row"><span class="dst">⏳ Время</span><span>сквасить быстрее, чем сгниёт (квашение), герметизировать (консервация), просто съесть сегодня</span></div>
+  </div>
+  <div class="note"><b>Лучшие методы бьют по двум углам сразу:</b> солёное вяленое мясо убирает и влагу (соль+сушка), и время (соль консервирует). Квашеная капуста создаёт КИСЛОТУ — четвёртый фактор, которого микробы-вредители не переносят, а наши союзники (лактобактерии) обожают.</div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 2 · путь с репликами</div>
+  <h2>🥩 Путь куска мяса</h2>
+  <p>Свежий кусок мяса без холодильника живёт считанные часы. Проведи его через консервацию до погреба: на каждой станции кто-то из «пассажиров» (мухи, бактерии, плесень, влага) выбывает, а кусок усыхает — это нормально, воду мы забираем специально. «Авто» или «‹ Назад» / «Шаг ›», клик по станциям — карточки с деталями.</p>
+  <div class="scene-wrap">
+    <svg id="meatScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции консервации мяса">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nFresh" data-node="fresh" tabindex="0" role="button" aria-label="Станция: свежее мясо">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">🥩 Свежее</text>
+        <text class="node-sub" x="70" y="214">часы до порчи</text>
+      </g>
+      <g class="node-g" id="nSalt" data-node="salt" tabindex="0" role="button" aria-label="Станция: засолка">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">🧂 Засолка</text>
+        <text class="node-sub" x="250" y="214">соль тянет воду</text>
+      </g>
+      <g class="node-g" id="nDry" data-node="dry" tabindex="0" role="button" aria-label="Станция: сушка">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">☀️ Сушка</text>
+        <text class="node-sub" x="430" y="214">солнце и ветер</text>
+      </g>
+      <g class="node-g" id="nSmoke" data-node="smoke" tabindex="0" role="button" aria-label="Станция: копчение">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">💨 Копчение</text>
+        <text class="node-sub" x="610" y="214">дым-антисептик</text>
+      </g>
+      <g class="node-g" id="nPack" data-node="pack" tabindex="0" role="button" aria-label="Станция: упаковка">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">🫙 Упаковка</text>
+        <text class="node-sub" x="790" y="214">ткань, бумага, жир</text>
+      </g>
+      <g class="node-g" id="nCellar" data-node="cellar" tabindex="0" role="button" aria-label="Станция: погреб">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">🏺 Погреб</text>
+        <text class="node-sub" x="970" y="214">прохлада и тьма</text>
+      </g>
+      <g id="meatPkt" transform="translate(70,172)">
+        <ellipse id="meatCore" rx="14" ry="10" fill="var(--meat)" stroke="#8F4B3B" stroke-width="2"></ellipse>
+        <circle id="enFlies" class="foe" cx="-27" cy="-26" r="6" fill="var(--foe-flies)"></circle>
+        <text class="foe-lbl" x="-27" y="-36">мухи</text>
+        <circle id="enBact" class="foe" cx="-9" cy="-32" r="6" fill="var(--foe-bact)"></circle>
+        <text class="foe-lbl" x="-9" y="-42">бактерии</text>
+        <circle id="enMold" class="foe" cx="9" cy="-32" r="6" fill="var(--foe-mold)"></circle>
+        <text class="foe-lbl" x="9" y="-42">плесень</text>
+        <circle id="enMoist" class="foe" cx="27" cy="-26" r="6" fill="var(--foe-moist)"></circle>
+        <text class="foe-lbl" x="27" y="-36">влага</text>
+      </g>
+    </svg>
+    <div class="speech" id="meatSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="meatAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="meatPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="meatNext" type="button">Шаг ›</button>
+      <span class="step-count" id="meatStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="meatCards">
+    <div class="icard" data-for="fresh"><h3>🥩 Свежее мясо</h3><p>При +20 °C и выше свежее мясо начинает портиться за несколько часов: бактерии уже внутри и на поверхности. Правило охотника: разделал — СРАЗУ консервируй или вари. Ни одного «полежит до завтра».</p></div>
+    <div class="icard" data-for="salt"><h3>🧂 Засолка</h3><p>Куски толщиной до 5 см натирают солью со всех сторон и укладывают плотно, пересыпая каждый слой. Соль вытягивает воду — бактерии в рассоле задыхаются. Расход для долгого хранения — щедрый: соль должна быть везде, где есть поверхность. Держат под гнётом в прохладе.</p></div>
+    <div class="icard" data-for="dry"><h3>☀️ Сушка (вяление)</h3><p>Посоленные куски режут полосами ~0,5–1 см и сушат на солнце и ветру (или над тёплым дымом, 60–70 °C) до состояния, когда полоса ЛОМАЕТСЯ, а не гнётся. Это джерки: минус почти вся вода — бактерии в сухом не живут. Хранится месяцами.</p></div>
+    <div class="icard" data-for="smoke"><h3>💨 Копчение</h3><p>Дым — природный антисептик: фенолы и формальдегид дыма консервируют поверхность, плюс подсушка. ГОРЯЧЕЕ (65–85 °C, часы) — мясо сразу готово к еде, хранится недолго. ХОЛОДНОЕ (ниже 30 °C, дни) — сушит и консервирует на месяцы, но требует засола ДО и терпения.</p></div>
+    <div class="icard" data-for="pack"><h3>🫙 Упаковка</h3><p>Готовое вяленое/копчёное мясо заворачивают в бумагу или ткань (НЕ в полиэтилен — запрёт влагу, заплесневеет), подвешивают или укладывают в плотную тару. Отдельный лайфхак веков: конфи — мясо, залитое слоем жира, который перекрывает воздух.</p></div>
+    <div class="icard" data-for="cellar"><h3>🏺 Погреб</h3><p>Сухо, темно, +2…+7 °C, вентиляция — и защита от грызунов (металлическая сетка, подвесы). В погребе солонина, вяленое мясо, квашения и корнеплоды переживают зиму. Нет погреба — яма с дренажом, ледник, прохладный ручей в герметичной таре.</p></div>
+  </div>
+</section>
+
+<section id="edible" class="reveal">
+  <div class="kicker">Добыча</div>
+  <h2>🌿 Что можно есть и как не отравиться</h2>
+  <p>Когда магазин кончился, еда растёт вокруг — но часть её убивает. Главные правила, которые спасают жизнь:</p>
+  <div class="rt">
+    <div class="rt-title">Жёсткие правила</div>
+    <div class="rt-row"><span class="dst">🍄 Грибы</span><span>НЕ ЗНАЕШЬ на 100% — не берёшь вообще. Никаких «похож на съедобный». Бледная поганка убивает одну порцию на взрослого человека, и антидота «в поле» не существует. Мухоморы, паутинники, галерина — тот же приговор</span></div>
+    <div class="rt-row"><span class="dst">☠️ Смертельные зонтичные</span><span>вёх ядовитый (цикута), болиголов, дурман, белена, аконит. Вёх пахнет морковью, корни сладковатые — и это ЛОВУШКА: 100 г корня убивают взрослого. Любые зонтичные (похожие на укроп/петрушку в диком виде) — под запретом без знаний</span></div>
+    <div class="rt-row"><span class="dst">🫐 Ягоды-эвристика</span><span>Белые и жёлтые лесные ягоды — не трогай (большинство ядовиты). Красные — половина съедобна. Синие/чёрные/сложные (малина, ежевика) — чаще съедобны. ЭВРИСТИКА, не гарантия: вороний глаз чёрный и «безопасный» на вид</span></div>
+    <div class="rt-row"><span class="dst">🦴 Внутренности</span><span>печень и почки НЕЗНАКОМОГО животного не ешь — фильтры организма копят токсины. Мясо любой дичи — только полностью прожаренное/проваренное (паразиты: трихинелла в кабане и медвежатине)</span></div>
+    <div class="rt-row"><span class="dst">🐛 Насекомые</span><span>кузнечики, сверчки, личинки, дождевые черви (выдержанные в чистой воде) — источник белка. Ярко окрашенных и кусающих — пропустить; любых — варить/жарить, сырыми не есть (паразиты)</span></div>
+    <div class="rt-row"><span class="dst">🍟 Миндальный запах</span><span>горький миндальный запах от растения/косточек — признак цианидов. Не есть. Косточки вишни/сливы/абрикоса не грызть</span></div>
+  </div>
+  <h3 style="margin-top:26px">Универсальный тест съедобности (последний шанс, не развлечение)</h3>
+  <p>Применяют ТОЛЬКО когда еды нет вообще. Растягивается на сутки, тестируют ОДНО растение за раз, каждую часть отдельно (листья/корень/плод):</p>
+  <div class="rt">
+    <div class="rt-title">Шаги теста</div>
+    <div class="rt-row"><span class="dst">1. Разделить</span><span>растение на части; одну часть — один тест</span></div>
+    <div class="rt-row"><span class="dst">2. Кожа</span><span>растереть сок на запястье/локте, ждать 15 минут: жжение, сыпь, отёк — СТОП</span></div>
+    <div class="rt-row"><span class="dst">3. Губы</span><span>приложить маленький кусочек к губе на 3 минуты: покалывание/жжение — СТОП</span></div>
+    <div class="rt-row"><span class="dst">4. Язык</span><span>подержать на языке 15 минут, не глотать. Горечь, мыльный вкус, жжение — выплюнуть, СТОП</span></div>
+    <div class="rt-row"><span class="dst">5. Проглотить</span><span>чайную ложку, ждать 8 часов только воду. Тошнота, боль, головокружение — СТОП, промыть желудок</span></div>
+    <div class="rt-row"><span class="dst">6. Порция</span><span>если 8 часов чисто — можно есть небольшое количество и снова ждать сутки</span></div>
+  </div>
+  <div class="note warn"><b>Тест НЕ защищает от грибов и не отменяет накопительные яды</b> (цикута убивает с задержкой, от которой тест «8 часов» не спасает). Поэтому: грибы и зонтичные — вне теста навсегда. Учись узнавать 10–20 съедобных растений своего региона ЗАРАНЕЕ — это дешевле, чем эксперименты.</div>
+</section>
+
+<section id="dispatch" class="reveal">
+  <div class="kicker">Игра 3 · диспетчер</div>
+  <h2>🧂 Диспетчер консервации</h2>
+  <p>Ты — завхоз поселения. Приходит партия еды, ты выбираешь метод сохранения («дверь»). Шпаргалка — над сценой: читай ситуацию, находи подходящий метод, кликай дверь. Таймера нет — кликай, когда готов.</p>
+  <div class="rt" id="foodCheat">
+    <div class="rt-title">Шпаргалка завхоза</div>
+    <div class="rt-row" id="rowSaltDry"><span class="dst">🧂+☀️ Посол и сушка</span><span>мясо, рыба · месяцы · нужна соль, солнце/ветер или тёплый дым</span></div>
+    <div class="rt-row" id="rowFerment"><span class="dst">🥬 Квашение</span><span>капуста, овощи · месяцы · соль 2–2,5% веса, всё под рассолом, 18–24 °C</span></div>
+    <div class="rt-row" id="rowDry"><span class="dst">🍓 Просто сушка</span><span>ягоды, грибы(знаток), травы, фрукты · год · солнце, ветер, противни</span></div>
+    <div class="rt-row" id="rowFreeze"><span class="dst">❄️ Заморозка</span><span>что угодно · пока держится мороз · зима, ледник, лёд</span></div>
+    <div class="rt-row" id="rowBoil"><span class="dst">♨️ Кипятить 10 мин</span><span>подозрительные домашние консервы без кислоты (грибы, мясо, овощи) перед едой — токсин ботулизма разрушается</span></div>
+  </div>
+  <div class="scene-wrap">
+    <div class="speech" id="pSpeech"></div>
+    <svg id="pScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Три двери методов консервации">
+      <line class="wire" x1="60" y1="60" x2="1000" y2="60"></line>
+      <g class="cable-g" id="fdoor0" tabindex="0" role="button" aria-label="Вариант 1">
+        <path class="cable-hit" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <path class="cable" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <rect class="out-box" x="95" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="fdoorLbl0" x="200" y="187">дверь 1</text>
+      </g>
+      <g class="cable-g" id="fdoor1" tabindex="0" role="button" aria-label="Вариант 2">
+        <path class="cable-hit" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <path class="cable" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <rect class="out-box" x="425" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="fdoorLbl1" x="530" y="187">дверь 2</text>
+      </g>
+      <g class="cable-g" id="fdoor2" tabindex="0" role="button" aria-label="Вариант 3">
+        <path class="cable-hit" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <path class="cable" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <rect class="out-box" x="755" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="fdoorLbl2" x="860" y="187">дверь 3</text>
+      </g>
+      <text class="node-sub" x="60" y="34" style="font-size:12px">ситуация →</text>
+    </svg>
+    <div class="btn-row">
+      <span class="score" id="pScore">счёт: 0</span>
+      <button class="btn" id="pContinue" type="button" style="display:none">Понятно, продолжить ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="methods" class="reveal">
+  <div class="kicker">Справочник</div>
+  <h2>📏 Методы консервации: точные цифры</h2>
+  <p>Страница, которую стоит распечатать и повесить в кладовке. Цифры — из руководств USDA (United States Department of Agriculture — Министерство сельского хозяйства США), CDC и профильных extension-служб университетов.</p>
+  <div class="rt">
+    <div class="rt-title">Таблица методов</div>
+    <div class="rt-row"><span class="dst">🥬 Квашение</span><span>соль 2–2,5% от веса овощей (20–25 г на кг; меньше 1,5% — сгниёт), всё ПОД рассолом, 18–24 °C, 3–4 недели. Кислота опускает pH ниже 4,6 — ботулизм в такой среде не растёт</span></div>
+    <div class="rt-row"><span class="dst">🧂 Сухой посол мяса/рыбы</span><span>куски ≤5 см, натереть солью со всех сторон, укладывать плотно слоями с пересыпкой, гнёт, прохлада. Для долгого хранения соли не жалеть: она и консервант, и вытяжка влаги</span></div>
+    <div class="rt-row"><span class="dst">☀️ Сушка/вяление</span><span>полосы 0,5–1 см, 60–70 °C (дегидратор/над дымом) или солнце+ветер; готово, когда ломается, а не гнётся. Мясо перед сушкой засолить или прогреть до 71 °C — бактерии в «тёплом медленном» режиме сушки размножаются</span></div>
+    <div class="rt-row"><span class="dst">💨 Копчение</span><span>горячее 65–85 °C (часы, мясо готово к еде, хранение недели); холодное ниже 30 °C (1–3 суток, после посола, хранение месяцы)</span></div>
+    <div class="rt-row"><span class="dst">🍓 Ягоды/фрукты</span><span>сушка до ломкости; варенье — сахар 1:1 по весу и горячий розлив; кислое (смородина, клюква) держится лучше сладкого</span></div>
+    <div class="rt-row"><span class="dst">🫙 Консервация банками</span><span>КИСЛОЕ (pH ≤ 4,6: ягоды, квашения, маринады с уксусом) — кипящая водяная баня. НЕКИСЛОЕ (мясо, рыба, грибы, большинство овощей) — ТОЛЬКО автоклав/скороварка 116–121 °C: кипячение 100 °C споры ботулизма НЕ убивает</span></div>
+    <div class="rt-row"><span class="dst">🧊 Заморозка</span><span>всё что угодно, пока держится мороз/ледник; после оттаивания — сразу готовить, повторно не замораживать</span></div>
+  </div>
+  <div class="note warn"><b>Ботулизм — главный убийца домашней консервации.</b> Clostridium botulinum живёт без воздуха (закрытая банка — его рай), в некислой среде, при комнатной температуре. Токсин НЕВИДИМ: без вкуса, запаха, вида. Смертельна доза меньше крупинки соли. Три правила: (1) некислое консервировать только в автоклаве; (2) любую домашнюю заготовку без кислоты (грибы, мясо, овощи) перед едой КИПЯТИТЬ 10 минут — токсин разрушается; (3) банка вздутая, мутная, брызжет при открытии — выбросить не пробуя. «Сомневаешься — выбрасывай» (CDC: when in doubt, throw it out).</div>
+  <div class="note"><b>Копилка калорий:</b> жир — самый калорийный продукт (9 ккал/г против 4 у белка и углеводов). В холода и при работе телу нужен жир: орехи, семена, сало, рыбий жир, костный мозг. Обезжиренная диета из одного постного мяса ведёт к «кроличьему голоданию» — отравлению белком. Добавляй жир сознательно.</div>
+</section>
+
+<section id="storage" class="reveal">
+  <div class="kicker">Кладовая</div>
+  <h2>🏺 Хранение запаса</h2>
+  <p>Сохранить — половина дела; не потерять запас от сырости, грызунов и тепла — вторая половина.</p>
+  <div class="rt">
+    <div class="rt-title">Правила кладовой</div>
+    <div class="rt-row"><span class="dst">Прохлада и тьма</span><span>погреб +2…+7 °C; свет разрушает витамины и греет тару</span></div>
+    <div class="rt-row"><span class="dst">Сухо</span><span>влажность — главный враг сухих запасов (крупа, вяленое, сухари): плесень стартует за сутки</span></div>
+    <div class="rt-row"><span class="dst">Герметично от грызунов</span><span>стекло/металл/плотная жесть, никаких мешков на полу; мышь съедает и заражает в разы больше, чем съедает</span></div>
+    <div class="rt-row"><span class="dst">Подвешивай</span><span>вяленое мясо и связки лука/трав/грибов — под потолок, свободно, с вентиляцией</span></div>
+    <div class="rt-row"><span class="dst">Ротация</span><span>сверху/спереди — старое; всё подписывать датой; съеденное восполнять</span></div>
+    <div class="rt-row"><span class="dst">Раздельно</span><span>пахнущее (копчёное, рыба) — отдельно от впитывающего (крупа, мука, сухари)</span></div>
+  </div>
+  <div class="note"><b>Что хранится дольше всего без хлопот:</b> мёд (веками, буквально), соль, сахар, сушёные бобовые и крупы в сухом месте, сухари, топлёное масло/смалец в закрытой таре, крепкий алкоголь (и как консервант, и как валюта). Составляй запас из того, что ешь обычно — и регулярно обновляй.</div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <a class="next-link" href="./hub.html">Хаб «Rebuild: цивилизация с нуля» <span>→</span></a>
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>CDC — Botulism: Home-Canned Foods (кипячение 10 минут, признаки, when in doubt — throw it out): <a href="https://portugues.cdc.gov/botulism/prevention/index.html">cdc.gov</a></li>
+      <li>USDA Food Safety Information — Clostridium botulinum (споры vs токсин, автоклав 240–250 °F): <a href="https://www.govinfo.gov/content/pkg/GOVPUB-A110-PURL-gpo46865/pdf/GOVPUB-A110-PURL-gpo46865.pdf">PDF</a></li>
+      <li>National Center for Home Food Preservation (UGA): <a href="https://nchfp.uga.edu/how/can/general-information/for-safetys-sake">nchfp.uga.edu</a></li>
+      <li>WHO — Botulism fact sheet: <a href="https://www.who.int/news-room/fact-sheets/detail/botulism">who.int</a></li>
+      <li>Colorado State University Extension — Understanding and Making Sauerkraut (2–2,5% соли): <a href="https://cmg.extension.colostate.edu/wp-content/uploads/sites/39/2020/FoodSafety/FacebookSupport/2020-03-sauerkraut-fact-sheet.pdf">PDF</a></li>
+      <li>FAO — Fruit and vegetable processing (квашение, температуры): <a href="https://www.fao.org/3/V5030E/V5030E0s.htm">fao.org</a></li>
+      <li>Льюис Дартнелл «Цивилизация с нуля» — глава о продовольствии</li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / rebuild · модуль 03 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+/* reveal + progress + dots (threshold 0 — длинные секции недостижимы для 0.12) */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА E: ТРЕУГОЛЬНИК ПОРЧИ ============ */
+(function rotGame(){
+  const mold = document.getElementById('moldG');
+  const status = document.getElementById('rotStatus');
+  const speech = document.getElementById('rotSpeech');
+  const tgs = {
+    moist: { el: document.getElementById('tgMoist'), lbl: document.getElementById('lblMoist') },
+    warm: { el: document.getElementById('tgWarm'), lbl: document.getElementById('lblWarm') },
+    time: { el: document.getElementById('tgTime'), lbl: document.getElementById('lblTime') }
+  };
+  const offMsg = {
+    moist: ['💧', 'Завхоз', 'Нет влаги — микробы в сухой среде не размножаются. Так работают сушка, вяление и посол: соль вытягивает воду из мяса и из самих бактерий. Рыба на сцене засохла — станет джерки.'],
+    warm: ['🌡️', 'Завхоз', 'Нет тепла — микробы замирают. Так работают погреб, ледник и зима: холод НЕ убивает микробов, но ставит порчу на паузу. Достанешь в тепло — процесс снова пойдёт.'],
+    time: ['⏳', 'Завхоз', 'Нет времени — микробы не успевают расплодиться. Так работает квашение: лактобактерии успевают закислить рассол раньше, чем гниль доберётся до капусты. А ещё так работает «съесть сегодня».']
+  };
+  const onMsg = ['🦠', 'Завхоз', 'Влага + тепло + время — идеальный шторм: бактерии делятся каждые 20 минут, за сутки из одной — миллионы. Рыба на сцене покрывается плесенью. Любая консервация ломает хотя бы один угол этого треугольника.'];
+  function update(){
+    const offs = Object.keys(tgs).filter(k => !tgs[k].el.checked);
+    Object.keys(tgs).forEach(k => tgs[k].lbl.classList.toggle('on', tgs[k].el.checked));
+    if (offs.length === 0){
+      mold.style.opacity = '1';
+      status.textContent = 'состояние: портится';
+      speak(speech, onMsg[0], onMsg[1], onMsg[2], true);
+    } else {
+      mold.style.opacity = '0';
+      status.textContent = 'состояние: хранится';
+      const m = offMsg[offs[0]];
+      speak(speech, m[0], m[1], m[2], false);
+    }
+  }
+  Object.keys(tgs).forEach(k => tgs[k].el.addEventListener('change', update));
+  update();
+})();
+
+/* ============ ИГРА A: ПУТЬ КУСКА МЯСА ============ */
+(function meatGame(){
+  const pkt = document.getElementById('meatPkt');
+  const core = document.getElementById('meatCore');
+  const speech = document.getElementById('meatSpeech');
+  const counter = document.getElementById('meatStep');
+  const btnAuto = document.getElementById('meatAuto');
+  const btnPrev = document.getElementById('meatPrev');
+  const btnNext = document.getElementById('meatNext');
+  const foes = {
+    flies: document.getElementById('enFlies'),
+    bact: document.getElementById('enBact'),
+    mold: document.getElementById('enMold'),
+    moist: document.getElementById('enMoist')
+  };
+  const HIDDEN_AT = { moist: 0, bact: 1, mold: 2, flies: 3 };
+  const RX = [13, 10, 9, 8, 8];
+  const POS = {
+    fresh: [70, 172], salt: [250, 172], dry: [430, 172],
+    smoke: [610, 172], pack: [790, 172], cellar: [970, 172]
+  };
+  const intro = ['🥩', 'Кусок мяса', 'Я — свежий кусок мяса, во мне вода и миллиард бактерий. Без холодильника я протухну за сутки. Проведи меня через консервацию до погреба: жми «Шаг ›».'];
+  const STEPS = [
+    { to: 'salt', ava: '🧂', who: 'Завхоз', say: 'Засолка: куски натирают солью со всех сторон и укладывают слоями под гнёт. Соль вытягивает воду — и из мяса, и из бактерий: в крепком рассоле они не живут. Влага — минус.' },
+    { to: 'dry', ava: '☀️', who: 'Завхоз', say: 'Сушка: посоленные полосы 0,5–1 см сушат на солнце и ветру (или над тёплым дымом, 60–70 °C), пока полоса не начнёт ЛОМАТЬСЯ. Минус почти вся вода — бактерии встают на паузу навсегда.' },
+    { to: 'smoke', ava: '💨', who: 'Завхоз', say: 'Копчение: дым осаждает на поверхности фенолы — природные антисептики, и подсушивает корочку. Плесень и оставшиеся бактерии снаружи гибнут, а мясо получает вкус и броню.' },
+    { to: 'pack', ava: '🫙', who: 'Завхоз', say: 'Упаковка: заворачиваем в бумагу или ткань — дышит, но не пускает мух и пыль. Полиэтилен запрещён: запрёт остаточную влагу, и мясо заплесневеет изнутри.' },
+    { to: 'cellar', ava: '🏺', who: 'Завхоз', say: 'Погреб: темно, сухо, +2…+7 °C, сетка от грызунов. В таком виде мясо живёт месяцами — из скоропортящегося куска получился стратегический запас поселения.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.fresh : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    Object.keys(foes).forEach(k => {
+      foes[k].style.opacity = (i >= HIDDEN_AT[k]) ? '0' : '1';
+    });
+    core.setAttribute('rx', String(RX[i]));
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    Object.keys(foes).forEach(k => { foes[k].style.opacity = '1'; });
+    core.setAttribute('rx', '14');
+    pkt.setAttribute('transform', `translate(${POS.fresh[0]},${POS.fresh[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.fresh : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#meatScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#meatScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#meatCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#meatCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА C: ДИСПЕТЧЕР КОНСЕРВАЦИИ ============ */
+(function dispatcher(){
+  const speech = document.getElementById('pSpeech');
+  const scoreEl = document.getElementById('pScore');
+  const continueBtn = document.getElementById('pContinue');
+  const freezeRow = document.getElementById('rowFreeze');
+  const doors = [document.getElementById('fdoor0'), document.getElementById('fdoor1'), document.getElementById('fdoor2')];
+  const lbls = [document.getElementById('fdoorLbl0'), document.getElementById('fdoorLbl1'), document.getElementById('fdoorLbl2')];
+  const rounds = [
+    {
+      sit: ['🎣', 'Рыбак', 'Раунд 1. Июль, жара. Принёс 5 кг рыбы. Холодильника нет, съесть столько за день нереально. Что делаешь?'],
+      opts: ['🧂+☀️ Засолить и завялить', '🥬 Заквасить в бочке', '❄️ Заморозить в леднике'],
+      right: 0,
+      ok: 'Верно! Посол вытягивает воду, вяление досушивает — рыба хранится месяцами. Квасить рыбу… можно, но это отдельный высший пилотаж, а льда в июле нет.',
+      err: 'Подсказка: квашение — для овощей, а лёд в июле не взять. Что делает соль с водой внутри рыбы?'
+    },
+    {
+      sit: ['🥬', 'Огородник', 'Раунд 2. Октябрь, убрали 20 кг капусты. Нужны витамины на всю зиму. Твои действия?'],
+      opts: ['☀️ Развесить кочаны сушиться на солнце', '🧂 Квасить: 2–2,5% соли от веса, под рассол, 18–24 °C', '🍓 Сварить варенье из капусты'],
+      right: 1,
+      ok: 'Верно! Квашение — главный зимний метод наших широт: соль 2–2,5% от веса, всё под рассолом, 3–4 недели при 18–24 °C. Кислота ниже pH 4,6 — ни гнили, ни ботулизма. Витамин С в капусте переживает зиму.',
+      err: 'Подсказка: сушёная капуста теряет почти всё ценное, а варенье варят из сахара и ягод. Какой метод превращает капусту в зимнюю бомбу витаминов?'
+    },
+    {
+      sit: ['🍓', 'Собиратель', 'Раунд 3. Август, палящее солнце, собрано ведро черники. Соли мало, сахара нет. Лучший способ сохранить?'],
+      opts: ['🧂 Засолить ягоды', '🍓 Высушить на солнце/противнях до ломкости', '💨 Закоптить'],
+      right: 1,
+      ok: 'Верно! Ягоды сушат до состояния, когда они не слипаются и ломаются; хранят в сухой закрытой таре до года. Сушёная черника потом идёт в похлёбку или чай — витамины и калории зимы.',
+      err: 'Подсказка: солёная черника — это… странно, а копчение — для мяса и рыбы. У тебя в руках бесплатная печь на небе.'
+    },
+    {
+      event: ['🌡️', 'Диспетчерская', 'СОБЫТИЕ: оттепель! Зима сдала, ледник потёк, мороза не будет ещё долго. Заморозка больше не работает — строка в шпаргалке вычеркнута.'],
+      sit: ['🐗', 'Охотник', 'Раунд 4. Взяли кабана, мяса ~30 кг. На улице +10 °C и сыро, ледник мёртв. Хранить месяц. Выбирай!'],
+      opts: ['🏺 Спрятать в погреб как есть', '🧂+💨 Засолить и закоптить холодным способом', '🫙 Закрутить в банки как тушёнку обычной кастрюлей'],
+      right: 1,
+      ok: 'Верно! Посол + холодное копчение (ниже 30 °C, 1–3 суток) — месяцы хранения без холода. Просто в погреб — сгниёт за дни. Банки без автоклава — билет в ботулизм: мясо некислое, кипячение 100 °C споры не убивает.',
+      err: 'Подсказка: +10 °C в погребе для СВЕЖЕГО мяса — всё равно тепло. А «тушёнка из кастрюли» — это ровно тот сценарий, за который ботулизм говорит «спасибо». Что из шпаргалки хранит мясо месяцами БЕЗ холода?'
+    },
+    {
+      sit: ['🫙', 'Кладовщик', 'Раунд 5. В запасниках нашлась банка прошлогодних маринованных грибов домашнего приготовления. Крышка не вздута, запах обычный. Как поступишь?'],
+      opts: ['🍽️ Открыть и съесть — выглядит нормально', '👃 Понюхать и попробовать чуть-чуть', '♨️ Прокипятить содержимое 10 минут, потом есть'],
+      right: 2,
+      ok: 'Верно! Грибы — некислый продукт; если их не автоклавировали, в банке мог выработаться токсин ботулизма. Он невидим, без вкуса и запаха — нюхать и пробовать бесполезно и смертельно опасно. Зато разрушается кипячением за 10 минут. Любая сомнительная банка — выбросить без дегустации.',
+      err: 'Подсказка: токсин ботулизма НЕВИДИМ и не имеет ни запаха, ни вкуса — органы чувств тебя предадут. Но у него есть ахиллесова пята… загляни в шпаргалку на строку «♨️».'
+    }
+  ];
+  let r = 0, score = 0, locked = false;
+  function waitContinue(){
+    return new Promise(res => {
+      continueBtn.style.display = 'inline-flex';
+      continueBtn.onclick = () => { continueBtn.style.display = 'none'; res(); };
+    });
+  }
+  function setDoorLabel(i, text){
+    const t = lbls[i];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const cand = cur ? cur + ' ' + w : w;
+      if (cand.length > 26 && cur){ lines.push(cur); cur = w; } else { cur = cand; }
+    });
+    if (cur) lines.push(cur);
+    const n = lines.length;
+    lines.forEach((ln, k) => {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', t.getAttribute('x'));
+      ts.setAttribute('y', String(187 - (n - 1) * 8.5 + k * 17));
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+  }
+  function paintRound(){
+    const rd = rounds[r];
+    rd.opts.forEach((o, i) => {
+      setDoorLabel(i, o);
+      doors[i].classList.remove('ok', 'err');
+    });
+    speak(speech, rd.sit[0], rd.sit[1], rd.sit[2], false);
+    locked = false;
+  }
+  function clickDoor(i){
+    if (locked || r >= rounds.length) return;
+    const rd = rounds[r];
+    if (i === rd.right){
+      locked = true;
+      score++; scoreEl.textContent = `счёт: ${score} из ${rounds.length}`;
+      doors[i].classList.add('ok');
+      speak(speech, '✅', 'Диспетчерская', rd.ok, false);
+      setTimeout(async () => {
+        r++;
+        if (r < rounds.length){
+          if (rounds[r].event){
+            speak(speech, rounds[r].event[0], rounds[r].event[1], rounds[r].event[2], true);
+            freezeRow.classList.add('dead');
+            await waitContinue();
+          }
+          await sleep(RM ? 300 : 2200);
+          paintRound();
+        } else {
+          speak(speech, '🏆', 'Диспетчерская', `Склад закрыт! Твой счёт: ${score} из ${rounds.length}. Если 5 из 5 — поселение не будет голодать зимой. Меньше? Перечитай шпаргалку и обнови страницу — попробуй снова.`, false);
+        }
+      }, RM ? 300 : 2400);
+    } else {
+      const d = doors[i];
+      d.classList.add('err');
+      speak(speech, '⚠️', 'Диспетчерская', rd.err, true);
+      setTimeout(() => d.classList.remove('err'), 600);
+    }
+  }
+  doors.forEach((d, i) => {
+    d.addEventListener('click', () => clickDoor(i));
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickDoor(i); } });
+  });
+  paintRound();
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Как по виду, запаху или вкусу распознать ботулотоксин в банке?',
+    a: ['Пахнет тухлым — значит он', 'На вид мутный — значит он', 'Никак: токсин невидим, без вкуса, запаха и вида'], right: 2,
+    ex: 'Органы чувств не помогут: токсин ботулизма не меняет продукт. Поэтому некислое — только автоклав, а любые сомнительные домашние консервы кипятить 10 минут перед едой или выбрасывать.' },
+  { q: 'Сколько соли нужно для квашения капусты?',
+    a: ['2–2,5% от веса капусты (20–25 г на кг)', 'Щепотку на глаз', 'Половину веса капусты'], right: 0,
+    ex: '2–2,5% от веса: меньше 1,5% — капуста сгниёт, сильно больше — лактобактерии затормозят. Всё должно быть ПОД рассолом, 3–4 недели при 18–24 °C.' },
+  { q: 'Почему домашнюю тушёнку из обычного кипячения ждать нельзя?',
+    a: ['Мясо разварится в кашу', 'Споры ботулизма выживают при 100 °C — нужен автоклав 116–121 °C', 'Банки лопнут'], right: 1,
+    ex: 'Кипячение убивает бактерии, но НЕ споры Clostridium botulinum. В закрытой банке без кислоты споры прорастают и вырабатывают токсин. Некислые продукты — только автоклав/скороварка.' },
+  { q: 'Главное, что даёт засолка мяса:',
+    a: ['Убивает всех микробов ядом', 'Вытягивает воду из мяса и бактерий — им негде размножаться', 'Делает мясо вкуснее и всё'], right: 1,
+    ex: 'Соль — осмотический насос: вытягивает влагу, без которой бактерии не живут. Плюс соль подавляет часть гнилостных бактерий. Вкус — приятный бонус.' },
+  { q: 'Нашёл незнакомый гриб, очень похожий на шампиньон. Действия:',
+    a: ['Съесть немного — если через час нормально, можно ещё', 'Не брать вообще: похожие на шампиньоны бледные поганки убивают', 'Понюхать: ядовитые пахнут хлоркой'], right: 1,
+    ex: 'Бледная поганка — чемпион двойников: её путают с шампиньонами и сыроежками. Доза одного гриба смертельна, антидота в поле нет, симптомы приходят ПОЗДНО, когда печень уже разрушена. Незнакомые грибы — не еда.' }
+]);
+
+/* ============ HERO: ПАДАЮЩИЕ ЛИСТЬЯ ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  for (let i = 0; i < 18; i++){
+    const x = Math.random() * 1080;
+    const dur = 5 + Math.random() * 7;
+    const delay = -Math.random() * dur;
+    const e = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    e.setAttribute('cx', x); e.setAttribute('cy', '-20');
+    e.setAttribute('rx', String(3 + Math.random() * 3));
+    e.setAttribute('ry', String(1.6 + Math.random() * 1.6));
+    e.setAttribute('fill', Math.random() < .5 ? 'var(--accent)' : '#8F6B3E');
+    e.style.opacity = String(.15 + Math.random() * .3);
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'cy'); a.setAttribute('from', '-20'); a.setAttribute('to', '620');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    e.appendChild(a); svg.appendChild(e);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebuild: цивилизация с нуля — хаб</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#FF9E42; --accent-dim:rgba(255,158,66,.13);
+  --ready:#35E0A1; --ready-dim:rgba(53,224,161,.12);
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#1A0D02}
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:72px 0 30px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+p.lead{color:var(--muted);font-size:19px;max-width:720px;margin-top:18px}
+p+p{margin-top:14px}
+
+#hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.mcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:10px;transition:border-color .3s,transform .3s,box-shadow .3s;position:relative;min-height:170px}
+a.mcard:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 0 24px rgba(255,158,66,.12)}
+a.mcard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mcard .num{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.mcard h3{font-size:17px;font-weight:700;line-height:1.3}
+.mcard p{font-size:13.5px;color:var(--muted);flex:1}
+.mcard .st{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.mcard.ready .st{color:var(--ready)}
+.mcard.ready{border-color:rgba(53,224,161,.35)}
+.mcard.ready .st::before{content:'● ';}
+.mcard.plan{opacity:.55}
+.mcard.plan .st{color:var(--muted)}
+.mcard.plan .st::before{content:'○ ';}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.8fr) 2.2fr;gap:12px;padding:12px 18px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink);font-weight:600}
+.rt-row a{color:#ADCBFF}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+
+footer{border-top:1px solid var(--line);margin-top:70px;padding:40px 0 64px}
+footer p{color:var(--muted);font-size:13.5px;font-family:var(--font-mono)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Оффлайн-хаб знаний · <b>Rebuild</b></div>
+  <h1>ЦИВИЛИЗАЦИЯ<br>С НУЛЯ</h1>
+  <p class="lead">Критический путь знаний для мира без интернета: вода, огонь, еда, медицина, энергия, материалы, связь. Каждый модуль — интерактивный урок (работает с этого компьютера без сети) и печатная версия «для полного нуля в теме». Порядок — по пирамиде выживания: сначала то, без чего умирают за дни.</p>
+</section>
+
+<section id="modules" class="reveal">
+  <div class="kicker">Маршрут · 11 модулей</div>
+  <h2>Программа</h2>
+  <div class="grid">
+    <a class="mcard ready" href="./01-voda.html"><span class="num">модуль 01</span><h3>💧 Вода</h3><p>Фильтрация, обеззараживание (кипячение, хлор, SODIS), биопесочный фильтр, хранение, солнечный дистиллятор.</p><span class="st">готов · играть</span></a>
+    <a class="mcard ready" href="./02-ogon.html"><span class="num">модуль 02</span><h3>🔥 Огонь</h3><p>Треугольник огня, добыча без спичек (трение, искра, линза), трут и растопка, типы костров, перенос огня.</p><span class="st">готов · играть</span></a>
+    <a class="mcard ready" href="./03-pishcha.html"><span class="num">модуль 03</span><h3>🍞 Пища: добыча и хранение</h3><p>Съедобность и ядовитые двойники, треугольник порчи, посол, сушка, копчение, квашение, консервация, ботулизм.</p><span class="st">готов · играть</span></a>
+    <div class="mcard plan"><span class="num">модуль 04</span><h3>🌾 Сельское хозяйство</h3><p>Семена, севооборот, почва, удобрения, ирригация, тягловая сила.</p><span class="st">в разработке</span></div>
+    <div class="mcard plan"><span class="num">модуль 05</span><h3>💊 Медицина и гигиена</h3><p>Антисептики, раны, переломы, антибиотики: мифы и реальность, санитария.</p><span class="st">в разработке</span></div>
+    <div class="mcard plan"><span class="num">модуль 06</span><h3>🏠 Укрытие и одежда</h3><p>Теплоизоляция, типы укрытий, шитьё, дубление кожи, верёвки и узлы.</p><span class="st">в разработке</span></div>
+    <div class="mcard plan"><span class="num">модуль 07</span><h3>⚡ Энергия</h3><p>Водяное колесо, ветряк, паровой двигатель, электричество из магнита и меди, батареи.</p><span class="st">в разработке</span></div>
+    <div class="mcard plan"><span class="num">модуль 08</span><h3>⚗️ Материалы и химия</h3><p>Керамика, цемент, известь, металлургия, стекло, мыло, резина, уголь и дёготь.</p><span class="st">в разработке</span></div>
+    <div class="mcard plan"><span class="num">модуль 09</span><h3>🔧 Инструменты и механизмы</h3><p>Топор, пила, колесо, блок, рычаг, токарный станок, кузнечное дело.</p><span class="st">в разработке</span></div>
+    <div class="mcard plan"><span class="num">модуль 10</span><h3>📡 Связь</h3><p>Кристаллический приёмник из мусора, телеграф, азбука Морзе, семафоры.</p><span class="st">в разработке</span></div>
+    <div class="mcard plan"><span class="num">модуль 11</span><h3>🎲 Дух и развлечения</h3><p>Игры, музыкальные инструменты, книгопечатание — технологии morale.</p><span class="st">в разработке</span></div>
+  </div>
+  <div class="note"><b>Как заниматься:</b> сначала открой HTML-модуль и пройди игры — они дают интуицию. Потом (или параллельно) читай MD-конспект модуля — там точные цифры, пошаговые инструкции и источники; его можно распечатать и положить в тревожный рюкзак. Порядок модулей — по пирамиде выживания, но начинать можно с любого.</div>
+</section>
+
+<section id="external" class="reveal">
+  <div class="kicker">Тяжёлая артиллерия</div>
+  <h2>Внешние ресурсы: скачать сейчас</h2>
+  <p>Готовые библиотеки, которые закрывают справочный слой целиком. Наши модули — курируемый критический путь поверх них. Скачать всё это стоит ДО того, как интернет пропадёт.</p>
+  <div class="rt">
+    <div class="rt-title">Бесплатно</div>
+    <div class="rt-row"><span class="dst">Kiwix + ZIM-архивы</span><span>оффлайн-Википедия, WikiMed (медицина), тематические сборки, Stack Exchange: <a href="https://www.kiwix.org">kiwix.org</a> · <a href="https://library.kiwix.org">library.kiwix.org</a></span></div>
+    <div class="rt-row"><span class="dst">Hesperian «Где нет врача»</span><span>медицинские справочники для мест без врачей, ~100 переводов, открытый copyright: <a href="https://languages.hesperian.org/pages/ru/pdf.html">русские PDF</a> · <a href="https://languages.hesperian.org/pages/en/pdf.html">английские</a> · <a href="https://ru.hesperian.org/">ru.hesperian.org</a></span></div>
+    <div class="rt-row"><span class="dst">Open Source Ecology</span><span>50 открытых чертежей машин для маленькой цивилизации (трактор, печь, ветряк, батареи): <a href="https://wiki.opensourceecology.org/wiki/Global_Village_Construction_Set">GVCS</a> · <a href="https://www.opensourceecology.org/">сайт</a></span></div>
+    <div class="rt-row"><span class="dst">Appropedia</span><span>вики «уместных технологий»: вода, печи, энергия, сельское хозяйство: <a href="https://www.appropedia.org">appropedia.org</a></span></div>
+    <div class="rt-row"><span class="dst">SODIS (Eawag)</span><span>официальный протокол солнечного обеззараживания воды: <a href="https://www.sodis.ch">sodis.ch</a></span></div>
+    <div class="rt-row"><span class="dst">CDC: вода в ЧС</span><span>точные дозировки хлорирования и правила кипячения: <a href="https://portugues.cdc.gov/water-emergency/about/">cdc.gov</a> · <a href="https://www.who.int/news-room/questions-and-answers/item/drinking-water">WHO: питьевая вода</a></span></div>
+    <div class="rt-row"><span class="dst">Primitive Technology</span><span>YouTube: воссоздание технологий с нуля — скачать ролики оффлайн: <a href="https://www.youtube.com/@PrimitiveTechnology">канал</a></span></div>
+  </div>
+  <div class="rt" style="margin-top:14px">
+    <div class="rt-title">Купить</div>
+    <div class="rt-row"><span class="dst">Дартнелл «Цивилизация с нуля»</span><span>канон жанра — быстрый курс восстановления цивилизации: <a href="https://alpinabook.ru/catalog/book-civilizacii-s-nulya/">Альпина</a> · <a href="https://litres.com/book/luis-dartnell/civilizaciya-s-nulya-chto-nuzhno-znat-i-umet-chtoby-vyzhit-p-26891100/">Litres</a> · <a href="https://www.chitai-gorod.ru/product/civilizaciya-s-nulya-chto-nuzhno-znat-i-umet-chtoby-vyzhit-posle-vsemirnoy-katastrofy-2615797">Читай-город</a> · <a href="https://en.wikipedia.org/wiki/The_Knowledge:_How_to_Rebuild_Our_World_from_Scratch">оригинал</a></span></div>
+    <div class="rt-row"><span class="dst">Carla Emery «Encyclopedia of Country Living»</span><span>библия автономного хозяйства: еда, консервация, скотина (англ.)</span></div>
+    <div class="rt-row"><span class="dst">John Wiseman «SAS Survival Handbook»</span><span>полевая классика: укрытия, огонь, вода, первая помощь (рус. «Полный курс выживания»)</span></div>
+  </div>
+</section>
+
+<footer>
+  <p>documents_hub / rebuild · хаб · зеркало README.md · статус: draft</p>
+</footer>
+
+</main>
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* hero: поднимающиеся искры */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  for (let i = 0; i < 22; i++){
+    const x = Math.random() * 1080;
+    const dur = 3 + Math.random() * 5;
+    const delay = -Math.random() * dur;
+    const r = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    r.setAttribute('cx', x); r.setAttribute('cy', '620');
+    r.setAttribute('r', String(1.4 + Math.random() * 2.2));
+    r.setAttribute('fill', Math.random() < .5 ? '#FF9E42' : '#FFD28A');
+    r.style.opacity = String(.15 + Math.random() * .4);
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'cy'); a.setAttribute('from', '620'); a.setAttribute('to', '-20');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    r.appendChild(a); svg.appendChild(r);
+  }
+})();
+</script>
+</body>
+</html>
