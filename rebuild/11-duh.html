@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 11 · Дух и развлечения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#C792EA; --accent-dim:rgba(199,146,234,.13);   /* фиолет духа */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13);
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#181220}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#E3D2F7}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#1C1626}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(199,146,234,.35))}
+.cable-g:focus{outline:none}
+.cable-g:focus-visible .out-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(199,146,234,.35))}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(199,146,234,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+.rt-row.hl{color:var(--accent)}
+.rt-row.hl .dst{color:var(--accent)}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.builder{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:1000px){.slots{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.slots{grid-template-columns:1fr 1fr}}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:14px 10px;min-height:110px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s,background .3s}
+.slot .hint{font-family:var(--font-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.slot .filled{font-size:12.5px;color:var(--ink);font-family:var(--font-mono);background:var(--surface2);border-radius:8px;padding:7px 9px;word-break:break-word}
+.slot.done{border-color:var(--accent);border-style:solid;background:var(--accent-dim)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-family:var(--font-mono);font-size:13px;background:var(--surface2);color:#E3D2F7;border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer;transition:border-color .25s,transform .2s,opacity .25s}
+.chip:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px)}
+.chip:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.chip.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.builder-done{display:none;margin-top:20px;border-top:1px dashed var(--line);padding-top:18px;font-size:14.5px;color:var(--muted)}
+.builder-done.show{display:block}
+.builder-done b{color:var(--ink)}
+.music-demo{font-size:30px;text-align:center;margin-top:10px;opacity:0;transition:opacity .8s;letter-spacing:.15em}
+.music-demo.lit{opacity:1}
+
+.cable-g{cursor:pointer}
+.cable-hit{stroke:transparent;stroke-width:30;fill:none}
+.cable{stroke:var(--line);stroke-width:2.5;fill:none;transition:stroke .25s}
+.cable-g:hover .cable,.cable-g.ok .cable{stroke:var(--accent)}
+.cable-g.err .cable{stroke:var(--exposed)}
+.cable-g.err{animation:shake .45s ease}
+.out-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .25s}
+.cable-g:hover .out-box{stroke:var(--accent)}
+.cable-g.ok .out-box{stroke:var(--accent)}
+.cable-lbl{font-family:var(--font-body);font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(199,146,234,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#E3D2F7}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#games" data-s="games" aria-label="Игры"></a>
+  <a href="#music" data-s="music" aria-label="Музыка"></a>
+  <a href="#journey" data-s="journey" aria-label="Путь книги"></a>
+  <a href="#lute" data-s="lute" aria-label="Гусли"></a>
+  <a href="#dispatch" data-s="dispatch" aria-label="Офицер морали"></a>
+  <a href="#print" data-s="print" aria-label="Печать и чернила"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Хаб «Rebuild: цивилизация с нуля» · <b>Модуль 11</b> / 11 · финал</div>
+  <h1>ДУХ И РАЗВЛЕЧЕНИЯ</h1>
+  <p class="lead">Выжить мало — надо захотеть жить дальше. Игры, музыка, песни у костра, книги и праздники — не роскошь, а технологии: они склеивают общество, передают знания без письменности и лечат от отчаяния. Финальный модуль — о том, ради чего всё затевалось.</p>
+  <div class="hero-games">
+    <span>📖 путь книги</span><span>🪕 собери гусли</span><span>🎭 офицер морали</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="games" class="reveal">
+  <div class="kicker">Игры из ничего</div>
+  <h2>🎲 Настолки, кости и городки</h2>
+  <p>Древнейшая найденная настольная игра — около 5000 лет. Всё необходимое лежит под ногами: доска царапается на спиле бревна, фишки — камешки и щепки, кубик — кость.</p>
+  <div class="rt">
+    <div class="rt-title">Игры и их себестоимость</div>
+    <div class="rt-row"><span class="dst">🎲 Кости (dice)</span><span>кубик из кости/дерева с выжженными точками. Мгновенные игры: «больше-меньше», очки на желание. Азарт снимает стресс быстрее проповеди</span></div>
+    <div class="rt-row"><span class="dst">⚫ Шашки</span><span>доска 8×8 царапается ножом, фишки — белые и чёрные камешки. Полные правила известны всем — единственная игра, которая переживает любой коллапс</span></div>
+    <div class="rt-row"><span class="dst">⭘ Девять мужей (merels)</span><span>три в ряд на расчерченной сетке: 9 фишек на брата, выставление и сдвиги. Игра римских легионеров — доски выцарапаны на камнях по всей империи</span></div>
+    <div class="rt-row"><span class="dst">🦴 Бабки (knucklebones)</span><span>овечьи/козьи надкопытные кости: подбрось-поймай-переверни. Детская игра тысячелетий, развивает ловкость</span></div>
+    <div class="rt-row"><span class="dst">🃏 Карты и домино</span><span>как появится печать (ниже): колода — продукт типографии. Домино — кости с точками на костяных/деревянных плашках</span></div>
+    <div class="rt-row"><span class="dst">🏑 Городки, лапта, перетягивание</span><span>физкультура с азартом: палки и биты из дерева, поле — любая поляна. Турниры между бригадами — лучший тимбилдинг без слова «тимбилдинг»</span></div>
+  </div>
+  <div class="note"><b>Зачем это выживальщику:</b> игра — это правила, а правила — репетиция общества. Кто честно играет по правилам в шашки, тому проще жить по правилам поселения. Плюс игра занимает дождливые дни, когда работать нельзя, а ссориться — дорого.</div>
+</section>
+
+<section id="music" class="reveal">
+  <div class="kicker">Акустика</div>
+  <h2>🎵 Музыка: математика, которую слышно</h2>
+  <p>Пифагор заметил: приятные интервалы получаются при простых отношениях длин струны. Флейта — это трубка правильной длины, барабан — натянутая шкура. Всё считается.</p>
+  <div class="rt">
+    <div class="rt-title">Интервалы и инструменты</div>
+    <div class="rt-row"><span class="dst">Октава 2:1</span><span>укоротил струну вдвое — звук стал ровно на октаву выше (частота ×2). Отметь середину струны — получишь две ноты из одной</span></div>
+    <div class="rt-row"><span class="dst">Квинта 3:2</span><span>струна 2/3 длины — чистая квинта. Цепочкой квинт пифагорейцы строили весь звукоряд</span></div>
+    <div class="rt-row"><span class="dst">🎋 Свирель/флейта</span><span>ивовая трубка 30–40 см, срез под углом у края + 3–6 отверстий. Чем длиннее трубка, тем ниже звук: набор трубок разной длины = флейта Пана</span></div>
+    <div class="rt-row"><span class="dst">🥁 Барабан</span><span>обруч/долблёнка + размоченная шкура (<a href="./06-ukrytie-odezhda.html" style="color:#E3D2F7">модуль 06</a>): высыхая, натягивается сама. Мембрана толще/туже — звук ниже/звонче</span></div>
+    <div class="rt-row"><span class="dst">🪕 Струнные</span><span>кишки, свитые в жилы (тысячелетия стандарта), конский волос, позже проволока. Собери свои в игре ниже</span></div>
+    <div class="rt-row"><span class="dst">🎼 Монохорд</span><span>одна струна на доске с подвижной подставкой: прибор для настройки и демонстрации всех отношений выше. Первый музыкальный «учебник»</span></div>
+  </div>
+  <div class="note"><b>Самый дешёвый инструмент — хор.</b> Ноль материалов, нулевой порог входа, мгновенный эффект: совместное пение синхронизирует группу буквально — дыхание и пульс певцов выравниваются. Все армии, церкви и революционные кружки мира начинали с песни не просто так.</div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 1 · путь с репликами</div>
+  <h2>📖 Путь книги: от мысли до библиотеки</h2>
+  <p>Одна история проходит путь от головы сказителя до полки библиотеки поселения. Веди её по станциям («Авто» или «‹ Назад» / «Шаг ›») — подпись показывает, во что она превратилась. Клик по станциям — карточки.</p>
+  <div class="scene-wrap">
+    <svg id="bookScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции пути книги">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nIdea" data-node="idea" tabindex="0" role="button" aria-label="Станция: замысел">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">💡 Замысел</text>
+        <text class="node-sub" x="70" y="214">в голове автора</text>
+      </g>
+      <g class="node-g" id="nMs" data-node="ms" tabindex="0" role="button" aria-label="Станция: рукопись">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">✍️ Рукопись</text>
+        <text class="node-sub" x="250" y="214">перо и чернила</text>
+      </g>
+      <g class="node-g" id="nType" data-node="type" tabindex="0" role="button" aria-label="Станция: набор литер">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">🔤 Набор</text>
+        <text class="node-sub" x="430" y="214">подвижные литеры</text>
+      </g>
+      <g class="node-g" id="nPress" data-node="press" tabindex="0" role="button" aria-label="Станция: пресс">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">🖨️ Пресс</text>
+        <text class="node-sub" x="610" y="214">винт Гутенберга</text>
+      </g>
+      <g class="node-g" id="nBook" data-node="book" tabindex="0" role="button" aria-label="Станция: книга">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">📖 Книга</text>
+        <text class="node-sub" x="790" y="214">переплёт в кожу</text>
+      </g>
+      <g class="node-g" id="nLib" data-node="lib" tabindex="0" role="button" aria-label="Станция: библиотека">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">📚 Библиотека</text>
+        <text class="node-sub" x="970" y="214">знание переживёт нас</text>
+      </g>
+      <g id="bookPkt" transform="translate(70,172)">
+        <circle r="13" fill="var(--accent)" opacity="0.25"></circle>
+        <circle id="bookCore" r="7" fill="var(--accent)" stroke="#9A6FC4" stroke-width="2"></circle>
+        <text id="bookW" class="node-sub" x="0" y="-26" style="font-size:12px;fill:var(--accent)">история</text>
+      </g>
+    </svg>
+    <div class="speech" id="bookSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="bookAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="bookPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="bookNext" type="button">Шаг ›</button>
+      <span class="step-count" id="bookStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="bookCards">
+    <div class="icard" data-for="idea"><h3>💡 Замысел</h3><p>История живёт в голове и умирает вместе с ней, если не записана. Память без письма хранит знание одно-два поколения, с искажениями на 30–50% деталей. Запись — первый шаг к бессмертию текста.</p></div>
+    <div class="icard" data-for="ms"><h3>✍️ Рукопись</h3><p>Перо (гусиное, очиненное ножом) + железистые чернила (рецепт ниже) + бумага или пергамент. Переписчик делает 3–5 страниц в день; одна книга — месяцы работы. Поэтому до Гутенберга книга стоила как стадо коров.</p></div>
+    <div class="icard" data-for="type"><h3>🔤 Подвижные литеры</h3><p>Изобретение Гутенберга (~1440): одинаковые металлические литеры набираются в строки, строки — в полосу. Отлил один алфавит — печатаешь любые книги. Сплав: свинец + олово + сурьма (сурьма даёт чёткую кромку).</p></div>
+    <div class="icard" data-for="press"><h3>🖨️ Пресс</h3><p>Винтовой пресс — прямой родственник давильни для вина (и винта из модуля 09): рукоять вращает винт, плавно прижимает полосу к бумаге. 200–300 листов в день против 3–5 рукописных страниц. В 300 раз быстрее переписчика.</p></div>
+    <div class="icard" data-for="book"><h3>📖 Книга</h3><p>Отпечатанные листы фальцуются в тетради, сшиваются на шнуры, переплетаются в доски с кожей (кожа — модуль 06). Переплёт защищает от сырости и мышей — двух главных врагов библиотеки.</p></div>
+    <div class="icard" data-for="lib"><h3>📚 Библиотека</h3><p>Цель всего пути: знание переживает знающих. Одна напечатанная книга расходится сотнями копий — знание перестаёт быть одиночным и становится общественным. Библиотека поселения — страховка от тёмных веков.</p></div>
+  </div>
+</section>
+
+<section id="lute" class="reveal">
+  <div class="kicker">Игра 2 · конструктор</div>
+  <h2>🪕 Собери гусли</h2>
+  <p>Струнный инструмент из подручного: пять деталей, каждая со своей физикой. Кликни верный чип для каждого слота — три чипа из будущего, которого у поселения пока нет.</p>
+  <div class="builder">
+    <div class="slots">
+      <div class="slot" id="slot0"><span class="hint">1. тело-резонатор</span></div>
+      <div class="slot" id="slot1"><span class="hint">2. голос инструмента</span></div>
+      <div class="slot" id="slot2"><span class="hint">3. источник звука</span></div>
+      <div class="slot" id="slot3"><span class="hint">4. мост к деке</span></div>
+      <div class="slot" id="slot4"><span class="hint">5. настройка</span></div>
+    </div>
+    <div class="chips" id="chipsRow"></div>
+    <div class="speech" id="builderSpeech" style="margin-top:18px"></div>
+    <div class="builder-done" id="builderDone">
+      <div class="music-demo" id="musicDemo">🪕 до-соль-до-ми-соль ♪♫</div>
+      <b>Гусли собраны — и это самый древний инженерный проект человечества.</b> Настройка: щипни открытую струну, найди опорную ноту (хоть по свисту-манку), остальные строй по октавам (струна вдвое короче) и квинтам (2/3 длины). Первый концерт — у вечернего костра: совместное пение под струны синхронизирует дыхание всей группы. Это не метафора, это физиология.
+    </div>
+  </div>
+</section>
+
+<section id="dispatch" class="reveal">
+  <div class="kicker">Игра 3 · диспетчер</div>
+  <h2>🎭 Офицер морали</h2>
+  <p>Ты отвечаешь за дух поселения: настроение, сплочённость, передачу знаний. Ситуация — твоё решение. Шпаргалка — над сценой. Таймера нет.</p>
+  <div class="rt" id="mCheat">
+    <div class="rt-title">Шпаргалка офицера морали</div>
+    <div class="rt-row" id="rowGames"><span class="dst">🎲 Игры</span><span>кости, шашки, девять мужей, городки: занимают дождливые дни, гасят ссоры, учат правилам</span></div>
+    <div class="rt-row" id="rowMusic"><span class="dst">🎵 Музыка и пение</span><span>барабан, свирель, гусли + ХОР: ноль материалов, мгновенная синхронизация группы</span></div>
+    <div class="rt-row" id="rowPrint"><span class="dst">📖 Письмо и печать</span><span>рукопись → литеры → винтовой пресс; чернила: галлы + железный купорос + гуммиарабик</span></div>
+    <div class="rt-row" id="rowTeach"><span class="dst">🧒 Дети</span><span>счёт через игры (кости, камешки), сказки с числами, бабки на ловкость — учёба без школы</span></div>
+    <div class="rt-row" id="rowFeast"><span class="dst">🎉 Праздники</span><span>пир + танцы + турниры после урожая: якоря года, снятие напряжения, брак и дружба заключаются именно тут</span></div>
+  </div>
+  <div class="scene-wrap">
+    <div class="speech" id="sSpeech"></div>
+    <svg id="sScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Три двери решений">
+      <line class="wire" x1="60" y1="60" x2="1000" y2="60"></line>
+      <g class="cable-g" id="sdoor0" tabindex="0" role="button" aria-label="Вариант 1">
+        <path class="cable-hit" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <path class="cable" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <rect class="out-box" x="95" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl0" x="200" y="187">дверь 1</text>
+      </g>
+      <g class="cable-g" id="sdoor1" tabindex="0" role="button" aria-label="Вариант 2">
+        <path class="cable-hit" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <path class="cable" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <rect class="out-box" x="425" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl1" x="530" y="187">дверь 2</text>
+      </g>
+      <g class="cable-g" id="sdoor2" tabindex="0" role="button" aria-label="Вариант 3">
+        <path class="cable-hit" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <path class="cable" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <rect class="out-box" x="755" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl2" x="860" y="187">дверь 3</text>
+      </g>
+      <text class="node-sub" x="60" y="34" style="font-size:12px">ситуация →</text>
+    </svg>
+    <div class="btn-row">
+      <span class="score" id="sScore">счёт: 0</span>
+      <button class="btn" id="sContinue" type="button" style="display:none">Понятно, продолжить ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="print" class="reveal">
+  <div class="kicker">Технологии памяти</div>
+  <h2>🖋️ Чернила, печать и устная традиция</h2>
+  <h3>Железистые чернила: стандарт 1500 лет</h3>
+  <p>Те самые, которыми написаны почти все средневековые книги. Чернеют на воздухе, вгрызаются в бумагу химически (железо-таннатный комплекс), переживают века:</p>
+  <div class="rt">
+    <div class="rt-title">Рецепт (по лабораторным реконструкциям средневековых рецептов)</div>
+    <div class="rt-row"><span class="dst">1. Галлы</span><span>дубовые наросты (галлы) от орехотворок — танины. 15 г порошка на 250 мл мягкой/дождевой воды</span></div>
+    <div class="rt-row"><span class="dst">2. Экстракт</span><span>томить 20–30 мин (или настоять 12–24 ч) до цвета крепкого чая; процедить. Капля вина/уксуса помогает</span></div>
+    <div class="rt-row"><span class="dst">3. Купорос</span><span>железный купорос (FeSO₄) 15–20 г: всыпать в экстракт — раствор мгновенно чернеет. Купорос даёт <a href="./08-materialy-himiya.html" style="color:#E3D2F7">модуль 08</a> (зелёные кристаллы из ржавого железа + кислота)</span></div>
+    <div class="rt-row"><span class="dst">4. Гуммиарабик</span><span>25 г смолы акации (замена: вишнёвый/сливовый клей) — загуститель, держит пигмент и даёт ровное письмо</span></div>
+    <div class="rt-row"><span class="dst">5. Отстой</span><span>дать постоять день, помешивая; хранить в роге/склянке с пробкой</span></div>
+    <div class="rt-row"><span class="dst">Запасной вариант</span><span>сажевые чернила: сажа (<a href="./02-ogon.html" style="color:#E3D2F7">модуль 02</a>) + клей + вода. Грубее, зато всегда</span></div>
+  </div>
+  <h3>От глины до Гутенберга</h3>
+  <div class="rt">
+    <div class="rt-title">Лестница записи</div>
+    <div class="rt-row"><span class="dst">Глина и береста</span><span>царапина палочкой: мгновенно, дёшево, но хрупко/мало</span></div>
+    <div class="rt-row"><span class="dst">Пергамент</span><span>выделанная шкура: века хранения, но дорого — одна книга = стадо</span></div>
+    <div class="rt-row"><span class="dst">Бумага</span><span>толчёное лыко/тряпьё, разведённое в воде, отцеженное на сетке, спрессованное и высушенное — китайская технология, дошедшая до Европы через арабов</span></div>
+    <div class="rt-row"><span class="dst">Печать</span><span>литеры + винтовой пресс: тираж вместо единственного экземпляра; цена знания падает в сотни раз</span></div>
+  </div>
+  <h3>Устная традиция: память до письма</h3>
+  <p>Пока печати нет, знание хранит эпос — и это не развлечение, а формат хранения: ритм и рифма не дают тексту «поплыть» (сказитель воспроизводит формулу, а не слова). Пословицы — сжатые инструкции («не плюй в колодец»), сказки — тренажёры опасных ситуаций, календарные песни — агротехнический календарь. Праздник на солнцестояние — это ещё и напоминание: пора сеять.</p>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <a class="next-link" href="./hub.html">🏆 Курс пройден! В хаб «Rebuild» <span>→</span></a>
+  <a class="next-link" href="./10-svyaz.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">← Назад: Связь</a>
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>SCA Heraldry — Making Medieval Ink (PDF, латинский рецепт и пропорции: 168 г галлов / 28 г купороса / 28 г гуммиарабика на галлон): <a href="https://heraldry.sca.org/kwhss/2015/Making%20Medieval%20Ink.pdf">ссылка</a></li>
+      <li>Iron gall ink — Wikipedia: <a href="https://en.wikipedia.org/wiki/Iron_gall_ink">ссылка</a></li>
+      <li>Pythagorean tuning — Wikipedia (октава 2:1, квинта 3:2): <a href="https://en.wikipedia.org/wiki/Pythagorean_tuning">ссылка</a></li>
+      <li>Printing press — Wikipedia (винтовой пресс, ~3600 страниц в день к 1600 г.): <a href="https://en.wikipedia.org/wiki/Printing_press">ссылка</a></li>
+      <li>Movable type — Wikipedia: <a href="https://en.wikipedia.org/wiki/Movable_type">ссылка</a></li>
+      <li>Nine men's morris — Wikipedia: <a href="https://en.wikipedia.org/wiki/Nine_men%27s_morris">ссылка</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / rebuild · модуль 11 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+/* reveal + progress + dots */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА A: ПУТЬ КНИГИ ============ */
+(function bookGame(){
+  const pkt = document.getElementById('bookPkt');
+  const wLabel = document.getElementById('bookW');
+  const speech = document.getElementById('bookSpeech');
+  const counter = document.getElementById('bookStep');
+  const btnAuto = document.getElementById('bookAuto');
+  const btnPrev = document.getElementById('bookPrev');
+  const btnNext = document.getElementById('bookNext');
+  const POS = {
+    idea: [70, 172], ms: [250, 172], type: [430, 172],
+    press: [610, 172], book: [790, 172], lib: [970, 172]
+  };
+  const LABELS = ['текст', 'литеры', 'оттиск', 'переплёт', 'тираж'];
+  const intro = ['💡', 'Замысел', 'Я — история, которую старейшина придумал у костра. В его голове я умрёт вместе с ним. Проведи меня до полки библиотеки, где я переживу всех нас: жми «Шаг ›».'];
+  const STEPS = [
+    { to: 'ms', ava: '✍️', who: 'Переписчик', say: 'Гусиное перо, железистые чернила, ровный свет из окна. Я становлюсь рукописью — но переписчик делает 3–5 страниц в день, а я длинная. Одна рукописная книга стоит как стадо коров.' },
+    { to: 'type', ava: '🔤', who: 'Наборщик', say: 'Подвижные литеры: свинец с оловом и сурьмой. Наборщик собирает меня из одинаковых букв зеркальным шрифтом, строки складывает в полосу. Один алфавит — любые книги: в этом гениальность Гутенберга.' },
+    { to: 'press', ava: '🖨️', who: 'Печатник', say: 'Винтовой пресс — давильня для винограда, переставленная на бумагу. Поворот рукояти, винт прижимает набор к листу — и я отпечаталась. 200–300 листов в день: в сотни раз быстрее переписчика.' },
+    { to: 'book', ava: '📖', who: 'Переплётчик', say: 'Листы сложены в тетради, сшиты на шнуры, одеты в доски с кожей. Переплёт — броня книги от сырости и мышей. Я стала предметом, который переживёт меняющуюся погоду века.' },
+    { to: 'lib', ava: '📚', who: 'Библиотекарь', say: 'Полка библиотеки поселения. Со мной случилось главное: из единственной памяти одного старика я стала сотней копий в сотне голов. Теперь меня не убьёт ни пожар одного дома, ни смерть одного человека. Цивилизация застрахована.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.idea : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    wLabel.textContent = LABELS[i];
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    wLabel.textContent = 'история';
+    pkt.setAttribute('transform', `translate(${POS.idea[0]},${POS.idea[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.idea : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#bookScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#bookScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#bookCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#bookCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА B: ГУСЛИ ============ */
+(function luteGame(){
+  const speech = document.getElementById('builderSpeech');
+  const done = document.getElementById('builderDone');
+  const musicDemo = document.getElementById('musicDemo');
+  const chipsRow = document.getElementById('chipsRow');
+  const right = [
+    { slot: 0, text: '🪵 Полый ящик-резонатор (коробка, долблёнка)' },
+    { slot: 1, text: '🎚️ Тонкая дека с резонаторным отверстием' },
+    { slot: 2, text: '🧵 Струны: свитые жилы / леска / проволока' },
+    { slot: 3, text: '🌉 Подставка-бридж (передаёт колебания деке)' },
+    { slot: 4, text: '🔩 Колки-колки для натяжения струн' }
+  ];
+  const fakes = [
+    { text: '🔊 Усилитель', msg: 'Отклонено: электричество поселения — одна лампочка на мельнице (модуль 07), и та по большим праздникам. Резонаторный ящик усиливает звук чисто механически: струна сама по себе почти беззвучна, ящик раскачивает воздух.' },
+    { text: '🎛️ Синтезатор', msg: 'Это микросхемы, динамики и розетка — три вещи, которых у нас нет. Зато у нас есть физика струны: она работала задолго до электричества и продолжит работать после.' },
+    { text: '🎸 Электрогитара', msg: 'Без усилителя это просто тяжёлая доска с проволокой: сплошное тело не качает воздух. Весь секрет «громко без розетки» — в полом ящике с декой. Его и собираем.' }
+  ];
+  const shuffled = right.map((r, i) => ({...r, kind: 'right', id: i})).concat(fakes.map((f, i) => ({...f, kind: 'fake', id: i})));
+  for (let i = shuffled.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = t;
+  }
+  let filled = 0;
+  speak(speech, '🪕', 'Мастер', 'Пять деталей, пять слотов — и гусли заиграют у костра. Три чипа из будущего, которого пока нет: инструмент над ними посмеётся.', false);
+  shuffled.forEach(item => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = item.text;
+    b.addEventListener('click', () => {
+      if (item.kind === 'fake'){
+        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        speak(speech, '⚠️', 'Мастер', item.msg, true);
+        return;
+      }
+      const slot = document.getElementById('slot' + item.slot);
+      if (slot.classList.contains('done')) return;
+      slot.classList.add('done');
+      const f = document.createElement('div'); f.className = 'filled'; f.textContent = item.text;
+      slot.appendChild(f);
+      b.disabled = true;
+      filled++;
+      const praise = [
+        'Резонатор: струна тонкая и почти не двигает воздух — звук тихий. Полый ящик принимает её колебания и качает воздух всей своей поверхностью. Чем больше ящик, тем ниже и громче голос. Долблёнка из липы — классика тысячелетий.',
+        'Дека: тонкая еловая доска — самое подвижное место инструмента, она колеблется шире струны. Отверстие (резонатор) добавляет низов: воздух внутри ящика пружинит, как в бутылке, если в неё дунуть.',
+        'Струны: свитые и высушенные кишки — стандарт от лир Шумера до струн XX века (жилы из модуля 06). Позже — конский волос в несколько сложений, шёлк, проволока от кузнеца. Толще/натянутее струна — ниже звук.',
+        'Бридж: маленькая подставка передаёт колебания струны на деку в одной точке — без неё энергия уходит в никуда. Выше бридж — громче, но струны дальше от деки и тяжелее прижимать. Ищи баланс ~5–8 мм.',
+        'Колки: конические колышки в отверстиях головки — виток струны на колке держит натяжение трением. Крутишь — строишь. Опорная нота по свисту-манку, остальные: октава = струна вдвое короче (прижми ровно посередине), квинта = 2/3 длины. Пифагор одобряет.'
+      ];
+      speak(speech, '🪕', 'Мастер', praise[item.slot], false);
+      if (filled === 5){
+        done.classList.add('show');
+        musicDemo.classList.add('lit');
+      }
+    });
+    chipsRow.appendChild(b);
+  });
+})();
+
+/* ============ ИГРА C: ОФИЦЕР МОРАЛИ ============ */
+(function dispatcher(){
+  const speech = document.getElementById('sSpeech');
+  const scoreEl = document.getElementById('sScore');
+  const continueBtn = document.getElementById('sContinue');
+  const doors = [document.getElementById('sdoor0'), document.getElementById('sdoor1'), document.getElementById('sdoor2')];
+  const lbls = [document.getElementById('sdoorLbl0'), document.getElementById('sdoorLbl1'), document.getElementById('sdoorLbl2')];
+  const rounds = [
+    {
+      sit: ['🌧️', 'Староста', 'Раунд 1. Третью неделю льёт дождь, полевые работы встали. Люди слоняются без дела, раздражены, начались ссоры. Твои действия?'],
+      opts: ['💪 Загрузить всех двойной работой — некогда будет ссориться', '🙈 Пусть каждый сидит по домам и пережидает', '🎲 Организовать игры и турниры под навесом: кости, шашки, городки'],
+      right: 2,
+      ok: 'Верно! Бездействие + скученность = ссоры; работа на износ в дождливую бескормицу = болезни. Игры занимают руки и голову, азарт сжигает раздражение, турнир между бригадами превращает соперничество в безопасное русло. Дождливые дни — штатное время для настолок.',
+      err: 'Подсказка: двойная работа в сезон, когда работать физически нечего, изматывает, а изоляция по домам не гасит скуку. Что превращает ссору в соперничество по правилам?'
+    },
+    {
+      sit: ['🔥', 'Вечер', 'Раунд 2. Вечер у общего костра, день был тяжёлый. Чем собрать и согреть группу — буквально и фигурально?'],
+      opts: ['🎵 Хор + барабан: простая песня, которую подхватят все', '📜 Читать лекцию об основа агрономии', '🤫 Разойтись пораньше спать'],
+      right: 0,
+      ok: 'Верно! Совместное пение — самый дешёвый и мощный социальный клей: дыхание и пульс группы синхронизируются буквально, барабан задаёт ритм, слова знают все. Лекция после тяжёлого дня усыпит или разозлит, а ранний отбой не снимает напряжения — оно уйдёт в ссоры.',
+      err: 'Подсказка: уставшие люди не усваивают лекции, а разойтись — не значит отдохнуть душой. Что делает группа у костра в каждом известном тебе племени?'
+    },
+    {
+      sit: ['👴', 'Тревога', 'Раунд 3. Старейшины, хранящие знания о травах и ремёслах, стареют. Через 10–15 лет память поселения может оборваться. Что делать?'],
+      opts: ['🧠 Заставить молодёжь всё запоминать наизусть', '📖 Записывать: рукописи, а при тираже — литеры и винтовой пресс', '🗣️ Чаще просить стариков рассказывать у костра'],
+      right: 1,
+      ok: 'Верно! Устная память искажается за 2–3 поколения, «запоминать наизусть» без формата хранения (ритм, рифма) не работает. Нужна запись: сначала рукопись с железистыми чернилами, при росте поселения — печать с тиражом. Рассказы у костра — хорошо, но как ДОПОЛНЕНИЕ к записи, а не вместо неё.',
+      err: 'Подсказка: человеческая память без письменности искажает детали за пару поколений, а рассказы без записи исчезают вместе с рассказчиком. Какая технология переживёт всех нас?'
+    },
+    {
+      event: ['🖨️', 'Печатник', 'СОБЫТИЕ: отлиты литеры, собран винтовой пресс, отпечатан первый лист… но чернила бледные и мажут. В шпаргалке подсвечена строка «Письмо и печать»: чиним главный расходник книгопечатания.'],
+      sit: ['🖋️', 'Печатник', 'Раунд 4. Какие чернила дадут стойкий чёрный оттиск на века?'],
+      opts: ['🫐 Ягодный сок: черника и бузина — темнее некуда', '💧 Сажа, размешанная в воде, без связующего', '🌰 Железистые: галлы + железный купорос + гуммиарабик'],
+      right: 2,
+      ok: 'Верно! Танины дубовых галлов + железо купороса дают нерастворимый чёрный комплекс, который химически связывается с бумагой, а гуммиарабик держит пигмент и даёт ровный ход пера/валика. Так писали Средневековье: эти чернила пережили 500 лет в архивах. Ягодный сок выцветает за сезон, сажа без клея осыпается.',
+      err: 'Подсказка: ягоды выцветают на солнце за год, чистая сажа не держится на листе. Что варят из дубовых наростов с железным купоросом?'
+    },
+    {
+      sit: ['🌾', 'Урожай', 'Раунд 5. Уборка закончена, амбары полны — впервые за годы есть избыток. Как распорядиться моментом?'],
+      opts: ['🎉 Праздник урожая: пир, танцы, турниры, свадьбы', '🏦 Весь избыток — в запас на чёрный день, никакого праздника', '📏 Раздать всё поровну и разойтись по домам'],
+      right: 0,
+      ok: 'Верно! Праздник — инфраструктура, а не транжирство: это якорь года (календарь!), награда за труд (мотивация), площадка свадеб и сговоров (демография), сброс напряжения (безопасность). Запас нужен — но общество, которое только запасает, рассыпается в первую же трудную зиму: людям нужно знать, ЗАЧЕМ они терпят.',
+      err: 'Подсказка: бесконечное откладывание радости обесценивает труд, а тихий дележ не создаёт общности. Что делали после урожая во всех аграрных обществах истории?'
+    }
+  ];
+  let r = 0, score = 0, locked = false;
+  function waitContinue(){
+    return new Promise(res => {
+      continueBtn.style.display = 'inline-flex';
+      continueBtn.onclick = () => { continueBtn.style.display = 'none'; res(); };
+    });
+  }
+  function setDoorLabel(i, text){
+    const t = lbls[i];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const cand = cur ? cur + ' ' + w : w;
+      if (cand.length > 26 && cur){ lines.push(cur); cur = w; } else { cur = cand; }
+    });
+    if (cur) lines.push(cur);
+    const n = lines.length;
+    lines.forEach((ln, k) => {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', t.getAttribute('x'));
+      ts.setAttribute('y', String(187 - (n - 1) * 8.5 + k * 17));
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+  }
+  function paintRound(){
+    const rd = rounds[r];
+    rd.opts.forEach((o, i) => {
+      setDoorLabel(i, o);
+      doors[i].classList.remove('ok', 'err');
+    });
+    speak(speech, rd.sit[0], rd.sit[1], rd.sit[2], false);
+    locked = false;
+  }
+  function clickDoor(i){
+    if (locked || r >= rounds.length) return;
+    const rd = rounds[r];
+    if (i === rd.right){
+      locked = true;
+      score++; scoreEl.textContent = `счёт: ${score} из ${rounds.length}`;
+      doors[i].classList.add('ok');
+      speak(speech, '✅', 'Офицер морали', rd.ok, false);
+      setTimeout(async () => {
+        r++;
+        if (r < rounds.length){
+          if (rounds[r].event){
+            speak(speech, rounds[r].event[0], rounds[r].event[1], rounds[r].event[2], false);
+            document.getElementById('rowPrint').classList.add('hl');
+            await waitContinue();
+          }
+          await sleep(RM ? 300 : 2200);
+          paintRound();
+        } else {
+          speak(speech, '🏆', 'Офицер морали', `Вахта окончена! Твой счёт: ${score} из ${rounds.length}. Если 5 из 5 — дух поселения крепок, и курс «Цивилизация с нуля» пройден целиком. Меньше — перечитай шпаргалку и обнови страницу.`, false);
+        }
+      }, RM ? 300 : 2400);
+    } else {
+      const d = doors[i];
+      d.classList.add('err');
+      speak(speech, '⚠️', 'Офицер морали', rd.err, true);
+      setTimeout(() => d.classList.remove('err'), 600);
+    }
+  }
+  doors.forEach((d, i) => {
+    d.addEventListener('click', () => clickDoor(i));
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickDoor(i); } });
+  });
+  paintRound();
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Струну укоротили ровно вдвое. Что со звуком?',
+    a: ['Станет тише вдвое', 'Поднимется ровно на октаву (частота удвоится)', 'Не изменится'], right: 1,
+    ex: 'Октава — отношение 2:1, открытое ещё пифагорейцами на монохорде. Чистая квинта — 3:2, кварта — 4:3. Вся музыкальная математика растёт из простых дробей.' },
+  { q: 'Главные компоненты классических железистых чернил:',
+    a: ['Дубовые галлы + железный купорос + гуммиарабик', 'Сажа + вода + воск', 'Черника + уксус'], right: 0,
+    ex: 'Танины галлов реагируют с железом купороса в нерастворимый чёрный комплекс — чернила буквально вгрызаются в бумагу и переживают века. Гуммиарабик (или вишнёвый клей) держит пигмент и даёт ровное письмо. Пропорции: ~15 г галлов, 15–20 г купороса, 25 г гуммиарабика на 250 мл воды.' },
+  { q: 'Что именно изобрёл Гутенберг?',
+    a: ['Письменность', 'Подвижные литеры + винтовой пресс + стойкий сплав и чернила — систему тиражирования', 'Бумагу'], right: 1,
+    ex: 'Отдельные элементы существовали и раньше (печать с досок, бумага из Китая). Прорыв — СИСТЕМА: одинаковые свинцово-оловянно-сурьмяные литеры, винтовой пресс от давильни, масляно-железистые чернила. Тираж вместо единственного экземпляра обрушил цену знания в сотни раз.' },
+  { q: 'Зачем выживающему поселению настольные игры?',
+    a: ['Только чтобы убить скуку', 'Правила игры — репетиция правил общества: честность, очерёдность, поражение без драки; плюс занятость в непогоду', 'Чтобы дети не мешали взрослым'], right: 1,
+    ex: 'Игра — дешёвый тренажёр социальных норм: кто соблюдает правила в шашках, тому легче соблюдать их в жизни. Дождливые дни заняты, азарт сжигает раздражение, турнир превращает конфликт в соревнование.' },
+  { q: 'Почему праздник урожая — технология, а не транжирство?',
+    a: ['Это единственная радость крестьянина', 'Якорь календаря, награда за труд, площадка свадеб и сговоров, сброс напряжения — инфраструктура общества', 'Чтобы избавиться от излишков'], right: 1,
+    ex: 'Праздник структурирует год (календарь), вознаграждает труд (мотивация работать снова), собирает людей со всей округи (браки, союзы, торговля) и выпускает пар (безопасность). Общество, которое только запасает, теряет ответ на вопрос «зачем».' }
+]);
+
+/* ============ HERO: ПЛАВАЮЩИЕ НОТЫ/ЗВЁЗДЫ ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  const glyphs = ['♪', '♫', '·', '−', '✦', '♩'];
+  for (let i = 0; i < 16; i++){
+    const x = Math.random() * 1080;
+    const dur = 6 + Math.random() * 7;
+    const delay = -Math.random() * dur;
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x); t.setAttribute('y', '620');
+    t.setAttribute('font-size', String(12 + Math.random() * 16));
+    t.setAttribute('fill', Math.random() < .6 ? 'var(--accent)' : '#8E76BE');
+    t.style.opacity = String(.12 + Math.random() * .25);
+    t.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'y'); a.setAttribute('from', '620'); a.setAttribute('to', String(40 + Math.random() * 200));
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    const f = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    f.setAttribute('attributeName', 'opacity'); f.setAttribute('values', '.4;0');
+    f.setAttribute('dur', dur + 's'); f.setAttribute('begin', delay + 's'); f.setAttribute('repeatCount', 'indefinite');
+    t.appendChild(a); t.appendChild(f); svg.appendChild(t);
+  }
+})();
+</script>
+</body>
+</html>

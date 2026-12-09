@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 08 · Материалы и химия</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#4FD1C5; --accent-dim:rgba(79,209,197,.12);   /* teal — химия */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13);
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#04150F}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#BFD4E6}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#10221F}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(79,209,197,.35))}
+.cable-g:focus{outline:none}
+.cable-g:focus-visible .out-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(79,209,197,.35))}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(79,209,197,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+.rt-row.hl{color:var(--accent)}
+.rt-row.hl .dst{color:var(--accent)}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.builder{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:860px){.slots{grid-template-columns:1fr 1fr}}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:16px 12px;min-height:110px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s,background .3s}
+.slot .hint{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.slot .filled{font-size:13.5px;color:var(--ink);font-family:var(--font-mono);background:var(--surface2);border-radius:8px;padding:8px 10px;word-break:break-word}
+.slot.done{border-color:var(--accent);border-style:solid;background:var(--accent-dim)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-family:var(--font-mono);font-size:13.5px;background:var(--surface2);color:#BFD4E6;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:border-color .25s,transform .2s,opacity .25s}
+.chip:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px)}
+.chip:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.chip.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.builder-done{display:none;margin-top:20px;border-top:1px dashed var(--line);padding-top:18px;font-size:14.5px;color:var(--muted)}
+.builder-done.show{display:block}
+.builder-done b{color:var(--ink)}
+.soap-demo{font-size:38px;text-align:center;margin-top:10px;opacity:0;transition:opacity .8s;letter-spacing:.25em}
+.soap-demo.lit{opacity:1}
+
+.cable-g{cursor:pointer}
+.cable-hit{stroke:transparent;stroke-width:30;fill:none}
+.cable{stroke:var(--line);stroke-width:2.5;fill:none;transition:stroke .25s}
+.cable-g:hover .cable,.cable-g.ok .cable{stroke:var(--accent)}
+.cable-g.err .cable{stroke:var(--exposed)}
+.cable-g.err{animation:shake .45s ease}
+.out-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .25s}
+.cable-g:hover .out-box{stroke:var(--accent)}
+.cable-g.ok .out-box{stroke:var(--accent)}
+.cable-lbl{font-family:var(--font-body);font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(79,209,197,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#ADCBFF}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#kiln" data-s="kiln" aria-label="Печь"></a>
+  <a href="#journey" data-s="journey" aria-label="Известковый цикл"></a>
+  <a href="#pottery" data-s="pottery" aria-label="Керамика"></a>
+  <a href="#soap" data-s="soap" aria-label="Мыло"></a>
+  <a href="#dispatch" data-s="dispatch" aria-label="Диспетчер"></a>
+  <a href="#metal" data-s="metal" aria-label="Металл"></a>
+  <a href="#woodchem" data-s="woodchem" aria-label="Химия дерева"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Хаб «Rebuild: цивилизация с нуля» · <b>Модуль 08</b> / 11</div>
+  <h1>МАТЕРИАЛЫ И ХИМИЯ:<br>ВЕЩЕСТВА ЦИВИЛИЗАЦИИ</h1>
+  <p class="lead">Глина становится горшком, камень — раствором, болотная руда — топором, зола с жиром — мылом. Всё это одна и та же магия: огонь нужной температуры плюс правильный рецепт. Этот модуль — веществоведческий арсенал поселения: печи, керамика, известь, металл, мыло, дёготь.</p>
+  <div class="hero-games">
+    <span>🔄 известковый цикл</span><span>🧼 мыловарня</span><span>🏭 диспетчер материалов</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="kiln" class="reveal">
+  <div class="kicker">Фундамент</div>
+  <h2>🔥 Печь — сердце химии</h2>
+  <p>Все материалы этого модуля делаются в печах, и всё решает ТЕМПЕРАТУРА. Обычный костёр даёт 600–900 °C на углях; чтобы пойти дальше, нужны: древесный уголь (горячее и чище дров), закрытая печь, держащая жар, и поддув воздуха (меха или тяга высокой трубы). <a href="./02-ogon.html" style="color:#ADCBFF">Модуль 02 «Огонь»</a> — база этой секции.</p>
+  <div class="rt">
+    <div class="rt-title">Температурная лестница материалов</div>
+    <div class="rt-row"><span class="dst">~400–500 °C</span><span>угольная куча (тление без воздуха), сухая перегонка бересты → ДЁГОТЬ</span></div>
+    <div class="rt-row"><span class="dst">600–1000 °C</span><span>обжиг керамики: 600 °C — уходит химически связанная вода (необратимо, глина стала керамикой), 900–1100 °C — полноценный черепок</span></div>
+    <div class="rt-row"><span class="dst">900–1000 °C</span><span>известковая печь: известняк → негашёная известь (CaCO₃ → CaO + CO₂). Пережжёшь — «мёртвая» известь, не загасится</span></div>
+    <div class="rt-row"><span class="dst">1150–1300 °C</span><span>сыродутная печь (bloomery): железо НЕ плавится (его плавление 1538 °C), а восстанавливается из руды в губку-крицу. Достижимо с углём и мехами!</span></div>
+    <div class="rt-row"><span class="dst">1000–1500+ °C</span><span>стекло (с содой-плавнем ~1000–1200, чистый кварц 1700+): высокий передел, realistically после металлургии; до того — бутылочное стекло со свалок</span></div>
+  </div>
+  <div class="note"><b>Древесный уголь — топливо цивилизации:</b> горит жарче дров (до 1200+ °C с поддувом), без дыма и серы, лёгкий. Делается кучным способом: поленница укрывается дёрном/землёй, поджигается и ТЛЕЕТ с ограниченным доступом воздуха сутки-двое. Без угля нет ни металлургии, ни кузницы.</div>
+  <div class="note warn"><b>Печная безопасность:</b> известь при гашении брызжет кипятком и щёлочью (очки/защита лица!), обжиг керамики взрывается от влаги в глине (сушить до звона), угольная куча выделяет угарный газ — не спать рядом без вентиляции, любая печь — только на открытом воздухе или с дымоходом.</div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 1 · путь с репликами</div>
+  <h2>🔄 Известковый цикл</h2>
+  <p>Самый красивый круговорот материалов: камень обжигают, гасят водой, смешивают с песком, кладут в стену — и стена СТАНОВИТСЯ КАМНЕМ обратно. Проведи кусок известняка по всем шести станциям («Авто» или «‹ Назад» / «Шаг ›»), кликай по станциям — откроются карточки.</p>
+  <div class="scene-wrap">
+    <svg id="limeScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции известкового цикла">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nStone" data-node="stone" tabindex="0" role="button" aria-label="Станция: известняк">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">⛰️ Известняк</text>
+        <text class="node-sub" x="70" y="214">CaCO₃</text>
+      </g>
+      <g class="node-g" id="nKiln" data-node="kiln" tabindex="0" role="button" aria-label="Станция: обжиг">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">🔥 Обжиг</text>
+        <text class="node-sub" x="250" y="214">900–1000 °C</text>
+      </g>
+      <g class="node-g" id="nQuick" data-node="quick" tabindex="0" role="button" aria-label="Станция: негашёная известь">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">⚪ Негашёная</text>
+        <text class="node-sub" x="430" y="214">CaO</text>
+      </g>
+      <g class="node-g" id="nSlake" data-node="slake" tabindex="0" role="button" aria-label="Станция: гашение">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">💧 Гашение</text>
+        <text class="node-sub" x="610" y="214">Ca(OH)₂</text>
+      </g>
+      <g class="node-g" id="nMortar" data-node="mortar" tabindex="0" role="button" aria-label="Станция: раствор">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">🧱 Раствор</text>
+        <text class="node-sub" x="790" y="214">+ песок</text>
+      </g>
+      <g class="node-g" id="nWall" data-node="wall" tabindex="0" role="button" aria-label="Станция: стена">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">🏠 Стена</text>
+        <text class="node-sub" x="970" y="214">+ CO₂ → камень</text>
+      </g>
+      <g id="limePkt" transform="translate(70,172)">
+        <circle id="limeCore" r="11" fill="#8A8F94" stroke="#5E646A" stroke-width="2"></circle>
+        <text id="limeFormula" class="foe-lbl" x="0" y="-24" style="font-size:11px">CaCO₃</text>
+      </g>
+    </svg>
+    <div class="speech" id="limeSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="limeAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="limePrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="limeNext" type="button">Шаг ›</button>
+      <span class="step-count" id="limeStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="limeCards">
+    <div class="icard" data-for="stone"><h3>⛰️ Известняк (CaCO₃)</h3><p>Где найти: белые/серые слоистые обрывы у рек, меловые карьеры, ракушечник; проверка — капля уксуса/кислоты шипит. Заодно это источник кальция для почвы (кислые поля) и кормовой добавки скоту.</p></div>
+    <div class="icard" data-for="kiln"><h3>🔥 Известковая печь</h3><p>900–1000 °C сутки-двое: CaCO₃ распадается на CaO + CO₂ (газ уходит в трубу). Простейшая печь — каменная/глиняная башня с топкой внизу, слоями камень и уголь/дрова. Пережог (>1100) даёт «мёртвую» известь — она не загасится и не свяжет.</p></div>
+    <div class="icard" data-for="quick"><h3>⚪ Негашёная известь (CaO)</h3><p>Белые лёгкие комки — самая агрессивная стадия: едкая щёлочь, с водой реагирует бурно. Хранить СУХОЙ в закрытой таре (сама тянет влагу и CO₂ из воздуха и портится). Перчатки и защита глаз обязательны.</p></div>
+    <div class="icard" data-for="slake"><h3>💧 Гашение: CaO + H₂O → Ca(OH)₂ + жар</h3><p>Комки заливают водой: шипит, кипит, распадается в белое «тесто» или порошок (зависит от количества воды). Выделяется столько тепла, что может поджечь дерево — гасить вдали от сгораемого, в металлической/каменной ёмкости, порциями. Известковое тесто в яме под водой хранится ГОДАМИ и только добреет.</p></div>
+    <div class="icard" data-for="mortar"><h3>🧱 Раствор</h3><p>Известковое тесто + песок (примерно 1:3) + вода до густой сметаны. Песок — речной, мытый, разнозернистый: он создаёт каркас и не даёт раствору растрескаться. Раствор для кладки, штукатурки, побелки (с водой до молока) и даже дезинфекции (см. игру ниже).</p></div>
+    <div class="icard" data-for="wall"><h3>🏠 Карбонизация: стена снова камень</h3><p>В кладке Ca(OH)₂ медленно забирает CO₂ из воздуха: Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. Раствор превращается обратно в известняк — цикл замкнулся! Идёт неделями-месяцами (влажность ~50–70% ускоряет), поэтому известь «живёт столетиями» и умеет самозалечивать микротрещины.</p></div>
+  </div>
+</section>
+
+<section id="pottery" class="reveal">
+  <div class="kicker">Глина</div>
+  <h2>🏺 Керамика: первый синтетический материал</h2>
+  <p>Глина — единственный материал, который человек ИЗОБРЁЛ, а не нашёл: обожжённая глина не существует в природе. Посуда, хранение зерна и воды, трубы, тигли для металла, грузила, пряслица — всё из неё.</p>
+  <div class="rt">
+    <div class="rt-title">От глины до горшка</div>
+    <div class="rt-row"><span class="dst">1. Найти</span><span>берега рек/озёр, овраги, после дождя — липкая, скользкая, держит форму. Тест: скатать «колбаску» и согнуть в кольцо — не трескается = годится</span></div>
+    <div class="rt-row"><span class="dst">2. Подготовить</span><span>замочить, слить воду с плавающим мусором, отстоять, процедить через ткань (отмучивание); подсушить до «кожи»; тщательно ВЫМЯТЬ и выбить воздух (пузырь = взрыв в печи); добавить песок/шамот 10–20% против трещин</span></div>
+    <div class="rt-row"><span class="dst">3. Сформовать</span><span>жгутовая техника (колбаски по спирали — работает без круга), обминка вокруг формы, гончарный круг (нужна ось-маховик — уровень мастерской)</span></div>
+    <div class="rt-row"><span class="dst">4. Высушить</span><span>медленно, в тени, неделю+: неравномерная сушка = трещины. Изделие должно стать равномерно светлым и звенеть при лёгком щелчке</span></div>
+    <div class="rt-row"><span class="dst">5. Обжечь</span><span>костровой обжиг в яме с углём/золой (часы, риск), лучше — простая печь-камера: 900–1000 °C, медленный подъём температуры и МЕДЛЕННОЕ остывание. На 600 °C уходит химически связанная вода — точка невозврата: глина стала керамикой навсегда</span></div>
+    <div class="rt-row"><span class="dst">6. Глазурь (опционально)</span><span>древесная зола + глина + вода = зольная глазурь (плавится при 1100+ °C в стекловидный слой). СВИНЦОВЫЕ глазури не использовать для посуды — яд</span></div>
+  </div>
+  <div class="note warn"><b>Главное правило печи:</b> никаких влажных изделий в огонь — пар разрывает глину и калечит всю загрузку. И никогда не открывать горячую печь резко: термошок трещин.</div>
+</section>
+
+<section id="soap" class="reveal">
+  <div class="kicker">Игра 2 · конструктор</div>
+  <h2>🧼 Мыловарня: зола + жир = мыло</h2>
+  <p>Мыло — первая бытовая химия поселения: жир + щёлок (из золы) дают реакцию омыления. Оно нужно не для «чистоплотности», а против дизентерии и ран (санитария — <a href="./05-medicina.html" style="color:#ADCBFF">модуль 05</a>). Собери процесс по слотам; три чипа испортят варку.</p>
+  <div class="builder">
+    <div class="slots">
+      <div class="slot" id="slot0"><span class="hint">1 · щёлок</span></div>
+      <div class="slot" id="slot1"><span class="hint">2 · жир</span></div>
+      <div class="slot" id="slot2"><span class="hint">3 · варка</span></div>
+      <div class="slot" id="slot3"><span class="hint">4 · созревание</span></div>
+    </div>
+    <div class="chips" id="chipsRow"></div>
+    <div class="speech" id="soapSpeech" style="margin-top:18px"></div>
+    <div class="builder-done" id="builderDone">
+      <div class="soap-demo" id="soapDemo">🪵+💧 → 🥓 → ♨️ → 🧼🧼🧼</div>
+      <b>Мыло сварено!</b> Зола дала щёлок (поташ), жир прошёл омыление, масса загустела «до следа», разлита и созрела 2–4 недели — за это время остаточная щёлочь дореагирует и мыло станет мягким для кожи. Проверка зрелости: не щиплет язык (пробовать кончиком и сплюнуть!) и ровный цвет. Хранить сухим.
+    </div>
+  </div>
+  <div class="rt">
+    <div class="rt-title">Цифры и секреты мыловара</div>
+    <div class="rt-row"><span class="dst">Зола</span><span>только лиственных твёрдых пород (дуб, берёза) — в ней больше поташа; зола от хвойных хуже</span></div>
+    <div class="rt-row"><span class="dst">Щёлок</span><span>золу залить водой (1:3), настоять сутки, процедить; крепость проверяют «яйцом/картофелиной»: всплывает с пятачок над поверхностью — готов. Слабый — выпарить</span></div>
+    <div class="rt-row"><span class="dst">Жир</span><span>топлёное сало (без соли и остатков мяса!), растительные масла; жир должен быть очищен и растоплен</span></div>
+    <div class="rt-row"><span class="dst">Варка</span><span>щелок вливать в жир постепенно, греть на медленном огне, мешать деревянной лопаткой до «следа» (след от лопатки держится на поверхности). Перчатки и очки: щёлок — едкая щёлочь!</span></div>
+    <div class="rt-row"><span class="dst">Твёрдость</span><span>зольный щёлок (поташ, KOH) даёт мягкое/жидкое мыло; твёрдое получается высаливанием (соль в горячую массу — мыло всплывает) или каустической содой, если она есть</span></div>
+    <div class="rt-row"><span class="dst">Созревание</span><span>2–4 недели в формах, в сухом проветриваемом месте; свежесваренное мыло едкое</span></div>
+  </div>
+</section>
+
+<section id="dispatch" class="reveal">
+  <div class="kicker">Игра 3 · диспетчер</div>
+  <h2>🏭 Диспетчер материалов</h2>
+  <p>Ты — главный по материалам поселения: приходит задача — выбираешь технологию («дверь»). Шпаргалка — над сценой. Таймера нет: кликай, когда готов.</p>
+  <div class="rt" id="matCheat">
+    <div class="rt-title">Шпаргалка технолога</div>
+    <div class="rt-row" id="rowCeramic"><span class="dst">🏺 Керамика</span><span>глина + обжиг 900–1000 °C: посуда, хранение, трубы, тигли; держит кипяток и огонь</span></div>
+    <div class="rt-row" id="rowLime"><span class="dst">🧱 Известь</span><span>раствор для кладки/штукатурки; побелка = дезинфекция стен, хлевов, погребов</span></div>
+    <div class="rt-row" id="rowIron"><span class="dst">⚒️ Железо</span><span>болотная руда + уголь, сыродутная печь ~1200 °C → крица → ковка → закалка: топоры, ножи, гвозди</span></div>
+    <div class="rt-row" id="rowSoap"><span class="dst">🧼 Мыло</span><span>зола + жир: гигиена людей и стирка; минус грязь и жир, а с ними микробы</span></div>
+    <div class="rt-row" id="rowTar"><span class="dst">🛢️ Дёготь/смола</span><span>сухая перегонка бересты/сосновых корней ~400 °C: пропитка дерева и веревок, смоление лодок, антисептик</span></div>
+  </div>
+  <div class="scene-wrap">
+    <div class="speech" id="cSpeech"></div>
+    <svg id="cScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Три двери технологий">
+      <line class="wire" x1="60" y1="60" x2="1000" y2="60"></line>
+      <g class="cable-g" id="cdoor0" tabindex="0" role="button" aria-label="Вариант 1">
+        <path class="cable-hit" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <path class="cable" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <rect class="out-box" x="95" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="cdoorLbl0" x="200" y="187">дверь 1</text>
+      </g>
+      <g class="cable-g" id="cdoor1" tabindex="0" role="button" aria-label="Вариант 2">
+        <path class="cable-hit" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <path class="cable" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <rect class="out-box" x="425" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="cdoorLbl1" x="530" y="187">дверь 2</text>
+      </g>
+      <g class="cable-g" id="cdoor2" tabindex="0" role="button" aria-label="Вариант 3">
+        <path class="cable-hit" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <path class="cable" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <rect class="out-box" x="755" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="cdoorLbl2" x="860" y="187">дверь 3</text>
+      </g>
+      <text class="node-sub" x="60" y="34" style="font-size:12px">задача →</text>
+    </svg>
+    <div class="btn-row">
+      <span class="score" id="cScore">счёт: 0</span>
+      <button class="btn" id="cContinue" type="button" style="display:none">Понятно, продолжить ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="metal" class="reveal">
+  <div class="kicker">Кузница</div>
+  <h2>⚒️ Металл: от болотной руды до закалённого топора</h2>
+  <p>Железо — материал инструментов и, увы, оружия. Полный цикл поселения: руда → уголь → сыродутная печь → крица → ковка → закалка.</p>
+  <div class="rt">
+    <div class="rt-title">Цепочка</div>
+    <div class="rt-row"><span class="dst">Руда</span><span>болотная/луговая руда (бурый железняк) — комки ржавого цвета в заболоченных низинах, встречается почти везде; прокалить, раздробить, промыть от песка. Плюс — металлолом со свалок: старый металл ЛУЧШЕ нового, он уже выплавен</span></div>
+    <div class="rt-row"><span class="dst">Сыродутная печь</span><span>глиняная/каменная шахта ~1 м, меха (2–4) качают воздух, слои угля и руды. 1150–1300 °C: железо НЕ плавится, а восстанавливается углём в тестообразную губку — КРИЦУ на дне, пропитанную шлаком</span></div>
+    <div class="rt-row"><span class="dst">Крица → ковка</span><span>раскалённую крицу бьют молотом на наковальне (шингование): выдавливают шлак, уплотняют железо. Несколько циклов проковки = ковкое железо. Тяжелейший труд: килограммы железа за сутки</span></div>
+    <div class="rt-row"><span class="dst">Науглероживание</span><span>чистое железо мягкое. Сталь = железо + 0,2–1,5% углерода: заготовку держат в раскалённом угле часами (цементация) — поверхностный слой становится сталью</span></div>
+    <div class="rt-row"><span class="dst">Закалка</span><span>сталь нагреть до вишнёво-красного (~760–800 °C, «немагнитный» цвет) и БЫСТРО остудить в воде/масле: углерод запирается, сталь становится твёрдой… и хрупкой как стекло</span></div>
+    <div class="rt-row"><span class="dst">Отпуск</span><span>закалённое снова греют мягко (200–300 °C) до цветов побежалости: соломенный/жёлтый (~200 °C) — для лезвий, синий (~300 °C) — для пружин. Хрупкость уходит, твёрдость частично остаётся. Без отпуска закалка = брак</span></div>
+  </div>
+  <div class="note"><b>Реалистичная стратегия:</b> первая «кузница» поселения не плавит руду, а ПЕРЕКОВЫВАЕТ найденное: рессоры, пилы, пружины, арматура, обода колёс — это уже хорошая сталь. Плавка руды — когда нужны объёмы (гвозди, обручи, сошники). Бронза (медь+олово) требует олова, которого почти нет в доступе — железный век наступил не зря.</div>
+  <div class="note warn"><b>Безопасность кузницы:</b> окалина и брызги летят (очки!), угарный газ в закрытом помещении убивает незаметно, раскалённое железо выглядит как холодное (клещи и правило «не трогать»), вода у наковальни — ведро всегда полное.</div>
+</section>
+
+<section id="woodchem" class="reveal">
+  <div class="kicker">Сухая перегонка</div>
+  <h2>🛢️ Химия дерева: уголь, дёготь, смола</h2>
+  <p>Дерево при нагревании БЕЗ воздуха разлагается на полезные продукты — это и есть сухая перегонка (пиролиз). Одна яма даёт топливо для кузницы и гидроизоляцию для лодок.</p>
+  <div class="rt">
+    <div class="rt-title">Продукты пиролиза</div>
+    <div class="rt-row"><span class="dst">🪨 Древесный уголь</span><span>куча поленницы под дёрном тлеет 1–2 суток с ограниченным воздухом (~400–500 °C): выход ~25–30% от веса дров. Топливо кузнеца и всей высокотемпературной химии</span></div>
+    <div class="rt-row"><span class="dst">🛢️ Дёготь</span><span>береста или сосновые корни в закрытом сосуде в костре (~400 °C): стекает чёрная смолистая жидкость. Пропитка дерева, верёвок, кожи, смоление лодок, антисептик для ран животных (и исторически — людей, но осторожно)</span></div>
+    <div class="rt-row"><span class="dst">🌲 Живица/смола</span><span>подсочка сосны (надрез + жёлобок + банка): сырая смола — клей, замазка, с воском = вар для герметизации; нагретая с углём = смола-пек</span></div>
+    <div class="rt-row"><span class="dst">💨 Уксус (wood vinegar)</span><span>конденсат дыма пиролиза — слабая уксусная кислота: консервант, антисептик, протрава</span></div>
+    <div class="rt-row"><span class="dst">🕯️ Воск</span><span>от пчёл (модуль 04): свечи = свет и часы работы зимой, вощение ниток и дерева, литье по выплавляемой модели (бронзовые детали)</span></div>
+  </div>
+  <h3 style="margin-top:26px">🌳 Резина: честно о границах</h3>
+  <p>Натуральный каучук даёт гевея — ТРОПИЧЕСКОЕ дерево; в умеренной зоне его нет. Варианты: (1) запасы старых покрышек и резиновых изделий — резать, плавить, вулканизировать повторно; (2) гваюла и одуванчик кок-сагыз — каучуконосы умеренного климата, но выход мал и процесс трудоёмок (исторически — проекты военного времени). Вулканизация (Гудьир, 1839): каучук + 3–8% серы, нагреть до 140–150 °C — молекулы сшиваются, резина перестаёт течь на жаре и дубеть на морозе. Сера встречается самородная у вулканов/в гипсе; без неё — только сырой каучук. Практический вывод: до резины цивилизация тысячелетия обходилась кожей, пропитанной дёгтем, воском и маслами — и тебе хватит.</p>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <a class="next-link" href="./09-instrumenty.html">Дальше: 🔧 Инструменты и механизмы <span>→</span></a>
+  <a class="next-link" href="./hub.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">Хаб «Rebuild»</a>
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>Lime kiln — Wikipedia (CaCO₃ → CaO при 900 °C, пережог = «мёртвая» известь): <a href="https://en.wikipedia.org/wiki/Lime_kiln">ссылка</a></li>
+      <li>Lime (material) — Wikipedia (известковый цикл, гашение, карбонизация): <a href="https://en.wikipedia.org/wiki/Lime_(material)">ссылка</a></li>
+      <li>The Historic Use of Lime as a Building Material (PDF, три стадии цикла): <a href="https://nora.nerc.ac.uk/id/eprint/18088/1/A_Short_History_of_the_Use_of_Lime_as_a.pdf">nora.nerc.ac.uk</a></li>
+      <li>Bloomery — Wikipedia (сыродутная печь, крица, 900–1200 °C): <a href="https://en.wikipedia.org/wiki/Bloomery">ссылка</a></li>
+      <li>Saponification — Wikipedia (омыление жиров щёлочью): <a href="https://en.wikipedia.org/wiki/Saponification">ссылка</a></li>
+      <li>Vulcanization — Wikipedia (сера 3–8%, 140–150 °C, Гудьир 1839): <a href="https://en.wikipedia.org/wiki/Vulcanization">ссылка</a></li>
+      <li>Charcoal / Tar — Wikipedia (кучный углежог, сухая перегонка): <a href="https://en.wikipedia.org/wiki/Charcoal">ссылка</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / rebuild · модуль 08 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+/* reveal + progress + dots (threshold 0 — длинные секции недостижимы для 0.12) */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА A: ИЗВЕСТКОВЫЙ ЦИКЛ ============ */
+(function limeGame(){
+  const pkt = document.getElementById('limePkt');
+  const core = document.getElementById('limeCore');
+  const formula = document.getElementById('limeFormula');
+  const speech = document.getElementById('limeSpeech');
+  const counter = document.getElementById('limeStep');
+  const btnAuto = document.getElementById('limeAuto');
+  const btnPrev = document.getElementById('limePrev');
+  const btnNext = document.getElementById('limeNext');
+  const POS = {
+    stone: [70, 172], kiln: [250, 172], quick: [430, 172],
+    slake: [610, 172], mortar: [790, 172], wall: [970, 172]
+  };
+  const STATES = [
+    { fill: '#F2F5F7', stroke: '#B9C2CA', formula: 'CaO', r: 9 },
+    { fill: '#E3EDF2', stroke: '#9FB4C0', formula: 'Ca(OH)₂', r: 10 },
+    { fill: '#CBB79A', stroke: '#97805E', formula: 'Ca(OH)₂+песок', r: 11 },
+    { fill: '#9AA0A6', stroke: '#6B7178', formula: 'CaCO₃ (схват.)', r: 11 },
+    { fill: '#8A8F94', stroke: '#5E646A', formula: 'CaCO₃ — камень!', r: 12 }
+  ];
+  const intro = ['⛰️', 'Известняк', 'Я серый камень со дна древнего моря — сплошной CaCO₃. Проведи меня через известковый цикл: обжиг, гашение, раствор, стена. В конце я снова стану камнем. Жми «Шаг ›».'];
+  const STEPS = [
+    { to: 'kiln', ava: '🔥', who: 'Обжигальщик', say: 'В печь! Сутки при 900–1000 °C: углекислый газ уходит в трубу, от камня остаётся белая едкая негашёная известь CaO. Пережжёшь при 1100+ — получится «мёртвая» известь, воду пить не станет, брак.' },
+    { to: 'quick', ava: '⚪', who: 'Обжигальщик', say: 'Остыла. Теперь это CaO — лёгкие белые комки, самая агрессивная стадия цикла: едкая щёлочь, жадно тянет влагу. Хранить сухой и закрытой, работать в перчатках и очках.' },
+    { to: 'slake', ava: '💧', who: 'Известковар', say: 'Гашение: заливаю водой — шипит, кипит, разогревается так, что может поджечь дерево! CaO + H₂O → Ca(OH)₂ + много жара. Комки рассыпаются в белое пушистое тесто. Гашу в каменной/металлической ёмкости, порциями, с защитой лица.' },
+    { to: 'mortar', ava: '🧱', who: 'Каменщик', say: 'Раствор: известковое тесто + речной мытый песок ~1:3 + вода до густой сметаны. Песок — каркас, без него раствор растрескается. Кладу камни, штукатурю стены, бели хлев известковым молоком — оно ещё и дезинфицирует.' },
+    { to: 'wall', ava: '🏠', who: 'Каменщик', say: 'Карбонизация: в стене Ca(OH)₂ медленно забирает CO₂ из воздуха и ПРЕВРАЩАЕТСЯ ОБРАТНО В КАМЕНЬ: Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. Цикл замкнулся — дом снова держит известняк, только теперь он сам стал домом. Медленно (недели), но на столетия.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.stone : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    const s = STATES[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    core.setAttribute('fill', s.fill);
+    core.setAttribute('stroke', s.stroke);
+    core.setAttribute('r', String(s.r));
+    formula.textContent = s.formula;
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    core.setAttribute('fill', '#8A8F94');
+    core.setAttribute('stroke', '#5E646A');
+    core.setAttribute('r', '11');
+    formula.textContent = 'CaCO₃';
+    pkt.setAttribute('transform', `translate(${POS.stone[0]},${POS.stone[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.stone : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#limeScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#limeScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#limeCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#limeCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА B: МЫЛОВАРНЯ ============ */
+(function soapGame(){
+  const speech = document.getElementById('soapSpeech');
+  const done = document.getElementById('builderDone');
+  const soapDemo = document.getElementById('soapDemo');
+  const chipsRow = document.getElementById('chipsRow');
+  const right = [
+    { slot: 0, text: '🪵 Зола дуба/берёзы + вода → щёлок (тест яйцом)' },
+    { slot: 1, text: '🥓 Топлёное сало, очищенное, без соли' },
+    { slot: 2, text: '♨️ Влить щёлок в жир, греть и мешать до «следа»' },
+    { slot: 3, text: '🧊 Разлить в формы, сушить 2–4 недели' }
+  ];
+  const fakes = [
+    { text: '🍶 Уксус вместо щёлока', msg: 'Кислота нейтрализует щёлочь — омыления не будет вообще: получишь кастрюлю жирного уксусного соуса. Омыление работает ТОЛЬКО в щелочной среде.' },
+    { text: '🧂 Солёный жир из-под засолки мяса', msg: 'Соль и остатки мяса в жире испортят варку: мыло будет вонять и не загустеет как надо. Жир топят и очищают отдельно; соль используют ПОЗЖЕ и чуть-чуть — при высаливании готового мыла.' },
+    { text: '🛢️ Отработанное машинное масло', msg: 'Минеральные масла — не жиры: они не омыляются щёлочью в принципе (это не триглицериды). Плюс токсичны. Мыло — только из животных/растительных жиров.' }
+  ];
+  const shuffled = right.map((r, i) => ({...r, kind: 'right', id: i})).concat(fakes.map((f, i) => ({...f, kind: 'fake', id: i})));
+  for (let i = shuffled.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = t;
+  }
+  let filled = 0;
+  speak(speech, '🧼', 'Мыловар', 'Рецепт древний как зола: щёлок из золы + топлёный жир = мыло (реакция омыления). Собери процесс по слотам. Три чипа убьют варку — найди их.', false);
+  shuffled.forEach(item => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = item.text;
+    b.addEventListener('click', () => {
+      if (item.kind === 'fake'){
+        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        speak(speech, '⚠️', 'Мыловар', item.msg, true);
+        return;
+      }
+      const slot = document.getElementById('slot' + item.slot);
+      if (slot.classList.contains('done')) return;
+      slot.classList.add('done');
+      const f = document.createElement('div'); f.className = 'filled'; f.textContent = item.text;
+      slot.appendChild(f);
+      b.disabled = true;
+      filled++;
+      const praise = [
+        'Щёлок готов: золу лиственных пород залили водой, настояли, процедили. Картофелина всплывает с пятачок над поверхностью — крепость правильная.',
+        'Жир подготовлен: сало вытопили на медленном огне, процедили от шкварок. Никакой соли и мясных остатков.',
+        'Омыление пошло: щёлок влит в тёплый жир порциями, масса густеет, след от лопатки держится. Не кипятить ключом — только томить!',
+        'Формы залиты. Теперь терпение: 2–4 недели в сухом месте — остаточная щёлочь дореагирует, мыло станет мягким и безопасным для кожи.'
+      ];
+      speak(speech, '🧼', 'Мыловар', praise[item.slot], false);
+      if (filled === 4){
+        done.classList.add('show');
+        soapDemo.classList.add('lit');
+        speak(speech, '🧼', 'Мыловар', 'Партия готова! С этого дня в поселении моют руки, стирают и обрабатывают раны по науке. Мыло — самый дешёвый антибиотик истории: минус жир и грязь, а с ними микробы.', false);
+      }
+    });
+    chipsRow.appendChild(b);
+  });
+})();
+
+/* ============ ИГРА C: ДИСПЕТЧЕР МАТЕРИАЛОВ ============ */
+(function dispatcher(){
+  const speech = document.getElementById('cSpeech');
+  const scoreEl = document.getElementById('cScore');
+  const continueBtn = document.getElementById('cContinue');
+  const doors = [document.getElementById('cdoor0'), document.getElementById('cdoor1'), document.getElementById('cdoor2')];
+  const lbls = [document.getElementById('cdoorLbl0'), document.getElementById('cdoorLbl1'), document.getElementById('cdoorLbl2')];
+  const rounds = [
+    {
+      sit: ['🍲', 'Повар', 'Раунд 1. Нужна посуда, которая держит кипяток, ставится к огню и хранит зерно от мышей. Деревянные миски и береста не справляются. Что делаем?'],
+      opts: ['🏺 Обжечь глиняные горшки при 900–1000 °C', '🧺 Сплести корзину и обмазать сырой глиной', '🪵 Выдолбить миски из дерева потолще'],
+      right: 0,
+      ok: 'Верно! Только ОБЖИГ делает глину керамикой: после 600 °C уходит химически связанная вода, материал становится камнем навсегда — держит кипяток, огонь, воду, мышей. Сырая глина размокает, дерево трескается от кипятка.',
+      err: 'Подсказка: необожжённая глина смывается водой, а дерево боится огня и кипятка. Что превращает глину в вечный материал? Температура!'
+    },
+    {
+      sit: ['🏗️', 'Строитель', 'Раунд 2. Ставим каменную печь и дымоход. Камни надо чем-то связать — и чтобы швы держали жар и не размывались дождём.'],
+      opts: ['🩸 Глина пополам с навозом', '🧱 Известковый раствор: тесто + песок 1:3', '🪵 Смола сосновая в чистом виде'],
+      right: 1,
+      ok: 'Верно! Известковый раствор связывает камень, после карбонизации становится камнем сам, держит жар и «дышит». Глина без обжига размывается водой, чистая смола хрупка и горюча. Для печей есть нюанс: топку внутри кладут на глиняно-песчаном растворе (огнеупорнее), а известь — для тела печи и труб.',
+      err: 'Подсказка: глина от воды превращается в грязь, смола горит. Какой материал из шпаргалки после схватывания сам становится камнем?'
+    },
+    {
+      sit: ['🪓', 'Лесоруб', 'Раунд 3. Нужны топоры: валить лес на дома и дрова. Каменные стесались, бронзы нет (олова не нашли). Твоя технология?'],
+      opts: ['🔥 Просто расплавить руду в костре и разлить по формам', '🪨 Сколоть и отшлифовать новый камень', '⚒️ Сыродутная печь: руда + уголь → крица → ковка → закалка с отпуском'],
+      right: 2,
+      ok: 'Верно! В костре железо не расплавить (нужно 1538 °C), зато сыродутная печь с углём и мехами даёт 1150–1300 °C — железо восстанавливается в губку-крицу. Дальше ковка выбивает шлак, закалка даёт твёрдость, отпуск — вязкость. Каменный топор против дерева в 10 раз медленнее.',
+      err: 'Подсказка: обычный костёр даёт 600–900 °C — железо плавится при 1538 °C, «разлить по формам» не выйдет. Нужна печь с углём и поддувом, и КОВКА, а не литьё.'
+    },
+    {
+      event: ['🦠', 'Старейшина', 'СОБЫТИЕ: в поселении дизентерия. Кроме воды и туалетов (модули 01 и 05) надо обеззаразить жилища, хлев и погреб. В шпаргалке подсвечена строка про известь.'],
+      sit: ['🦠', 'Старейшина', 'Раунд 4. Чем быстро и дёшево продезинфицировать стены домов, хлев и погреб?'],
+      opts: ['🧼 Вымыть всё мыльной водой', '🧱 Побелить известковым молоком (и обновлять)', '🔥 Окурить дымом'],
+      right: 1,
+      ok: 'Верно! Известковая побелка — щёлочь, убивает бактерии на поверхностях, дешёвая, укрывистая и заодно «ремонтирует» стены. Классика эпидемиологии: белили хлев и дома во всех эпидемиях до антибиотиков. Мыло отмывает грязь с рук (тоже обязательно!), но стены им не белят; дым — слабый антисептик для воздуха.',
+      err: 'Подсказка: мыло — для рук и одежды, дым — для вяления мяса. Что из шпаргалки одновременно краска И дезинфектор?'
+    },
+    {
+      event: ['🛶', 'Рыбак', 'СОБЫТИЕ: поселение живёт на болоте у реки: лодки текут, деревянные сваи и верёвки гниют за сезон. В шпаргалке подсвечена строка про дёготь.'],
+      sit: ['🛶', 'Рыбак', 'Раунд 5. Чем просмолить лодки и пропитать сваи с верёвками против гнили?'],
+      opts: ['🧈 Животным жиром обмазать', '🧂 Крепким солевым раствором пропитать', '🛢️ Дёготь сухой перегонки (береста/сосновые корни)'],
+      right: 2,
+      ok: 'Верно! Дёготь — природный гидроизолятор и антисептик: просмоленная лодка не течёт и не гниёт, пропитанная верёвка служит годы. Жир прогоркает и вымывается, соль вымывается водой и сушит дерево. Береста в закрытом сосуде в костре (~400 °C) даёт дёготь за час.',
+      err: 'Подсказка: жир и соль вода смоет за неделю. Что получают сухой перегонкой бересты и чем смолили лодки тысячу лет?'
+    }
+  ];
+  let r = 0, score = 0, locked = false;
+  function waitContinue(){
+    return new Promise(res => {
+      continueBtn.style.display = 'inline-flex';
+      continueBtn.onclick = () => { continueBtn.style.display = 'none'; res(); };
+    });
+  }
+  function setDoorLabel(i, text){
+    const t = lbls[i];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const cand = cur ? cur + ' ' + w : w;
+      if (cand.length > 26 && cur){ lines.push(cur); cur = w; } else { cur = cand; }
+    });
+    if (cur) lines.push(cur);
+    const n = lines.length;
+    lines.forEach((ln, k) => {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', t.getAttribute('x'));
+      ts.setAttribute('y', String(187 - (n - 1) * 8.5 + k * 17));
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+  }
+  function paintRound(){
+    const rd = rounds[r];
+    rd.opts.forEach((o, i) => {
+      setDoorLabel(i, o);
+      doors[i].classList.remove('ok', 'err');
+    });
+    speak(speech, rd.sit[0], rd.sit[1], rd.sit[2], false);
+    locked = false;
+  }
+  function highlightRow(id){
+    const row = document.getElementById(id);
+    if (row) row.classList.add('hl');
+  }
+  function clickDoor(i){
+    if (locked || r >= rounds.length) return;
+    const rd = rounds[r];
+    if (i === rd.right){
+      locked = true;
+      score++; scoreEl.textContent = `счёт: ${score} из ${rounds.length}`;
+      doors[i].classList.add('ok');
+      speak(speech, '✅', 'Мастерская', rd.ok, false);
+      setTimeout(async () => {
+        r++;
+        if (r < rounds.length){
+          if (rounds[r].event){
+            speak(speech, rounds[r].event[0], rounds[r].event[1], rounds[r].event[2], false);
+            if (rounds[r].event[2].includes('известь')) highlightRow('rowLime');
+            if (rounds[r].event[2].includes('дёготь')) highlightRow('rowTar');
+            await waitContinue();
+          }
+          await sleep(RM ? 300 : 2200);
+          paintRound();
+        } else {
+          speak(speech, '🏆', 'Мастерская', `Производство закрыто! Твой счёт: ${score} из ${rounds.length}. Если 5 из 5 — поселение одето, обуто, вооружено и продезинфицировано. Меньше — перечитай шпаргалку и обнови страницу.`, false);
+        }
+      }, RM ? 300 : 2400);
+    } else {
+      const d = doors[i];
+      d.classList.add('err');
+      speak(speech, '⚠️', 'Мастерская', rd.err, true);
+      setTimeout(() => d.classList.remove('err'), 600);
+    }
+  }
+  doors.forEach((d, i) => {
+    d.addEventListener('click', () => clickDoor(i));
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickDoor(i); } });
+  });
+  paintRound();
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Что происходит с известковым раствором в стене со временем?',
+    a: ['Высыхает и рассыпается', 'Забирает CO₂ из воздуха и превращается обратно в известняк (CaCO₃) — каменеет', 'Плавится от тепла дома'], right: 1,
+    ex: 'Карбонизация: Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. Раствор становится камнем — тем самым известняком, из которого начался цикл. Процесс идёт неделями при влажности ~50–70%, поэтому известковые здания стоят столетиями и самозалечивают микротрещины.' },
+  { q: 'Минимальная «точка невозврата» обжига керамики — глины в керамику:',
+    a: ['200 °C — когда высохнет', '~600 °C — уходит химически связанная вода, изменение необратимо', '3000 °C — как в доменной печи'], right: 1,
+    ex: 'До ~600 °C из глины уходит химически связанная вода — материал перестаёт размокать и становится керамикой навсегда. Полноценный черепок — 900–1100 °C. Выше 600 °C обратного пути в глину нет.' },
+  { q: 'Мыло получается из:',
+    a: ['Жира и щёлока (реакция омыления)', 'Воды и золы', 'Соли и уксуса'], right: 0,
+    ex: 'Омыление: триглицериды жира + щёлочь (щёлок из золы = поташ) → мыло + глицерин. Зольный щёлок даёт мягкое мыло; твёрдое — с содой/едким натром или высаливанием. Соль и уксус мыла не дают.' },
+  { q: 'Почему закалённую сталь обязательно ОТПУСКАЮТ (греют до 200–300 °C)?',
+    a: ['Чтобы красивее блестела', 'После закалки сталь твёрдая, но хрупкая как стекло — отпуск снимает хрупкость, оставляя твёрдость', 'Чтобы легче точилась'], right: 1,
+    ex: 'Закалка (быстрое охлаждение с ~760–800 °C) запирает углерод и даёт твёрдость, но топор от удара расколется. Отпуск до цветов побежалости (соломенный ~200 °C для лезвий, синий ~300 °C для пружин) жертвует частью твёрдости ради вязкости. Без отпуска закалка = брак.' },
+  { q: 'Сыродутная печь (bloomery) отличается от доменной тем, что:',
+    a: ['В ней железо не плавится (1150–1300 °C < 1538 °C), а получается губкой-крицей, которую куют', 'В ней плавят бронзу', 'Она работает без воздуха'], right: 0,
+    ex: 'Bloomery достижима с углём и ручными мехами: железо восстанавливается из руды, оставаясь ТВЁРДО-пастообразной губкой со шлаком — крицей. Ковка выбивает шлак и уплотняет металл. Доменная печь (литьё чугуна) — совсем другой уровень температур и инженерии.' }
+]);
+
+/* ============ HERO: ПУЗЫРЬКИ В КОЛБЕ ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  for (let i = 0; i < 20; i++){
+    const x = Math.random() * 1080;
+    const dur = 5 + Math.random() * 8;
+    const delay = -Math.random() * dur;
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', '620');
+    c.setAttribute('r', String(2 + Math.random() * 4));
+    c.setAttribute('fill', 'none');
+    c.setAttribute('stroke', Math.random() < .5 ? 'var(--accent)' : '#8A97A4');
+    c.setAttribute('stroke-width', '1.2');
+    c.style.opacity = String(.12 + Math.random() * .3);
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'cy'); a.setAttribute('from', '620'); a.setAttribute('to', '-20');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    c.appendChild(a); svg.appendChild(c);
+  }
+})();
+</script>
+</body>
+</html>

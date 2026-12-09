@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 05 · Медицина и гигиена</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#FF7B93; --accent-dim:rgba(255,123,147,.12);   /* pink-red — медицина */
+  --exposed:#FF9E42; --exposed-dim:rgba(255,158,66,.13);   /* amber — опасность (отличается от акцента) */
+  --foe-dirt:#9C8E7A; --foe-bact:#7ED957; --foe-flies:#8A97A4;
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#210509}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#BFD4E6}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#26141A}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.foe{transition:opacity .6s}
+.foe-lbl{font-family:var(--font-mono);font-size:9px;fill:var(--muted);text-anchor:middle}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(255,123,147,.35))}
+.cable-g:focus{outline:none}
+.cable-g:focus-visible .out-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(255,123,147,.35))}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(255,123,147,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+.rt-row.hl{color:var(--accent)}
+.rt-row.hl .dst{color:var(--accent)}
+.rt-row.dead{opacity:.38;text-decoration:line-through}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.toggle-row{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.switch{position:relative;width:64px;height:34px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
+.slider{position:absolute;inset:0;background:var(--surface2);border:1px solid var(--line);border-radius:999px;transition:.35s}
+.slider::before{content:'';position:absolute;width:24px;height:24px;left:4px;top:4px;border-radius:50%;background:var(--muted);transition:.35s}
+.switch input:checked+.slider{background:var(--accent-dim);border-color:var(--accent)}
+.switch input:checked+.slider::before{transform:translateX(30px);background:var(--accent)}
+.switch input:focus-visible+.slider{outline:2px solid var(--accent);outline-offset:3px}
+.toggle-label{font-family:var(--font-mono);font-size:14px;color:var(--muted);transition:color .3s}
+.toggle-label.on{color:var(--accent)}
+
+.cable-g{cursor:pointer}
+.cable-hit{stroke:transparent;stroke-width:30;fill:none}
+.cable{stroke:var(--line);stroke-width:2.5;fill:none;transition:stroke .25s}
+.cable-g:hover .cable,.cable-g.ok .cable{stroke:var(--accent)}
+.cable-g.err .cable{stroke:var(--exposed)}
+.cable-g.err{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.out-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .25s}
+.cable-g:hover .out-box{stroke:var(--accent)}
+.cable-g.ok .out-box{stroke:var(--accent)}
+.cable-lbl{font-family:var(--font-body);font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(255,123,147,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#ADCBFF}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#shield" data-s="shield" aria-label="Санитарный щит"></a>
+  <a href="#journey" data-s="journey" aria-label="Путь раны"></a>
+  <a href="#kit" data-s="kit" aria-label="Аптечка"></a>
+  <a href="#dispatch" data-s="dispatch" aria-label="Полевой медик"></a>
+  <a href="#antibiotics" data-s="antibiotics" aria-label="Антисептики и антибиотики"></a>
+  <a href="#plants" data-s="plants" aria-label="Растения"></a>
+  <a href="#illness" data-s="illness" aria-label="Болезни"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Хаб «Rebuild: цивилизация с нуля» · <b>Модуль 05</b> / 11</div>
+  <h1>МЕДИЦИНА И ГИГИЕНА:<br>ВЫЖИТЬ ПОСЛЕ ВЫЖИВАНИЯ</h1>
+  <p class="lead">В мире без больниц убивают не столько раны, сколько инфекция и диарея. До антибиотиков от царапины умирали короли. Этот модуль: как не пустить заразу в лагерь (санитария), что делать с раной, ожогом и поносом, честный разговор про «антибиотики из плесени» и осторожный — про лекарственные растения.</p>
+  <div class="hero-games">
+    <span>🛡️ санитарный щит</span><span>🩹 путь раны</span><span>🚑 полевой медик</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="shield" class="reveal">
+  <div class="kicker">Игра 1 · тумблеры</div>
+  <h2>🛡️ Санитарный щит поселения</h2>
+  <p>Эпидемии (холера, дизентерия, брюшной тиф) убивали армии побольше, чем враги. Их разносит фекально-оральный путь: микроб из кишечника одного человека попадает в рот другому — через воду, руки, еду, мух. Щит из трёх пластинок ломает этот путь. Выключи любую — и смотри, что будет с поселением:</p>
+  <div class="scene-wrap">
+    <svg id="shieldScene" class="scene-svg" viewBox="0 0 1060 250" role="img" aria-label="Поселение под санитарным щитом">
+      <g id="housesG">
+        <rect x="120" y="120" width="70" height="60" rx="6" fill="#243244" stroke="var(--line)"></rect>
+        <polygon points="110,120 155,85 200,120" fill="#2E4055" stroke="var(--line)"></polygon>
+        <rect x="260" y="120" width="70" height="60" rx="6" fill="#243244" stroke="var(--line)"></rect>
+        <polygon points="250,120 295,85 340,120" fill="#2E4055" stroke="var(--line)"></polygon>
+        <rect x="400" y="120" width="70" height="60" rx="6" fill="#243244" stroke="var(--line)"></rect>
+        <polygon points="390,120 435,85 480,120" fill="#2E4055" stroke="var(--line)"></polygon>
+      </g>
+      <path d="M 560 200 Q 700 150 1020 195" stroke="#2E5A72" stroke-width="14" fill="none" opacity=".5"></path>
+      <text class="node-sub" x="790" y="150" style="font-size:12px">река</text>
+      <g id="latrineG">
+        <rect x="500" y="140" width="44" height="50" rx="5" fill="#3A2F22" stroke="var(--line)"></rect>
+        <text class="node-sub" x="522" y="132" style="font-size:11px">туалет</text>
+      </g>
+      <g id="sickG" style="opacity:0;transition:opacity .6s">
+        <circle cx="150" cy="100" r="7" fill="var(--exposed)"></circle>
+        <circle cx="290" cy="100" r="7" fill="var(--exposed)"></circle>
+        <circle cx="430" cy="100" r="7" fill="var(--exposed)"></circle>
+        <circle cx="220" cy="160" r="7" fill="var(--exposed)"></circle>
+        <circle cx="360" cy="160" r="7" fill="var(--exposed)"></circle>
+        <text class="node-sub" x="300" y="230" style="font-size:12px;fill:var(--exposed)">эпидемия: +5 заболевших</text>
+      </g>
+      <g id="healthyG" style="opacity:1;transition:opacity .6s">
+        <circle cx="150" cy="100" r="7" fill="var(--accent)"></circle>
+        <circle cx="290" cy="100" r="7" fill="var(--accent)"></circle>
+        <circle cx="430" cy="100" r="7" fill="var(--accent)"></circle>
+        <text class="node-sub" x="300" y="230" style="font-size:12px;fill:var(--accent)">поселение здорово</text>
+      </g>
+    </svg>
+    <div class="speech" id="shieldSpeech"></div>
+    <div class="toggle-row">
+      <label class="switch"><input type="checkbox" id="tgWater" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblWater">💧 Чистая вода</span>
+      <label class="switch"><input type="checkbox" id="tgLatrine" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblLatrine">🚻 Туалет в стороне</span>
+      <label class="switch"><input type="checkbox" id="tgWash" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblWash">🧼 Мытьё рук</span>
+    </div>
+  </div>
+  <div class="rt">
+    <div class="rt-title">Правила санитарии (стоят дешевле любого лечения)</div>
+    <div class="rt-row"><span class="dst">💧 Вода</span><span>питьевая — только обеззараженная (<a href="./01-voda.html" style="color:#ADCBFF">модуль 01</a>); источник ВЫШЕ по течению от любых туалетов и стоянок скота</span></div>
+    <div class="rt-row"><span class="dst">🚻 Туалет</span><span>не менее 30 метров от источника воды и жилья, НИЖЕ по течению и по склону; яма от 50 см, после заполнения — засыпать землёй и сделать новую</span></div>
+    <div class="rt-row"><span class="dst">🧼 Руки</span><span>мыть с мылом (зола + жир = щёлок, об этом модуль 08 «Материалы и химия») перед едой, после туалета и перед готовкой. Одна эта привычка режет кишечные инфекции вдвое</span></div>
+    <div class="rt-row"><span class="dst">🪰 Мухи</span><span>переносчики с фекалий на еду: еда закрыта, мусор и отходы закапываются, туалет закрытого типа</span></div>
+    <div class="rt-row"><span class="dst">🗑️ Отходы</span><span>помои — в выгребную яму в стороне от жилья, не на землю у порога</span></div>
+  </div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 2 · путь с репликами</div>
+  <h2>🩹 Путь раны</h2>
+  <p>Порез в поле — не трагедия, если пройти шесть станций по порядку. Большинство смертей от мелких ран — это пропущенные станции. Веди раненого («Авто» или «‹ Назад» / «Шаг ›»), кликай по станциям — откроются карточки с деталями.</p>
+  <div class="scene-wrap">
+    <svg id="woundScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции обработки раны">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nPressure" data-node="pressure" tabindex="0" role="button" aria-label="Станция: остановка крови">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">🖐️ Давление</text>
+        <text class="node-sub" x="70" y="214">остановить кровь</text>
+      </g>
+      <g class="node-g" id="nWash" data-node="wash" tabindex="0" role="button" aria-label="Станция: промывание">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">🧼 Промывание</text>
+        <text class="node-sub" x="250" y="214">вода + мыло</text>
+      </g>
+      <g class="node-g" id="nAntisep" data-node="antisep" tabindex="0" role="button" aria-label="Станция: антисептик">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">🧴 Антисептик</text>
+        <text class="node-sub" x="430" y="214">вокруг раны</text>
+      </g>
+      <g class="node-g" id="nBandage" data-node="bandage" tabindex="0" role="button" aria-label="Станция: повязка">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">🩹 Повязка</text>
+        <text class="node-sub" x="610" y="214">чистая, дышащая</text>
+      </g>
+      <g class="node-g" id="nWatch" data-node="watch" tabindex="0" role="button" aria-label="Станция: наблюдение">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">👀 Наблюдение</text>
+        <text class="node-sub" x="790" y="214">3–5 дней</text>
+      </g>
+      <g class="node-g" id="nHeal" data-node="heal" tabindex="0" role="button" aria-label="Станция: заживление">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">🌿 Заживление</text>
+        <text class="node-sub" x="970" y="214">финиш</text>
+      </g>
+      <g id="woundPkt" transform="translate(70,172)">
+        <ellipse rx="10" ry="10" fill="#C96F5A" stroke="#8F4B3B" stroke-width="2"></ellipse>
+        <circle id="enDirt" class="foe" cx="-22" cy="-27" r="6" fill="var(--foe-dirt)"></circle>
+        <text class="foe-lbl" x="-22" y="-37">грязь</text>
+        <circle id="enBact" class="foe" cx="0" cy="-33" r="6" fill="var(--foe-bact)"></circle>
+        <text class="foe-lbl" x="0" y="-43">бактерии</text>
+        <circle id="enFlies" class="foe" cx="22" cy="-27" r="6" fill="var(--foe-flies)"></circle>
+        <text class="foe-lbl" x="22" y="-37">мухи</text>
+      </g>
+    </svg>
+    <div class="speech" id="woundSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="woundAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="woundPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="woundNext" type="button">Шаг ›</button>
+      <span class="step-count" id="woundStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="woundCards">
+    <div class="icard" data-for="pressure"><h3>🖐️ Давление</h3><p>Прямое давление чистой тканью на рану — основа остановки ЛЮБОГО кровотечения (рекомендация AHA/Red Cross 2024). Давить непрерывно 10+ минут, не подглядывать. Не помогает на конечности — жгут ВЫШЕ раны на 5+ см (не на сустав!), затянуть до остановки крови, записать время.</p></div>
+    <div class="icard" data-for="wash"><h3>🧼 Промывание</h3><p>Самый важный шаг! Обильно промыть чистой (обеззараженной) водой с мылом: механически вымывает грязь и большую часть бактерий — лучше любого антисептика. Осколки/занозы убрать пинцетом (прокалённым). Вокруг раны — выбрить/выстричь волосы.</p></div>
+    <div class="icard" data-for="antisep"><h3>🧴 Антисептик</h3><p>Йод/перекись — НА КОЖУ ВОКРУГ раны, не в саму рану (жгут живые клетки и замедляют заживление). В саму рану при необходимости — промывание слабым раствором (хлоргексидин, мирамистин из запаса; в поле — просто чистая вода + мыло). Мёд — рабочая полевая альтернатива на поверхность чистой раны.</p></div>
+    <div class="icard" data-for="bandage"><h3>🩹 Повязка</h3><p>Чистая (проглаженная горячим утюгом/прокипячённая и высушенная) ткань, дышащая, не перетягивать (пальцы ниже повязки тёплые и не синеют). Менять ежедневно или при намокании/загрязнении. Глубокие грязные раны НЕ зашивать наглухо в поле — оставляют открытыми с дренажом: зашитая инфекция = абсцесс.</p></div>
+    <div class="icard" data-for="watch"><h3>👀 Наблюдение</h3><p>3–5 дней следить за признаками инфекции: нарастающие краснота, отёк, боль, гной, жар, красные полосы от раны (лимфангит — СРОЧНО к знающему). Инфекция началась — рану раскрывают, промывают, дренируют; тепло и покой конечности. Ржавый гвоздь/укус животного — риск столбняка и бешенства: вакцина была бы идеальна, в поле — промывание 15 минут и наблюдение.</p></div>
+    <div class="icard" data-for="heal"><h3>🌿 Заживление</h3><p>Розовая ткань, отёк спал, боли нет — победа. Молодую кожу беречь от солнца и травм. Шрам — тоже результат: зажившая рана в поле лучше идеальной в морге.</p></div>
+  </div>
+</section>
+
+<section id="kit" class="reveal">
+  <div class="kicker">Снаряжение</div>
+  <h2>🎒 Полевая аптечка: собрать ЗАРАНЕЕ</h2>
+  <p>Пока работают магазины, аптечка собирается за один вечер и тысячи рублей. Потом — только завидовать себе прошлому.</p>
+  <div class="rt">
+    <div class="rt-title">Состав (по убыванию важности)</div>
+    <div class="rt-row"><span class="dst">1. Кровотечение</span><span>жгут (лучше 2), израильский бандаж/ИПП, марлевые салфетки, эластичный бинт, кровоостанавливающая пудра/губка</span></div>
+    <div class="rt-row"><span class="dst">2. Раны</span><span>бинты стерильные, пластыри, перчатки нитриловые (много!), пинцет, ножницы, хлоргексидин/мирамистин, йод (карандаш), мыло</span></div>
+    <div class="rt-row"><span class="dst">3. Таблетки</span><span>обезболивающее/жаропонижающее (ибупрофен, парацетамол), антигистаминное (лоратадин/супрастин), лоперамид (диарея), ОРС-порошки или просто сахар+соль, уголь/энтеросгель</span></div>
+    <div class="rt-row"><span class="dst">4. Хроника</span><span>годовой запас личных лекарств (с запасом!) — при хронических болезнях это важнее всего остального</span></div>
+    <div class="rt-row"><span class="dst">5. Инструменты и знания</span><span>термометр (безртутный), шприцы, скальпель/лезвия, спирт для инструментов, НАЧАТЬ СОБИРАТЬ аптечный архив: распечатать «Где нет врача» (Hesperian, см. хаб) — лучший бесплатный учебник полевой медицины</span></div>
+    <div class="rt-row"><span class="dst">6. Антибиотики</span><span>реалистично: только если врач выписал запас (амоксициллин+клавуланат, азитромицин, ципрофлоксацин — разные группы, курсы, сроки годности). Самолечение «на глаз» — путь к устойчивым бактериям и аллергическому шоку без реанимации</span></div>
+  </div>
+  <div class="note warn"><b>Аптечка без навыков — коробка с мусором.</b> Раз в полгода: перебрать (сроки годности!), и ОТРАБОТАТЬ руками: наложить жгут себе и товарищу (на время), повязку, промывание. Навык жгута деградирует за год без практики.</div>
+</section>
+
+<section id="dispatch" class="reveal">
+  <div class="kicker">Игра 3 · диспетчер</div>
+  <h2>🚑 Полевой медик</h2>
+  <p>Ты — дежурный медик поселения. Пять ситуаций, три решения в каждой. Шпаргалка — над сценой. Таймера нет: кликай дверь, когда готов.</p>
+  <div class="rt" id="medCheat">
+    <div class="rt-title">Шпаргалка медика</div>
+    <div class="rt-row" id="rowPressure"><span class="dst">🖐️ Кровь</span><span>давление чистой тканью 10+ мин → не помогает → жгут на 5+ см ВЫШЕ раны (не на сустав), до остановки крови, записать время</span></div>
+    <div class="rt-row" id="rowBurn"><span class="dst">🔥 Ожог</span><span>сразу охлаждать чистой прохладной водой 5–20 минут; НЕ мазать маслом/сметаной/зубной пастой; пузыри не вскрывать</span></div>
+    <div class="rt-row" id="rowORS"><span class="dst">🧂 Диарея → ОРС</span><span>1 литр чистой воды + 6 ч.л. сахара + 0,5 ч.л. соли; поить часто малыми глотками после каждого жидкого стула (рекомендация WHO)</span></div>
+    <div class="rt-row" id="rowWash"><span class="dst">🧼 Рана</span><span>обильно промыть водой с мылом; йод — только вокруг; глубокие/грязные не зашивать наглухо</span></div>
+    <div class="rt-row" id="rowChain"><span class="dst">🛡️ Эпидемия</span><span>рвать цепочку передачи: туалет 30+ м от воды НИЖЕ по течению, мытьё рук, кипячение воды, изоляция больных</span></div>
+  </div>
+  <div class="scene-wrap">
+    <div class="speech" id="mSpeech"></div>
+    <svg id="mScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Три двери медицинских решений">
+      <line class="wire" x1="60" y1="60" x2="1000" y2="60"></line>
+      <g class="cable-g" id="mdoor0" tabindex="0" role="button" aria-label="Вариант 1">
+        <path class="cable-hit" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <path class="cable" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <rect class="out-box" x="95" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="mdoorLbl0" x="200" y="187">дверь 1</text>
+      </g>
+      <g class="cable-g" id="mdoor1" tabindex="0" role="button" aria-label="Вариант 2">
+        <path class="cable-hit" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <path class="cable" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <rect class="out-box" x="425" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="mdoorLbl1" x="530" y="187">дверь 2</text>
+      </g>
+      <g class="cable-g" id="mdoor2" tabindex="0" role="button" aria-label="Вариант 3">
+        <path class="cable-hit" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <path class="cable" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <rect class="out-box" x="755" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="mdoorLbl2" x="860" y="187">дверь 3</text>
+      </g>
+      <text class="node-sub" x="60" y="34" style="font-size:12px">ситуация →</text>
+    </svg>
+    <div class="btn-row">
+      <span class="score" id="mScore">счёт: 0</span>
+      <button class="btn" id="mContinue" type="button" style="display:none">Понятно, продолжить ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="antibiotics" class="reveal">
+  <div class="kicker">Честный разговор</div>
+  <h2>🧫 Антисептики, антибиотики и плесень</h2>
+  <h3>Что реально работает в поле</h3>
+  <div class="rt">
+    <div class="rt-title">Проверенные полевые антисептики</div>
+    <div class="rt-row"><span class="dst">💧 Чистая вода + мыло</span><span>золотой стандарт промывания ран: механика убирает грязь и бактерии лучше химии</span></div>
+    <div class="rt-row"><span class="dst">🍯 Мёд</span><span>настоящий рабочий антисептик для ран: осмос (вытягивает воду из бактерий) + перекись водорода в малых дозах + кислую среду. Намазать чистую рану, закрыть повязкой. Использовался до антибиотиков и используется сейчас (медицинский мёд Manuka). Обычный магазинный — только натуральный, не гретый</span></div>
+    <div class="rt-row"><span class="dst">🧂 Крепкий солевой раствор</span><span>промывание гипертоническим раствором (2–3 ч.л. на стакан чистой воды) — вытягивает жидкость из отёчных инфицированных тканей; щиплет, но работает</span></div>
+    <div class="rt-row"><span class="dst">🟤 Йод (5–10%)</span><span>вокруг раны; слабый раствор (цвета крепкого чая) — для промывания; спирт+йод = «поля» обработки</span></div>
+    <div class="rt-row"><span class="dst">🔥 Прокаливание</span><span>инструменты — на огне/в кипячении; ткань для повязок — кипячение или проглаживание</span></div>
+    <div class="rt-row"><span class="dst">🧄 Чеснок</span><span>аллицин имеет доказанную антимикробную активность; свежий раздавленный чеснок — ограниченно на кожу (осторожно: химический ожог при длительном контакте!), внутрь — как поддержка, НЕ замена антибиотикам при серьёзной инфекции</span></div>
+  </div>
+  <h3>Миф о «пенициллине из хлебной плесени»</h3>
+  <p>Красивая легенда гласит: заплесневелый хлеб = спасение от заражения. Реальность жёстче:</p>
+  <div class="rt">
+    <div class="rt-title">Почему плесень с хлеба — не лекарство</div>
+    <div class="rt-row"><span class="dst">Вид не тот</span><span>пенициллин даёт конкретный вид Penicillium (notatum/chrysogenum); на хлебе чаще живут Aspergillus, мукор и прочая плесень — в том числе токсичная (афлатоксин!)</span></div>
+    <div class="rt-row"><span class="dst">Дозы нет</span><span>даже правильная плесень в природе вырабатывает пенициллин ничтожными количествами; аптечный — результат промышленного отбора штаммов. «Намазать плесень» ≠ получить дозу</span></div>
+    <div class="rt-row"><span class="dst">Риск выше пользы</span><span>в культурe легко вырастить не пеницилл, а стафилококк или опасную плесень — занести в рану новое заражение</span></div>
+  </div>
+  <div class="note warn"><b>Стратегия честная:</b> в мире без фармы антибиотики — невозобновляемый ресурс. Запас, собранный заранее (по группам, со сроками), + грамотная профилактика (санитария, промывание ран, мёд) дают больше жизней, чем любые попытки «вырастить пенициллин». Настоящие курсы антибиотиков назначает знающий человек: неверная группа/доза = устойчивые бактерии, которых потом не убить НИЧЕМ.</div>
+</section>
+
+<section id="plants" class="reveal">
+  <div class="kicker">Зелёная аптека</div>
+  <h2>🌿 Лекарственные растения — с уважением и страхом</h2>
+  <p>«Природное» НЕ значит «безопасное»: наперстянка дала медицине сердечные гликозиды, а болиголов — смертельный яд. Растение = смесь веществ непредсказуемой концентрации. Работают и относительно безопасны единицы:</p>
+  <div class="rt">
+    <div class="rt-title">Зелёная аптечка средней полосы</div>
+    <div class="rt-row"><span class="dst">🌳 Ива (кора)</span><span>салицин — предок аспирина: чай из коры (1–2 ч.л. измельчённой коры на стакан, кипятить 10 мин) при жаре и боли. ТОЛЬКО взрослым: детям НЕЛЬЗЯ (синдром Рея), беременным нельзя, при язве/астме/болезнях почек нельзя</span></div>
+    <div class="rt-row"><span class="dst">🌼 Ромашка</span><span>слабый противовоспалительный настой: полоскание горла и рта, промывание глаз (процеженный!), компрессы на кожу. Пить как мягкое успокоительное</span></div>
+    <div class="rt-row"><span class="dst">🌱 Подорожник</span><span>чистый размятый лист — на мелкие порезы и укусы насекомых (народное, работает как мягкое кровоостанавливающее + пластырь-барьер). Только мытый лист, не с обочины</span></div>
+    <div class="rt-row"><span class="dst">🌾 Тысячелистник</span><span>свежий растёртый лист — на небольшие кровотечения (традиционное кровоостанавливающее). Внутрь — осторожно, токсичен при длительном приёме</span></div>
+    <div class="rt-row"><span class="dst">🌲 Хвоя (сосна/ель)</span><span>чай из молодой хвои — витамин С (против цинги); смола — природный «пластырь» на мелкие порезы (чистая!) и жвачка для зубов</span></div>
+    <div class="rt-row"><span class="dst">🍃 Дуб (кора)</span><span>вяжущий отвар: полоскание при воспалении дёсен/горла, примочки на мокнущие раны. Внутрь при диарее — только короткий курс и осторожно</span></div>
+    <div class="rt-row"><span class="dst">🦆 Алоэ (комнатное)</span><span>свежий гель листа — на ожоги (ПОСЛЕ охлаждения водой!) и мелкие раны</span></div>
+  </div>
+  <div class="note warn"><b>Правила зелёной аптеки:</b> (1) определяй растение на 100% — двойники убивают; (2) любое средство сначала проба на коже (аллергия); (3) детям, беременным и кормящим — практически всё ЗАПРЕЩЕНО, кроме еды; (4) концентрация в растении гуляет от почвы и сезона — дозировка «на глаз» всегда риск; (5) растение помогает лёгкому, серьёзную инфекцию лечат антибиотиком из запаса, а не травкой.</div>
+</section>
+
+<section id="illness" class="reveal">
+  <div class="kicker">Тактика</div>
+  <h2>🤒 Частые напасти: что делать</h2>
+  <div class="rt">
+    <div class="rt-title">Протоколы без врача</div>
+    <div class="rt-row"><span class="dst">Диарея</span><span>главный убийца — обезвоживание. ОРС по рецепту WHO (1 л воды + 6 ч.л. сахара + 0,5 ч.л. соли) после каждого жидкого стула: детям 50–100 мл, взрослым 200+ мл, поить часто малыми глотками. Еда — лёгкая (рисовый отвар, сухари). КРОВЬ в стуле, «рисовый отвар», высокая температура, признаки обезвоживания (сухость, вялость, редкое мочеиспускание) — тяжело, нужна помощь знающего; дизентерию и холеру в одиночку не лечат</span></div>
+    <div class="rt-row"><span class="dst">Жар</span><span>температура — союзник до ~38,5 °C (организм воюет). Сбивать выше или при плохой переносимости: ибупрофен/парацетамол из запаса, чай из ивовой коры (взрослым), обтирание тёплой (не ледяной!) водой, много питья. Жар >3 дней, судороги, сыпь, спутанность — красный флаг</span></div>
+    <div class="rt-row"><span class="dst">Ожог</span><span>немедленно: чистая прохладная вода 5–20 минут (чем раньше, тем лучше — повреждение продолжает идти вглубь). НЕ масло/сметана/паста (запирают жар), пузыри НЕ вскрывать. Сухая чистая повязка свободно. Большой ожог, лицо/кисти/пах, обугливание — тяжёлый случай: ОРС против шока, тепло, срочно к знающему</span></div>
+    <div class="rt-row"><span class="dst">Перелом</span><span>не вправлять! Обездвижить шиной (доски, палки + ткань) с захватом двух суставов выше и ниже, холод, покой, ОРС при боли/шоке. Открытый перелом — остановить кровь вокруг раны (не в кость!), чистая повязка, это тяжёлый случай</span></div>
+    <div class="rt-row"><span class="dst">Укус животного</span><span>промыть водой с мылом 10–15 минут (главное против бешенства!), не зашивать наглухо, наблюдать животное если возможно. Бешенство после симптомов — 100% смерть; промывание и срочная вакцинация (если есть) — единственный шанс</span></div>
+    <div class="rt-row"><span class="dst">Зубная боль</span><span>полоскание крепким солевым раствором и ромашкой, гвоздика (эфирное масло/бутон) на зуб — временно. Гнилой зуб = источник инфекции всего тела: в идеале — удаление у знающего</span></div>
+  </div>
+  <div class="note"><b>Красные флаги — когда самолечение закончено:</b> затруднённое дыхание, неостанавливаемое кровотечение, потеря сознания, судороги, кровь в стуле/рвоте, ожог лица/пах/большая площадь, признаки инфекции с красными полосами, травма головы с рвотой/сном, укусы змей (обездвижить, НЕ жгут/надрезы/отсасывание, покой и к знающему). В этих случаях нужны носилки, а не интернет-знания.</div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <a class="next-link" href="./06-ukrytie-odezhda.html">Дальше: 🏠 Укрытие и одежда <span>→</span></a>
+  <a class="next-link" href="./hub.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">Хаб «Rebuild»</a>
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>WHO — Cholera outbreaks (рецепт ОРС: 1 л + 6 ч.л. сахара + 0,5 ч.л. соли): <a href="https://www.who.int/news-room/questions-and-answers/item/cholera-outbreaks">who.int</a></li>
+      <li>AHA / American Red Cross — First Aid Guidelines 2024 (давление, жгут, охлаждение ожогов 5–20 мин): <a href="https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines">cpr.heart.org</a></li>
+      <li>ANZCOR Guideline 9.1.1 — Management of Bleeding (жгут 5 см выше раны, не на сустав): <a href="https://www.anzcor.org/home/first-aid/guideline-9-1-1-first-aid-for-management-of-bleeding">anzcor.org</a></li>
+      <li>ICRC — First Aid in an Emergency (PDF): <a href="https://blogs.icrc.org/app/uploads/sites/99/2026/05/First_Aid-EN.pdf">icrc.org</a></li>
+      <li>MedlinePlus — Willow Bark (салицин, дозы, противопоказания детям/беременным): <a href="https://www.medlineplus.gov/druginfo/natural/955.html">medlineplus.gov</a></li>
+      <li>Hesperian — «Где нет врача» (русские PDF, см. <a href="./hub.html">хаб</a>): <a href="https://languages.hesperian.org/pages/ru/pdf.html">hesperian.org</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / rebuild · модуль 05 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+/* reveal + progress + dots (threshold 0 — длинные секции недостижимы для 0.12) */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА E: САНИТАРНЫЙ ЩИТ ============ */
+(function shieldGame(){
+  const sick = document.getElementById('sickG');
+  const healthy = document.getElementById('healthyG');
+  const speech = document.getElementById('shieldSpeech');
+  const tgs = {
+    water: { el: document.getElementById('tgWater'), lbl: document.getElementById('lblWater') },
+    latrine: { el: document.getElementById('tgLatrine'), lbl: document.getElementById('lblLatrine') },
+    wash: { el: document.getElementById('tgWash'), lbl: document.getElementById('lblWash') }
+  };
+  const offMsg = {
+    water: ['💧', 'Эпидемиолог', 'Вода без обеззараживания — общий шприц для всей деревни. Холера и дизентерия путешествуют по реке быстрее человека: один больной выше по течению заражает всех ниже. Кипячение/хлор/SODIS ([[01-voda|модуль 01]]) — не роскошь.'],
+    latrine: ['🚻', 'Эпидемиолог', 'Туалет у воды или выше по склону — фекалии идут в питьё напрямую. Правило: 30+ метров от источника, НИЖЕ по течению и по склону, яма закрытого типа. Мухи с ямы на еду замыкают маршрут.'],
+    wash: ['🧼', 'Эпидемиолог', 'Руки без мыла — главный транспорт микробов «от туалета ко рту». Мытьё рук с мылом перед едой и после туалета режет кишечные инфекции примерно вдвое — самое дешёвое лекарство в истории. Мыло варится из золы и жира (модуль 08).']
+  };
+  const onMsg = ['🛡️', 'Эпидемиолог', 'Щит собран: вода обеззаражена, туалет в стороне и ниже по течению, руки моются. Фекально-оральная цепочка разорвана — холере и дизентерии негде разогнаться. До антибиотиков именно эти три правила определяли, какое поселение выживет.'];
+  function update(){
+    const offs = Object.keys(tgs).filter(k => !tgs[k].el.checked);
+    Object.keys(tgs).forEach(k => tgs[k].lbl.classList.toggle('on', tgs[k].el.checked));
+    if (offs.length === 0){
+      sick.style.opacity = '0';
+      healthy.style.opacity = '1';
+      speak(speech, onMsg[0], onMsg[1], onMsg[2], false);
+    } else {
+      sick.style.opacity = '1';
+      healthy.style.opacity = '0';
+      const m = offMsg[offs[0]];
+      speak(speech, m[0], m[1], m[2], true);
+    }
+  }
+  Object.keys(tgs).forEach(k => tgs[k].el.addEventListener('change', update));
+  update();
+})();
+
+/* ============ ИГРА A: ПУТЬ РАНЫ ============ */
+(function woundGame(){
+  const pkt = document.getElementById('woundPkt');
+  const speech = document.getElementById('woundSpeech');
+  const counter = document.getElementById('woundStep');
+  const btnAuto = document.getElementById('woundAuto');
+  const btnPrev = document.getElementById('woundPrev');
+  const btnNext = document.getElementById('woundNext');
+  const foes = {
+    dirt: document.getElementById('enDirt'),
+    bact: document.getElementById('enBact'),
+    flies: document.getElementById('enFlies')
+  };
+  const HIDDEN_AT = { dirt: 0, bact: 1, flies: 2 };
+  const POS = {
+    pressure: [70, 172], wash: [250, 172], antisep: [430, 172],
+    bandage: [610, 172], watch: [790, 172], heal: [970, 172]
+  };
+  const intro = ['🩸', 'Раненый', 'Я порезался ножом о грязную ветку. Кровь, земля, мухи — классика. Проведи меня через шесть станций обработки: жми «Шаг ›» или «Авто». Порядок станций менять нельзя — каждая спасает от своего.'];
+  const STEPS = [
+    { to: 'wash', ava: '🖐️', who: 'Медик', say: 'Сначала давление: чистая ткань на рану, давить непрерывно 10 минут, не подглядывая. Кровь остановилась — теперь самое важное: ПРОМЫТЬ. Обильно, чистой водой с мылом: механика вымывает грязь и большую часть бактерий лучше любой химии.' },
+    { to: 'antisep', ava: '🧼', who: 'Медик', say: 'Грязь ушла. Антисептик — йод или перекись — только НА КОЖУ ВОКРУГ раны: в самой ране они жгут живые клетки и замедляют заживление. Поверхность чистой промытой раны можно прикрыть мёдом — он тянет воду из бактерий и слегка перекисничает.' },
+    { to: 'bandage', ava: '🧴', who: 'Медик', say: 'Повязка: чистая (прокипячённая или проглаженная), дышащая, не перетягивать — пальцы ниже должны оставаться тёплыми и розовыми. Мухи и новая грязь больше не долетят до раны.' },
+    { to: 'watch', ava: '🩹', who: 'Медик', say: 'Наблюдение 3–5 дней: краснота спадает, боли меньше — идём по плану. Нарастают отёк, боль, гной, жар или пошли красные полосы от раны — инфекцию вскрывают, промывают и дренируют, тянуть нельзя. Глубокие грязные раны потому и не зашивают наглухо в поле.' },
+    { to: 'heal', ava: '👀', who: 'Медик', say: 'Контрольный осмотр: розовая молодая ткань, сухо, не болит. Победа! Порез, который сто лет назад мог стоить руки или жизни, закрыт за десять минут работы с чистой водой, мылом и тряпкой.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.pressure : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    Object.keys(foes).forEach(k => {
+      foes[k].style.opacity = (i >= HIDDEN_AT[k]) ? '0' : '1';
+    });
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    Object.keys(foes).forEach(k => { foes[k].style.opacity = '1'; });
+    pkt.setAttribute('transform', `translate(${POS.pressure[0]},${POS.pressure[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.pressure : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#woundScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#woundScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#woundCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#woundCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА C: ПОЛЕВОЙ МЕДИК ============ */
+(function dispatcher(){
+  const speech = document.getElementById('mSpeech');
+  const scoreEl = document.getElementById('mScore');
+  const continueBtn = document.getElementById('mContinue');
+  const chainRow = document.getElementById('rowChain');
+  const doors = [document.getElementById('mdoor0'), document.getElementById('mdoor1'), document.getElementById('mdoor2')];
+  const lbls = [document.getElementById('mdoorLbl0'), document.getElementById('mdoorLbl1'), document.getElementById('mdoorLbl2')];
+  const rounds = [
+    {
+      sit: ['🪓', 'Дровосек', 'Раунд 1. Товарищ глубоко порезал предплечье топором: кровь бьёт пульсирующей струёй, он бледнеет. Твои первые 10 секунд?'],
+      opts: ['🖐️ Давить на рану чистой тканью; не держит — жгут на 5+ см выше', '🩹 Жгут НИЖЕ раны, ближе к кисти', '🌿 Засыпать рану травой и приложить подорожник'],
+      right: 0,
+      ok: 'Верно! Пульсирующая струя — артерия, счёт на минуты. Прямое давление — основа (AHA/Red Cross 2024); не помогает — жгут ВЫШЕ раны на 5+ см, не на сустав, затянуть до остановки крови, записать время наложения. Трава в открытую рану — подарок инфекции.',
+      err: 'Подсказка: жгут ниже раны не перекроет приток крови К ране, а трава в артериальном кровотечении — потеря времени и заражение. Смотри строку «🖐️ Кровь».'
+    },
+    {
+      sit: ['🍲', 'Повар', 'Раунд 2. Ребёнок опрокинул на кисть кастрюлю кипятка. Кожа красная, вздувается пузырь. Что делаешь ПЕРВЫМ делом?'],
+      opts: ['🧈 Смазать маслом или сметаной — бабушкино средство', '💧 Охлаждать чистой прохладной водой 5–20 минут', '📌 Проколоть пузырь и обработать йодом'],
+      right: 1,
+      ok: 'Верно! Немедленно охлаждать проточной водой: ожог продолжает идти вглубь ещё минуты после контакта, вода останавливает процесс и снижает глубину. Масло и сметана запирают жар внутри. Пузырь — стерильная повязка природы, не вскрывать.',
+      err: 'Подсказка: жир запирает тепло в коже и усугубляет ожог, а вскрытый пузырь — открытые ворота инфекции. Что говорит строка «🔥 Ожог»?'
+    },
+    {
+      sit: ['🚽', 'Мать', 'Раунд 3. У ребёнка второй день жидкий стул 6–8 раз в день, вялый, плачет без слёз. Воды чистой хватает. Главное лекарство?'],
+      opts: ['🧂 ОРС: 1 л воды + 6 ч.л. сахара + 0,5 ч.л. соли, поить малыми глотками', '💧 Только кипячёная вода без соли и сахара', '💊 Антибиотик «на всякий случай» из запаса'],
+      right: 0,
+      ok: 'Верно! Убивает не понос, а обезвоживание. ОРС по рецепту WHO: 1 литр чистой воды + 6 чайных ложек сахара + 0,5 чайной соли, поить часто и помалу после каждого стула. Сахар помогает соли всосаться — просто вода не восстанавливает электролиты. Антибиотики вслепую — только вред: большинство диарей вирусные и проходят сами.',
+      err: 'Подсказка: «плачет без слёз» — уже обезвоживание. Одна вода не восстановит потерянные соли, а вслепую данный антибиотик при вирусной диарее бесполезен и вреден. Строка «🧂 Диарея → ОРС».'
+    },
+    {
+      event: ['🦠', 'Старейшина', 'СОБЫТИЕ: в поселении вспышка дизентерии — болеют семьями. Осмотр показал: туалет выкопан в 10 метрах от колодца, ВЫШЕ по склону, руки моют редко. В шпаргалке подсвечена строка «🛡️ Эпидемия» — читай внимательно.'],
+      sit: ['🦠', 'Старейшина', 'Раунд 4. Дизентерия косит поселение. Какое решение спасёт больше всего жизней на этой неделе?'],
+      opts: ['💊 Раздать всем антибиотики для профилактики', '🚻 Перенести туалет на 30+ м ниже колодца + обязательное мытьё рук + кипятить всю воду', '🔥 Кипятить только питьевую воду — остальное само пройдёт'],
+      right: 1,
+      ok: 'Верно! Эпидемию лечат разрывом цепочки передачи: туалет ниже и дальше от воды, мытьё рук (режет передачу вдвое), обеззараживание всей воды + изоляция больных и их посуды. Массовая антибиотикопрофилактика — путь к устойчивой дизентерии, которую потом не вылечить. Кипячения только питьевой воды мало: грязные руки и посуда замыкают круг.',
+      err: 'Подсказка: таблетки не отменят туалет в 10 метрах выше колодца — микробы продолжат приходить по воде и рукам. Смотри строку «🛡️ Эпидемия»: что рвёт цепочку?'
+    },
+    {
+      sit: ['🔩', 'Строитель', 'Раунд 5. Наступил на ржавый гвоздь: глубокий узкий прокол стопы, кровь уже остановилась. Дальше?'],
+      opts: ['🩹 Плотно заклеить пластырем и забыть', '🧼 Обильно промыть, не закрывать наглухо, наблюдать, покой; вакцина от столбняка — вопрос к знающему', '🍯 Залить мёдом и забинтовать потуже'],
+      right: 1,
+      ok: 'Верно! Колотые раны — рай анаэробов (столбняк!): их не зашивают и не заклеивают наглухо. Промыть обильно (в идеале под напором), чистая свободная повязка, наблюдать за красными флагами, разгрузить стопу. Прививка от столбняка — то, о чём думают ЗАРАНЕЕ: включи её в медицинский запас поселения.',
+      err: 'Подсказка: узкая глубокая рана без воздуха — идеал для столбняка; заклеенная наглухо она станет абсцессом. Промыть, оставить дренироваться, наблюдать.'
+    }
+  ];
+  let r = 0, score = 0, locked = false;
+  function waitContinue(){
+    return new Promise(res => {
+      continueBtn.style.display = 'inline-flex';
+      continueBtn.onclick = () => { continueBtn.style.display = 'none'; res(); };
+    });
+  }
+  function setDoorLabel(i, text){
+    const t = lbls[i];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const cand = cur ? cur + ' ' + w : w;
+      if (cand.length > 26 && cur){ lines.push(cur); cur = w; } else { cur = cand; }
+    });
+    if (cur) lines.push(cur);
+    const n = lines.length;
+    lines.forEach((ln, k) => {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', t.getAttribute('x'));
+      ts.setAttribute('y', String(187 - (n - 1) * 8.5 + k * 17));
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+  }
+  function paintRound(){
+    const rd = rounds[r];
+    rd.opts.forEach((o, i) => {
+      setDoorLabel(i, o);
+      doors[i].classList.remove('ok', 'err');
+    });
+    speak(speech, rd.sit[0], rd.sit[1], rd.sit[2], false);
+    locked = false;
+  }
+  function clickDoor(i){
+    if (locked || r >= rounds.length) return;
+    const rd = rounds[r];
+    if (i === rd.right){
+      locked = true;
+      score++; scoreEl.textContent = `счёт: ${score} из ${rounds.length}`;
+      doors[i].classList.add('ok');
+      speak(speech, '✅', 'Медпункт', rd.ok, false);
+      setTimeout(async () => {
+        r++;
+        if (r < rounds.length){
+          if (rounds[r].event){
+            speak(speech, rounds[r].event[0], rounds[r].event[1], rounds[r].event[2], true);
+            chainRow.classList.add('hl');
+            await waitContinue();
+          }
+          await sleep(RM ? 300 : 2200);
+          paintRound();
+        } else {
+          speak(speech, '🏆', 'Медпункт', `Смена окончена! Твой счёт: ${score} из ${rounds.length}. Если 5 из 5 — поселение в надёжных руках. Меньше? Перечитай шпаргалку и обнови страницу — попробуй снова.`, false);
+        }
+      }, RM ? 300 : 2400);
+    } else {
+      const d = doors[i];
+      d.classList.add('err');
+      speak(speech, '⚠️', 'Медпункт', rd.err, true);
+      setTimeout(() => d.classList.remove('err'), 600);
+    }
+  }
+  doors.forEach((d, i) => {
+    d.addEventListener('click', () => clickDoor(i));
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickDoor(i); } });
+  });
+  paintRound();
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Рецепт раствора для регидратации (ОРС) по WHO на 1 литр чистой воды:',
+    a: ['6 чайных ложек сахара + 0,5 чайной ложки соли', '1 стакан сахара + ложка соли', 'Только соль, 2 столовые ложки'], right: 0,
+    ex: '6 ч.л. сахара + 0,5 ч.л. соли на литр (на вкус — «не солонее слёз»). Сахар помогает натрию всосаться: вместе они возвращают и воду, и соли. Приготовил — использовал за 24 часа.' },
+  { q: 'Куда накладывать жгут при неостанавливаемом кровотечении из ноги?',
+    a: ['Ниже раны, ближе к стопе', 'На 5+ см ВЫШЕ раны, не на сустав, затянуть до остановки крови, записать время', 'Прямо на рану'], right: 1,
+    ex: 'Жгут перекрывает ПРИТОК крови к ране, поэтому — выше. Не на сустав (не пережмёт), затянуть до остановки кровотечения, время наложения записать: жгут — крайняя мера с ограниченным временем.' },
+  { q: 'Ожог кипятком: чего делать НЕЛЬЗЯ?',
+    a: ['Охлаждать проточной водой 5–20 минут', 'Мазать маслом/сметаной и вскрывать пузыри', 'Накрыть чистой сухой повязкой'], right: 1,
+    ex: 'Жир запирает жар в тканях и углубляет ожог; вскрытый пузырь — открытые ворота инфекции. Правильно: вода сразу, потом свободная чистая повязка.' },
+  { q: 'Чай из ивовой коры (природный «аспирин»):',
+    a: ['Можно всем без исключения', 'Только взрослым: детям нельзя (риск синдрома Рея), беременным нельзя, при язве/астме/болезнях почек нельзя', 'Работает только если кору собрать в полнолуние'], right: 1,
+    ex: 'Салицин ивы — предок аспирина и наследует его ограничения: детям при вирусных инфекциях категорически нельзя (синдром Рея), плюс риски для желудка, почек и аллергиков.' },
+  { q: '«Пенициллин из плесени на хлебе» в полевых условиях:',
+    a: ['Рабочая замена аптечному антибиотику', 'Опасный миф: вид плесени не тот, дозы нет, риск занести в рану новую инфекцию или токсины', 'Работает, если плесень зелёная'], right: 1,
+    ex: 'Аптечный пенициллин — промышленные штаммы Penicillium и точные дозы. Хлебная плесень — чаще Aspergillus и мукор, включая токсичные (афлатоксин). Реальная полевая альтернатива — профилактика: промывание, мёд, санитария + запас настоящих антибиотиков.' }
+]);
+
+/* ============ HERO: ПУЛЬС ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  for (let i = 0; i < 5; i++){
+    const y = 60 + i * 120;
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    let d = `M -60 ${y} L 300 ${y} L 320 ${y} L 335 ${y - 26} L 350 ${y + 34} L 365 ${y - 18} L 380 ${y} L 1120 ${y}`;
+    p.setAttribute('d', d);
+    p.setAttribute('stroke', i % 2 ? 'var(--accent)' : 'var(--line)');
+    p.setAttribute('stroke-width', '1.6');
+    p.setAttribute('fill', 'none');
+    p.style.opacity = String(.14 + (i % 3) * .07);
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'stroke-dashoffset');
+    p.setAttribute('stroke-dasharray', '420 800');
+    a.setAttribute('from', '1220'); a.setAttribute('to', '0');
+    a.setAttribute('dur', (5 + i * 0.7) + 's'); a.setAttribute('begin', (-i * 1.3) + 's');
+    a.setAttribute('repeatCount', 'indefinite');
+    p.appendChild(a); svg.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>

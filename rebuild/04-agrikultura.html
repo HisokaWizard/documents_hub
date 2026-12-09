@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 04 · Сельское хозяйство — калорийный фундамент</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#7BC96F; --accent-dim:rgba(123,201,111,.12);   /* green — поле */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13);
+  --seed:#E3C56B;
+  --risk-weed:#6BBF59; --risk-pest:#FFB454; --risk-dry:#58A6FF; --risk-frost:#9CD0FF;
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#08150A}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#BFD4E6}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#152413}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.foe{transition:opacity .6s}
+.foe-lbl{font-family:var(--font-mono);font-size:9px;fill:var(--muted);text-anchor:middle}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(123,201,111,.35))}
+.cable-g:focus{outline:none}
+.cable-g:focus-visible .out-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(123,201,111,.35))}
+.diagram-lbl{font-family:var(--font-body);font-size:13px;fill:var(--ink)}
+.diagram-sub{font-family:var(--font-mono);font-size:10.5px;fill:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(123,201,111,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+.rt-row.dead{opacity:.38;text-decoration:line-through}
+.rt-row.hl{color:var(--accent)}
+.rt-row.hl .dst{color:var(--accent)}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.builder{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:860px){.slots{grid-template-columns:1fr 1fr}}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:16px 12px;min-height:110px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s,background .3s}
+.slot .hint{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.slot .filled{font-size:13.5px;color:var(--ink);font-family:var(--font-mono);background:var(--surface2);border-radius:8px;padding:8px 10px;word-break:break-word}
+.slot.done{border-color:var(--accent);border-style:solid;background:var(--accent-dim)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-family:var(--font-mono);font-size:13.5px;background:var(--surface2);color:#BFD4E6;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:border-color .25s,transform .2s,opacity .25s}
+.chip:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px)}
+.chip:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.chip.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.builder-done{display:none;margin-top:20px;border-top:1px dashed var(--line);padding-top:18px;font-size:14.5px;color:var(--muted)}
+.builder-done.show{display:block}
+.builder-done b{color:var(--ink)}
+.compost-demo{font-size:40px;text-align:center;margin-top:10px;opacity:0;transition:opacity .8s}
+.compost-demo.lit{opacity:1}
+
+.cable-g{cursor:pointer}
+.cable-hit{stroke:transparent;stroke-width:30;fill:none}
+.cable{stroke:var(--line);stroke-width:2.5;fill:none;transition:stroke .25s}
+.cable-g:hover .cable,.cable-g.ok .cable{stroke:var(--accent)}
+.cable-g.err .cable{stroke:var(--exposed)}
+.cable-g.err{animation:shake .45s ease}
+.out-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .25s}
+.cable-g:hover .out-box{stroke:var(--accent)}
+.cable-g.ok .out-box{stroke:var(--accent)}
+.cable-lbl{font-family:var(--font-body);font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(123,201,111,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#ADCBFF}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#why" data-s="why" aria-label="Зачем"></a>
+  <a href="#journey" data-s="journey" aria-label="Год семени"></a>
+  <a href="#soil" data-s="soil" aria-label="Почва"></a>
+  <a href="#compost" data-s="compost" aria-label="Компост"></a>
+  <a href="#rotation" data-s="rotation" aria-label="Севооборот"></a>
+  <a href="#dispatch" data-s="dispatch" aria-label="Диспетчер"></a>
+  <a href="#seeds" data-s="seeds" aria-label="Семена"></a>
+  <a href="#animals" data-s="animals" aria-label="Живность"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Хаб «Rebuild: цивилизация с нуля» · <b>Модуль 04</b> / 11</div>
+  <h1>СЕЛЬСКОЕ ХОЗЯЙСТВО —<br>КАЛОРИЙНЫЙ ФУНДАМЕНТ</h1>
+  <p class="lead">Собирательство кормит сегодня, поле кормит весь год. Цивилизация началась ровно тогда, когда человек перестал бегать за едой и заставил еду расти у порога. Этот модуль: что сажать ради калорий, как делать почву из мусора и как замкнуть цикл — от семени до семени.</p>
+  <div class="hero-games">
+    <span>🌱 год семени</span><span>🍂 компостная лазанья</span><span>👨‍🌾 диспетчер-агроном</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="why" class="reveal">
+  <div class="kicker">Стратегия</div>
+  <h2>🥔 Сначала калории, потом вкусняшки</h2>
+  <p>Главная ошибка «сада выживания» — выращивать салат и помидоры. Зелень даёт 50–100 ккал с квадратного метра, а тяжёлая работа на воздухе требует 3000+ ккал В ДЕНЬ на человека. Хребет выживания — крахмалистые staples (основные культуры), которые много калорий дают, мало просят и долго хранятся:</p>
+  <div class="rt">
+    <div class="rt-title">Калорийные чемпионы умеренного климата</div>
+    <div class="rt-row"><span class="dst">1. 🥔 Картофель</span><span>~230–350 ккал с квадратного СТУПНЯ за сезон; чемпион умеренных широт; растёт даже под соломой; хранится в погребе месяцами</span></div>
+    <div class="rt-row"><span class="dst">2. 🫘 Сухая фасоль/бобы</span><span>белок, которого нет в картофеле; сушёные хранятся ГОДАМИ в сухом месте; заодно удобряют почву азотом</span></div>
+    <div class="rt-row"><span class="dst">3. 🎃 Тыква зимних сортов</span><span>хранится без погреба до весны прямо на полу; семечки — жир и белок</span></div>
+    <div class="rt-row"><span class="dst">4. 🌽 Зерновая кукуруза</span><span>калорий много, но требовательна: нужен блок (не ряд!) и длинное лето; размол → мамалыга/лепёшки</span></div>
+    <div class="rt-row"><span class="dst">5. 🌻 Подсолнечник</span><span>жир (самый дефицитный макронутриент) + семечки; масло, жареные ядра, жмых скоту</span></div>
+  </div>
+  <div class="note"><b>Формула запаса:</b> картофель/тыква (углеводы) + фасоль/бобы (белок) + подсолнечник/животные (жиры) + квашеная капуста и зелень зимой (витамина С против цинги). Три кита: [[03-pishcha|хранение из модуля 03]] + поле + семена. Без семян всё это работает ровно один сезон.</div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 1 · путь с репликами</div>
+  <h2>🌱 Год семени</h2>
+  <p>Проведи семечко через весь сезон: посев → всходы → рост → урожай → хранение → и обратно в семена. На каждой станции от посева отваливается один РИСК (сорняки, вредители, засуха, заморозки) — если знаешь приём. «Авто» или «‹ Назад» / «Шаг ›», клик по станциям — карточки.</p>
+  <div class="scene-wrap">
+    <svg id="seedScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции сезона: от семени до семени">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nSow" data-node="sow" tabindex="0" role="button" aria-label="Станция: посев">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">🌰 Посев</text>
+        <text class="node-sub" x="70" y="214">после заморозков</text>
+      </g>
+      <g class="node-g" id="nSprout" data-node="sprout" tabindex="0" role="button" aria-label="Станция: всходы">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">🌱 Всходы</text>
+        <text class="node-sub" x="250" y="214">прополка!</text>
+      </g>
+      <g class="node-g" id="nGrow" data-node="grow" tabindex="0" role="button" aria-label="Станция: рост">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">🌿 Рост</text>
+        <text class="node-sub" x="430" y="214">мульча и полив</text>
+      </g>
+      <g class="node-g" id="nFlower" data-node="flower" tabindex="0" role="button" aria-label="Станция: цветение">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">🌼 Цветение</text>
+        <text class="node-sub" x="610" y="214">опыление</text>
+      </g>
+      <g class="node-g" id="nHarvest" data-node="harvest" tabindex="0" role="button" aria-label="Станция: урожай">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">🥔 Урожай</text>
+        <text class="node-sub" x="790" y="214">до заморозков</text>
+      </g>
+      <g class="node-g" id="nSeedStore" data-node="seedstore" tabindex="0" role="button" aria-label="Станция: семена на год">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">♻️ Семена</text>
+        <text class="node-sub" x="970" y="214">цикл замкнулся</text>
+      </g>
+      <g id="seedPkt" transform="translate(70,172)">
+        <circle id="seedCore" r="6" fill="var(--seed)" stroke="#8A743A" stroke-width="1.5"></circle>
+        <circle id="enWeed" class="foe" cx="-27" cy="-26" r="6" fill="var(--risk-weed)"></circle>
+        <text class="foe-lbl" x="-27" y="-36">сорняки</text>
+        <circle id="enPest" class="foe" cx="-9" cy="-32" r="6" fill="var(--risk-pest)"></circle>
+        <text class="foe-lbl" x="-9" y="-42">вредители</text>
+        <circle id="enDry" class="foe" cx="9" cy="-32" r="6" fill="var(--risk-dry)"></circle>
+        <text class="foe-lbl" x="9" y="-42">засуха</text>
+        <circle id="enFrost" class="foe" cx="27" cy="-26" r="6" fill="var(--risk-frost)"></circle>
+        <text class="foe-lbl" x="27" y="-36">заморозки</text>
+      </g>
+    </svg>
+    <div class="speech" id="seedSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="seedAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="seedPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="seedNext" type="button">Шаг ›</button>
+      <span class="step-count" id="seedStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="seedCards">
+    <div class="icard" data-for="sow"><h3>🌰 Посев</h3><p>Сеют, когда почва прогрелась и угроза возвратных заморозков миновала (для средней полосы — конец мая для теплолюбивых; холодостойкие — как только сошёл снег). Глубина — примерно 2–3 диаметра семени. Мелкие семена не закапывать!</p></div>
+    <div class="icard" data-for="sprout"><h3>🌱 Всходы и прополка</h3><p>Первые две недели решают всё: сорняки растут быстрее культур и забирают свет и воду. Прополка тяпкой раз в 5–7 дней, прореживание (морковь/свёкла — оставить сильнейших через 5–8 см). Мульча соломой между рядов убивает две проблемы сразу.</p></div>
+    <div class="icard" data-for="grow"><h3>🌿 Рост: вода и еда</h3><p>Полив редкий, но ОБИЛЬНЫЙ (ведро на куст, под корень, утром или вечером) — корни идут вглубь. Частый полив по чуть-чуть — корни у поверхности, первая же засуха убьёт. Мульча (солома, трава, листья, 10–15 см) держит влагу и кормит почву.</p></div>
+    <div class="icard" data-for="flower"><h3>🌼 Цветение и опыление</h3><p>Кукуруза опыляется ветром — поэтому её сажают БЛОКОМ минимум 4×4 ряда, а не одной длинной грядкой (иначе пустые початки). Остальным помогают пчёлы: не травить во время цветения, оставить немного цветущих сорняков на краю.</p></div>
+    <div class="icard" data-for="harvest"><h3>🥔 Урожай</h3><p>Снять ДО устойчивых заморозков. Корнеплоды — в сухой день, слегка обсушить на грядке (не мыть!), тыквы — с ножкой 3–5 см. Часть урожая СРАЗУ отложить на семена: самые здоровые, самые ранние, с лучших кустов.</p></div>
+    <div class="icard" data-for="seedstore"><h3>♻️ Семена на год</h3><p>Высушить (тень, не печь!), хранить в сухом прохладном тёмном месте в подписанных пакетах. Проверить всхожесть перед посевом (тест ниже). Цикл замкнулся: семечко стало урожаем и снова стало семечком. Так поле кормит вечно.</p></div>
+  </div>
+</section>
+
+<section id="soil" class="reveal">
+  <div class="kicker">Основа основ</div>
+  <h2>🟤 Почва: сначала кормим её, потом она нас</h2>
+  <p>Урожай — это функция почвы. Хорошая новость: почву можно СОЗДАТЬ из того, что под ногами, плюс из мусора.</p>
+  <h3>Тест с банкой: что у тебя под ногами</h3>
+  <p>Горсть земли (без камней) в банку, до половины, долить воды, ложка соли, трясти минуту, оставить на сутки. Слои осядут: внизу песок, посередине ил (silt), сверху глина, поверх — плавающая органика. Идеал — суглинок (loam): примерно поровну песка, ила и глины. Песок = вода уходит мгновенно (лечим органикой/компостом). Глина = вода стоит, комом (лечим песком + органикой, НЕ месить мокрую!).</p>
+  <h3>Чем кормить почву без магазина</h3>
+  <div class="rt">
+    <div class="rt-title">Удобрения из ничего</div>
+    <div class="rt-row"><span class="dst">🍂 Компост</span><span>универсальное золото: всё питание + структура; рецепт — в игре ниже</span></div>
+    <div class="rt-row"><span class="dst">💩 Навоз травоядных</span><span>коровий/конский/кроличий/птичий. Птичий — самый злой: ТОЛЬКО перепревший или компостированный (свежий сжигает корни). Под осеннюю перекопку</span></div>
+    <div class="rt-row"><span class="dst">🌿 Сидераты</span><span>посеять густо и скосить/закопать зелёными: люпин, клевер, вика, горох (азот из воздуха!), горчица, рожь. Бесплатное удобрение + рыхление</span></div>
+    <div class="rt-row"><span class="dst">🪵 Зола</span><span>калий + кальций + раскисление; горсть на м² под перекопку. НЕ на кислые любители (картофель любит слабокислую — золу под него осторожно); никогда не смешивать со свежим навозом (потеря азота)</span></div>
+    <div class="rt-row"><span class="dst">🍵 Травяной чай</span><span>бочка: 1 часть травы (крапива! одуванчик, окопник) + 10 частей воды, бродить 1–2 недели, разводить 1:10 и поливать под корень — азотная подкормка бесплатно</span></div>
+    <div class="rt-row"><span class="dst">🐟 Рыбные отходы</span><span>мелкая рыба и потроха — закопать в лунку/борозду: азот+фосфор на сезон (классика коренных американцев: рыбка под каждый кукурузный холмик)</span></div>
+  </div>
+  <div class="note"><b>Мульча — лень, которая кормит:</b> 10–15 см соломы/скошенной травы/листьев между растениями = минус полив (влага не испаряется), минус прополка (сорняки не пробиваются), плюс черви и гумус (мульча постепенно превращается в почву). Самый недооценённый приём выживания.</div>
+</section>
+
+<section id="compost" class="reveal">
+  <div class="kicker">Игра 2 · конструктор</div>
+  <h2>🍂 Компостная лазанья</h2>
+  <p>Компост — это почва, которую ты делаешь сам из мусора. Секрет один: правильное соотношение «коричневого» (углерод C) и «зелёного» (азот N) — примерно 30:1, по объёму 2–3 части коричневого на 1 часть зелёного. Собери кучу слоями; лишние чипы в компост НЕ кладут.</p>
+  <div class="builder">
+    <div class="slots">
+      <div class="slot" id="slot0"><span class="hint">слой 1 · низ</span></div>
+      <div class="slot" id="slot1"><span class="hint">слой 2</span></div>
+      <div class="slot" id="slot2"><span class="hint">слой 3</span></div>
+      <div class="slot" id="slot3"><span class="hint">уход</span></div>
+    </div>
+    <div class="chips" id="chipsRow"></div>
+    <div class="speech" id="builderSpeech" style="margin-top:18px"></div>
+    <div class="builder-done" id="builderDone">
+      <div class="compost-demo" id="compostDemo">🍂🌿🍂💧 → 🟤✨</div>
+      <b>Куча заложена!</b> Дальше микробы работают сами: греется до 50–65 °C, оседает — добавляй слои, раз в пару недель переверни вилами (кислород!) и следи за влажностью «отжатой губки». Через 2–4 месяца (в жаре) или сезон (в ленивой куче) — рыхлая тёмная масса с запахом лесной земли. Тест готовности: семена редиса в ней прорастают за 2–3 дня.
+    </div>
+  </div>
+</section>
+
+<section id="rotation" class="reveal">
+  <div class="kicker">Планирование</div>
+  <h2>🔄 Севооборот и «три сестры»</h2>
+  <p>Одна культура на одной грядке год за годом = истощённая почва и армия привыкших вредителей. Лечится ротацией: каждая семья растений возвращается на ту же грядку не раньше, чем через 3–4 года.</p>
+  <div class="scene-wrap">
+    <svg class="scene-svg" viewBox="0 0 1060 230" role="img" aria-label="Схема четырёхлетней ротации грядок">
+      <g transform="translate(60,40)">
+        <rect x="0" y="0" width="180" height="70" rx="10" fill="#1D2A1A" stroke="var(--line)"></rect>
+        <text class="diagram-lbl" x="90" y="28" text-anchor="middle">год 1: бобовые</text>
+        <text class="diagram-sub" x="90" y="48" text-anchor="middle">фасоль, горох — копят азот</text>
+        <rect x="0" y="95" width="180" height="70" rx="10" fill="#241D2A" stroke="var(--line)"></rect>
+        <text class="diagram-lbl" x="90" y="123" text-anchor="middle">год 2: «обжоры»</text>
+        <text class="diagram-sub" x="90" y="143" text-anchor="middle">капуста, тыквы, кукуруза — едят азот</text>
+      </g>
+      <g transform="translate(330,40)">
+        <rect x="0" y="0" width="180" height="70" rx="10" fill="#2A241D" stroke="var(--line)"></rect>
+        <text class="diagram-lbl" x="90" y="28" text-anchor="middle">год 3: корнеплоды</text>
+        <text class="diagram-sub" x="90" y="48" text-anchor="middle">свёкла, морковь, репа</text>
+        <rect x="0" y="95" width="180" height="70" rx="10" fill="#1D242A" stroke="var(--line)"></rect>
+        <text class="diagram-lbl" x="90" y="123" text-anchor="middle">год 4: отдых</text>
+        <text class="diagram-sub" x="90" y="143" text-anchor="middle">сидераты под скос, компост</text>
+      </g>
+      <g transform="translate(620,40)">
+        <rect x="0" y="0" width="180" height="70" rx="10" fill="#2A1D1D" stroke="var(--line)"></rect>
+        <text class="diagram-lbl" x="90" y="28" text-anchor="middle">картофель/томаты</text>
+        <text class="diagram-sub" x="90" y="48" text-anchor="middle">паслёновые — отдельно!</text>
+        <rect x="0" y="95" width="180" height="70" rx="10" fill="#1D2A1A" stroke="var(--line)"></rect>
+        <text class="diagram-lbl" x="90" y="123" text-anchor="middle">после них — бобовые</text>
+        <text class="diagram-sub" x="90" y="143" text-anchor="middle">восстанавливают азот</text>
+      </g>
+      <text class="diagram-sub" x="60" y="215">правило: не сажать одну семью на том же месте два года подряд; паслёновые (картофель, томат) и тыквенные — самые «прожорливые»</text>
+    </svg>
+  </div>
+  <h3 style="margin-top:26px">🌽🫘🎃 Три сестры</h3>
+  <p>Готовая поликультурная схема индейцев Северной Америки, которой уже тысячи лет: кукуруза даёт фасоли опору, фасоль кормит всех азотом, тыква своими широкими листьями укрывает землю (влага + нет сорняков). Сажают блоком от 3×3 м: сначала кукурузу; когда она по колено (~15 см) — фасоль вокруг каждого четвёртого стебля; тыкву — по краям блока. Одна грядка = углеводы + белок + витамины.</p>
+  <div class="note"><b>Конвейерная посадка:</b> быстрорастущее (редис, салат, репа — 30–45 дней) сеют каждые 2 недели малыми порциями — еда идёт потоком, а не одной волной. Освободившуюся грядку сразу засевай следующим кругом или сидератом: голая земля = потеря влаги и сорняки.</div>
+</section>
+
+<section id="dispatch" class="reveal">
+  <div class="kicker">Игра 3 · диспетчер</div>
+  <h2>👨‍🌾 Диспетчер-агроном</h2>
+  <p>Ты — главный по полю поселения. Приходит ситуация — выбирай решение («дверь»). Шпаргалка — над сценой. Таймера нет: кликай дверь, когда готов.</p>
+  <div class="rt" id="agroCheat">
+    <div class="rt-title">Шпаргалка агронома</div>
+    <div class="rt-row" id="rowPotato"><span class="dst">🥔 Картофель</span><span>максимум калорий с метра в умеренном климате; растёт под соломой; хранится в погребе</span></div>
+    <div class="rt-row" id="rowLegume"><span class="dst">🫘 Бобовые/сидераты</span><span>кормят почву азотом; сажают ПОСЛЕ прожорливых и на отдых грядки</span></div>
+    <div class="rt-row" id="rowBlock"><span class="dst">🌽 Кукуруза блоком</span><span>опыляется ветром: только квадратный блок ≥4×4 рядов, не одна грядка</span></div>
+    <div class="rt-row" id="rowF1"><span class="dst">♻️ Свои семена</span><span>собирать только со СВОИХ сортов (не F1-гибридов); сушить, хранить в сухоте, проверять всхожесть</span></div>
+    <div class="rt-row" id="rowMulch"><span class="dst">🍂 Мульча 10–15 см</span><span>солома/трава: держит влагу, глушит сорняки, кормит почву</span></div>
+  </div>
+  <div class="scene-wrap">
+    <div class="speech" id="aSpeech"></div>
+    <svg id="aScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Три двери агрономических решений">
+      <line class="wire" x1="60" y1="60" x2="1000" y2="60"></line>
+      <g class="cable-g" id="adoor0" tabindex="0" role="button" aria-label="Вариант 1">
+        <path class="cable-hit" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <path class="cable" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <rect class="out-box" x="95" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="adoorLbl0" x="200" y="187">дверь 1</text>
+      </g>
+      <g class="cable-g" id="adoor1" tabindex="0" role="button" aria-label="Вариант 2">
+        <path class="cable-hit" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <path class="cable" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <rect class="out-box" x="425" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="adoorLbl1" x="530" y="187">дверь 2</text>
+      </g>
+      <g class="cable-g" id="adoor2" tabindex="0" role="button" aria-label="Вариант 3">
+        <path class="cable-hit" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <path class="cable" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <rect class="out-box" x="755" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="adoorLbl2" x="860" y="187">дверь 3</text>
+      </g>
+      <text class="node-sub" x="60" y="34" style="font-size:12px">ситуация →</text>
+    </svg>
+    <div class="btn-row">
+      <span class="score" id="aScore">счёт: 0</span>
+      <button class="btn" id="aContinue" type="button" style="display:none">Понятно, продолжить ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="seeds" class="reveal">
+  <div class="kicker">Семенной фонд</div>
+  <h2>♻️ Семена: банк, который нельзя потерять</h2>
+  <p>Семена — это валюта следующего урожая. Нет своих семян = каждый год начинаешь с нуля и зависишь от чужих.</p>
+  <div class="rt">
+    <div class="rt-title">Правила семенного фонда</div>
+    <div class="rt-row"><span class="dst">Отбор</span><span>семена — с самых ЗДОРОВЫХ, ранних и урожайных кустов (не с последнего, что дожил!). Признак «удобный мне» закрепляется поколениями — ты сам ведёшь селекцию</span></div>
+    <div class="rt-row"><span class="dst">F1-гибриды</span><span>на пакете надпись F1 — семена с таких растений НЕ собирать: во втором поколении расщепление, урожай непредсказуем. Свои сорта (open-pollinated, «сортовые») — повторяют родителей</span></div>
+    <div class="rt-row"><span class="dst">Сухие семена</span><span>фасоль, горох, кукуруза, салат, редис: дать созреть на кусте/досушить, вынуть, досушить до звона</span></div>
+    <div class="rt-row"><span class="dst">Мокрые семена</span><span>томат, огурец, тыква: вынуть с мякотью, томатные — сбродить 2–3 дня в банке (полезные бактерии снимают оболочку и убивают болезни), промыть, высушить</span></div>
+    <div class="rt-row"><span class="dst">Сушка</span><span>в тени, проветриваемо, НЕ на печи и не на солнце (жареный зародыш мёртв). Недосушенные семена сгниют в банке</span></div>
+    <div class="rt-row"><span class="dst">Хранение</span><span>сухо + прохладно + темно: банки с плотной крышкой, подписать сорт и ГОД. Горсть золы или риса в марле внутри банки — впитывает влагу</span></div>
+    <div class="rt-row"><span class="dst">Тест всхожести</span><span>весной: 10 семян на мокрую бумагу в тёплое место, держать влажными. Через 3–7 дней считать проросшие: ≥7 из 10 — сеять как обычно; 4–6 — сеять вдвое гуще; ≤3 — заменить партию</span></div>
+  </div>
+  <div class="note"><b>Срок жизни семян (в сухом прохладе):</b> лук и пастернак — 1–2 года; кукуруза, горох, фасоль, салат — 3–5; томат, огурец, тыква, редис — 4–6; картофель вообще размножают клубнями, а не семенами. Держи оборотный фонд: сеешь половину, вторую хранишь — страховка от неурожайного года.</div>
+</section>
+
+<section id="animals" class="reveal">
+  <div class="kicker">Живой цех</div>
+  <h2>🐔 Минимальная живность</h2>
+  <p>Животные превращают то, что человек не ест (трава, объедки, сорняки, черви), в то, что ест (яйца, мясо, жир). И дают навоз для почвы — замыкая круг.</p>
+  <div class="info-cards">
+    <div class="icard"><h3>🐔 Куры</h3><p>Стартовый набор: 4–6 кур = 3–5 яиц в день. Едят объедки, траву, насекомых. Яйцо — идеальный белок; куриный помёт — самое злое удобрение (только компостировать).</p></div>
+    <div class="icard"><h3>🐇 Кролики</h3><p>Машина размножения: самка даёт 20–30 крольчат в год. Едят траву и сено — ноль конкуренции с человеком за зерно. Мясо + шкурки + отличный «холодный» навоз (можно сразу на грядки).</p></div>
+    <div class="icard"><h3>🐐 Козы</h3><p>«Корова бедняка»: 2–3 литра молока в день с одной козы на подножном корме и веточном. Молоко = ещё и сыр/кефир (хранится без холодильника).</p></div>
+    <div class="icard"><h3>🐝 Пчёлы</h3><p>Мёд — единственная еда, которая не портится ВЕЧНО, плюс воск (свечи = свет и часы работы зимой) и опыление всего огорода (+30% урожая). Продвинутый уровень.</p></div>
+    <div class="icard"><h3>🎣 Прудовая рыба</h3><p>Карп/карась в пруду растут сами на водорослях и объедках. Зимой — прорубь. Бесплатный белок, если есть вода.</p></div>
+    <div class="icard"><h3>⚠️ Правила</h3><p>Живность — это ежедневный долг (поить, кормить, защищать от хищников) и ветеринария ([[05-medicina|модуль 05]] — и про животных тоже). Заводишь ПОСЛЕ того, как налажены вода и поле.</p></div>
+  </div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <a class="next-link" href="./05-medicina.html">Дальше: 💊 Медицина и гигиена <span>→</span></a>
+  <a class="next-link" href="./hub.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">Хаб «Rebuild»</a>
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>Purdue Extension — Backyard Composting (C:N 30:1, таблица материалов): <a href="https://extension.purdue.edu/county/spencer/_docs/swinhc/bradshawburks-backyard-composting.pdf">PDF</a></li>
+      <li>NC State Extension — Composting (соотношения, тесты зрелости): <a href="https://content.ces.ncsu.edu/extension-gardener-handbook/2-composting">ссылка</a></li>
+      <li>Illinois Extension — Compost (browns/greens, germination test): <a href="https://extension.illinois.edu/sites/default/files/2020_compost_handout.pdf">PDF</a></li>
+      <li>The Survival Mom — Calories per square foot по культурам: <a href="https://thesurvivalmom.com/time-to-start-thinking-about-calories/">ссылка</a></li>
+      <li>Survipedia — Gardening (три сестры, рейтинг staples): <a href="https://survipedia.com/food/gardening/">ссылка</a></li>
+      <li>My Garden Spot — Top survival crops (калорийная математика картофеля): <a href="https://mygardenspot.com/articles/top-7-survival-crops-maximum-calories-longest-storage">ссылка</a></li>
+      <li>FAO — Gardening / vegetable production: <a href="https://www.fao.org/3/V5030E/V5030E0s.htm">fao.org</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / rebuild · модуль 04 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+/* reveal + progress + dots (threshold 0 — длинные секции недостижимы для 0.12) */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА A: ГОД СЕМЕНИ ============ */
+(function seedGame(){
+  const pkt = document.getElementById('seedPkt');
+  const core = document.getElementById('seedCore');
+  const speech = document.getElementById('seedSpeech');
+  const counter = document.getElementById('seedStep');
+  const btnAuto = document.getElementById('seedAuto');
+  const btnPrev = document.getElementById('seedPrev');
+  const btnNext = document.getElementById('seedNext');
+  const foes = {
+    weed: document.getElementById('enWeed'),
+    pest: document.getElementById('enPest'),
+    dry: document.getElementById('enDry'),
+    frost: document.getElementById('enFrost')
+  };
+  const HIDDEN_AT = { weed: 0, dry: 1, pest: 2, frost: 3 };
+  const RAD = [7, 8, 9, 10, 6, 6];
+  const POS = {
+    sow: [70, 172], sprout: [250, 172], grow: [430, 172],
+    flower: [610, 172], harvest: [790, 172], seedstore: [970, 172]
+  };
+  const intro = ['🌰', 'Семя', 'Я семечко из прошлого урожая. Во мне весь будущий год еды — если меня правильно посеять, защитить и собрать. Проведи меня по сезону: жми «Шаг ›».'];
+  const STEPS = [
+    { to: 'sprout', ava: '🌱', who: 'Агроном', say: 'Всходы! Первый риск снят: сорняки выпороты тяпкой, а между рядов легла солома — мульча не даёт им подняться снова. Культурные растения получили свет и место.' },
+    { to: 'grow', ava: '💧', who: 'Агроном', say: 'Рост: полив редкий, но обильный — ведро под корень, утром. Мульча держит влагу, корни ушли вглубь. Засуха больше не страшна.' },
+    { to: 'flower', ava: '🌼', who: 'Агроном', say: 'Цветение: пчёлы работают, кукуруза стоит блоком 4×4 и ловит пыльцу каждым початком. Вредителей снимаем руками и золой — никакой химии, мы же это потом едим.' },
+    { to: 'harvest', ava: '🥔', who: 'Агроном', say: 'Урожай снят до заморозков, в сухой день. Корнеплоды обсушили, не мыли — мытьё = гниль в погребе. Тыквы срезали с ножкой.' },
+    { to: 'seedstore', ava: '♻️', who: 'Агроном', say: 'Лучшие плоды пошли на семена: высушить в тени, подписать, в банку с рисом-влагоуловителем. Весной — тест всхожести на мокрой бумаге. Круг замкнулся: поле будет кормить и в следующем году.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.sow : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    Object.keys(foes).forEach(k => {
+      foes[k].style.opacity = (i >= HIDDEN_AT[k]) ? '0' : '1';
+    });
+    core.setAttribute('r', String(RAD[i]));
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    Object.keys(foes).forEach(k => { foes[k].style.opacity = '1'; });
+    core.setAttribute('r', '6');
+    pkt.setAttribute('transform', `translate(${POS.sow[0]},${POS.sow[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.sow : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#seedScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#seedScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#seedCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#seedCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА B: КОМПОСТНАЯ ЛАЗАНЬЯ ============ */
+(function compostGame(){
+  const speech = document.getElementById('builderSpeech');
+  const done = document.getElementById('builderDone');
+  const demo = document.getElementById('compostDemo');
+  const chipsRow = document.getElementById('chipsRow');
+  const right = [
+    { slot: 0, text: '🍂 Солома и сухие листья (углерод)' },
+    { slot: 1, text: '🌿 Трава и овощные объедки (азот)' },
+    { slot: 2, text: '🍂 Снова коричневый слой (2–3 : 1)' },
+    { slot: 3, text: '💧 Вода «как отжатая губка» + переворот вилами' }
+  ];
+  const fakes = [
+    { text: '🥩 Мясо, кости и жир', msg: 'Нет! Мясо и жир в куче — магнит для крыс и источник вони с гнилостными бактериями. Компост vegetarian: растительное — да, животное — нет (кроме навоза травоядных).' },
+    { text: '🛍️ Пластиковый пакет', msg: 'Пластик не разлагается десятилетиями — он просто порвётся на куски и отравит грядки. В компост идёт только то, что было живым.' },
+    { text: '📰 Глянцевый журнал', msg: 'Глянец и цветная печать — тяжёлые металлы в краске. Обычная газета и картон (ч/б) — можно, но не больше 10% кучи: бумага забирает азот.' }
+  ];
+  const shuffled = right.map((r, i) => ({...r, kind: 'right', id: i})).concat(fakes.map((f, i) => ({...f, kind: 'fake', id: i})));
+  for (let i = shuffled.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = t;
+  }
+  let filled = 0;
+  speak(speech, '🍂', 'Агроном', 'Компост — это лазанья для микробов: коричневое (углерод) чередуется с зелёным (азот), примерно 30:1. Кликни правильный чип для каждого слоя. Три чипа в кучу не кладут ни за что.', false);
+  shuffled.forEach(item => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = item.text;
+    b.addEventListener('click', () => {
+      if (item.kind === 'fake'){
+        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        speak(speech, '⚠️', 'Агроном', item.msg, true);
+        return;
+      }
+      const slot = document.getElementById('slot' + item.slot);
+      if (slot.classList.contains('done')) return;
+      slot.classList.add('done');
+      const f = document.createElement('div'); f.className = 'filled'; f.textContent = item.text;
+      slot.appendChild(f);
+      b.disabled = true;
+      filled++;
+      const praise = [
+        'Низ — коричневый: солома даёт воздух и углерод. Отличный фундамент.',
+        'Зелёный слой — азот: топливо для микробов. Куча начнёт греться.',
+        'Снова коричневый: пропорция 2–3 части к одной — то самое C:N ≈ 30:1.',
+        'Вода и воздух замыкают рецепт: влажно как отжатая губка, переворот раз в пару недель.'
+      ];
+      speak(speech, '🍂', 'Агроном', praise[item.slot], false);
+      if (filled === 4){
+        done.classList.add('show');
+        demo.classList.add('lit');
+        speak(speech, '🟤', 'Компост', 'Через пару месяцев здесь будет «чёрное золото» — почва, созданная из мусора. Проверь зрелость тестом с редиской: проросла за 2–3 дня — готово.', false);
+      }
+    });
+    chipsRow.appendChild(b);
+  });
+})();
+
+/* ============ ИГРА C: ДИСПЕТЧЕР-АГРОНОМ ============ */
+(function dispatcher(){
+  const speech = document.getElementById('aSpeech');
+  const scoreEl = document.getElementById('aScore');
+  const continueBtn = document.getElementById('aContinue');
+  const blockRow = document.getElementById('rowBlock');
+  const doors = [document.getElementById('adoor0'), document.getElementById('adoor1'), document.getElementById('adoor2')];
+  const lbls = [document.getElementById('adoorLbl0'), document.getElementById('adoorLbl1'), document.getElementById('adoorLbl2')];
+  const rounds = [
+    {
+      sit: ['🏕️', 'Старший', 'Раунд 1. Есть одна сотка земли и четыре голодных человека до следующего лета. Что сажаем, чтобы выжить?'],
+      opts: ['🥔 Картофель + фасоль + тыква', '🥬 Салат, шпинат и редис', '🍅 Помидоры и огурцы'],
+      right: 0,
+      ok: 'Верно! Картофель — калорийный чемпион умеренного климата (~230–350 ккал с квадратного ступня), фасоль даёт белок и хранится годами, тыква лежит до весны без погреба. Салат — 50–100 ккал/м²: вкусно, но сыт не будешь.',
+      err: 'Подсказка: greens и помидоры — витамины, но калорий в них кот наплакал. Смотри в шпаргалку: что даёт МАКСИМУМ калорий с метра И хранится?'
+    },
+    {
+      sit: ['🌾', 'Старший', 'Раунд 2. Осень: с грядки сняли прожорливую тыкву и кукурузу, земля истощена. Чем занять грядку до весны?'],
+      opts: ['🥔 Снова тыквой — она же прижилась', '🫘 Посеять бобовые/сидераты под скос', '🧂 Засолить землю, чтобы не росли сорняки'],
+      right: 1,
+      ok: 'Верно! Горох, вика, клевер и люпин тянут азот из воздуха и складывают в почву — бесплатный удобрительный завод. Скосить и заделать зелёными. Земля отдохнёт и восстановится.',
+      err: 'Подсказка: одна культура на одном месте подряд = истощение + вредители. Кто в шпаргалке «кормит почву азотом»?'
+    },
+    {
+      sit: ['🌽', 'Кукурузовод', 'Раунд 3. Кукуруза выросла по пояс, цвела, а початки полупустые — зёрен мало. В чём дело?'],
+      opts: ['🐛 Вредители съели пыльцу', '💧 Мало поливали', '📏 Посажена одной длинной грядкой — ветер не донёс пыльцу'],
+      right: 2,
+      ok: 'Верно! Кукуруза опыляется ветром: пыльца должна попасть на «шёлк» каждого початка с СОСЕДНИХ растений. Одна грядка = крайние растения не опылены. Сажают квадратным блоком минимум 4×4 ряда.',
+      err: 'Подсказка: дело не в воде и не в жуках, а в геометрии посадки. Загляни в строку шпаргалки про кукурузу.'
+    },
+    {
+      event: ['📦', 'Кладовщик', 'СОБЫТИЕ: на дне рюкзака нашлась пачка магазинных семян томатов с надписью «F1». Строка про свои семена в шпаргалке подсвечена — читай её внимательно.'],
+      sit: ['🍅', 'Огородник', 'Раунд 4. Томаты F1 дали отличный урожай. Собрать с них семена на следующий год?'],
+      opts: ['♻️ Да — они же выросли у нас, значит адаптировались', '🚫 Нет: F1 во втором поколении расщепляется — семенной фонд ведут со своих сортов (open-pollinated)', 'Да, но только из самых крупных плодов'],
+      right: 1,
+      ok: 'Верно! F1-гибрид — это скрещенный «единственный ребёнок» двух линий: его семена расщепляются вразнобой — половина кустов уйдёт в дикие пра-формы. Семенной фонд ведут со СВОИХ сортов (open-pollinated): они повторяют родителей из года в год.',
+      err: 'Подсказка: «крупные плоды» не помогут — генетика не выбирает по размеру. Что значит F1 и почему второе поколение от него — лотерея?'
+    },
+    {
+      sit: ['🌞', 'Старший', 'Раунд 5. Июль, жара, полива мало. Земля между растениями голая, трескается, сорняки лезут. Самое дешёвое решение?'],
+      opts: ['🍂 Замульчировать всё соломой/травой на 10–15 см', '💧 Поливать каждый день по чуть-чуть', '⛏️ Пропалывать каждый день до голой земли'],
+      right: 0,
+      ok: 'Верно! Мульча закрывает три фронта: влага не испаряется, сорняки не пробиваются, а перегнивая — кормит почву. Полив «каждый день по чуть-чуть» — антипаттерн: корни остаются у поверхности и первая засуха их убивает. Лучше редко и обильно.',
+      err: 'Подсказка: ежедневный полив по капельке приучает корни к поверхности — это ловушка. А голая земля теряет влагу и зовёт сорняки. Что лежит в шпаргалке строкой «10–15 см»?'
+    }
+  ];
+  let r = 0, score = 0, locked = false;
+  function waitContinue(){
+    return new Promise(res => {
+      continueBtn.style.display = 'inline-flex';
+      continueBtn.onclick = () => { continueBtn.style.display = 'none'; res(); };
+    });
+  }
+  function setDoorLabel(i, text){
+    const t = lbls[i];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const cand = cur ? cur + ' ' + w : w;
+      if (cand.length > 26 && cur){ lines.push(cur); cur = w; } else { cur = cand; }
+    });
+    if (cur) lines.push(cur);
+    const n = lines.length;
+    lines.forEach((ln, k) => {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', t.getAttribute('x'));
+      ts.setAttribute('y', String(187 - (n - 1) * 8.5 + k * 17));
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+  }
+  function paintRound(){
+    const rd = rounds[r];
+    rd.opts.forEach((o, i) => {
+      setDoorLabel(i, o);
+      doors[i].classList.remove('ok', 'err');
+    });
+    speak(speech, rd.sit[0], rd.sit[1], rd.sit[2], false);
+    locked = false;
+  }
+  function clickDoor(i){
+    if (locked || r >= rounds.length) return;
+    const rd = rounds[r];
+    if (i === rd.right){
+      locked = true;
+      score++; scoreEl.textContent = `счёт: ${score} из ${rounds.length}`;
+      doors[i].classList.add('ok');
+      speak(speech, '✅', 'Диспетчерская', rd.ok, false);
+      setTimeout(async () => {
+        r++;
+        if (r < rounds.length){
+          if (rounds[r].event){
+            speak(speech, rounds[r].event[0], rounds[r].event[1], rounds[r].event[2], false);
+            document.getElementById('rowF1').classList.add('hl');
+            await waitContinue();
+          }
+          await sleep(RM ? 300 : 2200);
+          paintRound();
+        } else {
+          speak(speech, '🏆', 'Диспетчерская', `Сезон закрыт! Твой счёт: ${score} из ${rounds.length}. Если 5 из 5 — поселение перезимует с полным погребом. Меньше? Перечитай шпаргалку и обнови страницу.`, false);
+        }
+      }, RM ? 300 : 2400);
+    } else {
+      const d = doors[i];
+      d.classList.add('err');
+      speak(speech, '⚠️', 'Диспетчерская', rd.err, true);
+      setTimeout(() => d.classList.remove('err'), 600);
+    }
+  }
+  doors.forEach((d, i) => {
+    d.addEventListener('click', () => clickDoor(i));
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickDoor(i); } });
+  });
+  paintRound();
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Какая культура даёт максимум калорий с квадратного метра в умеренном климате?',
+    a: ['Салат и зелень', 'Картофель', 'Огурцы'], right: 1,
+    ex: 'Картофель — ~230–350 ккал с квадратного ступня за сезон, чемпион умеренных широт. Зелень даёт 50–100 ккал с МЕТРА — она для витаминов, не для калорий.' },
+  { q: 'Правильная пропорция «коричневого» и «зелёного» в компосте:',
+    a: ['2–3 части коричневого на 1 часть зелёного (C:N ≈ 30:1)', 'Поровну', '1 часть коричневого на 3 части зелёного'], right: 0,
+    ex: 'Углерод (солома, листья, картон) к азоту (трава, объедки, навоз) примерно 30:1 — по объёму это 2–3 «коричневых» ведра на одно «зелёное».' },
+  { q: 'Почему кукурузу сажают блоком, а не одной грядкой?',
+    a: ['Так красивее', 'Так удобнее полоть', 'Она опыляется ветром: в блоке пыльца попадает на все початки, в одной грядке — пустые зёрна'], right: 2,
+    ex: 'Минимум 4×4 ряда: ветер несёт пыльцу во всех направлениях, и каждый «шёлк» початка ловит своё зёрнышко.' },
+  { q: 'Семена с растений-гибридов F1 на следующий год:',
+    a: ['Дадут такой же отличный урожай', 'Расщепятся: часть кустов уйдёт в непредсказуемые пра-формы', 'Не взойдут вообще'], right: 1,
+    ex: 'F1 — дети двух чистых линий; во втором поколении признаки перемешиваются вразнобой. Семенной фонд ведут с сортовых (open-pollinated) растений.' },
+  { q: 'Тест всхожести старых семян:',
+    a: ['Бросить в воду: всплыли — значит живые', '10 семян на мокрую бумагу в тепло; ≥7 проросло — сеять как обычно', 'Понюхать: свежие пахнут свежестью'], right: 1,
+    ex: 'Десять семян на влажную бумагу, держать в тепле и влаге, через 3–7 дней считать: ≥70% — норма посева, 40–60% — сеять вдвое гуще, ≤30% — партию заменить.' }
+]);
+
+/* ============ HERO: ПЫЛЬЦА/СЕМЕНА В ВОЗДУХЕ ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  for (let i = 0; i < 16; i++){
+    const x = Math.random() * 1080;
+    const dur = 7 + Math.random() * 9;
+    const delay = -Math.random() * dur;
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', '620');
+    c.setAttribute('r', String(1.6 + Math.random() * 2.4));
+    c.setAttribute('fill', Math.random() < .5 ? 'var(--accent)' : 'var(--seed)');
+    c.style.opacity = String(.15 + Math.random() * .35);
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'cy'); a.setAttribute('from', '620'); a.setAttribute('to', '-20');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    c.appendChild(a); svg.appendChild(c);
+  }
+})();
+</script>
+</body>
+</html>

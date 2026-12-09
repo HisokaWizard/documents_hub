@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 09 · Инструменты и механизмы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#93B5CF; --accent-dim:rgba(147,181,207,.13);   /* сталь */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13);
+  --stone:#8A97A4;
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#0B1218}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#BFD4E6}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#18222C}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(147,181,207,.35))}
+.cable-g:focus{outline:none}
+.cable-g:focus-visible .out-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(147,181,207,.35))}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(147,181,207,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+.rt-row.hl{color:var(--accent)}
+.rt-row.hl .dst{color:var(--accent)}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.builder{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:860px){.slots{grid-template-columns:1fr 1fr}}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:16px 12px;min-height:110px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s,background .3s}
+.slot .hint{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.slot .filled{font-size:13.5px;color:var(--ink);font-family:var(--font-mono);background:var(--surface2);border-radius:8px;padding:8px 10px;word-break:break-word}
+.slot.done{border-color:var(--accent);border-style:solid;background:var(--accent-dim)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-family:var(--font-mono);font-size:13.5px;background:var(--surface2);color:#BFD4E6;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:border-color .25s,transform .2s,opacity .25s}
+.chip:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px)}
+.chip:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.chip.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.builder-done{display:none;margin-top:20px;border-top:1px dashed var(--line);padding-top:18px;font-size:14.5px;color:var(--muted)}
+.builder-done.show{display:block}
+.builder-done b{color:var(--ink)}
+.mech-demo{font-size:34px;text-align:center;margin-top:10px;opacity:0;transition:opacity .8s;letter-spacing:.2em}
+.mech-demo.lit{opacity:1}
+
+.cable-g{cursor:pointer}
+.cable-hit{stroke:transparent;stroke-width:30;fill:none}
+.cable{stroke:var(--line);stroke-width:2.5;fill:none;transition:stroke .25s}
+.cable-g:hover .cable,.cable-g.ok .cable{stroke:var(--accent)}
+.cable-g.err .cable{stroke:var(--exposed)}
+.cable-g.err{animation:shake .45s ease}
+.out-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .25s}
+.cable-g:hover .out-box{stroke:var(--accent)}
+.cable-g.ok .out-box{stroke:var(--accent)}
+.cable-lbl{font-family:var(--font-body);font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(147,181,207,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#ADCBFF}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#tools" data-s="tools" aria-label="Инструменты"></a>
+  <a href="#machines" data-s="machines" aria-label="Механизмы"></a>
+  <a href="#journey" data-s="journey" aria-label="Подъём камня"></a>
+  <a href="#builder" data-s="builder" aria-label="Механизм под задачу"></a>
+  <a href="#dispatch" data-s="dispatch" aria-label="Мастерская"></a>
+  <a href="#glue" data-s="glue" aria-label="Клей и соединения"></a>
+  <a href="#measure" data-s="measure" aria-label="Точность"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Хаб «Rebuild: цивилизация с нуля» · <b>Модуль 09</b> / 11</div>
+  <h1>ИНСТРУМЕНТЫ<br>И МЕХАНИЗМЫ</h1>
+  <p class="lead">Разница между «построил сарай» и «построил дом» — это инструменты и умение выигрывать в силе. Архимед обещал сдвинуть Землю рычагом; мы ограничимся камнем в 300 кг, но принцип тот же. Этот модуль: пять главных инструментов, шесть простых механизмов, соединения без единого покупного гвоздя и точность, доступная без лазерного уровня.</p>
+  <div class="hero-games">
+    <span>🪨 подъём камня</span><span>🔧 механизм под задачу</span><span>🛠️ мастерская</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="tools" class="reveal">
+  <div class="kicker">Арсенал</div>
+  <h2>🪓 Пять инструментов, которыми строится всё</h2>
+  <p>Исторически цивилизация обходилась малым набором: из него вырастает и дом, и телега, и мельница, и станок. Сталь для режущей кромки — из <a href="./08-materialy-himiya.html" style="color:#ADCBFF">модуля 08</a> (закалка + отпуск), рукояти — из ясеня/берёзы/граба.</p>
+  <div class="rt">
+    <div class="rt-title">Базовый набор</div>
+    <div class="rt-row"><span class="dst">🪓 Топор</span><span>валка, тёска, грубая подгонка. Универсал №1: один топор строит сруб целиком</span></div>
+    <div class="rt-row"><span class="dst">🪚 Пила</span><span>двуручная (валка, раскрой брёвен) и лучковая (одному, на доски и шипы). Лучковая: рамка в виде буквы «Н» с закрученным шнуром — полотно всегда натянуто</span></div>
+    <div class="rt-row"><span class="dst">🔨 Стамеска + киянка</span><span>пазы, шипы, подгонка соединений. Стамески: широкая (параметры) и узкая (пазы)</span></div>
+    <div class="rt-row"><span class="dst">🪵 Рубанок/шерхебель</span><span>ровная гладкая поверхность: шерхебель снимает стружку толще (черновая работа), рубанок — тонкую (чистовая). Колодка — твёрдое дерево, полотно под 45°</span></div>
+    <div class="rt-row"><span class="dst">🔪 Нож/резак</span><span>разметка, резьба, строгание мелочей. Всегда острый: тупой нож опаснее острого (соскальзывает)</span></div>
+  </div>
+  <h3 style="margin-top:26px">Заточка: навык важнее инструмента</h3>
+  <p>Тупой инструмент не работает и калечит заготовку (и руки). Цикл заточки: грубый камень (форма, сколы) → средний → мелкий (доводка) → правка на коже с пастой (зола/окись железа/просто кожаный ремень). Угол кромки: 20–25° для резака и стамески по мягкой древесине, 25–30° для топора и рубанка, 35°+ для долбления твёрдого. Проверка: лезвие цепляет ноготь (не скользит) и бреет волос на предплечье.</p>
+  <div class="note"><b>Правило мастерской:</b> инструмент тупится не от работы, а от ХРАНЕНИЯ и ударов: не бросать в кучу, лезвия в чехлы, ржавчина снимается золой с маслом. Точить по чуть-чуть но часто (правка на коже каждые полчаса работы) дешевле, чем точить по-крупному раз в месяц.</div>
+</section>
+
+<section id="machines" class="reveal">
+  <div class="kicker">Физика</div>
+  <h2>⚙️ Шесть простых механизмов</h2>
+  <p>Вся сложная техника — комбинация шести штук. Каждый даёт «выигрыш в силе» — и за каждый выигрыш ты платишь расстоянием (золотое правило механики: во сколько раз выиграл в силе, во столько же проиграл в пути). Энергия не создаётся из ничего — перераспределяется.</p>
+  <div class="rt">
+    <div class="rt-title">Механизмы и их выигрыш в силе</div>
+    <div class="rt-row"><span class="dst">🦾 Рычаг</span><span>выигрыш = отношение плеч: лом 2 м с точкой опоры у конца даёт выигрыш ~10× — 300 кг поднимаются усилием 30 кг</span></div>
+    <div class="rt-row"><span class="dst">📐 Наклонная плоскость</span><span>выигрыш = длина / высота: пандус 8 м на высоту 2 м = усилие ×4 меньше (плюс трение; катки уменьшают его)</span></div>
+    <div class="rt-row"><span class="dst">🔺 Клин</span><span>двойная наклонная плоскость: топор, колуны, ножи. Узкий клин = огромный выигрыш в силе (потому и колет дрова и валит лес)</span></div>
+    <div class="rt-row"><span class="dst">🌀 Винт</span><span>наклонная плоскость, обёрнутая вокруг стержня: шаг 1 мм = на каждый оборот сила ×(2πr/шаг). Тиски, прессы, струбцины — всё винт</span></div>
+    <div class="rt-row"><span class="dst">🧵 Блок</span><span>неподвижный меняет направление (тянуть вниз легче, чем поднимать); подвижный делит силу ×2; полиспаст из n ветвей троса делит силу ×n (поднял на метр — вытянул n метров верёвки)</span></div>
+    <div class="rt-row"><span class="dst">🎡 Ворот/колесо</span><span>рукоятка радиуса R на валу радиуса r: выигрыш R/r. Колодезный ворот, кабестан, гончарный круг, рулевое колесо, штурвал — всё он</span></div>
+  </div>
+  <div class="note"><b>«Дай мне точку опоры — и я переверну Землю»</b> (Архимед): рычаг длиной в миллиарды километров сдвинул бы планету… на ничтожную долю миллиметра за века работы. Формула честная: выигрыш в силе всегда оплачен расстоянием. Чудес не будет — будет математика.</div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 1 · путь с репликами</div>
+  <h2>🪨 Подъём камня: 300 кг без крана</h2>
+  <p>Стене поселения нужен камень в 300 кг. В одиночку его не поднять — но с каждым механизмом усилие падает. Веди камень по станциям («Авто» или «‹ Назад» / «Шаг ›») и следи за цифрой над ним: это сила, которую реально нужно приложить. Клик по станциям — карточки.</p>
+  <div class="scene-wrap">
+    <svg id="stoneScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции подъёма камня механизмами">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nStone" data-node="stone" tabindex="0" role="button" aria-label="Станция: камень">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">🪨 Камень</text>
+        <text class="node-sub" x="70" y="214">300 кг, безнадёжно</text>
+      </g>
+      <g class="node-g" id="nLever" data-node="lever" tabindex="0" role="button" aria-label="Станция: рычаг">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">🦾 Рычаг</text>
+        <text class="node-sub" x="250" y="214">приподнять</text>
+      </g>
+      <g class="node-g" id="nRamp" data-node="ramp" tabindex="0" role="button" aria-label="Станция: катки и пологий подъём">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">🛞 Катки</text>
+        <text class="node-sub" x="430" y="214">+ наклонная</text>
+      </g>
+      <g class="node-g" id="nBlock" data-node="block" tabindex="0" role="button" aria-label="Станция: полиспаст">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">🧵 Полиспаст</text>
+        <text class="node-sub" x="610" y="214">4 ветви троса</text>
+      </g>
+      <g class="node-g" id="nWinch" data-node="winch" tabindex="0" role="button" aria-label="Станция: ворот">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">🎡 Ворот</text>
+        <text class="node-sub" x="790" y="214">рукоятка R/r</text>
+      </g>
+      <g class="node-g" id="nWall" data-node="wall" tabindex="0" role="button" aria-label="Станция: стена">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">🏰 Стена</text>
+        <text class="node-sub" x="970" y="214">камень на месте</text>
+      </g>
+      <g id="stonePkt" transform="translate(70,172)">
+        <rect id="stoneCore" x="-13" y="-11" width="26" height="22" rx="5" fill="var(--stone)" stroke="#5E646A" stroke-width="2"></rect>
+        <text id="stoneW" class="node-sub" x="0" y="-26" style="font-size:12px;fill:var(--accent)">F = 300 кг</text>
+      </g>
+    </svg>
+    <div class="speech" id="stoneSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="stoneAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="stonePrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="stoneNext" type="button">Шаг ›</button>
+      <span class="step-count" id="stoneStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="stoneCards">
+    <div class="icard" data-for="stone"><h3>🪨 Исходная задача</h3><p>Камень 300 кг. Поднять его спиной нельзя: предел здорового рывка ~50–80 кг. Без механизмов задача не решается вообще — так человечество и думало, пока не придумало рычаг.</p></div>
+    <div class="icard" data-for="lever"><h3>🦾 Рычаг</h3><p>Лом 1,5–2 м, точка опоры (камень/чурбак) в 15–20 см от конца под грузом: выигрыш ~×8–10. Приподнять край, подложить катки или подкладки. Несколько качков ломом — и камень «поплыл». Рычаг не поднимает на высоту, но сдвигает с мёртвой точки.</p></div>
+    <div class="icard" data-for="ramp"><h3>🛞 Катки + наклонная плоскость</h3><p>Под камень — бревна-катки (круглые, одинаковые), тянуть верёвкой вперёд, перекладывая освободившиеся сзади вперёд. В горку — пандус: длина 8 м на 2 м высоты делит усилие ×4. Так строили пирамиды: никаких кранов, только земля, дерево и организованность.</p></div>
+    <div class="icard" data-for="block"><h3>🧵 Полиспаст</h3><p>Два блока (один неподвижный на опоре, один подвижный на грузе), трос в 4 ветви: сила ÷4, зато тянуть надо в 4 раза дальше. Верёвка — из <a href="./06-ukrytie-odezhda.html" style="color:#ADCBFF">модуля 06</a> (лыко/крапива, свивка в три пряди); блоки вытачиваются из твёрдого дерева с гладкой канавкой.</p></div>
+    <div class="icard" data-for="winch"><h3>🎡 Ворот</h3><p>Бревно-вал на опорах + рукоятка радиусом 40–50 см при валу 5–8 см: ещё ×5–8 к силе одного человека. Собачка-стопор (упор против обратного хода) обязателен: без него рукоятка вырвется и сломает руки. Колодезный ворот — он же.</p></div>
+    <div class="icard" data-for="wall"><h3>🏰 Итог: 300 кг на стене</h3><p>Цепочка выигрышей: рычаг ×10, катки+пандус ×4, полиспаст ×4, ворот ×5 — в комбинации один человек двигает то, что не сдвинули бы двадцать. Именно так без кранов построены все соборы, крепости и мельницы истории.</p></div>
+  </div>
+</section>
+
+<section id="builder" class="reveal">
+  <div class="kicker">Игра 2 · конструктор</div>
+  <h2>🔧 Подбери механизм к задаче</h2>
+  <p>Четыре бытовые задачи поселения — и четыре правильных механизма из шести простых. Кликни верный чип для каждого слота. Три чипа — фантастика или бессмыслица: конструктор над ними посмеётся.</p>
+  <div class="builder">
+    <div class="slots">
+      <div class="slot" id="slot0"><span class="hint">задача: расколоть пень на дрова</span></div>
+      <div class="slot" id="slot1"><span class="hint">задача: выкорчевать пень</span></div>
+      <div class="slot" id="slot2"><span class="hint">задача: поднять доски на крышу</span></div>
+      <div class="slot" id="slot3"><span class="hint">задача: достать воду из колодца</span></div>
+    </div>
+    <div class="chips" id="chipsRow"></div>
+    <div class="speech" id="builderSpeech" style="margin-top:18px"></div>
+    <div class="builder-done" id="builderDone">
+      <div class="mech-demo" id="mechDemo">🔺🦾📐🎡</div>
+      <b>Все задачи закрыты!</b> Обрати внимание: ты не придумал ничего нового — люди решали эти задачи теми же механизмами тысячи лет. Клин колет, рычаг выкорчёвывает, наклонная плоскость поднимает, ворот тянет. Остальные два из шести (винт и блок) встретятся в тисках, прессе и подъёмнике — и всё хозяйство поселения построено.
+    </div>
+  </div>
+</section>
+
+<section id="dispatch" class="reveal">
+  <div class="kicker">Игра 3 · диспетчер</div>
+  <h2>🛠️ Мастерская: чем сделать?</h2>
+  <p>Ты — старший мастер поселения. Приходит задача — выбираешь приём. Шпаргалка — над сценой. Таймера нет: кликай дверь, когда готов.</p>
+  <div class="rt" id="shopCheat">
+    <div class="rt-title">Шпаргалка мастера</div>
+    <div class="rt-row" id="rowDrill"><span class="dst">🕳️ Отверстия</span><span>лучковое сверло (тот же лук, что для огня) или насосное сверло с маховиком; жжёный прут — только в мягком и криво</span></div>
+    <div class="rt-row" id="rowJoint"><span class="dst">🪵 Соединения</span><span>шип-паз + деревянный нагель на клею: держит века; верёвка и сырые гвозди — временное</span></div>
+    <div class="rt-row" id="rowLevel"><span class="dst">📏 Точность</span><span>гидроуровень (шланг с водой), отвес, угольник по треугольнику 3-4-5</span></div>
+    <div class="rt-row" id="rowEdge"><span class="dst">🪓 Кромка</span><span>точило грубое→мелкое, угол 25–30°, правка на коже; ржавчина — зола с маслом</span></div>
+    <div class="rt-row" id="rowGlue"><span class="dst">🍲 Клей</span><span>животный клей: обрезки кожи/хрящи, 1:1,5–2 к воде, нагреть до 60–65 °C, НЕ кипятить; наносить горячим</span></div>
+  </div>
+  <div class="scene-wrap">
+    <div class="speech" id="sSpeech"></div>
+    <svg id="sScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Три двери мастерских приёмов">
+      <line class="wire" x1="60" y1="60" x2="1000" y2="60"></line>
+      <g class="cable-g" id="sdoor0" tabindex="0" role="button" aria-label="Вариант 1">
+        <path class="cable-hit" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <path class="cable" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <rect class="out-box" x="95" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl0" x="200" y="187">дверь 1</text>
+      </g>
+      <g class="cable-g" id="sdoor1" tabindex="0" role="button" aria-label="Вариант 2">
+        <path class="cable-hit" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <path class="cable" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <rect class="out-box" x="425" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl1" x="530" y="187">дверь 2</text>
+      </g>
+      <g class="cable-g" id="sdoor2" tabindex="0" role="button" aria-label="Вариант 3">
+        <path class="cable-hit" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <path class="cable" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <rect class="out-box" x="755" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl2" x="860" y="187">дверь 3</text>
+      </g>
+      <text class="node-sub" x="60" y="34" style="font-size:12px">задача →</text>
+    </svg>
+    <div class="btn-row">
+      <span class="score" id="sScore">счёт: 0</span>
+      <button class="btn" id="sContinue" type="button" style="display:none">Понятно, продолжить ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="glue" class="reveal">
+  <div class="kicker">Сборка</div>
+  <h2>🍲 Клей и соединения без гвоздей</h2>
+  <h3>Животный (мездровый) клей</h3>
+  <p>Главный клей столярного дела 4000 лет — от египетских гробниц до мебели XX века. Коллаген из обрезков кожи, хрящей, сухожилий, копыт (рыбий клей — из плавательных пузырей, ещё крепче):</p>
+  <div class="rt">
+    <div class="rt-title">Рецепт</div>
+    <div class="rt-row"><span class="dst">1. Сырьё</span><span>обрезки кожи/хрящи промыть, измельчить; можно выварить из обрезков дубления (модуль 06)</span></div>
+    <div class="rt-row"><span class="dst">2. Замочить</span><span>сухой клей (или вываренный и высушенный студень) : вода = 1 : 1,5–2 по весу, оставить набухать 30 мин – ночь</span></div>
+    <div class="rt-row"><span class="dst">3. Нагреть</span><span>на водяной бане до 60–65 °C (не выше!): перегрев разрушает белок и клей теряет силу. Кипятить нельзя</span></div>
+    <div class="rt-row"><span class="dst">4. Клеить горячим</span><span>наносить на обе поверхности, соединить, прижать/притереть (притирочное соединение держится без струбцин). Схватывается при остывании ниже ~35 °C, полная прочность через 12–24 ч</span></div>
+    <div class="rt-row"><span class="dst">Плюсы</span><span>прочнее самой древесины; обратим (пар + нагрев = ремонт через 100 лет); не ползёт</span></div>
+    <div class="rt-row"><span class="dst">Минусы</span><span>боится сырости и микроорганизмов — только для сухих изделий; на улице — смола/дёготь и механика</span></div>
+  </div>
+  <h3>Соединения по дереву</h3>
+  <div class="rt">
+    <div class="rt-title">От простого к вечному</div>
+    <div class="rt-row"><span class="dst">Встык + нагель</span><span>деревянный шкант (дуб/берёза) на клею поперёк волокон: минимум инструментов, средняя прочность</span></div>
+    <div class="rt-row"><span class="dst">Шип-паз (mortise & tenon)</span><span>король соединений: шип входит в паз плотно, фиксируется нагелем или клином. Вся каркасная архитектура и мебель — на нём. Паз долбится стамеской или сверлится рядом отверстий</span></div>
+    <div class="rt-row"><span class="dst">Ласточкин хвост</span><span>для ящиков и углов: трапециевидные шипы не дают соединению разойтись ни в одну сторону. Красиво и вечно; требует разметки и терпения</span></div>
+    <div class="rt-row"><span class="dst">Обвязка (lashing)</span><span>верёвкой крест-накрест (square lashing) — для лесов, изгородей, временных конструкций; пропитка дёгтем продлевает жизнь</span></div>
+    <div class="rt-row"><span class="dst">Гвозди/скобы</span><span>кованые гвозди делает кузнец: квадратный пруток → остриё + шляпка. Дорого — поэтому механика соединений важнее: гвоздь держит временно, шип — века</span></div>
+  </div>
+</section>
+
+<section id="measure" class="reveal">
+  <div class="kicker">Метрология</div>
+  <h2>📏 Точность без приборов</h2>
+  <div class="rt">
+    <div class="rt-title">Инструменты точности из ничего</div>
+    <div class="rt-row"><span class="dst">Угольник 3-4-5</span><span>египетский треугольник: верёвка с 12 равными узлами (3+4+5) натягивается в идеальный прямой угол. Так размечали фундаменты пирамид; работает на любом масштабе (6-8-10 и т.д.)</span></div>
+    <div class="rt-row"><span class="dst">Отвес</span><span>грузик на шнуре = идеальная вертикаль. Дешевле и точнее любого уровня</span></div>
+    <div class="rt-row"><span class="dst">Гидроуровень</span><span>длинный прозрачный шланг с водой: уровень воды в обоих концах ВСЕГДА в одной горизонтали — так выставляют горизонт на 10–50 м (фундамент, мельничный лоток, пол)</span></div>
+    <div class="rt-row"><span class="dst">Рейсмус</span><span>брусок с закреплённым шипом-чертилкой: параллельные линии на любом расстоянии от кромки — основа точной разметки</span></div>
+    <div class="rt-row"><span class="dst">Единицы меры</span><span>локоть, пядь, стопа — свои, но СТАНДАРТИЗИРОВАННЫЕ: сделать эталонный локоть (палка) и хранить у старосты; иначе каждый сарай кривой</span></div>
+  </div>
+  <div class="note"><b>Станки следующего уровня</b> (когда база освоена): ножной токарный станок с маховиком (ручки, оси, балясины, блоки для полиспаста), насосное сверло с маховиком (быстрые отверстия), точильный круг с ножным приводом, тиски (винт — простой механизм!). Чертежи подобных машин — в GVCS Open Source Ecology (ссылка в хабе): Multimachine, Drill Press и др.</div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <a class="next-link" href="./10-svyaz.html">Дальше: 📡 Связь <span>→</span></a>
+  <a class="next-link" href="./hub.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">Хаб «Rebuild»</a>
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>Simple machine — Wikipedia (шесть простых механизмов): <a href="https://en.wikipedia.org/wiki/Simple_machine">ссылка</a></li>
+      <li>Mechanical advantage — Wikipedia (расчёты выигрыша в силе): <a href="https://en.wikipedia.org/wiki/Mechanical_advantage">ссылка</a></li>
+      <li>Block and tackle — Wikipedia (полиспаст, n ветвей = выигрыш ×n): <a href="https://en.wikipedia.org/wiki/Block_and_tackle">ссылка</a></li>
+      <li>Hide glue — ernstp.se (животный клей: 1:1,5–2, 60–65 °C, история): <a href="https://ernstp.se/eu/kunskapsbanken/animaliska-lim-hudlim-fisklim">ссылка</a></li>
+      <li>Hide Glue FAQ — Bear Meadow (рецепт 1:1, 140 °F / 60 °C, не кипятить): <a href="https://www.bearmeadow.com/build/materials/glue/html/hideglue-faq.html">ссылка</a></li>
+      <li>Mortise and tenon — Wikipedia: <a href="https://en.wikipedia.org/wiki/Mortise_and_tenon">ссылка</a></li>
+      <li>Bow drill — Wikipedia (лучковое сверло): <a href="https://en.wikipedia.org/wiki/Bow_drill">ссылка</a></li>
+      <li>Open Source Ecology — GVCS (чертежи станков): <a href="https://wiki.opensourceecology.org/wiki/Global_Village_Construction_Set">ссылка</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / rebuild · модуль 09 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+/* reveal + progress + dots (threshold 0 — длинные секции недостижимы для 0.12) */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА A: ПОДЪЁМ КАМНЯ ============ */
+(function stoneGame(){
+  const pkt = document.getElementById('stonePkt');
+  const wLabel = document.getElementById('stoneW');
+  const speech = document.getElementById('stoneSpeech');
+  const counter = document.getElementById('stoneStep');
+  const btnAuto = document.getElementById('stoneAuto');
+  const btnPrev = document.getElementById('stonePrev');
+  const btnNext = document.getElementById('stoneNext');
+  const POS = {
+    stone: [70, 172], lever: [250, 172], ramp: [430, 172],
+    block: [610, 172], winch: [790, 172], wall: [970, 172]
+  };
+  const WEIGHTS = ['F ≈ 100 кг', 'F ≈ 40 кг', 'F ≈ 25 кг', 'F ≈ 5 кг', 'на стене!'];
+  const intro = ['🪨', 'Камень', 'Я вешу 300 кг и лежу в грязи. Один ты меня не поднимешь — это факт. Но у тебя есть шесть простых механизмов. Проведи меня по станциям: жми «Шаг ›» и смотри, как падает нужное усилие.'];
+  const STEPS = [
+    { to: 'lever', ava: '🦾', who: 'Механик', say: 'Рычаг: лом 2 м, опора в 20 см от камня — выигрыш ×8–10. Один человек приподнимает край (300 кг превращаются в ~30–40), второй подсовывает катки и подкладки. Нужное усилие упало до ~100 кг на рывок.' },
+    { to: 'ramp', ava: '🛞', who: 'Механик', say: 'Катки и наклонная плоскость: бревна под камнем, тянем вперёд, освободившиеся перекладываем назад. В горку — пандус: 8 м длины на 2 м высоты делят усилие ещё ×4. Трение качения вместо трения скольжения — вот почему у цивилизации есть колесо.' },
+    { to: 'block', ava: '🧵', who: 'Механик', say: 'Полиспаст: неподвижный блок на треноге, подвижный — на камне, верёвка в четыре ветви. Тянешь 25 кг, но вытянуть надо вчетверо больше верёвки. Золотое правило механики в действии: выигрыш в силе оплачен расстоянием.' },
+    { to: 'winch', ava: '🎡', who: 'Механик', say: 'Ворот: рукоятка 45 см на валу 7 см даёт ещё ×6. В сумме с полиспастом камень идёт усилием одной руки. ОБЯЗАТЕЛЬНО собачка-стопор: без неё нагруженная рукоятка вырвется обратно и сломает кисти.' },
+    { to: 'wall', ava: '🏰', who: 'Механик', say: 'Камень на стене! Цепочка выигрышей: рычаг ×10, катки с пандусом ×4, полиспаст ×4, ворот ×6 — и 300 кг двигает один человек. Так без единого крана построены все соборы и крепости истории.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.stone : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    wLabel.textContent = WEIGHTS[i];
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    wLabel.textContent = 'F = 300 кг';
+    pkt.setAttribute('transform', `translate(${POS.stone[0]},${POS.stone[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.stone : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#stoneScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#stoneScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#stoneCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#stoneCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА B: МЕХАНИЗМ ПОД ЗАДАЧУ ============ */
+(function mechGame(){
+  const speech = document.getElementById('builderSpeech');
+  const done = document.getElementById('builderDone');
+  const mechDemo = document.getElementById('mechDemo');
+  const chipsRow = document.getElementById('chipsRow');
+  const right = [
+    { slot: 0, text: '🔺 Клин (колун) + кувалда' },
+    { slot: 1, text: '🦾 Рычаг: длинный лом + опора' },
+    { slot: 2, text: '📐 Наклонная плоскость: помост-аппарель' },
+    { slot: 3, text: '🎡 Ворот с рукояткой + бадья' }
+  ];
+  const fakes = [
+    { text: '♾️ Вечный двигатель', msg: 'Отказано всеми патентными ведомствами мира и законом сохранения энергии. Механизмы не создают силу из ничего — они её перераспределяют, и выигрыш в силе всегда оплачен расстоянием.' },
+    { text: '🚂 Паровая машина', msg: 'Паровоз на крышу не загонишь, а паровой кран — уровень модуля 07 в далёком будущем. Для подъёма досок есть помост: наклонная плоскость, ноль топлива, работает сегодня.' },
+    { text: '🏗️ Гидравлический кран', msg: 'Гидравлика — это насосы, цилиндры и шланги высокого давления: высокий передел, которого у поселения ещё нет. Домкрат-винт — да, а кран — нет. Обойдёмся рычагом, клином и воротом.' }
+  ];
+  const shuffled = right.map((r, i) => ({...r, kind: 'right', id: i})).concat(fakes.map((f, i) => ({...f, kind: 'fake', id: i})));
+  for (let i = shuffled.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = t;
+  }
+  let filled = 0;
+  speak(speech, '🔧', 'Мастер', 'Четыре задачи, четыре механизма из шести простых. Кликни правильный чип — он встанет в свой слот. Три чипа — фантастика: над ними посмеёмся вместе.', false);
+  shuffled.forEach(item => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = item.text;
+    b.addEventListener('click', () => {
+      if (item.kind === 'fake'){
+        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        speak(speech, '⚠️', 'Мастер', item.msg, true);
+        return;
+      }
+      const slot = document.getElementById('slot' + item.slot);
+      if (slot.classList.contains('done')) return;
+      slot.classList.add('done');
+      const f = document.createElement('div'); f.className = 'filled'; f.textContent = item.text;
+      slot.appendChild(f);
+      b.disabled = true;
+      filled++;
+      const praise = [
+        'Клин — это двойная наклонная плоскость: узкое острие превращает удар кувалды в чудовищное боковое давление, которое рвёт волокна. Поэтому колун колет, а кувалда без клина — просто бьёт.',
+        'Рычаг с длинным плечом: у корня пня усилие ×10. Обкопать вокруг, обрубить боковые корни, лом в горизонт — и пень выходит. Без рычага его копали бы всем поселением неделю.',
+        'Аппарель: доски под углом к крыше, груз идёт вверх при усилии в разы меньшем веса. Длина пандуса делит силу: 6 м на 3 м высоты = ×2. Дёшево, безопасно, работает с незапамятных времён.',
+        'Ворот колодца: рукоятка в 5–6 раз длиннее радиуса вала — бадья воды идёт одной рукой. Плюс собачка-стопор, чтобы рукоятка не вырвалась обратно. Тот же механизм в кабестане и лебёдке.'
+      ];
+      speak(speech, '🔧', 'Мастер', praise[item.slot], false);
+      if (filled === 4){
+        done.classList.add('show');
+        mechDemo.classList.add('lit');
+      }
+    });
+    chipsRow.appendChild(b);
+  });
+})();
+
+/* ============ ИГРА C: МАСТЕРСКАЯ ============ */
+(function dispatcher(){
+  const speech = document.getElementById('sSpeech');
+  const scoreEl = document.getElementById('sScore');
+  const continueBtn = document.getElementById('sContinue');
+  const doors = [document.getElementById('sdoor0'), document.getElementById('sdoor1'), document.getElementById('sdoor2')];
+  const lbls = [document.getElementById('sdoorLbl0'), document.getElementById('sdoorLbl1'), document.getElementById('sdoorLbl2')];
+  const rounds = [
+    {
+      sit: ['🪵', 'Плотник', 'Раунд 1. Собираем каркас сарая: в брусьях нужны ровные круглые отверстия под нагели. Чем сверлим?'],
+      opts: ['🔥 Прожечь раскалённым прутом', '🕳️ Лучковым или насосным сверлом', '🔨 Пробить стамеской и расковырять'],
+      right: 1,
+      ok: 'Верно! Лучковое сверло — тот же лук, что для добычи огня (модуль 02): тетива обвивает сверло, движения туда-обратно вращают его. Насосное с маховиком ещё быстрее. Прожжённое отверстие обуглено и держит нагель слабо, стамеска даёт рваную дыру.',
+      err: 'Подсказка: обугленная дыра не держит крепление, а стамеска рвёт волокна. Что вращает сверло тетивой или маховиком?'
+    },
+    {
+      sit: ['🏠', 'Плотник', 'Раунд 2. Углы каркасного дома должны стоять десятилетиями и не расшатываться. Какое соединение выберешь?'],
+      opts: ['🪢 Стянуть верёвкой крест-накрест', '🔩 Прибить сырыми железными гвоздями', '🪵 Шип-паз на животном клее + деревянный нагель'],
+      right: 2,
+      ok: 'Верно! Шип-паз — король соединений: нагрузка распределяется по большой площади древесины, клей фиксирует, нагель стопорит. Так стоят фахверковые дома по 500 лет. Верёвка гниёт и слабеет от сырости, сырые гвозди ржавеют и разбалтывают древесину.',
+      err: 'Подсказка: верёвка сгниёт за пару сезонов, сырой гвоздь заржавеет и разболтается. Какое соединение держит соборы и мебель 4000 лет?'
+    },
+    {
+      sit: ['🏗️', 'Прораб', 'Раунд 3. Заливаем/кладём фундамент мельницы длиной 12 метров. Чем проверить горизонталь по всей длине?'],
+      opts: ['💧 Гидроуровень: прозрачный шланг с водой', '👀 Прицелиться глазом вдоль доски', '📏 Обычным коротким уровнем'],
+      right: 0,
+      ok: 'Верно! Вода в сообщающихся сосудах всегда стоит в одной горизонтали: шланг длиной хоть 50 м даёт точность миллиметров. Глаз врёт на дистанции, короткий уровень покажет только свой метр — а перекос фундамента в 1 см на 12 м развалит мельничный лоток.',
+      err: 'Подсказка: глаз на 12 метрах даёт сантиметры ошибки, короткий уровень видит только себя. Что всегда стоит в одной горизонтали в двух концах шланга?'
+    },
+    {
+      event: ['🪓', 'Кузнец', 'СОБЫТИЕ: нашли клад инструментов — топоры и стамески ржавые и тупые как ложки. В шпаргалке подсвечена строка про кромку: восстанавливаем режущий арсенал поселения.'],
+      sit: ['🪓', 'Кузнец', 'Раунд 4. Как вернуть ржавому топору рабочее состояние?'],
+      opts: ['🔥 Раскалить в костре и бросить в воду — заново закалится', '🪨 Счистить ржавчину (зола+масло), вывести кромку на точилах 25–30°, довести на коже', '🔨 Отбить лезвие молотком потоньше'],
+      right: 1,
+      ok: 'Верно! Ржавчина снимается золой с маслом или песком, кромка выводится грубым камнем, доводится мелким (угол 25–30° для топора), правится на коже. Перекалка в костре убьёт заводскую закалку (и может треснуть), отбивка истончит и выкрошит сталь.',
+      err: 'Подсказка: «раскалить и в воду» без знания марки стали и температур = лотерея (трещины и поводка), отбивка выкрашивает кромку. Механика и абразив — скучный, но рабочий путь.'
+    },
+    {
+      sit: ['🚰', 'Столяр', 'Раунд 5. Сухопутная мастерская делает ящик для зерна: нужен прочный угол И клей. Какой рецепт клея правильный?'],
+      opts: ['🍲 Животный клей: 1:1,5–2 с водой, набухнуть, греть на бане до 60–65 °C, клеить горячим', '🥣 Мучной клейстер: мука + вода, кипятить час', '🌲 Чистая смола сосны, нанести холодной'],
+      right: 0,
+      ok: 'Верно! Коллагеновый клей (обрезки кожи, хрящи) — стандарт столярки 4000 лет: нагреть до 60–65 °C и НЕ кипятить (белок разрушается), наносить горячим — схватывается при остывании, шов прочнее древесины. Мучной клейстер едят жуки и плесень, холодная смола хрупка.',
+      err: 'Подсказка: мучной клейстер — приманка для жуков и плесени (зерновой ящик!), холодная смола трескается. Что варят из обрезков кожи при 60 °C?'
+    }
+  ];
+  let r = 0, score = 0, locked = false;
+  function waitContinue(){
+    return new Promise(res => {
+      continueBtn.style.display = 'inline-flex';
+      continueBtn.onclick = () => { continueBtn.style.display = 'none'; res(); };
+    });
+  }
+  function setDoorLabel(i, text){
+    const t = lbls[i];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const cand = cur ? cur + ' ' + w : w;
+      if (cand.length > 26 && cur){ lines.push(cur); cur = w; } else { cur = cand; }
+    });
+    if (cur) lines.push(cur);
+    const n = lines.length;
+    lines.forEach((ln, k) => {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', t.getAttribute('x'));
+      ts.setAttribute('y', String(187 - (n - 1) * 8.5 + k * 17));
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+  }
+  function paintRound(){
+    const rd = rounds[r];
+    rd.opts.forEach((o, i) => {
+      setDoorLabel(i, o);
+      doors[i].classList.remove('ok', 'err');
+    });
+    speak(speech, rd.sit[0], rd.sit[1], rd.sit[2], false);
+    locked = false;
+  }
+  function clickDoor(i){
+    if (locked || r >= rounds.length) return;
+    const rd = rounds[r];
+    if (i === rd.right){
+      locked = true;
+      score++; scoreEl.textContent = `счёт: ${score} из ${rounds.length}`;
+      doors[i].classList.add('ok');
+      speak(speech, '✅', 'Мастерская', rd.ok, false);
+      setTimeout(async () => {
+        r++;
+        if (r < rounds.length){
+          if (rounds[r].event){
+            speak(speech, rounds[r].event[0], rounds[r].event[1], rounds[r].event[2], false);
+            document.getElementById('rowEdge').classList.add('hl');
+            await waitContinue();
+          }
+          await sleep(RM ? 300 : 2200);
+          paintRound();
+        } else {
+          speak(speech, '🏆', 'Мастерская', `Мастерская закрыта! Твой счёт: ${score} из ${rounds.length}. Если 5 из 5 — поселение с инструментом и мебелью. Меньше — перечитай шпаргалку и обнови страницу.`, false);
+        }
+      }, RM ? 300 : 2400);
+    } else {
+      const d = doors[i];
+      d.classList.add('err');
+      speak(speech, '⚠️', 'Мастерская', rd.err, true);
+      setTimeout(() => d.classList.remove('err'), 600);
+    }
+  }
+  doors.forEach((d, i) => {
+    d.addEventListener('click', () => clickDoor(i));
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickDoor(i); } });
+  });
+  paintRound();
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Золотое правило механики:',
+    a: ['Выигрывая в силе, проигрываешь в расстоянии — и наоборот', 'Механизм создаёт энергию из ничего', 'Рычаг работает только если он длиннее 3 метров'], right: 0,
+    ex: 'Энергия сохраняется: рычаг ×10 поднимет груз в 10 раз тяжелее, но конец рычага пройдёт в 10 раз больший путь. Полиспаст ×4 — тяни вчетверо больше верёвки. Чудес нет, есть математика.' },
+  { q: 'Как проверить прямой угол при разметке без угольника?',
+    a: ['На глаз, если прищуриться', 'Треугольником 3-4-5: верёвка с 12 узлами (3+4+5 отрезков) натягивается в идеальный прямой угол', 'Сложить лист бумаги два раза'], right: 1,
+    ex: 'Египетский треугольник: стороны 3-4-5 (или 6-8-10, 9-12-15) всегда дают угол 90° — теорема Пифагора наоборот. Так размечали фундаменты пирамид и храмов.' },
+  { q: 'Животный (мездровый) клей готовят так:',
+    a: ['Варить обрезки кожи при 100 °C три часа — крепче будет', '1 часть клея : 1,5–2 части воды, набухнуть, греть на водяной бане до 60–65 °C — НЕ кипятить, клеить горячим', 'Заморозить и растолочь'], right: 1,
+    ex: 'Коллаген при перегреве разрушается — кипение убивает клей. Рабочая температура 60–65 °C на водяной бане; схватывается при остывании, полная прочность за 12–24 ч. Шов прочнее самой древесины.' },
+  { q: 'Угол заточки топора/рубанка:',
+    a: ['25–30° с доводкой на коже', '5–10° — чем острее, тем лучше', '90° — тупое дольше живёт'], right: 0,
+    ex: 'Тонкий угол для мягкого дерева и резчиков (20–25°), топор и рубанок — 25–30° (баланс остроты и стойкости), долбёжка твёрдого — 35°+. Слишком острая кромка заминается, слишком тупая — не режет.' },
+  { q: 'Полиспаст с 4 ветвями троса даёт:',
+    a: ['Выигрыш в силе ×4 при том же пути верёвки', 'Выигрыш в силе ×4, но верёвки тянуть в 4 раза больше', 'Ничего, блоки только меняют направление'], right: 1,
+    ex: 'Каждая ветвь несёт четверть веса — сила ÷4. Расплата: чтобы поднять груз на метр, вытягиваешь 4 метра верёвки. Неподвижный одиночный блок силу не меняет — только направление (тянуть вниз легче, чем вверх).' }
+]);
+
+/* ============ HERO: ИСКРЫ ОТ ТОЧИЛА ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  for (let i = 0; i < 18; i++){
+    const x = Math.random() * 1080;
+    const y = 620;
+    const dur = 1.6 + Math.random() * 2.4;
+    const delay = -Math.random() * dur;
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', y);
+    c.setAttribute('r', String(1 + Math.random() * 2));
+    c.setAttribute('fill', Math.random() < .6 ? 'var(--accent)' : '#FFD28A');
+    c.style.opacity = String(.15 + Math.random() * .4);
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'cy'); a.setAttribute('from', '620'); a.setAttribute('to', String(200 + Math.random() * 300));
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    const f = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    f.setAttribute('attributeName', 'opacity'); f.setAttribute('values', '.5;0');
+    f.setAttribute('dur', dur + 's'); f.setAttribute('begin', delay + 's'); f.setAttribute('repeatCount', 'indefinite');
+    c.appendChild(a); c.appendChild(f); svg.appendChild(c);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 06 · Укрытие и одежда</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#E07A5F; --accent-dim:rgba(224,122,95,.13);   /* terracotta — укрытие/кожа */
+  --exposed:#7FB4E0; --exposed-dim:rgba(127,180,224,.13); /* cold blue — холод (инверсия!) */
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#210D07}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#BFD4E6}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#261812}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.foe{transition:opacity .6s}
+.foe-lbl{font-family:var(--font-mono);font-size:9px;fill:var(--muted);text-anchor:middle}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(224,122,95,.35))}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(224,122,95,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.toggle-row{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.switch{position:relative;width:64px;height:34px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
+.slider{position:absolute;inset:0;background:var(--surface2);border:1px solid var(--line);border-radius:999px;transition:.35s}
+.slider::before{content:'';position:absolute;width:24px;height:24px;left:4px;top:4px;border-radius:50%;background:var(--muted);transition:.35s}
+.switch input:checked+.slider{background:var(--accent-dim);border-color:var(--accent)}
+.switch input:checked+.slider::before{transform:translateX(30px);background:var(--accent)}
+.switch input:focus-visible+.slider{outline:2px solid var(--accent);outline-offset:3px}
+.toggle-label{font-family:var(--font-mono);font-size:14px;color:var(--muted);transition:color .3s}
+.toggle-label.on{color:var(--accent)}
+
+.builder{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:860px){.slots{grid-template-columns:1fr 1fr}}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:16px 12px;min-height:110px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s,background .3s}
+.slot .hint{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.slot .filled{font-size:13.5px;color:var(--ink);font-family:var(--font-mono);background:var(--surface2);border-radius:8px;padding:8px 10px;word-break:break-word}
+.slot.done{border-color:var(--accent);border-style:solid;background:var(--accent-dim)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-family:var(--font-mono);font-size:13.5px;background:var(--surface2);color:#BFD4E6;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:border-color .25s,transform .2s,opacity .25s}
+.chip:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px)}
+.chip:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.chip.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.builder-done{display:none;margin-top:20px;border-top:1px dashed var(--line);padding-top:18px;font-size:14.5px;color:var(--muted)}
+.builder-done.show{display:block}
+.builder-done b{color:var(--ink)}
+.warm-demo{font-size:40px;text-align:center;margin-top:10px;opacity:0;transition:opacity .8s}
+.warm-demo.lit{opacity:1}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(224,122,95,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#ADCBFF}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#balance" data-s="balance" aria-label="Баланс тепла"></a>
+  <a href="#journey" data-s="journey" aria-label="Ночь в лесу"></a>
+  <a href="#shelter" data-s="shelter" aria-label="Типы укрытий"></a>
+  <a href="#builder" data-s="builder" aria-label="Слои одежды"></a>
+  <a href="#rope" data-s="rope" aria-label="Верёвки и узлы"></a>
+  <a href="#tan" data-s="tan" aria-label="Кожа и шитьё"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Хаб «Rebuild: цивилизация с нуля» · <b>Модуль 06</b> / 11</div>
+  <h1>УКРЫТИЕ И ОДЕЖДА:<br>ДОМ ИЗ ЛЕСА</h1>
+  <p class="lead">Холод убивает тихо и быстро: гипотермия забирает человека за часы, а мокрая одежда ускоряет всё в разы. Этот модуль — про то, как построить дом из того, что растёт вокруг, собрать одежду слоями, свить верёвку из крапивы и превратить шкуру зверя в мягкую кожу.</p>
+  <div class="hero-games">
+    <span>🌡️ баланс тепла</span><span>🏕️ ночь в лесу</span><span>🧥 слои одежды</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="balance" class="reveal">
+  <div class="kicker">Игра 1 · тумблеры</div>
+  <h2>🌡️ Баланс тепла</h2>
+  <p>Тело — печка на ~100 Вт: еда горит внутри, тепло уходит наружу. Задача одежды и укрытия — НЕ греть (греет метаболизм), а тормозить утечку. Четыре крана утечки: сырость, слабая изоляция, ветер и пустой бак (еда/топливо). Выключай любой и смотри, что будет с человеком:</p>
+  <div class="scene-wrap">
+    <svg id="balScene" class="scene-svg" viewBox="0 0 1060 260" role="img" aria-label="Человек и тепловой баланс">
+      <g transform="translate(530,130)">
+        <g id="heatG" style="opacity:1;transition:opacity .6s">
+          <path d="M-60,-40 Q-75,-60 -58,-75" stroke="#E07A5F" stroke-width="3" fill="none" opacity=".8"></path>
+          <path d="M-30,-55 Q-40,-80 -25,-95" stroke="#E07A5F" stroke-width="3" fill="none" opacity=".7"></path>
+          <path d="M30,-55 Q40,-80 25,-95" stroke="#E07A5F" stroke-width="3" fill="none" opacity=".7"></path>
+          <path d="M60,-40 Q75,-60 58,-75" stroke="#E07A5F" stroke-width="3" fill="none" opacity=".8"></path>
+        </g>
+        <g id="coldG" style="opacity:0;transition:opacity .6s">
+          <path d="M-80,-70 l14,14 m0,-14 l-14,14" stroke="#7FB4E0" stroke-width="3"></path>
+          <path d="M0,-100 l14,14 m0,-14 l-14,14" stroke="#7FB4E0" stroke-width="3"></path>
+          <path d="M80,-70 l14,14 m0,-14 l-14,14" stroke="#7FB4E0" stroke-width="3"></path>
+          <path d="M-60,40 l14,14 m0,-14 l-14,14" stroke="#7FB4E0" stroke-width="3"></path>
+          <path d="M60,40 l14,14 m0,-14 l-14,14" stroke="#7FB4E0" stroke-width="3"></path>
+        </g>
+        <circle cx="0" cy="-38" r="16" fill="#E8C39E" stroke="#8F6B4A" stroke-width="2"></circle>
+        <path d="M-22,-20 L22,-20 L28,55 L-28,55 Z" fill="#9C6B4F" stroke="#6E4531" stroke-width="2" rx="8"></path>
+        <path d="M-28,0 L-52,40 M28,0 L52,40" stroke="#9C6B4F" stroke-width="10" stroke-linecap="round"></path>
+        <path d="M-14,55 L-18,95 M14,55 L18,95" stroke="#5E4632" stroke-width="11" stroke-linecap="round"></path>
+        <text id="balFace" x="0" y="-33" text-anchor="middle" font-size="14">🙂</text>
+      </g>
+      <text id="balStatus" x="530" y="250" class="node-sub" style="font-size:13px">состояние: тепло</text>
+    </svg>
+    <div class="speech" id="balSpeech"></div>
+    <div class="toggle-row">
+      <label class="switch"><input type="checkbox" id="tgDry" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblDry">🧺 Сухость</span>
+      <label class="switch"><input type="checkbox" id="tgInsul" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblInsul">🧥 Изоляция</span>
+      <label class="switch"><input type="checkbox" id="tgWind" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblWind">💨 Защита от ветра</span>
+      <label class="switch"><input type="checkbox" id="tgFuel" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblFuel">🍲 Еда и питьё</span>
+    </div>
+  </div>
+  <div class="rt">
+    <div class="rt-title">Куда уходит тепло (и как закрыть каждый канал)</div>
+    <div class="rt-row"><span class="dst">💧 Сырость</span><span>мокрая одежда теряет изоляцию почти полностью и остужает в разы быстрее воздуха. «Cotton kills»: мокрый хлопок холодит, шерсть и синтетика греют даже мокрыми. Правило: мокрое снять, сухое надеть, никогда не сушить одежду на себе</span></div>
+    <div class="rt-row"><span class="dst">🧥 Изоляция</span><span>греет не ткань, а НЕПОДВИЖНЫЙ ВОЗДУХ в ней: слои, пушистое, воздушное. Слои должны быть СВОБОДНЫМИ — тесное сдавливает сосуды и мнёт воздушные карманы</span></div>
+    <div class="rt-row"><span class="dst">💨 Ветер + инфильтрация</span><span>ветер сдувает нагретый слой (wind chill): поверх пушистого — ветро/влагозащита. Голова и шея без защиты отдают ощутимую долю тепла — шапка обязательна</span></div>
+    <div class="rt-row"><span class="dst">🍲 Топливо изнутри</span><span>тело греет еда (особенно жир!) и тёплое питьё; голодный человек мёрзнет даже в хорошей одежде. Алкоголь НЕ греет — он расширяет сосуды кожи и ускоряет потерю тепла</span></div>
+    <div class="rt-row"><span class="dst">⬇️ Проводимость в землю</span><span>пятый, неочевидный канал: лёжа на голой земле, теряешь больше, чем через воздух. Подстилка 10–15 см+ сухого материала — обязательна (см. игру ниже)</span></div>
+  </div>
+  <div class="note warn"><b>Гипотермия (температура тела ниже 35 °C):</b> сначала неудержимая дрожь и «stumbling» (спотыкание, путаница речи — как опьянение), затем дрожь ПРЕКРАЩАЕТСЯ — это плохой знак. Первая помощь (Mayo Clinic / CDC): бережно убрать с холода, снять мокрое, изолировать от земли, греть ЯДРО (шея, грудь, пах — тёплые бутылки через ткань), тёплое сладкое питьё если в сознании. НЕ растирать, НЕ греть конечности (холодная кровь хлынет к сердцу), НЕ горячая ванна/лампа.</div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 2 · путь с репликами</div>
+  <h2>🏕️ Ночь в лесу</h2>
+  <p>Солнце садится, температура падает, а ты в лесу без палатки и спальника. Построй укрытие за пять шагов — от выбора места до утра. На каждой станции от стоянки отваливается один враг: ветер, дождь, холод земли, мороз. «Авто» или «‹ Назад» / «Шаг ›», клик по станциям — карточки.</p>
+  <div class="scene-wrap">
+    <svg id="shelterScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции строительства укрытия">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nSite" data-node="site" tabindex="0" role="button" aria-label="Станция: выбор места">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">📍 Место</text>
+        <text class="node-sub" x="70" y="214">безопасность</text>
+      </g>
+      <g class="node-g" id="nFrame" data-node="frame" tabindex="0" role="button" aria-label="Станция: каркас">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">🏗️ Каркас</text>
+        <text class="node-sub" x="250" y="214">конёк + рёбра</text>
+      </g>
+      <g class="node-g" id="nRoof" data-node="roof" tabindex="0" role="button" aria-label="Станция: покрытие">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">🍂 Покрытие</text>
+        <text class="node-sub" x="430" y="214">60–90 см!</text>
+      </g>
+      <g class="node-g" id="nBed" data-node="bed" tabindex="0" role="button" aria-label="Станция: подстилка">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">🛏️ Подстилка</text>
+        <text class="node-sub" x="610" y="214">10–15 см+</text>
+      </g>
+      <g class="node-g" id="nFireRef" data-node="fireref" tabindex="0" role="button" aria-label="Станция: костёр и отражатель">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">🔥 Костёр</text>
+        <text class="node-sub" x="790" y="214">+ отражатель</text>
+      </g>
+      <g class="node-g" id="nMorning" data-node="morning" tabindex="0" role="button" aria-label="Станция: утро">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">🌅 Утро</text>
+        <text class="node-sub" x="970" y="214">жив и тёпел</text>
+      </g>
+      <g id="shelterPkt" transform="translate(70,172)">
+        <rect x="-10" y="-12" width="20" height="24" rx="4" fill="#9C6B4F" stroke="#6E4531" stroke-width="2"></rect>
+        <circle id="enWind" class="foe" cx="-27" cy="-28" r="6" fill="#7FB4E0"></circle>
+        <text class="foe-lbl" x="-27" y="-38">ветер</text>
+        <circle id="enRain" class="foe" cx="-9" cy="-34" r="6" fill="#58A6FF"></circle>
+        <text class="foe-lbl" x="-9" y="-44">дождь</text>
+        <circle id="enGround" class="foe" cx="9" cy="-34" r="6" fill="#8A97A4"></circle>
+        <text class="foe-lbl" x="9" y="-44">земля</text>
+        <circle id="enFreeze" class="foe" cx="27" cy="-28" r="6" fill="#B8D4E8"></circle>
+        <text class="foe-lbl" x="27" y="-38">мороз</text>
+      </g>
+    </svg>
+    <div class="speech" id="shelterSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="shelterAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="shelterPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="shelterNext" type="button">Шаг ›</button>
+      <span class="step-count" id="shelterStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="shelterCards">
+    <div class="icard" data-for="site"><h3>📍 Выбор места</h3><p>Ровная площадка, защищённая от ветра (скалой, густыми деревьями), рядом материал и вода. НЕ в сухом русле (ночной ливень = поток), НЕ в низине (стекает холодный воздух), НЕ под сухими ветками («вдоводелы» падают без предупреждения), вход — спиной к ветру.</p></div>
+    <div class="icard" data-for="frame"><h3>🏗️ Каркас</h3><p>Простейший: коньковая жердь одним концом в развилку дерева/на пенёк (~на уровне пояса), другим на землю, рёбра-ветки под 45° с двух сторон. Чем МЕНЬШЕ внутренний объём — тем быстрее нагреется телом. Один человек = компактная нора, не зал.</p></div>
+    <div class="icard" data-for="roof"><h3>🍂 Покрытие</h3><p>Лапник, пучки сухой травы, листья, куски коры — как черепица, снизу вверх. Толщина — минимум 60 см, в холод ниже −10 °C — 90 см+ (данные FEMA/сёрвайвал-руководств). Проверка: сквозь крышу не видно неба. Дверь — охапка травы/рюкзак.</p></div>
+    <div class="icard" data-for="bed"><h3>🛏️ Подстилка</h3><p>Самая частая смертельная ошибка — лечь на голую землю: проводимость в грунт забирает тепло быстрее воздуха. Настил 10–15 см+ ПОСЛЕ уминания телом (сыплем 30–45 см рыхлого). Лапник, сухая трава, листья, кора. На снегу — сначала настил из веток.</p></div>
+    <div class="icard" data-for="fireref"><h3>🔥 Костёр + отражатель</h3><p>Костёр в 1–2 м от входа (не под деревом с сухими ветками!), за ним бревно/стенка из кольев — отражатель: он возвращает тепло В укрытие, а не греет лес. На ночь — нодья из толстых брёвен (<a href="./02-ogon.html" style="color:#ADCBFF">модуль 02</a>) горит до утра без подкидывания.</p></div>
+    <div class="icard" data-for="morning"><h3>🌅 Утро</h3><p>Проснулся сухим и тёплым — система работает. Проверь: не отсырела ли подстилка снизу, не съехала ли крыша. Днём — просушить одежду у огня, поправить укрытие, заготовить дрова с запасом (ночная норма — в 2 раза больше, чем кажется).</p></div>
+  </div>
+</section>
+
+<section id="shelter" class="reveal">
+  <div class="kicker">Каталог</div>
+  <h2>🏠 Типы укрытий: от часа до зимы</h2>
+  <div class="info-cards">
+    <div class="icard"><h3>🍂 Мусорная хижина (debris hut)</h3><p>Каркас-шалаш + 60–90 см листвы/травы со всех сторон + подстилка 15 см+. Строится за 2–4 часа без единого инструмента. Работает телом: в морозную безветренную ночь внутри +10…+20 °C без огня. Лучшее аварийное укрытие леса.</p></div>
+    <div class="icard"><h3>⛺ Навес/шалаш с костром</h3><p>Наклонная стенка из жердей+лапника/тента спиной к ветру, костёр перед открытой стороной, отражатель за костром. Быстро, но греет только у огня — для мягкого климата и дежурных ночевок.</p></div>
+    <div class="icard"><h3>❄️ Снежная пещера/иглу</h3><p>Снег — отличный изолятор: в сугробе-пещере стабильно около 0 °C при любом морозе. Лежанка ВЫШЕ входа (тёплый воздух остаётся сверху), вентиляционное отверстие обязательно, настил из лапника. Иглу — высший пилотаж, пещера в плотном сугробе — доступно каждому.</p></div>
+    <div class="icard"><h3>🏕️ Тарп/тент</h3><p>Любая водонепроницаемая ткань + верёвки и узлы (см. ниже): двускатная крыша, одна сторона до земли против ветра. Быстро ставится/снимается, защищает от дождя, но не греет — нужен спальник/мусорный мешок-вкладыш и подстилка.</p></div>
+    <div class="icard"><h3>🛖 Землянка/полуземлянка</h3><p>Долговременное решение: грунт держит стабильные +4…+8 °C зимой и прохладу летом. Котлован, сруб/жерди, дёрн по брёвнам, печка-буржуйка или очаг с дымоходом. Строится днями-неделями силами семьи/поселения.</p></div>
+    <div class="icard"><h3>🪵 Сруб/изба</h3><p>Вершина строительной ветки: валка, врубки (чаша/лапа), мох/пакля в швы, тесовая крыша, печь. До этого уровня доживают поселения, а не одиночки — но начинать всё равно с хижины из мусора.</p></div>
+  </div>
+  <div class="note"><b>Общий принцип всех укрытий:</b> маленький объём (нагреть телом) + изоляция от земли + защита от ветра/воды + вентиляция (иначе конденсат намочит всё изнутри). Укрытие не производит тепло — оно экономит твоё.</div>
+</section>
+
+<section id="builder" class="reveal">
+  <div class="kicker">Игра 3 · конструктор</div>
+  <h2>🧥 Три слоя одежды (+ extremities)</h2>
+  <p>Система слоёв — изобретение не моды, а выживания: воздух между слоями греет, слои снимаются/надеваются под нагрузку (вспотел на подъёме — снял слой ДО того, как замёрз). Собери комплект по слотам; в куче чипов есть смертельно опасные — конструктор их поймает.</p>
+  <div class="builder">
+    <div class="slots">
+      <div class="slot" id="slot0"><span class="hint">1 · к телу</span></div>
+      <div class="slot" id="slot1"><span class="hint">2 · утепление</span></div>
+      <div class="slot" id="slot2"><span class="hint">3 · защита</span></div>
+      <div class="slot" id="slot3"><span class="hint">4 · голова/руки/ноги</span></div>
+    </div>
+    <div class="chips" id="chipsRow"></div>
+    <div class="speech" id="builderSpeech" style="margin-top:18px"></div>
+    <div class="builder-done" id="builderDone">
+      <div class="warm-demo" id="warmDemo">🧥🔥🙂</div>
+      <b>Комплект собран!</b> Базовый слой отводит пот, средний держит воздух, внешний не пускает ветер и воду, extremities закрыты. Управление — слоями: жарко при работе — снял средний на привале ДО пота; холодно на стоянке — вернул. Мокрое к телу — никогда.
+    </div>
+  </div>
+</section>
+
+<section id="rope" class="reveal">
+  <div class="kicker">Такелаж</div>
+  <h2>🪢 Верёвки из ничего и пять узлов</h2>
+  <p>Верёвка — вторая по важности вещь в лагере после ножа: укрытие, ловушки, привязки, переноска. Пока магазины не закрылись, моток паракорда в рюкзаке обязателен. А когда его нет:</p>
+  <h3>Крутить из растений</h3>
+  <p>Волокна: липовое лыко (внутренняя кора, замочить), крапива (стебли, высушить, размять), ивовая кора, конопля, рогоз. Три пряди свить по отдельности, затем скрутить против направления свивки прядей — получится трёхпрядная верёвка. Прочность на разрыв проверяй ДО нагрузки: рывок всем весом на коротком куске. Узел съедает 30–50% прочности — учитывай.</p>
+  <div class="rt">
+    <div class="rt-title">Пять узлов, покрывающих 90% задач</div>
+    <div class="rt-row"><span class="dst">🔒 Булинь (беседочный)</span><span>незатягивающаяся петля, которая не ползёт: привязать себя, поднять груз, петля на опору. «Зайка вылез из норы, обогнул дерево, вернулся»</span></div>
+    <div class="rt-row"><span class="dst">➿ Шкотовый</span><span>связать две верёвки (даже разной толщины); под нагрузкой держит, без — развязывается</span></div>
+    <div class="rt-row"><span class="dst">🪵 Удавка/стремя (clove hitch)</span><span>быстро привязать к бревну/столбу, первый виток каркаса укрытия</span></div>
+    <div class="rt-row"><span class="dst">🎪 Регулируемая петля (taut-line)</span><span>ползущий узел для оттяжек тента: натянул — зафиксировал, ослабил — подвинул</span></div>
+    <div class="rt-row"><span class="dst">⚓ Восьмёрка</span><span>стопор на конце верёвки: не проскочит через отверстие/блок, основа страховки</span></div>
+  </div>
+  <div class="note"><b>Практика решает:</b> каждый узел связать вслепую 20 раз — тогда пальцы вспомнят в темноте и на морозе, когда смотреть и думать некогда. Верёвочный навык деградирует без практики быстрее любого другого.</div>
+</section>
+
+<section id="tan" class="reveal">
+  <div class="kicker">Мастерская</div>
+  <h2>🧵 Шитьё и дубление кожи</h2>
+  <h3>Иголки, нитки, швы</h3>
+  <p>Игла — из кости, рыбьей кости, проволоки, шипа; ушко проколоть/просверлить, жало выточить о камень. Нитки: сухожилия со спины/ног оленя (расщепить на волокна, смочить — склеятся сами), лыко, крапивная бечева, расплетённый паракорд. Шов «через край» + вощёная нить (воск от пчёл, модуль 04) не гниёт и держит воду. Мех шьётся мехом наружу, швы проклеить/прошить вдвое против ветра.</p>
+  <h3>Мягкая кожа из шкуры: brain tan (дубление мозгом)</h3>
+  <p>Сырая шкура высыхает в «картон». Чтобы стала мягкой и не гнила, её дубят — старейший способ у каждого народа: «у каждого оленя достаточно мозгов, чтобы продубить собственную шкуру» (один мозг на одну шкуру).</p>
+  <div class="rt">
+    <div class="rt-title">Brain tan: 8 шагов (Outdoor Life / Wild Abundance)</div>
+    <div class="rt-row"><span class="dst">1. Мездрение</span><span>соскоблить ВСЁ мясо и жир тупым скребком/ножом на бревне — остатки жира = гниль</span></div>
+    <div class="rt-row"><span class="dst">2. Замачивание</span><span>вода (или щелочной раствор золы) от нескольких часов до 3 дней — шкура размокает</span></div>
+    <div class="rt-row"><span class="dst">3. Скобление</span><span>снять шерсть (если нужна безволосая кожа) и верхний слой — чтобы дубитель прошёл насквозь</span></div>
+    <div class="rt-row"><span class="dst">4. Отжим</span><span>выкрутить воду — раствор мозгов должен впитаться, а не разбавиться</span></div>
+    <div class="rt-row"><span class="dst">5. Брейн-раствор</span><span>мозг животного + горячая вода = «молочный коктейль»; шкуру месить в растворе 15 мин – ночь; повторить 2–5 раз для толстых шкур</span></div>
+    <div class="rt-row"><span class="dst">6. Размягчение</span><span>КЛЮЧЕВОЙ ШАГ: растягивать и мять шкуру через твёрдое ребро (бревно, трос) ВСЁ время, пока сохнет (3–9 часов). Перестал мять до полного высыхания — получил картон навсегда</span></div>
+    <div class="rt-row"><span class="dst">7. Копчение</span><span>сшить мешком, коптить тлеющим трухлявым деревом БЕЗ пламени 30 мин – 3 ч с обеих сторон: дёготь фиксирует жиры — кожа остаётся мягкой даже после намокания</span></div>
+    <div class="rt-row"><span class="dst">8. Финиш</span><span>прокоптить до ровного янтарного цвета — это и защита от влаги, и консервация. Хранить сухой</span></div>
+  </div>
+  <div class="note"><b>Что шить из кожи:</b> мокасины (одна шкура оленя = 3–4 пары), штаны, куртка-анорак, рукавицы, мешки для хранения (зерно, соль — от мышей и влаги), ремни и ножны. Мех (овчина, заяц) — подкладка и одеяла: шкура с шерстью греет даже в несколько слоёв без шитья.</div>
+  <div class="note warn"><b>Сыромять vs дублёная:</b> сыромятная кожа (просто высушенная без дубления) каменеет от воды и гниёт — годится только на жёсткие ремни/стяжки. Вся одежда и мягкое — только продубленное и прокопчённое.</div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <a class="next-link" href="./07-energiya.html">Дальше: ⚡ Энергия — от реки к лампочке <span>→</span></a>
+  <a class="next-link" href="./hub.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">Хаб «Rebuild»</a>
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>MedlinePlus — Hypothermia (греть ядро, не конечности; не растирать): <a href="https://medlineplus.gov/ency/article/000853.htm">medlineplus.gov</a></li>
+      <li>Stanford EHS — Hypothermia Fact Sheet («Cotton Kills», слои, изоляция от земли): <a href="https://ehs-library.stanford.edu/wp-content/uploads/Hypothermia-Fact-Sheet-SI-22-058.pdf">PDF</a></li>
+      <li>MIT EHS — Hypothermia (EHS_0190): <a href="https://ehs.mit.edu/wp-content/uploads/EHS_0190.pdf">PDF</a></li>
+      <li>Wild Survival — Debris Hut (толщина покрытия и подстилки): <a href="https://www.wildsurvival.net/en/debris-hut-shelter/">ссылка</a></li>
+      <li>The Hiking Tribe — Emergency shelter building: <a href="https://thehikingtribe.com/emergency-shelter-building-natural-materials/">ссылка</a></li>
+      <li>Survipedia — Insulation (R-ценности мусорного слоя, подстилка 30–45 см): <a href="https://survipedia.com/shelter/insulation/">ссылка</a></li>
+      <li>Outdoor Life — Brain Tanning Hides (8 шагов): <a href="https://www.outdoorlife.com/blogs/survivalist/2011/11/survival-skills-brain-tanning-hides/">ссылка</a></li>
+      <li>Wild Abundance — How to Tan a Hide Naturally: <a href="https://www.wildabundance.net/blog/how-to-tan-a-hide/">ссылка</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / rebuild · модуль 06 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+/* reveal + progress + dots (threshold 0 — длинные секции недостижимы для 0.12) */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА E: БАЛАНС ТЕПЛА ============ */
+(function balanceGame(){
+  const heat = document.getElementById('heatG');
+  const cold = document.getElementById('coldG');
+  const face = document.getElementById('balFace');
+  const status = document.getElementById('balStatus');
+  const speech = document.getElementById('balSpeech');
+  const tgs = {
+    dry: { el: document.getElementById('tgDry'), lbl: document.getElementById('lblDry') },
+    insul: { el: document.getElementById('tgInsul'), lbl: document.getElementById('lblInsul') },
+    wind: { el: document.getElementById('tgWind'), lbl: document.getElementById('lblWind') },
+    fuel: { el: document.getElementById('tgFuel'), lbl: document.getElementById('lblFuel') }
+  };
+  const offMsg = {
+    dry: ['🧺', 'Инструктор', 'Мокрая одежда = аварийный радиатор: вода проводит тепло в десятки раз лучше воздуха, а мокрый хлопок ещё и не сохнет на теле («Cotton Kills»). Снял мокрое, надел сухое, отжал и суши у огня — правило номер один зимы.'],
+    insul: ['🧥', 'Инструктор', 'Без изоляции тело греет улицу. Греет не ткань, а неподвижный воздух в ней: слои, пушистое, воздушное — и всё СВОБОДНОЕ: тесная одежда пережимает сосуды, и конечности мёрзнут первыми.'],
+    wind: ['💨', 'Инструктор', 'Ветер сдувает нагретый слой у кожи — ощущения падают на 10–20 градусов (wind chill). Поверх пушистого всегда нужна ветрозащита: капюшон, планка, глухой воротник. Голову закрыть: через открытую шею и голову утекает ощутимая доля тепла.'],
+    fuel: ['🍲', 'Инструктор', 'Печка без топлива не греет: голодный человек мёрзнет даже в идеальной одежде. Жир и калории + тёплое сладкое питьё — внутреннее отопление. Алкоголь — анти-топливо: расширяет сосуды кожи и ускоряет потерю тепла, «согревает» обманчиво.']
+  };
+  const onMsg = ['🔥', 'Инструктор', 'Баланс сошёлся: сухо, тепло, без ветра, сыто. Тело отдаёт наружу меньше, чем производит, — ядро держит 36,6. Именно это состояние и должны обеспечивать укрытие, одежда и костёр: не «нагреть человека», а «не дать ему остыть».'];
+  function update(){
+    const offs = Object.keys(tgs).filter(k => !tgs[k].el.checked);
+    Object.keys(tgs).forEach(k => tgs[k].lbl.classList.toggle('on', tgs[k].el.checked));
+    if (offs.length === 0){
+      heat.style.opacity = '1';
+      cold.style.opacity = '0';
+      face.textContent = '🙂';
+      status.textContent = 'состояние: тепло';
+      speak(speech, onMsg[0], onMsg[1], onMsg[2], false);
+    } else {
+      heat.style.opacity = '0';
+      cold.style.opacity = '1';
+      face.textContent = offs.length >= 2 ? '🥶' : '😖';
+      status.textContent = 'состояние: остывает (' + offs.length + ' канал(а/ов) утечки открыто)';
+      const m = offMsg[offs[0]];
+      speak(speech, m[0], m[1], m[2], true);
+    }
+  }
+  Object.keys(tgs).forEach(k => tgs[k].el.addEventListener('change', update));
+  update();
+})();
+
+/* ============ ИГРА A: НОЧЬ В ЛЕСУ ============ */
+(function shelterGame(){
+  const pkt = document.getElementById('shelterPkt');
+  const speech = document.getElementById('shelterSpeech');
+  const counter = document.getElementById('shelterStep');
+  const btnAuto = document.getElementById('shelterAuto');
+  const btnPrev = document.getElementById('shelterPrev');
+  const btnNext = document.getElementById('shelterNext');
+  const foes = {
+    wind: document.getElementById('enWind'),
+    rain: document.getElementById('enRain'),
+    ground: document.getElementById('enGround'),
+    freeze: document.getElementById('enFreeze')
+  };
+  const HIDDEN_AT = { wind: 0, rain: 1, ground: 2, freeze: 3 };
+  const POS = {
+    site: [70, 172], frame: [250, 172], roof: [430, 172],
+    bed: [610, 172], fireref: [790, 172], morning: [970, 172]
+  };
+  const intro = ['🏕️', 'Походник', 'Солнце село, я в лесу без палатки и спальника. Построй мне укрытие за пять шагов — жми «Шаг ›». Порядок важен: место раньше каркаса, подстилка раньше сна.'];
+  const STEPS = [
+    { to: 'frame', ava: '🏗️', who: 'Инструктор', say: 'Место выбрано: ровное, под защитой деревьев, не в сухом русле и не под «вдоводелами». Каркас: коньковая жердь на развилку, рёбра под 45°. Объём — минимальный, ровно на одно тело: маленькую нору нагреешь дыханием за час.' },
+    { to: 'roof', ava: '🍂', who: 'Инструктор', say: 'Покрытие как черепица: лапник, пучки травы, кора — снизу вверх. Минимум 60 см, в мороз — 90. Контроль: лёг внутрь — сквозь крышу не видно неба. Ветер и дождь остались снаружи.' },
+    { to: 'bed', ava: '🛏️', who: 'Инструктор', say: 'Подстилка! Земля выкачивает тепло быстрее воздуха — это самая частая ошибка. 30–45 см рыхлого лапника/травы/листьев, которые улягутся до 10–15 см под телом. Теперь холода снизу нет.' },
+    { to: 'fireref', ava: '🔥', who: 'Инструктор', say: 'Костёр в 1–2 м от входа, за ним отражатель из бревна или стенки кольев — возвращает тепло в укрытие вместо того чтобы греть лес. На ночь заложить нодью из толстых брёвен: тлеет до утра.' },
+    { to: 'morning', ava: '🌅', who: 'Инструктор', say: 'Утро! Сухой, тёплый, живой. Пять станций, ноль покупных материалов, один день работы — и холод из убийцы превратился в фон. Это и есть технология, которая вывела человечество из Африки.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.site : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    Object.keys(foes).forEach(k => {
+      foes[k].style.opacity = (i >= HIDDEN_AT[k]) ? '0' : '1';
+    });
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    Object.keys(foes).forEach(k => { foes[k].style.opacity = '1'; });
+    pkt.setAttribute('transform', `translate(${POS.site[0]},${POS.site[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.site : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#shelterScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#shelterScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#shelterCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#shelterCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА B: СЛОИ ОДЕЖДЫ ============ */
+(function layerGame(){
+  const speech = document.getElementById('builderSpeech');
+  const done = document.getElementById('builderDone');
+  const warmDemo = document.getElementById('warmDemo');
+  const chipsRow = document.getElementById('chipsRow');
+  const right = [
+    { slot: 0, text: '🧦 Шерсть/лён к телу (отводит пот)' },
+    { slot: 1, text: '🧥 Флис/свитер/пуховик (держит воздух)' },
+    { slot: 2, text: '🌧️ Ветровка/дождевик/брезент (не пускает ветер и воду)' },
+    { slot: 3, text: '🧤 Шапка + варежки + сухие носки' }
+  ];
+  const fakes = [
+    { text: '👕 Мокрая хлопковая футболка к телу', msg: '«Cotton Kills»: мокрый хлопок теряет изоляцию почти полностью и холодит как компресс. К телу — только сухое: шерсть или синтетика (они греют даже влажными).' },
+    { text: '🥾 Тесные ботинки на размер меньше', msg: 'Тесное = пережатые сосуды + сдавленный воздух в утеплителе: ступни мёрзнут в любых носках. Обувь свободная, с воздухом — воздушная прослойка и есть утеплитель.' },
+    { text: '🥶 Одна мега-толстая куртка вместо слоёв', msg: 'Один слой не регулируется: вспотел на подъёме — куртку не «приоткрыть слоями», влага намочит утеплитель изнутри. Слои снимаются и надеваются под нагрузку — это термостат.' }
+  ];
+  const shuffled = right.map((r, i) => ({...r, kind: 'right', id: i})).concat(fakes.map((f, i) => ({...f, kind: 'fake', id: i})));
+  for (let i = shuffled.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = t;
+  }
+  let filled = 0;
+  speak(speech, '🧥', 'Инструктор', 'Собери комплект слоями: от тела наружу. Кликни чип — если он на месте, слот заполнится сам. Три чипа в холода смертельно опасны — угадаешь какие?', false);
+  shuffled.forEach(item => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = item.text;
+    b.addEventListener('click', () => {
+      if (item.kind === 'fake'){
+        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        speak(speech, '⚠️', 'Инструктор', item.msg, true);
+        return;
+      }
+      const slot = document.getElementById('slot' + item.slot);
+      if (slot.classList.contains('done')) return;
+      slot.classList.add('done');
+      const f = document.createElement('div'); f.className = 'filled'; f.textContent = item.text;
+      slot.appendChild(f);
+      b.disabled = true;
+      filled++;
+      const praise = [
+        'Базовый слой на месте: шерсть или синтетика отводят пот от кожи и греют даже влажными.',
+        'Утепление: пушистый слой держит неподвижный воздух — именно он настоящий обогреватель.',
+        'Защита: ветер и вода больше не сдувают и не мочат твоё тепло. Но она должна «дышать», иначе сваришься изнутри.',
+        'Extremities закрыты: голова, кисти, ступни. Варежки теплее перчаток (пальцы греют друг друга), шапка спасает ощутимую долю тепла.'
+      ];
+      speak(speech, '🧥', 'Инструктор', praise[item.slot], false);
+      if (filled === 4){
+        done.classList.add('show');
+        warmDemo.classList.add('lit');
+        speak(speech, '🔥', 'Походник', 'Комплект собран! Главный навык — УПРАВЛЯТЬ слоями: на подъёме снял средний слой ДО того как вспотел, на привале надел обратно ДО того как замёрз. Пот — главный враг зимы.', false);
+      }
+    });
+    chipsRow.appendChild(b);
+  });
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Человек в гипотермии, в сознании, дрожит. Как греть?',
+    a: ['Растирать руки и ноги, горячую ванну', 'Греть ЯДРО: шея, грудь, пах (тёплые бутылки через ткань), сухая изоляция от земли, тёплое сладкое питьё', 'Дать согреться алкоголем изнутри'], right: 1,
+    ex: 'Mayo Clinic/CDC: греть центр тела. Конечности греть нельзя — холодная кровь хлынет к сердцу и может его остановить; растирание повреждает ткани; алкоголь расширяет сосуды кожи и УСКОРЯЕТ потерю тепла.' },
+  { q: 'Почему в холода говорят «Cotton Kills» (хлопок убивает)?',
+    a: ['Хлопок колется', 'Мокрый хлопок почти полностью теряет изоляцию и холодит тело; шерсть и синтетика греют даже мокрыми', 'Хлопок легко рвётся'], right: 1,
+    ex: 'Вода в хлопке остаётся у кожи и проводит тепло в разы лучше воздуха. Шерсть держит воздух даже мокрой, синтетика сохнет быстро. В мороз к телу — никогда хлопок.' },
+  { q: 'Самая частая и дорогая ошибка при ночёвке в самодельном укрытии:',
+    a: ['Слишком маленькое укрытие', 'Лечь спать без подстилки: голая земля выкачивает тепло быстрее воздуха', 'Костёр слишком далеко от входа'], right: 1,
+    ex: 'Проводимость в грунт — мощнейший канал потерь. Настил 30–45 см рыхлого материала (уляжется до 10–15 см) важнее лишнего слоя одежды на спине. Маленькое укрытие — это как раз ПЛЮС.' },
+  { q: 'Минимальная толщина покрытия (листва/трава) debris hut в холодную погоду:',
+    a: ['10 см', '30 см', '60 см, в мороз ниже −10 °C — до 90 см'], right: 2,
+    ex: 'FEMA и полевые руководства: минимум ~60 см уплотняемой листвы со всех сторон, в серьёзный холод — 90 см+. Контроль: изнутри не видно неба. Плюс подстилка 15 см+.' },
+  { q: 'Зачем дублёную шкуру коптят после размягчения?',
+    a: ['Для красивого цвета', 'Дым обеззараживает шкуру', 'Дёготь дыма фиксирует жиры в волокнах: кожа остаётся мягкой даже после намокания и высыхания'], right: 2,
+    ex: 'Без копчения brain-tanned кожа после дождя снова каменеет. Смолистый дым тлеющего трухляка (без пламени!) полимеризует жиры — это и водо-стойкость, и консервация на годы.' }
+]);
+
+/* ============ HERO: СНЕЖИНКИ ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  for (let i = 0; i < 24; i++){
+    const x = Math.random() * 1080;
+    const dur = 6 + Math.random() * 8;
+    const delay = -Math.random() * dur;
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', '-20');
+    c.setAttribute('r', String(1.4 + Math.random() * 2.6));
+    c.setAttribute('fill', Math.random() < .6 ? '#B8D4E8' : 'var(--accent)');
+    c.style.opacity = String(.12 + Math.random() * .3);
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'cy'); a.setAttribute('from', '-20'); a.setAttribute('to', '620');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    c.appendChild(a); svg.appendChild(c);
+  }
+})();
+</script>
+</body>
+</html>

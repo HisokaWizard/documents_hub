@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 07 · Энергия — от реки к лампочке</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#F5D547; --accent-dim:rgba(245,213,71,.12);   /* electric yellow */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13);
+  --electron:#7FE7FF;
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#1A1503}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#BFD4E6}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#241F0D}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.wire-hot{stroke:var(--accent);stroke-width:2;fill:none;stroke-dasharray:7 7;opacity:0;transition:opacity .6s}
+.wire-hot.on{opacity:1;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.foe{transition:opacity .6s}
+.foe-lbl{font-family:var(--font-mono);font-size:9px;fill:var(--muted);text-anchor:middle}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(245,213,71,.35))}
+.lamp-glow{transition:opacity .5s}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(245,213,71,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.toggle-row{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.switch{position:relative;width:64px;height:34px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
+.slider{position:absolute;inset:0;background:var(--surface2);border:1px solid var(--line);border-radius:999px;transition:.35s}
+.slider::before{content:'';position:absolute;width:24px;height:24px;left:4px;top:4px;border-radius:50%;background:var(--muted);transition:.35s}
+.switch input:checked+.slider{background:var(--accent-dim);border-color:var(--accent)}
+.switch input:checked+.slider::before{transform:translateX(30px);background:var(--accent)}
+.switch input:focus-visible+.slider{outline:2px solid var(--accent);outline-offset:3px}
+.toggle-label{font-family:var(--font-mono);font-size:14px;color:var(--muted);transition:color .3s}
+.toggle-label.on{color:var(--accent)}
+
+.builder{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:860px){.slots{grid-template-columns:1fr 1fr}}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:16px 12px;min-height:110px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s,background .3s}
+.slot .hint{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.slot .filled{font-size:13.5px;color:var(--ink);font-family:var(--font-mono);background:var(--surface2);border-radius:8px;padding:8px 10px;word-break:break-word}
+.slot.done{border-color:var(--accent);border-style:solid;background:var(--accent-dim)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-family:var(--font-mono);font-size:13.5px;background:var(--surface2);color:#BFD4E6;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:border-color .25s,transform .2s,opacity .25s}
+.chip:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px)}
+.chip:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.chip.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.builder-done{display:none;margin-top:20px;border-top:1px dashed var(--line);padding-top:18px;font-size:14.5px;color:var(--muted)}
+.builder-done.show{display:block}
+.builder-done b{color:var(--ink)}
+.pile-demo{font-size:36px;text-align:center;margin-top:10px;opacity:0;transition:opacity .8s;letter-spacing:.3em}
+.pile-demo.lit{opacity:1}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(245,213,71,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#ADCBFF}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#ladder" data-s="ladder" aria-label="Лестница энергии"></a>
+  <a href="#circuit" data-s="circuit" aria-label="Цепь"></a>
+  <a href="#mech" data-s="mech" aria-label="Механика"></a>
+  <a href="#journey" data-s="journey" aria-label="Путь энергии"></a>
+  <a href="#volta" data-s="volta" aria-label="Вольтов столб"></a>
+  <a href="#storage" data-s="storage" aria-label="Хранение энергии"></a>
+  <a href="#steam" data-s="steam" aria-label="Пар"></a>
+  <a href="#grid" data-s="grid" aria-label="Микросеть"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Хаб «Rebuild: цивилизация с нуля» · <b>Модуль 07</b> / 11</div>
+  <h1>ЭНЕРГИЯ:<br>ОТ РЕКИ К ЛАМПОЧКЕ</h1>
+  <p class="lead">Мышцы устают, ветер и вода — нет. Цивилизация разогналась, когда научилась впрягать в работу реки: водяное колесо мололо муку, а потом закрутило генератор — и в домах снова появился свет. Этот модуль: как снять мощность с воды и ветра, собрать батарею из монет и сделать электричество из магнита и куска медной проволоки.</p>
+  <div class="hero-games">
+    <span>💡 цепь с тумблерами</span><span>⚡ путь энергии</span><span>🔋 вольтов столб</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="ladder" class="reveal">
+  <div class="kicker">Стратегия</div>
+  <h2>🪜 Лестница энергии: не прыгай через ступени</h2>
+  <p>Соблазн — сразу строить электростанцию. Правильный путь — по ступеням: каждая опирается на предыдущую и окупается ДО того, как ты потратишь силы на следующую.</p>
+  <div class="rt">
+    <div class="rt-title">Ступени (именно в этом порядке)</div>
+    <div class="rt-row"><span class="dst">0. Мышцы + огонь</span><span>человек, животное, дрова: базовый уровень; без него остальное не построить</span></div>
+    <div class="rt-row"><span class="dst">1. Механика напрямую</span><span>водяное колесо/ветряк крутят НАПРЯМУЮ жернова мельницы, пилу, мехи кузницы, насос. Без электричества вообще! Это 90% пользы энергии в истории</span></div>
+    <div class="rt-row"><span class="dst">2. Электричество</span><span>то же колесо крутит генератор: свет, связь ([[10-svyaz|модуль 10]]), зарядка. Требует магнитов, проволоки и аккумуляторов — материалов высокого передела</span></div>
+    <div class="rt-row"><span class="dst">3. Пар</span><span>тепловая машина: работает где нет ни реки, ни ветра, но требует металлургии и ТОЧНОЙ механики; котёл = потенциальный взрыв. Последняя ступень, не первая!</span></div>
+  </div>
+  <div class="note"><b>Первая машина поселения — мельница.</b> Мука вручную (зернотёрка) — это часы труда каждый день на семью. Водяная мельница возвращает эти часы всей деревне: недаром в Средние века мельницы были самыми сложными машинами Европы и строились общиной. Порядок: сначала мука и пиломатериалы, потом лампочка.</div>
+</section>
+
+<section id="circuit" class="reveal">
+  <div class="kicker">Игра 1 · тумблеры</div>
+  <h2>💡 Что такое электрическая цепь</h2>
+  <p>Прежде чем строить генератор, пойми три обязательных элемента цепи: источник (толкает электроны), замкнутый контур (дорога туда и обратно) и нагрузка (то, ради чего всё). Поиграй с тумблерами — и обрати внимание, что бывает при выключенной нагрузке:</p>
+  <div class="scene-wrap">
+    <svg id="circScene" class="scene-svg" viewBox="0 0 1060 280" role="img" aria-label="Электрическая цепь с выключателем и лампочкой">
+      <path id="loopWire" class="wire" d="M 180 220 L 180 80 L 530 80 L 530 80 L 880 80 L 880 220 L 180 220"></path>
+      <g id="batteryG" transform="translate(180,220)">
+        <rect x="-46" y="-26" width="92" height="52" rx="8" fill="var(--surface2)" stroke="var(--line)" stroke-width="2"></rect>
+        <line x1="-14" y1="-12" x2="-14" y2="12" stroke="var(--ink)" stroke-width="4"></line>
+        <line x1="-4" y1="-18" x2="-4" y2="18" stroke="var(--ink)" stroke-width="2.5"></line>
+        <line x1="8" y1="-12" x2="8" y2="12" stroke="var(--ink)" stroke-width="4"></line>
+        <line x1="18" y1="-18" x2="18" y2="18" stroke="var(--ink)" stroke-width="2.5"></line>
+        <text class="node-sub" x="0" y="42" style="font-size:12px">источник (батарея/генератор)</text>
+      </g>
+      <g id="switchG" transform="translate(880,220)">
+        <line x1="-26" y1="0" x2="26" y2="0" stroke="var(--line)" stroke-width="3"></line>
+        <line id="switchArm" x1="-20" y1="0" x2="22" y2="0" stroke="var(--ink)" stroke-width="4" style="transform-origin:-20px 0;transition:transform .4s"></line>
+        <circle cx="-20" cy="0" r="4" fill="var(--ink)"></circle>
+        <circle cx="22" cy="0" r="4" fill="var(--ink)"></circle>
+        <text class="node-sub" x="0" y="42" style="font-size:12px">выключатель (замкнутость)</text>
+      </g>
+      <g id="bulbG" transform="translate(530,80)">
+        <circle class="lamp-glow" id="glowBig" r="52" fill="var(--accent)" opacity="0"></circle>
+        <circle r="30" fill="#1B2430" stroke="var(--line)" stroke-width="2"></circle>
+        <path d="M-12,10 L-4,-8 L4,4 L12,-10" stroke="var(--muted)" stroke-width="2.5" fill="none" id="filament"></path>
+        <rect x="-9" y="28" width="18" height="12" rx="2" fill="#3A4654"></rect>
+        <text class="node-sub" x="0" y="60" style="font-size:12px">нагрузка (лампа)</text>
+      </g>
+      <g id="electronG" style="opacity:0;transition:opacity .6s">
+        <circle r="5" fill="var(--electron)"><animateMotion dur="4s" repeatCount="indefinite" path="M 180 220 L 180 80 L 530 80 L 880 80 L 880 220 L 180 220"></animateMotion></circle>
+        <circle r="5" fill="var(--electron)"><animateMotion dur="4s" begin="-1.3s" repeatCount="indefinite" path="M 180 220 L 180 80 L 530 80 L 880 80 L 880 220 L 180 220"></animateMotion></circle>
+        <circle r="5" fill="var(--electron)"><animateMotion dur="4s" begin="-2.6s" repeatCount="indefinite" path="M 180 220 L 180 80 L 530 80 L 880 80 L 880 220 L 180 220"></animateMotion></circle>
+      </g>
+    </svg>
+    <div class="speech" id="circSpeech"></div>
+    <div class="toggle-row">
+      <label class="switch"><input type="checkbox" id="tgSource" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblSource">🔋 Источник</span>
+      <label class="switch"><input type="checkbox" id="tgLoop" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblLoop">➰ Замкнутая цепь</span>
+      <label class="switch"><input type="checkbox" id="tgLoad" checked><span class="slider"></span></label>
+      <span class="toggle-label on" id="lblLoad">💡 Нагрузка</span>
+    </div>
+  </div>
+  <div class="rt">
+    <div class="rt-title">Законы цепи «на пальцах»</div>
+    <div class="rt-row"><span class="dst">Напряжение (V, вольт)</span><span>«давление», с которым источник толкает электроны; складывается при последовательном соединении (столб Вольта — именно столб!)</span></div>
+    <div class="rt-row"><span class="dst">Ток (A, ампер)</span><span>сколько электронов протекает в секунду; складывается при параллельном соединении; именно ток греет провод и убивает человека</span></div>
+    <div class="rt-row"><span class="dst">Сопротивление (Ω, ом)</span><span>«трение» для тока: тонкий/длинный провод, плохой контакт. Нагрев провода = ток² × сопротивление: плохой контакт при большом токе = ПОЖАР</span></div>
+    <div class="rt-row"><span class="dst">Закон Ома</span><span>I = V / R: ток равен напряжению, делённому на сопротивление. Всё, больше для старта ничего не нужно</span></div>
+  </div>
+</section>
+
+<section id="mech" class="reveal">
+  <div class="kicker">Механика</div>
+  <h2>⚙️ Снимаем мощность с воды и ветра</h2>
+  <p>Мощность потока воды считается просто: <code>P = ρ·g·Q·H·КПД</code>, где Q — расход (м³/с), H — перепад высоты (м), КПД ~0,5–0,85. Практический смысл: главное — ПЕРЕПАД (напор), а не ширина реки. Ручей с падением 3 метра полезнее спокойной реки в человеческий рост.</p>
+  <div class="rt">
+    <div class="rt-title">Типы водяных колёс (КПД по Википедии/Смитону)</div>
+    <div class="rt-row"><span class="dst">Нижнебойное</span><span>поток толкает низ колеса; напор ≤1,5 м; КПД старых плоских ~20–30%, с изогнутыми лопастями 50–60%. Просто строить, легко плавает на мельничном пруду</span></div>
+    <div class="rt-row"><span class="dst">Среднебойное</span><span>вода попадает в середину; напор 1–4 м; КПД 50–60% (историч.) до 75–85% (аккуратная работа); терпит большой расход</span></div>
+    <div class="rt-row"><span class="dst">Верхнебойное</span><span>вода наливается в ковши ВВЕРХУ колеса — работает её ВЕС: напор 3–6 м, КПД 80–90%. Чемпион: нужна запруда/лоток выше колеса</span></div>
+  </div>
+  <h3 style="margin-top:26px">Практика постройки (верхнебойное)</h3>
+  <p>Запруда или отводной лоток создаёт перепад 2–4 м; колесо диаметром чуть меньше перепада, ширина 0,5–1,5 м; обод с ковшами (доски внахлёст, герметизация смолой/воском); вал — бревно с железными цапфами (шейками) на опорах; подшипники — деревянные колодки с салом или, лучше, найденные на свалке корпусные; передача на жернова — через шестерни (деревянные, из твёрдых пород, цевочные) или ремень. Смазка сала/жира обязательна и регулярна.</p>
+  <div class="rt">
+    <div class="rt-title">Ветряк, конная тяга, педали</div>
+    <div class="rt-row"><span class="dst">🌬️ Ветряк</span><span>мощность растёт КУБОМ скорости ветра (ветер вдвое сильнее = мощность ×8): 6–8 м/с — уже серьёзно. Прощайший — вертикальный ротор Савониуса (две половины бочки со смещением): малый КПД, зато работает при любом ветре и прост в постройке. Горизонтальные многолопастные «фермерские» — для насосов. Чертежи — в GVCS Open Source Ecology (см. хаб): Wind Turbine</span></div>
+    <div class="rt-row"><span class="dst">🐴 Конный привод</span><span>лебёдка-«конная мельница»: лошадь ходит по кругу, крутит вал через шестерни (тяга ~500 Вт непрерывно). Годится для мельницы, насоса, токарного станка</span></div>
+    <div class="rt-row"><span class="dst">🚲 Педали</span><span>человек на велотренажёре выдаёт устойчиво ~75–100 Вт (всплески до 300+): точило, сверлилка, швейная машинка, генератор на 12 В. Велосипедное колесо + ремень = готовая передача</span></div>
+  </div>
+  <div class="note warn"><b>Правило передачи:</b> любая машина ценна ровно настолько, насколько надёжна её передача (валы, шестерни, ремни). 90% поломок исторических мельниц — валы и подшипники, а не колесо. Деревянные шестерни делать из твёрдых пород (дуб, граб, ясень), зубья-«цевки» — съёмные (снашиваются дёшево), и смазывать салом постоянно.</div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 2 · путь с репликами</div>
+  <h2>⚡ Путь энергии: река → лампочка</h2>
+  <p>Полная цепочка электрификации поселения: энергия реки доходит до лампы, растеряв по дороге минимум сил. По пути от потока отцепляются три паразита: трение, сопротивление и утечка. «Авто» или «‹ Назад» / «Шаг ›», клик по станциям — карточки.</p>
+  <div class="scene-wrap">
+    <svg id="energyScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции: река, колесо, передача, генератор, батарея, лампа">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nRiver" data-node="river" tabindex="0" role="button" aria-label="Станция: река">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">🌊 Река</text>
+        <text class="node-sub" x="70" y="214">перепад 3 м</text>
+      </g>
+      <g class="node-g" id="nWheel" data-node="wheel" tabindex="0" role="button" aria-label="Станция: колесо">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">⚙️ Колесо</text>
+        <text class="node-sub" x="250" y="214">верхнебойное</text>
+      </g>
+      <g class="node-g" id="nGear" data-node="gear" tabindex="0" role="button" aria-label="Станция: передача">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">🔗 Передача</text>
+        <text class="node-sub" x="430" y="214">валы и шестерни</text>
+      </g>
+      <g class="node-g" id="nGen" data-node="gen" tabindex="0" role="button" aria-label="Станция: генератор">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">🧲 Генератор</text>
+        <text class="node-sub" x="610" y="214">магнит + катушка</text>
+      </g>
+      <g class="node-g" id="nBat" data-node="bat" tabindex="0" role="button" aria-label="Станция: батарея">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">🔋 Батарея</text>
+        <text class="node-sub" x="790" y="214">копилка ампер</text>
+      </g>
+      <g class="node-g" id="nLamp" data-node="lamp" tabindex="0" role="button" aria-label="Станция: лампа">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">💡 Лампа</text>
+        <text class="node-sub" x="970" y="214">вечер спасён</text>
+      </g>
+      <g id="energyPkt" transform="translate(70,172)">
+        <circle id="energyCore" r="8" fill="var(--accent)" opacity=".9"></circle>
+        <circle id="enFric" class="foe" cx="-22" cy="-27" r="6" fill="#FF9E42"></circle>
+        <text class="foe-lbl" x="-22" y="-37">трение</text>
+        <circle id="enRes" class="foe" cx="0" cy="-33" r="6" fill="#C792EA"></circle>
+        <text class="foe-lbl" x="0" y="-43">сопротивление</text>
+        <circle id="enLeak" class="foe" cx="22" cy="-27" r="6" fill="#7FB4E0"></circle>
+        <text class="foe-lbl" x="22" y="-37">утечка</text>
+      </g>
+    </svg>
+    <div class="speech" id="energySpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="energyAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="energyPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="energyNext" type="button">Шаг ›</button>
+      <span class="step-count" id="energyStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="energyCards">
+    <div class="icard" data-for="river"><h3>🌊 Река</h3><p>Источник: не «большая вода», а ПЕРЕПАД. Запруда или отводной канал дают 2–4 м напора — и тихий ручей становится электростанцией. P = ρgQH·КПД: 10 л/с при 3 м дают уже ~250 Вт с хорошим КПД — это свет и малый станок.</p></div>
+    <div class="icard" data-for="wheel"><h3>⚙️ Колесо</h3><p>Верхнебойное (вода льётся в ковши сверху, работает её вес): КПД 80–90% против 20–30% у простого нижнебойного. Диаметр — чуть меньше напора, обод с плотными ковшами. Крутится медленно (5–15 об/мин) — дальше передача повысит обороты.</p></div>
+    <div class="icard" data-for="gear"><h3>🔗 Передача</h3><p>Валы, шестерни, ремни: колесо даёт СИЛУ на малых оборотах, генератору нужны ОБОРОТЫ. Пара ступеней (большая шестерня → малая) разгоняет вал в 10–50 раз. Здесь живёт главный паразит — ТРЕНИЕ: подшипники со смазкой, соосность, натяжение ремней.</p></div>
+    <div class="icard" data-for="gen"><h3>🧲 Генератор</h3><p>Магнит движется рядом с катушкой (или наоборот) — в проводе рождается ток. Готовый вариант: автомобильный генератор/мотор-редуктор со свалки. Самодельный: неодимовые магниты (динамики, моторы, жёсткие диски) + эмалированный провод, сотни витков. Второй паразит — СОПРОТИВЛЕНИЕ: толстый медный провод, чистые пайки.</p></div>
+    <div class="icard" data-for="bat"><h3>🔋 Батарея</h3><p>Река крутится и ночью, а свет нужен по расписанию человека: аккумулятор сглаживает разницу. Автомобильный свинцовый (живёт годами при уходе) или никель-железный Эдисона (чертежи в GVCS — почти вечный, на воде и железе). Диод не даёт батарее разряжаться обратно в генератор; третий паразит — УТЕЧКА.</p></div>
+    <div class="icard" data-for="lamp"><h3>💡 Лампа</h3><p>Финал: LED-лампы/ленты на 12 В жрут в разы меньше ламп накаливания — при самодельной мощности это решающе. Вечерний свет = +3–4 продуктивных часа в сутки: чтение, ремесло, учёба (модуль 11 — про досуг). Цивилизация снова работает в две смены.</p></div>
+  </div>
+</section>
+
+<section id="volta" class="reveal">
+  <div class="kicker">Игра 3 · конструктор</div>
+  <h2>🔋 Вольтов столб: первая батарея (1800 год)</h2>
+  <p>Алессандро Вольта сложил стопку из медных и цинковых монет с мокрой солёной тканью между ними — и получил первый источник ПОСТОЯННОГО тока в истории. Собери свой столб: кликни правильный чип для каждого слота. Три чипа столб не соберут.</p>
+  <div class="builder">
+    <div class="slots">
+      <div class="slot" id="slot0"><span class="hint">1 · электрод А</span></div>
+      <div class="slot" id="slot1"><span class="hint">2 · электрод Б</span></div>
+      <div class="slot" id="slot2"><span class="hint">3 · между ними</span></div>
+      <div class="slot" id="slot3"><span class="hint">4 · и дальше…</span></div>
+    </div>
+    <div class="chips" id="chipsRow"></div>
+    <div class="speech" id="builderSpeech" style="margin-top:18px"></div>
+    <div class="builder-done" id="builderDone">
+      <div class="pile-demo" id="pileDemo">🟤🧂⚪🟤🧂⚪🟤🧂⚪ → 💡</div>
+      <b>Столб собран!</b> Каждая пара «медь + соль + цинк» даёт ~0,76 В; напряжения складываются: 30 пар ≈ 23 В. Ток мал (миллиамперы), но его хватает зажечь светодиод (нужно ~3–4 ячейки) и провести все опыты Эрстеда и Фарадея. Язык на двух проводах почувствует кислый щипок — классическая проба Вольта. Для питания приборов столб слаб — это батарея для ОПЫТОВ и телеграфа, а сила — от генератора.
+    </div>
+  </div>
+  <div class="rt">
+    <div class="rt-title">Почему это работает</div>
+    <div class="rt-row"><span class="dst">Два РАЗНЫХ металла</span><span>цинк охотно отдаёт электроны (растворяется), медь их принимает — разность потенциалов 0,76 В (цинк/солёная вода) или 1,1 В (цинк/медный купорос — элемент Даниэля)</span></div>
+    <div class="rt-row"><span class="dst">Электролит</span><span>солёная вода/уксус в ткани: ионы переносят заряд внутри ячейки. Сухая ткань = разомкнутая цепь</span></div>
+    <div class="rt-row"><span class="dst">Столб = сумма</span><span>ячейки соединены последовательно: напряжения складываются, поэтому он СТОЛБ, а не одна монета</span></div>
+    <div class="rt-row"><span class="dst">Минусы</span><span>цинк растворяется (расходник), ткань сохнет, ток мал; для серьёзной энергии — свинцово-кислотный или никель-железный аккумулятор (см. ниже)</span></div>
+  </div>
+</section>
+
+<section id="storage" class="reveal">
+  <div class="kicker">Копилки</div>
+  <h2>🔋 Аккумуляторы: хранить, когда река есть, а свет нужен</h2>
+  <div class="rt">
+    <div class="rt-title">Что реально собрать/найти</div>
+    <div class="rt-row"><span class="dst">Свинцово-кислотный</span><span>автомобильный аккумулятор из любого склада техники: 12 В, ёмкость десятки–сотни А·ч. Обслуживаемый — доливать дистиллят. Заряд от генератора через диод/контроллер. При зарядке выделяет ВОДОРОД — проветривание, никакого огня рядом!</span></div>
+    <div class="rt-row"><span class="dst">Никель-железный (Эдисона)</span><span>самодельный «вечный» аккумулятор: пластины железа и никеля в растворе щёлочи (KOH/NaOH); чертежи — GVCS Nickel-Iron Battery (ссылка в хабе). Прощает перезаряд и глубокий разряд, живёт десятилетиями; минус — низкий КПД и водород при заряде</span></div>
+    <div class="rt-row"><span class="dst">Элемент Даниэля</span><span>цинк в солевом растворе + медь в медном купоросе через пористый стакан (глина/бумага): стабильные 1,1 В, ровный ток — для телеграфа (модуль 10 «Связь») идеален</span></div>
+    <div class="rt-row"><span class="dst">Вольтов столб</span><span>из игры выше: опыты, телеграф, светодиод; не для силовых задач</span></div>
+  </div>
+  <div class="note warn"><b>Безопасность батарей:</b> (1) кислота и щёлочь едят кожу и глаза — зола/сода рядом для нейтрализации; (2) зарядка = водород: искра рядом с банкой = хлопок; (3) КОРОТКОЕ ЗАМЫКАНИЕ даже у «слабой» батареи даёт сотни ампер: провод раскаляется до сварки, аккумулятор вскипает — предохранитель (хоть кусок тонкой проволоки) обязателен; (4) свинец и электролит не выливать в землю.</div>
+</section>
+
+<section id="steam" class="reveal">
+  <div class="kicker">Высший пилотаж</div>
+  <h2>♨️ Паровая машина: честно о сложности</h2>
+  <p>Пар — это энергия там, где нет ни реки, ни ветра: топливо + вода = движение. Но это ПОСЛЕДНЯЯ ступень, а не первая:</p>
+  <div class="rt">
+    <div class="rt-title">Реальность паростроения</div>
+    <div class="rt-row"><span class="dst">Эолипил Герона</span><span>игрушка (шар с трубками на котле): демонстрирует принцип за вечер, работы не даёт</span></div>
+    <div class="rt-row"><span class="dst">Атмосферная машина Ньюкомена</span><span>первый РЕАЛЬНО работающий двигатель (1712): пар низкого давления + впрыск воды в цилиндр = вакуум тянет поршень. Примитивная металлургия достаточна (цилиндр — медник/литейщик), КПД ~1%, но для насоса и мельницы — хватает. С неё начинать, если очень надо</span></div>
+    <div class="rt-row"><span class="dst">Машина Уатта</span><span>отдельный конденсатор, двойное действие, кривошип: КПД ×3–4, но требует точной расточки цилиндра (станок Уилкинсона) — это уже машиностроение высокого передела (модуль 09 «Инструменты»)</span></div>
+    <div class="rt-row"><span class="dst">Паровоз/катер</span><span>высокое давление + подвижность: уровень мастерской с токарным станком и опытным котельщиком</span></div>
+  </div>
+  <div class="note warn"><b>Котёл — это бомба с часовым механизмом.</b> Перегретая вода под давлением рвёт сталь как бумагу: взрывы пароходов убивали сотни людей. Обязательны: предохранительный клапан (грузовой, не пружинный самодельный — меньше отказов), водомерное стекло/пробный кран, исправный манометр, дисциплина воды (никогда не подпитывать раскалённый котёл — мгновенный взрыв!), и никаких «покручу ещё пол-атмосферы». Нет уверенности — оставайся на водяном колесе: оно не взрывается НИКОГДА.</div>
+</section>
+
+<section id="grid" class="reveal">
+  <div class="kicker">Система</div>
+  <h2>🔌 Мини-электросеть поселения</h2>
+  <p>Когда колесо, генератор и батарея готовы, собираем систему по схеме:</p>
+  <div class="scene-wrap">
+    <svg class="scene-svg" viewBox="0 0 1060 220" role="img" aria-label="Схема мини-сети: генератор, диод, батарея, предохранитель, нагрузки">
+      <rect x="30" y="70" width="170" height="80" rx="12" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"></rect>
+      <text class="node-label" x="115" y="103">🌊⚙️🧲</text>
+      <text class="node-sub" x="115" y="128" style="font-size:12px">колесо + генератор</text>
+      <line class="wire" x1="200" y1="110" x2="290" y2="110"></line>
+      <rect x="290" y="85" width="90" height="50" rx="10" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"></rect>
+      <text class="node-sub" x="335" y="107" style="font-size:12px">диод /</text>
+      <text class="node-sub" x="335" y="123" style="font-size:12px">контроллер</text>
+      <line class="wire" x1="380" y1="110" x2="460" y2="110"></line>
+      <rect x="460" y="70" width="170" height="80" rx="12" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"></rect>
+      <text class="node-label" x="545" y="103">🔋</text>
+      <text class="node-sub" x="545" y="128" style="font-size:12px">аккумулятор 12 В</text>
+      <line class="wire" x1="630" y1="110" x2="700" y2="110"></line>
+      <rect x="700" y="85" width="90" height="50" rx="10" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"></rect>
+      <text class="node-sub" x="745" y="107" style="font-size:12px">предохран.</text>
+      <text class="node-sub" x="745" y="123" style="font-size:12px">+ выключатель</text>
+      <line class="wire" x1="790" y1="110" x2="860" y2="110"></line>
+      <rect x="860" y="70" width="170" height="80" rx="12" fill="var(--surface2)" stroke="var(--accent)" stroke-width="1.5"></rect>
+      <text class="node-label" x="945" y="103">💡📻🔧</text>
+      <text class="node-sub" x="945" y="128" style="font-size:12px">12 В нагрузки (LED!)</text>
+      <text class="node-sub" x="530" y="195" style="font-size:12px">земля/громоотвод у генератора и мачт · провода на изоляторах, вдали от крыш</text>
+    </svg>
+  </div>
+  <div class="rt">
+    <div class="rt-title">Правила монтажа</div>
+    <div class="rt-row"><span class="dst">Диод между генератором и батареей</span><span>ток течёт только в батарею; без диода стоящее колесо станет мотором и ночью ВЫСАДЕТ батарею обратно в реку</span></div>
+    <div class="rt-row"><span class="dst">Предохранитель всегда</span><span>кусок тонкой проволоки (0,2–0,5 мм) в разрыв плюса: при коротком замыкании сгорает он, а не проводка/сарай</span></div>
+    <div class="rt-row"><span class="dst">Сечение провода</span><span>чем больше ток и длиннее линия — тем толще медь. Тонкий провод под нагрузкой греется = потеря мощности + пожар</span></div>
+    <div class="rt-row"><span class="dst">Контакты</span><span>скрутка+пайка или болт, плотно, сухо, можно промазать жиром от окисления; «плохой контакт» — причина №1 самодельных пожаров</span></div>
+    <div class="rt-row"><span class="dst">Нагрузки 12 В</span><span>автомобильные LED-лампы, ленты, автомобильная электроника со свалок — весь потребительский парк рассчитан на 12 В; 220 В инвертор — уже высокая электроника, не первый год</span></div>
+    <div class="rt-row"><span class="dst">Молния и статика</span><span>высокие мачты — с громоотводом (провод в землю), длинные линии — с разрядником на вводе в дом</span></div>
+  </div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <a class="next-link" href="./08-materialy-himiya.html">Дальше: ⚗️ Материалы и химия <span>→</span></a>
+  <a class="next-link" href="./hub.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">Хаб «Rebuild»</a>
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>Water wheel — Wikipedia (типы и КПД: нижнебойное ~20–60%, верхнебойное 80–90%; опыты Смитона 1752): <a href="https://en.wikipedia.org/wiki/Water_wheel">ссылка</a></li>
+      <li>Voltaic pile — Wikipedia (0,76 В на ячейку с солевым электролитом, сумма в столбе): <a href="https://en.wikipedia.org/wiki/Voltaic_pile">ссылка</a></li>
+      <li>Gravity water wheels as micro hydropower — Renewable & Sustainable Energy Reviews: <a href="https://www.sciencedirect.com/science/article/pii/S1364032118306178">ссылка</a></li>
+      <li>Explore Hall — How windmills and watermills work (КПД до 85%, P = ρgQh): <a href="https://explorehall.com/en/collection/windmill-watermill/">ссылка</a></li>
+      <li>Open Source Ecology — Wind Turbine и Nickel-Iron Battery (чертежи GVCS): <a href="https://wiki.opensourceecology.org/wiki/Global_Village_Construction_Set">GVCS</a></li>
+      <li>Rechargeable voltaic battery via Cu anodes — PMC (практика сборки Cu/Zn ячейки): <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11033868/">ссылка</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / rebuild · модуль 07 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+/* reveal + progress + dots (threshold 0 — длинные секции недостижимы для 0.12) */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА E: ЦЕПЬ ============ */
+(function circuitGame(){
+  const glow = document.getElementById('glowBig');
+  const filament = document.getElementById('filament');
+  const electrons = document.getElementById('electronG');
+  const arm = document.getElementById('switchArm');
+  const speech = document.getElementById('circSpeech');
+  const tgs = {
+    source: { el: document.getElementById('tgSource'), lbl: document.getElementById('lblSource') },
+    loop: { el: document.getElementById('tgLoop'), lbl: document.getElementById('lblLoop') },
+    load: { el: document.getElementById('tgLoad'), lbl: document.getElementById('lblLoad') }
+  };
+  function update(){
+    const on = {};
+    Object.keys(tgs).forEach(k => {
+      on[k] = tgs[k].el.checked;
+      tgs[k].lbl.classList.toggle('on', on[k]);
+    });
+    arm.style.transform = on.loop ? 'rotate(0deg)' : 'rotate(-32deg)';
+    if (on.source && on.loop && on.load){
+      glow.style.opacity = '.35';
+      filament.setAttribute('stroke', 'var(--accent)');
+      electrons.style.opacity = '1';
+      speak(speech, '💡', 'Электрик', 'Цепь замкнута: источник толкает электроны, они бегут по кругу через нагрузку и лампа светит. Обрати внимание: ток идёт ПО КРУГУ — если обратного пути нет, ничего не работает. Именно так устроена любая электросеть, от фонарика до города.', false);
+    } else if (on.source && on.loop && !on.load){
+      glow.style.opacity = '0';
+      filament.setAttribute('stroke', 'var(--muted)');
+      electrons.style.opacity = '0';
+      speak(speech, '🔥', 'Электрик', 'КОРОТКОЕ ЗАМЫКАНИЕ! Источник есть, цепь замкнута, а нагрузки нет — ток ничем не ограничен и растёт до сотен ампер: провод раскаляется, изоляция горит, аккумулятор вскипает. Поэтому в каждой цепи обязан быть предохранитель.', true);
+    } else if (!on.loop){
+      glow.style.opacity = '0';
+      filament.setAttribute('stroke', 'var(--muted)');
+      electrons.style.opacity = '0';
+      speak(speech, '➰', 'Электрик', 'Цепь разомкнута (выключатель открыт): электронам некуда течь, ток равен нулю. Выключатель — это управляемая дырка в дороге. Пока дырка есть — безопасно.', false);
+    } else {
+      glow.style.opacity = '0';
+      filament.setAttribute('stroke', 'var(--muted)');
+      electrons.style.opacity = '0';
+      speak(speech, '🔋', 'Электрик', 'Нет источника — нет электродвижущей силы: электроны в проводе просто стоят. Источник (батарея, генератор) — это «насос», создающий напряжение. Без него цепь — просто кусок меди.', false);
+    }
+  }
+  Object.keys(tgs).forEach(k => tgs[k].el.addEventListener('change', update));
+  update();
+})();
+
+/* ============ ИГРА A: ПУТЬ ЭНЕРГИИ ============ */
+(function energyGame(){
+  const pkt = document.getElementById('energyPkt');
+  const speech = document.getElementById('energySpeech');
+  const counter = document.getElementById('energyStep');
+  const btnAuto = document.getElementById('energyAuto');
+  const btnPrev = document.getElementById('energyPrev');
+  const btnNext = document.getElementById('energyNext');
+  const foes = {
+    fric: document.getElementById('enFric'),
+    res: document.getElementById('enRes'),
+    leak: document.getElementById('enLeak')
+  };
+  const HIDDEN_AT = { fric: 1, res: 2, leak: 3 };
+  const POS = {
+    river: [70, 172], wheel: [250, 172], gear: [430, 172],
+    gen: [610, 172], bat: [790, 172], lamp: [970, 172]
+  };
+  const intro = ['⚡', 'Энергия', 'Я энергия горной реки: во мне киловатты, но доберутся до лампочки не все — по дороге меня ждут трение, сопротивление и утечка. Проведи меня по цепи: жми «Шаг ›».'];
+  const STEPS = [
+    { to: 'wheel', ava: '⚙️', who: 'Мельник', say: 'Верхнебойное колесо: вода льётся в ковши сверху и тянет их ВЕСОМ, а не толчком. КПД 80–90% — столько энергии реки осталось у нас. Медленно, но чудовищно сильно: вал крутится 5–15 оборотов в минуту.' },
+    { to: 'gear', ava: '🔗', who: 'Мельник', say: 'Передача: большая шестерня на валу колеса крутит малую на валу генератора — обороты растут в десятки раз. Трение побеждено: подшипники смазаны салом, ремни натянуты, валы соосны. Минус первый паразит.' },
+    { to: 'gen', ava: '🧲', who: 'Электрик', say: 'Генератор: магниты проносятся мимо катушек, в меди рождается ток. Сопротивление укрощено — толстый провод, сотни витков, пайка вместо скруток. Энергия реки стала электричеством. Минус второй паразит.' },
+    { to: 'bat', ava: '🔋', who: 'Электрик', say: 'Батарея: днём колесо крутится, а свет нужен вечером — аккумулятор копит энергию. Диод не пускает ток обратно, выключатель рвёт цепь, утечки нет. Минус третий паразит.' },
+    { to: 'lamp', ava: '💡', who: 'Электрик', say: 'Лампа горит! Из 100% энергии реки до света дошла большая часть — потому что на каждой станции мы били паразитов: смазка против трения, толстая медь против сопротивления, диод и выключатель против утечки. Вечер снова принадлежит людям.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.river : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    Object.keys(foes).forEach(k => {
+      foes[k].style.opacity = (i >= HIDDEN_AT[k]) ? '0' : '1';
+    });
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    Object.keys(foes).forEach(k => { foes[k].style.opacity = '1'; });
+    pkt.setAttribute('transform', `translate(${POS.river[0]},${POS.river[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.river : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#energyScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#energyScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#energyCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#energyCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА B: ВОЛЬТОВ СТОЛБ ============ */
+(function voltaGame(){
+  const speech = document.getElementById('builderSpeech');
+  const done = document.getElementById('builderDone');
+  const pileDemo = document.getElementById('pileDemo');
+  const chipsRow = document.getElementById('chipsRow');
+  const right = [
+    { slot: 0, text: '🟤 Медная пластина (монета)' },
+    { slot: 1, text: '⚪ Цинковая пластина (оцинкованная шайба)' },
+    { slot: 2, text: '🧂 Ткань/картон, смоченные рассолом' },
+    { slot: 3, text: '🔁 Повторять слои 20–30 раз' }
+  ];
+  const fakes = [
+    { text: '🟰 Медь прямо на медь', msg: 'Два ОДИНАКОВЫХ металла дают ровно ноль вольт: напряжение рождает разница «аппетитов» к электронам между РАЗНЫМИ металлами. Медь на медь — просто стопка монет.' },
+    { text: '🧻 Сухая ткань между пластинами', msg: 'Без электролита цепь разомкнута внутри ячейки: ионам негде течь. Сухая ткань — изолятор. Мочим рассолом или уксусом!' },
+    { text: '🧤 Резиновая прокладка', msg: 'Резина — диэлектрик: электроны через неё не ходят вообще. Столб с резиной внутри — разомкнутая цепь, напряжения на клеммах не будет.' }
+  ];
+  const shuffled = right.map((r, i) => ({...r, kind: 'right', id: i})).concat(fakes.map((f, i) => ({...f, kind: 'fake', id: i})));
+  for (let i = shuffled.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = t;
+  }
+  let filled = 0;
+  speak(speech, '🔋', 'Электрик', 'Ячейка вольтова столба — сэндвич: медь + мокрая солёная ткань + цинк. Собери её по слотам и скажи, что делать дальше. Три чипа убьют батарею — найди их.', false);
+  shuffled.forEach(item => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = item.text;
+    b.addEventListener('click', () => {
+      if (item.kind === 'fake'){
+        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        speak(speech, '⚠️', 'Электрик', item.msg, true);
+        return;
+      }
+      const slot = document.getElementById('slot' + item.slot);
+      if (slot.classList.contains('done')) return;
+      slot.classList.add('done');
+      const f = document.createElement('div'); f.className = 'filled'; f.textContent = item.text;
+      slot.appendChild(f);
+      b.disabled = true;
+      filled++;
+      const praise = [
+        'Медь — катод: она принимает электроны. Основание столба заложено.',
+        'Цинк — анод: он растворяется, отдавая электроны. Разность потенциалов пары ~0,76 В появилась.',
+        'Рассол — электролит: ионы замыкают цепь ВНУТРИ ячейки. Ткань мокрая, но не течёт — идеально.',
+        'Столб растёт: каждая ячейка добавляет 0,76 В к общей сумме. 30 пар ≈ 23 В — уже можно зажечь гирлянду светодиодов и послать сигнал по телеграфу.'
+      ];
+      speak(speech, '🔋', 'Электрик', praise[item.slot], false);
+      if (filled === 4){
+        done.classList.add('show');
+        pileDemo.classList.add('lit');
+        speak(speech, '⚡', 'Вольта', '1800 год повторён! Твой столб слаб током (миллиамперы), но стабилен — для опытов, телеграфа и светодиодов его хватит. Силовое электричество поселения поедет от колеса и генератора — а столб навсегда останется памятником первой батарейке.', false);
+      }
+    });
+    chipsRow.appendChild(b);
+  });
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Какое водяное колесо самое эффективное?',
+    a: ['Нижнебойное — поток толкает лопасти снизу', 'Верхнебойное — вода льётся в ковши сверху и тянет их весом: КПД 80–90%', 'Все одинаковы'], right: 1,
+    ex: 'Верхнебойное колесо использует ВЕС воды в ковшах, а не удар потока: КПД 80–90% против ~20–30% у старого плоского нижнебойного. Цена — нужна запруда/лоток с перепадом 3–6 м.' },
+  { q: 'Сколько вольт даёт одна ячейка вольтова столба «медь — солёная ткань — цинк»?',
+    a: ['~0,76 В', '~12 В', '~220 В'], right: 0,
+    ex: 'Пара цинк/медь в солевом электролите даёт ~0,76 В (в медном купоросе — 1,1 В, элемент Даниэля). Поэтому ячейки и СТАВЯТ В СТОЛБ: напряжения складываются, 30 пар ≈ 23 В.' },
+  { q: 'Как самодельный генератор вырабатывает ток?',
+    a: ['Трёт медь о магнит', 'Магнит движется относительно катушки провода — меняющееся магнитное поле рождает ток в витках', 'Накапливает статику от ремня'], right: 1,
+    ex: 'Принцип Фарадея: относительное движение магнита и катушки создаёт ЭДС. Больше витков/сильнее магнит/выше обороты — больше напряжение. Любой моторчик со свалки — готовый генератор, если крутить его вал.' },
+  { q: 'Что произойдёт в цепи, если замкнуть батарею проводом БЕЗ нагрузки?',
+    a: ['Ничего, ток просто пойдёт быстрее и провод останется холодным', 'Короткое замыкание: ток в сотни ампер, провод раскалится, батарея может вскипеть или взорваться', 'Батарея зарядится сильнее'], right: 1,
+    ex: 'Ток ограничен только сопротивлением провода — оно ничтожно, поэтому I = V/R взлетает. Нагрев = I²R: раскаление, искры, вскипание электролита, водород. Предохранитель существует именно для этого случая.' },
+  { q: 'Почему диод между генератором и аккумулятором обязателен?',
+    a: ['Чтобы лампочки не мигали', 'Без него ночью стоящий генератор станет мотором и разрядит батарею обратно в реку', 'Диод повышает напряжение'], right: 1,
+    ex: 'Генератор и мотор — обратимые машины. Когда колесо стоит (ночь, засуха), батарея покрутит генератор как мотор и выльет всю энергию в воду. Диод пропускает ток только в сторону батареи.' }
+]);
+
+/* ============ HERO: ДРЕЙФУЮЩИЕ ЭЛЕКТРОНЫ ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  for (let i = 0; i < 14; i++){
+    const y = 30 + Math.random() * 540;
+    const dur = 6 + Math.random() * 9;
+    const delay = -Math.random() * dur;
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', '-20'); c.setAttribute('cy', y);
+    c.setAttribute('r', String(2 + Math.random() * 3));
+    c.setAttribute('fill', Math.random() < .5 ? 'var(--accent)' : 'var(--electron)');
+    c.style.opacity = String(.15 + Math.random() * .35);
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'cx'); a.setAttribute('from', '-20'); a.setAttribute('to', '1100');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    c.appendChild(a); svg.appendChild(c);
+  }
+})();
+</script>
+</body>
+</html>
