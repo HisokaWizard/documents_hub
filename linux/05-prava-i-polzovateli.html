@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 05 · Права и пользователи</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#F2668B; --accent-dim:rgba(242,102,139,.13);   /* роза прав доступа */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13);
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#160810}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#F9C2D0}
+pre.code{font-family:var(--font-mono);font-size:13.5px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;overflow-x:auto;margin-top:14px;color:#F9C2D0;line-height:1.7}
+pre.code .c{color:var(--muted)}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#26121A}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(242,102,139,.35))}
+.cable-g:focus{outline:none}
+.cable-g:focus-visible .out-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(242,102,139,.35))}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(242,102,139,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+.rt-row.hl{color:var(--accent)}
+.rt-row.hl .dst{color:var(--accent)}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+/* ==== rwx-матрица ==== */
+.matrix{display:grid;grid-template-columns:auto repeat(3,1fr);gap:8px;margin-top:20px;align-items:center}
+.mx-head{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.06em}
+.mx-who{font-family:var(--font-mono);font-size:13.5px;color:var(--ink);padding-right:10px}
+.mx-cell{font-family:var(--font-mono);font-size:15px;background:var(--surface2);border:1.5px solid var(--line);border-radius:10px;padding:12px 0;text-align:center;cursor:pointer;color:var(--muted);transition:all .2s;user-select:none}
+.mx-cell:hover{border-color:var(--accent)}
+.mx-cell:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mx-cell.on{color:var(--accent);border-color:var(--accent);background:var(--accent-dim)}
+.octal-display{margin-top:18px;text-align:center;font-family:var(--font-mono);font-size:clamp(20px,3vw,28px);color:var(--ink)}
+.octal-display b{color:var(--accent)}
+.presets{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;justify-content:center}
+
+.cable-g{cursor:pointer}
+.cable-hit{stroke:transparent;stroke-width:30;fill:none}
+.cable{stroke:var(--line);stroke-width:2.5;fill:none;transition:stroke .25s}
+.cable-g:hover .cable,.cable-g.ok .cable{stroke:var(--accent)}
+.cable-g.err .cable{stroke:var(--exposed)}
+.cable-g.err{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.out-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .25s}
+.cable-g:hover .out-box{stroke:var(--accent)}
+.cable-g.ok .out-box{stroke:var(--accent)}
+.cable-lbl{font-family:var(--font-body);font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(242,102,139,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#F9C2D0}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#perms" data-s="perms" aria-label="Права rwx"></a>
+  <a href="#matrix" data-s="matrix" aria-label="Матрица прав"></a>
+  <a href="#journey" data-s="journey" aria-label="Путь sudo"></a>
+  <a href="#dispatch" data-s="dispatch" aria-label="Кого пустить"></a>
+  <a href="#users" data-s="users" aria-label="Пользователи"></a>
+  <a href="#ssh" data-s="ssh" aria-label="SSH-ключи"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Курс «Linux» · <b>Модуль 05</b> / 11</div>
+  <h1>ПРАВА И ПОЛЬЗОВАТЕЛИ</h1>
+  <p class="lead">«Permission denied» — не ошибка, а работа системы: она защищает чужие файлы от тебя и твои от чужих. За тремя буквами rwx скрывается вся модель доступа Linux. Собери права мышкой, проведи команду через sudo и научись пускать на сервер по ключу, а не по паролю.</p>
+  <div class="hero-games">
+    <span>🎛️ rwx-матрица</span><span>🛡️ путь sudo</span><span>🚪 кого пустить</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="perms" class="reveal">
+  <div class="kicker">Основы</div>
+  <h2>🔐 rwx: три буквы × три круга лиц</h2>
+  <p>У каждого файла есть владелец (owner), группа (group) и все остальные (other). Для каждого круга — три права:</p>
+  <div class="rt">
+    <div class="rt-title">Что значит каждое право</div>
+    <div class="rt-row"><span class="dst">r (read) = 4</span><span>ФАЙЛ: читать содержимое. КАТАЛОГ: видеть список имён внутри (ls)</span></div>
+    <div class="rt-row"><span class="dst">w (write) = 2</span><span>ФАЙЛ: изменять содержимое. КАТАЛОГ: создавать и удалять файлы внутри (даже чужие!)</span></div>
+    <div class="rt-row"><span class="dst">x (execute) = 1</span><span>ФАЙЛ: запускать как программу. КАТАЛОГ: входить в него (cd) и обращаться к файлам внутри</span></div>
+  </div>
+  <pre class="code">ls -l report.txt
+-rw-r--r--  1 hisoka devs 4096 дек 10 12:00 report.txt
+│└┬┘└┬┘└┬┘   │  │      └── группа
+│ │  │  └──── other:  r-- (4) — все могут читать
+│ │  └─────── group:  r-- (4) — группа devs может читать
+│ └────────── owner:  rw- (6) — владелец читает и пишет
+└──────────── тип: - файл, d каталог, l ссылка
+              <span class="c"># 644 в восьмеричной записи: 6=4+2 (rw), 4 (r), 4 (r)</span>
+
+chmod 640 report.txt    <span class="c"># owner rw, группа r, остальные — ничего</span>
+chmod u+x script.sh     <span class="c"># символически: добавить владельцу x</span>
+chown hisoka:devs f     <span class="c"># сменить владельца и группу</span>
+umask 022               <span class="c"># новые файлы создаются 644, каталоги 755</span></pre>
+  <div class="note"><b>Частая ошибка:</b> каталогу дали r, но забыли x — список виден, а войти и открыть файлы нельзя. Каталогу почти всегда нужен x: 755 — стандарт для публичных, 750/700 — для личных.</div>
+</section>
+
+<section id="matrix" class="reveal">
+  <div class="kicker">Игра 1 · тумблеры</div>
+  <h2>🎛️ Собери права: rwx-матрица</h2>
+  <p>Щёлкай клетки — собирай права для файла <code class="mono">secret-plan.txt</code>. Число внизу пересчитывается в реальную команду chmod. Комментатор объясняет последствия и ругается на опасные комбинации.</p>
+  <div class="scene-wrap">
+    <div class="matrix" id="mxGrid">
+      <span></span><span class="mx-head">r — читать</span><span class="mx-head">w — писать</span><span class="mx-head">x — запускать</span>
+    </div>
+    <div class="presets" id="mxPresets">
+      <button class="btn ghost" type="button" data-oct="644">644 (обычный файл)</button>
+      <button class="btn ghost" type="button" data-oct="755">755 (скрипт/каталог)</button>
+      <button class="btn ghost" type="button" data-oct="640">640 (для своей группы)</button>
+      <button class="btn ghost" type="button" data-oct="600">600 (только мне)</button>
+      <button class="btn ghost" type="button" data-oct="777">777 (😱)</button>
+    </div>
+    <div class="octal-display" id="mxOctal"></div>
+    <div class="speech" id="mxSpeech"></div>
+  </div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 2 · путь с репликами</div>
+  <h2>🛡️ Путь sudo: от «нельзя» до «сделано и записано»</h2>
+  <p>Тебе нужно установить пакет — обычный пользователь так не умеет. Проведи команду через все инстанции повышения прав («Авто» или «‹ Назад» / «Шаг ›»). Клик по станциям — карточки.</p>
+  <div class="scene-wrap">
+    <svg id="sudoScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции пути sudo">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nUser" data-node="user" tabindex="0" role="button" aria-label="Станция: пользователь">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">👤 Ты</text>
+        <text class="node-sub" x="70" y="214">apt install nginx</text>
+      </g>
+      <g class="node-g" id="nSudo" data-node="sudo" tabindex="0" role="button" aria-label="Станция: sudo">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">🔐 sudo</text>
+        <text class="node-sub" x="250" y="214">твой пароль</text>
+      </g>
+      <g class="node-g" id="nPolicy" data-node="policy" tabindex="0" role="button" aria-label="Станция: sudoers">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">📋 sudoers</text>
+        <text class="node-sub" x="430" y="214">кому что можно</text>
+      </g>
+      <g class="node-g" id="nRoot" data-node="root" tabindex="0" role="button" aria-label="Станция: выполнение от root">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">⚡ root</text>
+        <text class="node-sub" x="610" y="214">права на 5 минут</text>
+      </g>
+      <g class="node-g" id="nLog" data-node="log" tabindex="0" role="button" aria-label="Станция: журнал">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">📜 Журнал</text>
+        <text class="node-sub" x="790" y="214">auth.log</text>
+      </g>
+      <g class="node-g" id="nDone" data-node="done" tabindex="0" role="button" aria-label="Станция: результат">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">✅ Готово</text>
+        <text class="node-sub" x="970" y="214">nginx установлен</text>
+      </g>
+      <g id="sudoPkt" transform="translate(70,144)">
+        <rect id="sudoCore" x="-13" y="-10" width="26" height="20" rx="5" fill="var(--accent)" stroke="#B34A67" stroke-width="2"></rect>
+        <text id="sudoW" class="node-sub" x="0" y="-26" style="font-size:11px;fill:var(--accent)">без прав</text>
+      </g>
+    </svg>
+    <div class="speech" id="sudoSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="sudoAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="sudoPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="sudoNext" type="button">Шаг ›</button>
+      <span class="step-count" id="sudoStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="sudoCards">
+    <div class="icard" data-for="user"><h3>👤 Обычный пользователь</h3><p>Ты печатаешь <code>sudo apt install nginx</code>. Без sudo система ответила бы «Permission denied»: установка пакетов пишет в /usr и /etc — это территория root. Твои домашние файлы при этом никто не трогает — разделение прав и защищает систему, и даёт свободу в /home.</p></div>
+    <div class="icard" data-for="sudo"><h3>🔐 sudo спрашивает ТВОЙ пароль</h3><p>Не пароль root — твой собственный! sudo проверяет: «Этот человек вообще имеет право повышать привилегии?» Пароль кэшируется на 5 минут, чтобы не вводить его на каждую команду. su — другая философия: вход в сессию самого root.</p></div>
+    <div class="icard" data-for="policy"><h3>📋 Политика sudoers</h3><p>Файл /etc/sudoers (правится ТОЛЬКО через <code>visudo</code>) решает, кому что можно: все команды, только перезапуск nginx, или вообще ничего. Группа sudo/wheel — стандартный «пропуск». sudo -l показывает твои личные права.</p></div>
+    <div class="icard" data-for="root"><h3>⚡ Выполнение от root</h3><p>Проверки пройдены — apt запускается с полными правами: пишет в /usr, /etc, ставит службы. Именно поэтому sudo — не «игрушка»: одна команда с ним может сделать всё что угодно, включая удаление системы. Отсюда правило: думай до Enter, а не после.</p></div>
+    <div class="icard" data-for="log"><h3>📜 Всё записано</h3><p>Каждый sudo оставляет след: кто, когда, какую команду — в /var/log/auth.log (Debian) и журнале systemd. Это и защита (видно злоупотребления), и аудит (кто сломал прод в 3 часа ночи). Скрыть следы sudo невозможно — он логируется до выполнения.</p></div>
+    <div class="icard" data-for="done"><h3>✅ Результат + ответственность</h3><p>nginx установлен, права вернулись к обычным. Философия Linux: root-права берутся НА ОДНУ команду (sudo), а не на всю сессию (su). Меньше время под правами — меньше риск случайно снести систему или выполнить вредный скрипт от root.</p></div>
+  </div>
+</section>
+
+<section id="dispatch" class="reveal">
+  <div class="kicker">Игра 3 · диспетчер</div>
+  <h2>🚪 Кого пустить? Диспетчер доступа</h2>
+  <p>К системе приходят люди с разными потребностями. Выбери правильный способ доступа — безопасный и по этикету. Шпаргалка — над сценой. Таймера нет.</p>
+  <div class="rt" id="aCheat">
+    <div class="rt-title">Шпаргалка доступа</div>
+    <div class="rt-row" id="rowGroup"><span class="dst">👥 Общий доступ</span><span>создать группу, добавить людей, chmod 640/770 на файлы группы — у каждого СВОЙ логин</span></div>
+    <div class="rt-row" id="rowSudo"><span class="dst">🛡️ Админ-действия</span><span>sudo на команду; группа sudo/wheel; sudo -l показать права; НИКОГДА не давать чужой пароль</span></div>
+    <div class="rt-row" id="rowSsh"><span class="dst">🔑 Удалённый вход</span><span>ssh-ключи: ssh-keygen → ssh-copy-id; на сервере PasswordAuthentication no</span></div>
+    <div class="rt-row" id="rowDanger"><span class="dst">☠️ Запрещённые приёмы</span><span>chmod 777 «чтобы работало», общий пароль на всех, постоянная сессия root — дыры, не решения</span></div>
+    <div class="rt-row" id="rowAudit"><span class="dst">📜 Кто что делал</span><span>/var/log/auth.log, journalctl -u ssh, last — все входы и sudo записаны</span></div>
+  </div>
+  <div class="scene-wrap">
+    <div class="speech" id="sSpeech"></div>
+    <svg id="sScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Три двери способов доступа">
+      <line class="wire" x1="60" y1="60" x2="1000" y2="60"></line>
+      <g class="cable-g" id="sdoor0" tabindex="0" role="button" aria-label="Вариант 1">
+        <path class="cable-hit" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <path class="cable" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <rect class="out-box" x="95" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl0" x="200" y="187">дверь 1</text>
+      </g>
+      <g class="cable-g" id="sdoor1" tabindex="0" role="button" aria-label="Вариант 2">
+        <path class="cable-hit" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <path class="cable" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <rect class="out-box" x="425" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl1" x="530" y="187">дверь 2</text>
+      </g>
+      <g class="cable-g" id="sdoor2" tabindex="0" role="button" aria-label="Вариант 3">
+        <path class="cable-hit" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <path class="cable" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <rect class="out-box" x="755" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl2" x="860" y="187">дверь 3</text>
+      </g>
+      <text class="node-sub" x="60" y="34" style="font-size:12px">ситуация →</text>
+    </svg>
+    <div class="btn-row">
+      <span class="score" id="sScore">счёт: 0</span>
+      <button class="btn" id="sContinue" type="button" style="display:none">Понятно, продолжить ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="users" class="reveal">
+  <div class="kicker">Учётки</div>
+  <h2>👥 Пользователи, группы и root</h2>
+  <div class="rt">
+    <div class="rt-title">Кто есть кто</div>
+    <div class="rt-row"><span class="dst">root (UID 0)</span><span>суперпользователь: система не проверяет его права ВООБЩЕ. Может удалить всё. В Debian/Ubuntu вход root по ssh обычно запрещён — работают через sudo</span></div>
+    <div class="rt-row"><span class="dst">Обычные (UID 1000+)</span><span>люди: каждый со своим /home и своими правами. Первый созданный пользователь обычно в группе sudo</span></div>
+    <div class="rt-row"><span class="dst">Системные (UID &lt; 1000)</span><span>служебные «пользователи» сервисов: nginx, sshd, nobody. У них нет пароля и входа — процессы работают от их имени для изоляции (взломали nginx — права только у nginx)</span></div>
+    <div class="rt-row"><span class="dst">Группы</span><span>списки пользователей: devs, sudo, docker. Права файлу даются группе — все её члены получают доступ. Один файл = одна группа (для сложных схем — ACL: setfacl)</span></div>
+  </div>
+  <pre class="code">id                    <span class="c"># кто я: UID, группы</span>
+whoami                <span class="c"># только имя</span>
+sudo useradd -m -G devs alice   <span class="c"># создать пользователя с домом и в группе devs</span>
+sudo passwd alice     <span class="c"># задать пароль</span>
+groups alice          <span class="c"># в каких группах</span>
+getent passwd | less  <span class="c"># все пользователи системы (файл /etc/passwd)</span>
+sudo visudo           <span class="c"># править политику sudo (проверяет синтаксис!)</span>
+sudo -l               <span class="c"># что мне разрешено через sudo</span>
+su -                  <span class="c"># стать root ЦЕЛИКОМ (нужен пароль root) — не рекомендуется</span></pre>
+</section>
+
+<section id="ssh" class="reveal">
+  <div class="kicker">Ключи</div>
+  <h2>🔑 SSH-ключи: вход без пароля (в хорошем смысле)</h2>
+  <p>Пароль можно подобрать и перехватить; ключ — пара из 500 символов, приватная половина не покидает твой компьютер. Подробно протокол разберём в <a href="./08-set-iznutri.html" style="color:#F9C2D0">модуле 08</a>, здесь — практика:</p>
+  <pre class="code">ssh-keygen -t ed25519          <span class="c"># создать пару: ~/.ssh/id_ed25519 (приватный!) + .pub (публичный)</span>
+ssh-copy-id user@server        <span class="c"># положить публичный ключ на сервер (в ~/.ssh/authorized_keys)</span>
+ssh user@server                <span class="c"># вход по ключу, пароль не спрашивают</span>
+ssh -i ~/.ssh/work_key user@server  <span class="c"># указать конкретный ключ</span>
+
+<span class="c"># на сервере: /etc/ssh/sshd_config — после настройки ключей</span>
+PasswordAuthentication no      <span class="c"># запретить вход по паролю СОВСЕМ</span>
+sudo systemctl restart ssh     <span class="c"># применить</span></pre>
+  <div class="rt">
+    <div class="rt-title">Правила ключей</div>
+    <div class="rt-row"><span class="dst">Приватный ключ</span><span>никогда никому не передаётся, права 600. Утёк — удаляй его публичную пару из authorized_keys на всех серверах и выпускай новую</span></div>
+    <div class="rt-row"><span class="dst">Публичный ключ</span><span>можно публиковать хоть на заборе: он только проверяет подпись, войти по нему нельзя</span></div>
+    <div class="rt-row"><span class="dst">Passphrase</span><span>пароль НА сам ключ: защищает приватную половину, если ноутбук украдут. С ssh-agent вводится один раз за сессию</span></div>
+    <div class="rt-row"><span class="dst">ed25519</span><span>современный алгоритм: короче и быстрее RSA. RSA 4096 — тоже ок, но ed25519 предпочтительнее</span></div>
+  </div>
+  <div class="note warn"><b>Главный антипаттерн:</b> общий пароль «для всей команды». Логи становятся бесполезны (не понять, кто заходил), отзыв доступа = смена пароля у всех, а слив пароля открывает всё сразу. У каждого — свой логин и свой ключ.</div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <!-- edu-hub-nav -->
+  <a class="next-link" href="./01-chto-takoe-linux.html">Вперёд: Что такое Linux <span>→</span></a>
+  <a class="next-link" href="./04-fayly-i-tekst.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">← Назад: Файлы и текст</a>
+<!-- /edu-hub-nav -->
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>chmod(1) — man-страница: <a href="https://man7.org/linux/man-pages/man1/chmod.1.html">ссылка</a></li>
+      <li>File system permissions — Wikipedia: <a href="https://en.wikipedia.org/wiki/File-system_permissions">ссылка</a></li>
+      <li>sudo(8) — man-страница: <a href="https://man7.org/linux/man-pages/man8/sudo.8.html">ссылка</a></li>
+      <li>OpenSSH key management — официальная документация: <a href="https://www.openssh.com/manual.html">ссылка</a></li>
+      <li>ssh-keygen(1) — man-страница: <a href="https://man7.org/linux/man-pages/man1/ssh-keygen.1.html">ссылка</a></li>
+      <li>William Shotts, The Linux Command Line — глава 10 (бесплатно): <a href="https://sourceforge.net/projects/linuxcommand/">ссылка</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / linux · модуль 05 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА E: RWX-МАТРИЦА ============ */
+(function matrixGame(){
+  const grid = document.getElementById('mxGrid');
+  const octalEl = document.getElementById('mxOctal');
+  const speech = document.getElementById('mxSpeech');
+  const WHO = [
+    { key: 'owner', label: '👑 владелец' },
+    { key: 'group', label: '👥 группа' },
+    { key: 'other', label: '🌍 остальные' }
+  ];
+  const BITS = [
+    { key: 'r', val: 4, sym: 'r' },
+    { key: 'w', val: 2, sym: 'w' },
+    { key: 'x', val: 1, sym: 'x' }
+  ];
+  // стартовое состояние: 644
+  const state = { owner: { r: true, w: true, x: false }, group: { r: true, w: false, x: false }, other: { r: true, w: false, x: false } };
+  const cells = {};
+
+  WHO.forEach(who => {
+    const lbl = document.createElement('span');
+    lbl.className = 'mx-who'; lbl.textContent = who.label;
+    grid.appendChild(lbl);
+    BITS.forEach(bit => {
+      const c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'mx-cell';
+      c.dataset.who = who.key; c.dataset.bit = bit.key;
+      c.textContent = state[who.key][bit.key] ? bit.sym : '·';
+      c.setAttribute('aria-pressed', String(state[who.key][bit.key]));
+      c.addEventListener('click', () => {
+        state[who.key][bit.key] = !state[who.key][bit.key];
+        c.textContent = state[who.key][bit.key] ? bit.sym : '·';
+        c.classList.toggle('on', state[who.key][bit.key]);
+        c.setAttribute('aria-pressed', String(state[who.key][bit.key]));
+        render();
+      });
+      cells[who.key + bit.key] = c;
+      grid.appendChild(c);
+    });
+  });
+
+  function octal(){
+    return WHO.map(w => BITS.reduce((acc, b) => acc + (state[w.key][b.key] ? b.val : 0), 0)).join('');
+  }
+  function symbols(){
+    return WHO.map(w => BITS.map(b => state[w.key][b.key] ? b.sym : '-').join('')).join('');
+  }
+  function render(){
+    Object.keys(cells).forEach(k => {
+      const c = cells[k];
+      c.classList.toggle('on', state[c.dataset.who][c.dataset.bit]);
+    });
+    const oct = octal();
+    octalEl.innerHTML = `chmod <b>${oct}</b> &nbsp;·&nbsp; <span class="mono">-${symbols()}</span>`;
+    const msgs = [];
+    let bad = false;
+    if (state.other.w){ msgs.push('ОПАСНО: остальные могут ПИСАТЬ — любой пользователь системы изменит или подменит твой файл (если это каталог — удалить в нём всё).'); bad = true; }
+    if (oct === '777'){ msgs.push('777 — легендарная «дыра»: читать, писать и запускать может кто угодно. Так чинят «Permission denied» новички и ломают систему админы. Никогда не оставляй 777.'); bad = true; }
+    if (state.owner.x && !state.group.x && !state.other.x){ msgs.push('Запускать можешь только ты — нормальная схема личного скрипта (700/744).'); }
+    if (!state.owner.r && !state.owner.w){ msgs.push('Странно: у владельца нет ни чтения, ни записи — файл ему почти чужой. root, впрочем, пройдёт всегда.'); }
+    if (oct === '644'){ msgs.push('644 — стандарт обычного файла: ты правишь, все читают. Конфигы, документы, веб-страницы.'); }
+    if (oct === '755'){ msgs.push('755 — стандарт скрипта и публичного каталога: все могут войти и запустить, правишь только ты.'); }
+    if (oct === '640'){ msgs.push('640 — «для своих»: владелец пишет, группа читает, остальные мимо. Секреты команды хранят так, с chmod 600 — личные.'); }
+    if (oct === '600'){ msgs.push('600 — только ты: так хранят приватные ssh-ключи (~/.ssh/id_ed25519). ssh даже откажется работать с ключом, если права шире!'); }
+    if (!msgs.length){ msgs.push(`Права ${oct}: владелец ${symbols().slice(0,3) || '---'}, группа ${symbols().slice(3,6) || '---'}, остальные ${symbols().slice(6,9) || '---'}. Помни: r=4, w=2, x=1 — цифры складываются.`); }
+    speak(speech, bad ? '⚠️' : '🔐', bad ? 'Офицер безопасности' : 'Права доступа', msgs[0], bad);
+  }
+
+  document.querySelectorAll('#mxPresets .btn').forEach(b => {
+    b.addEventListener('click', () => {
+      const oct = b.dataset.oct;
+      WHO.forEach((w, wi) => {
+        const digit = Number(oct[wi]);
+        BITS.forEach(bit => { state[w.key][bit.key] = Boolean(digit & bit.val); });
+      });
+      render();
+    });
+  });
+
+  render();
+})();
+
+/* ============ ИГРА A: ПУТЬ SUDO ============ */
+(function sudoGame(){
+  const pkt = document.getElementById('sudoPkt');
+  const wLabel = document.getElementById('sudoW');
+  const speech = document.getElementById('sudoSpeech');
+  const counter = document.getElementById('sudoStep');
+  const btnAuto = document.getElementById('sudoAuto');
+  const btnPrev = document.getElementById('sudoPrev');
+  const btnNext = document.getElementById('sudoNext');
+  const POS = {
+    user: [70, 144], sudo: [250, 144], policy: [430, 144],
+    root: [610, 144], log: [790, 144], done: [970, 144]
+  };
+  const LABELS = ['sudo', 'проверка sudoers', 'root-права', 'запись в auth.log', 'установлен ✅'];
+  const intro = ['👤', 'Команда', 'Я — «apt install nginx», но у моего хозяина нет прав писать в /usr и /etc. Впереди пять инстанций повышения привилегий. Веди: «Шаг ›».'];
+  const STEPS = [
+    { to: 'sudo', ava: '🔐', who: 'sudo', say: 'Префикс sudo останавливает меня и спрашивает ТВОЙ пароль (не root' + "'а!). Логика такая: система проверяет, имеет ли ЭТОТ пользователь право повышать привилегии. Пароль кэшируется на 5 минут — следующие команды пойдут без спроса." },
+    { to: 'policy', ava: '📋', who: 'sudoers', say: 'sudo открывает политику /etc/sudoers: ты в группе sudo — значит, разрешены все команды. Могло быть иначе: «только systemctl restart nginx» или «ничего». Правят политику только через visudo — он проверяет синтаксис и не даст заблокировать себя кривой строкой.' },
+    { to: 'root', ava: '⚡', who: 'root', say: 'Все проверки пройдены — apt запускается с правами root: теперь можно писать в системные каталоги, ставить службы, менять конфиги. Именно поэтому sudo требует уважения: с такими правами команда может и систему сломать. Думай до Enter.' },
+    { to: 'log', ava: '📜', who: 'Журнал', say: 'До выполнения команды sudo записывает в /var/log/auth.log: кто, когда, от какого имени, ЧТО именно запускал. Скрыть это нельзя — запись делается ДО действия. Аудит «кто сломал прод ночью» начинается именно здесь.' },
+    { to: 'done', ava: '✅', who: 'Итог', say: 'nginx установлен, процесс apt завершился, права снова обычные. Философия: root-сила берётся на ОДНУ команду, а не на всю сессию. Меньше времени под правами — меньше шанс случайно снести систему.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.user : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    wLabel.textContent = LABELS[i];
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    wLabel.textContent = 'без прав';
+    pkt.setAttribute('transform', `translate(${POS.user[0]},${POS.user[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.user : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#sudoScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#sudoScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#sudoCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#sudoCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА C: ДИСПЕТЧЕР ДОСТУПА ============ */
+(function dispatcher(){
+  const speech = document.getElementById('sSpeech');
+  const scoreEl = document.getElementById('sScore');
+  const continueBtn = document.getElementById('sContinue');
+  const doors = [document.getElementById('sdoor0'), document.getElementById('sdoor1'), document.getElementById('sdoor2')];
+  const lbls = [document.getElementById('sdoorLbl0'), document.getElementById('sdoorLbl1'), document.getElementById('sdoorLbl2')];
+  const rounds = [
+    {
+      sit: ['👥', 'Команда', 'Раунд 1. Коллеге нужно читать твой отчёт в общем каталоге. Как дать доступ правильно?'],
+      opts: ['🔑 Дать ему свой пароль — проще всего', '👥 Общая группа: useradd в группу + chmod 640 на файл', '🌍 chmod 777 — пусть все читают'],
+      right: 1,
+      ok: 'Верно! У каждого — СВОЙ логин, доступ выдаётся через группу: коллега видит файл (групповое r), остальные мимо. Твой пароль остался твоим, а отзыв доступа = удаление из группы. 777 открывает файл всему миру, общий пароль убивает аудит.',
+      err: 'Подсказка: пароли не дают никому, а 777 открывает доступ всем. Какой механизм Linux создан для «своих»?'
+    },
+    {
+      sit: ['📦', 'Сервер', 'Раунд 2. Нужно поставить пакет на сервер. Ты — обычный пользователь из группы sudo. Правильные действия?'],
+      opts: ['🛡️ sudo apt install пакет — ввести свой пароль, одна команда от root', '👑 su — войти в root и остаться в его сессии на весь день', '📥 Скачать бинарник с сайта и положить в /usr руками'],
+      right: 0,
+      ok: 'Верно! sudo = точечное повышение на одну команду + запись в журнал. Постоянная root-сессия (su) — риск: любая опечатка выполняется без страховки. Ручные бинарники ломают учёт пакетов: система перестанет понимать, что установлено, и обновления пройдут мимо.',
+      err: 'Подсказка: повышение прав в Linux берут ДОЗИРОВАННО и с журналированием. Какая команда именно так и работает?'
+    },
+    {
+      sit: ['🔑', 'Сисадмин', 'Раунд 3. Настраиваешь себе удалённый доступ к домашнему серверу из интернета. Максимально безопасная схема?'],
+      opts: ['🔢 Сложный пароль и больше ничего', '📂 Открыть доступ к файлам по http — удобно же', '🔐 ssh-ключи + PasswordAuthentication no + порт по желанию'],
+      right: 2,
+      ok: 'Верно! Ключ ed25519 не подобрать брутфорсом (256 бит энтропии), а отключённый вход по паролю убирает саму возможность атаки на пароль. Бонус-слой: смена порта и fail2ban уменьшают шум от ботов. Доступ по http к файлам — это вообще другая (и открытая всем) история.',
+      err: 'Подсказка: пароль можно брутфорсить, а ключ из 500+ символов — нет. Какой механизм входа + какая настройка сервера?'
+    },
+    {
+      event: ['☠️', 'Стажёр', 'СОБЫТИЕ: стажёр починил «Permission denied» командой chmod -R 777 /home и гордится собой. В шпаргалке подсвечена строка про запрещённые приёмы.'],
+      sit: ['☠️', 'Разбор', 'Раунд 4. Чем на самом деле плох chmod 777 на домашние каталоги?'],
+      opts: ['Это просто дурной тон, работать будет', 'Диск сразу заполняется', 'Любой пользователь может читать, менять и УДАЛЯТЬ чужие файлы'],
+      right: 2,
+      ok: 'Верно! 777 = каждый в системе получает rwx: чужие документы читаются, файлы подменяются (привет, трояны в ~/bin), каталоги чистятся под ноль. Плюс ssh откажется принимать ключи из «дырявого» ~/.ssh. Правильное лечение Permission denied — точечное: понять, КОМУ нужен доступ (id, ls -l), и дать именно ему (группа + 640/750).',
+      err: 'Подсказка: 7 = rwx для ВСЕХ. Что может сделать с твоими файлами любой пользователь системы при правах 777?'
+    },
+    {
+      sit: ['🕵️', 'Аудитор', 'Раунд 5. Ночью на сервере кто-то менял конфиги через sudo. Как узнать, кто именно?'],
+      opts: ['📜 /var/log/auth.log и journalctl: sudo пишет кто/когда/что ДО выполнения', '📊 top — там видно всех, кто запускал команды', '🤷 Если сессия закрыта — узнать невозможно'],
+      right: 0,
+      ok: 'Верно! Каждое использование sudo журналируется: auth.log (или journalctl -t sudo) хранит пользователя, время и полную команду. Плюс last покажет историю входов. top показывает только ЖИВЫЕ процессы — историю он не хранит. Именно поэтому «общий пароль на всех» убивает расследование: в логах будет один и тот же логин.',
+      err: 'Подсказка: sudo специально пишет журнал ДО выполнения команды. Где лежат журналы аутентификации (модуль 03)?'
+    }
+  ];
+  let r = 0, score = 0, locked = false;
+  function waitContinue(){
+    return new Promise(res => {
+      continueBtn.style.display = 'inline-flex';
+      continueBtn.onclick = () => { continueBtn.style.display = 'none'; res(); };
+    });
+  }
+  function setDoorLabel(i, text){
+    const t = lbls[i];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const cand = cur ? cur + ' ' + w : w;
+      if (cand.length > 26 && cur){ lines.push(cur); cur = w; } else { cur = cand; }
+    });
+    if (cur) lines.push(cur);
+    const n = lines.length;
+    lines.forEach((ln, k) => {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', t.getAttribute('x'));
+      ts.setAttribute('y', String(187 - (n - 1) * 8.5 + k * 17));
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+  }
+  function paintRound(){
+    const rd = rounds[r];
+    rd.opts.forEach((o, i) => {
+      setDoorLabel(i, o);
+      doors[i].classList.remove('ok', 'err');
+    });
+    speak(speech, rd.sit[0], rd.sit[1], rd.sit[2], false);
+    locked = false;
+  }
+  function clickDoor(i){
+    if (locked || r >= rounds.length) return;
+    const rd = rounds[r];
+    if (i === rd.right){
+      locked = true;
+      score++; scoreEl.textContent = `счёт: ${score} из ${rounds.length}`;
+      doors[i].classList.add('ok');
+      speak(speech, '✅', 'Офицер доступа', rd.ok, false);
+      setTimeout(async () => {
+        r++;
+        if (r < rounds.length){
+          if (rounds[r].event){
+            speak(speech, rounds[r].event[0], rounds[r].event[1], rounds[r].event[2], false);
+            document.getElementById('rowDanger').classList.add('hl');
+            await waitContinue();
+          }
+          await sleep(RM ? 300 : 2200);
+          paintRound();
+        } else {
+          speak(speech, '🏆', 'Офицер доступа', `Проверка пропусков окончена! Твой счёт: ${score} из ${rounds.length}. Если 5 из 5 — модель доступа Linux у тебя в крови. Меньше — перечитай шпаргалку и обнови страницу.`, false);
+        }
+      }, RM ? 300 : 2400);
+    } else {
+      const d = doors[i];
+      d.classList.add('err');
+      speak(speech, '⚠️', 'Офицер доступа', rd.err, true);
+      setTimeout(() => d.classList.remove('err'), 600);
+    }
+  }
+  doors.forEach((d, i) => {
+    d.addEventListener('click', () => clickDoor(i));
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickDoor(i); } });
+  });
+  paintRound();
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Права -rwxr-xr-- в восьмеричной записи:',
+    a: ['754', '654', '764'], right: 0,
+    ex: 'rwx = 4+2+1 = 7 (владелец), r-x = 4+1 = 5 (группа), r-- = 4 (остальные). Итого 754. Считается по трём цифрам слева направо: владелец, группа, остальные.' },
+  { q: 'Что означает x для КАТАЛОГА?',
+    a: ['Каталог можно удалить', 'В каталог можно войти (cd) и обращаться к файлам внутри', 'Каталог можно переименовать'], right: 1,
+    ex: 'Без x у каталога список имён (r) виден, но открыть любой файл внутри — Permission denied. Поэтому каталогам почти всегда нужен x: 755 публичным, 750/700 личным. Удаление/переименование зависит от прав на РОДИТЕЛЬСКИЙ каталог (w в нём).' },
+  { q: 'Чем sudo отличается от su?',
+    a: ['Ничем, синонимы', 'sudo повышает права на одну команду и пишет в журнал твой логин; su открывает сессию от root целиком', 'su безопаснее'], right: 1,
+    ex: 'sudo apt install X — одна команда от root, в логе «hisoka выполнил sudo apt install X». su — ты становишься root' + "'ом и дальше всё без журнала и страховки. Современный стандарт — sudo." },
+  { q: 'Приватный ssh-ключ должен иметь права:',
+    a: ['600 — читать можешь только ты', '644 — пусть все проверяют', '777 — чтобы ssh не ругался'], right: 0,
+    ex: 'ssh специально проверяет права ключа и ОТКАЗЫВАЕТСЯ работать, если ключ читают другие (UNPROTECTED PRIVATE KEY FILE). Приватная половина (~/.ssh/id_ed25519) — 600, публичная (.pub) — 644, каталог ~/.ssh — 700.' },
+  { q: 'Почему chmod 777 — плохое решение проблемы доступа?',
+    a: ['Это медленно работает', 'Любой пользователь системы получает права писать и удалять твои файлы; аудит и ssh-ключи ломаются', '777 не существует'], right: 1,
+    ex: '777 открывает всё всем: подмена файлов, удаление, кража данных, отказ ssh принимать ключи из «дырявого» каталога. Правильный путь: понять, кому нужен доступ (id, ls -l), и выдать минимально достаточный — группа + 640/750. Принцип наименьших привилегий.' }
+]);
+
+/* ============ HERO: ЗАМКИ И КЛЮЧИ ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  const toks = ['rwx', 'r--', '600', '755', '640', '🔒', '🔑', 'sudo', 'chmod', '-rw-------', 'root'];
+  for (let i = 0; i < 18; i++){
+    const x = Math.random() * 1080;
+    const dur = 8 + Math.random() * 9;
+    const delay = -Math.random() * dur;
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x); t.setAttribute('y', '640');
+    t.setAttribute('font-size', String(11 + Math.random() * 10));
+    t.setAttribute('font-family', "'JetBrains Mono', monospace");
+    t.setAttribute('fill', Math.random() < .55 ? 'var(--accent)' : '#8A97A4');
+    t.style.opacity = String(.08 + Math.random() * .16);
+    t.textContent = toks[Math.floor(Math.random() * toks.length)];
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'y'); a.setAttribute('from', '640'); a.setAttribute('to', String(-30));
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    const f = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    f.setAttribute('attributeName', 'opacity'); f.setAttribute('values', '.24;0');
+    f.setAttribute('dur', dur + 's'); f.setAttribute('begin', delay + 's'); f.setAttribute('repeatCount', 'indefinite');
+    t.appendChild(a); t.appendChild(f); svg.appendChild(t);
+  }
+})();
+</script>
+</body>
+</html>
