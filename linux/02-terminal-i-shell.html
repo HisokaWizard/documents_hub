@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 02 · Терминал и shell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#58D68D; --accent-dim:rgba(88,214,141,.13);   /* терминальный зелёный */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13);
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#08130C}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#B8EBC9}
+pre.code{font-family:var(--font-mono);font-size:13.5px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;overflow-x:auto;margin-top:14px;color:#B8EBC9;line-height:1.7}
+pre.code .c{color:var(--muted)}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#10241A}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(88,214,141,.35))}
+.cable-g:focus{outline:none}
+.cable-g:focus-visible .out-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(88,214,141,.35))}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(88,214,141,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+.rt-row.hl{color:var(--accent)}
+.rt-row.hl .dst{color:var(--accent)}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.builder{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:1000px){.slots{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.slots{grid-template-columns:1fr 1fr}}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:14px 10px;min-height:110px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s,background .3s}
+.slot .hint{font-family:var(--font-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.slot .filled{font-size:12.5px;color:#B8EBC9;font-family:var(--font-mono);background:var(--surface2);border-radius:8px;padding:7px 9px;word-break:break-all}
+.slot.done{border-color:var(--accent);border-style:solid;background:var(--accent-dim)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-family:var(--font-mono);font-size:13px;background:var(--surface2);color:#B8EBC9;border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer;transition:border-color .25s,transform .2s,opacity .25s}
+.chip:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px)}
+.chip:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.chip.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.builder-done{display:none;margin-top:20px;border-top:1px dashed var(--line);padding-top:18px;font-size:14.5px;color:var(--muted)}
+.builder-done.show{display:block}
+.builder-done b{color:var(--ink)}
+.cmd-demo{font-family:var(--font-mono);font-size:16px;text-align:center;margin-top:10px;opacity:0;transition:opacity .8s;color:#B8EBC9}
+.cmd-demo.lit{opacity:1}
+
+.cable-g{cursor:pointer}
+.cable-hit{stroke:transparent;stroke-width:30;fill:none}
+.cable{stroke:var(--line);stroke-width:2.5;fill:none;transition:stroke .25s}
+.cable-g:hover .cable,.cable-g.ok .cable{stroke:var(--accent)}
+.cable-g.err .cable{stroke:var(--exposed)}
+.cable-g.err{animation:shake .45s ease}
+.out-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .25s}
+.cable-g:hover .out-box{stroke:var(--accent)}
+.cable-g.ok .out-box{stroke:var(--accent)}
+.cable-lbl{font-family:var(--font-body);font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(88,214,141,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#B8EBC9}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#terminal" data-s="terminal" aria-label="Терминал и shell"></a>
+  <a href="#anatomy" data-s="anatomy" aria-label="Анатомия команды"></a>
+  <a href="#journey" data-s="journey" aria-label="Путь команды"></a>
+  <a href="#builder" data-s="builder" aria-label="Собери команду"></a>
+  <a href="#help" data-s="help" aria-label="Справка"></a>
+  <a href="#dispatch" data-s="dispatch" aria-label="Пульт управления"></a>
+  <a href="#hotkeys" data-s="hotkeys" aria-label="Горячие клавиши"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Курс «Linux» · <b>Модуль 02</b> / 11</div>
+  <h1>ТЕРМИНАЛ И SHELL</h1>
+  <p class="lead">Терминал — это не «страшное чёрное окно», а обычная программа-посредник: твой текст она передаёт shell'у, его ответы рисует обратно. Освоив пять привычек — Tab, Ctrl+R, man, | less, историю — ты станешь работать в консоли быстрее, чем мышкой. Проверено поколениями админов.</p>
+  <div class="hero-games">
+    <span>⌨️ путь команды</span><span>🔎 собери команду</span><span>🎛️ пульт управления</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="terminal" class="reveal">
+  <div class="kicker">Кто есть кто</div>
+  <h2>💻 Терминал, shell, консоль — три разных слова</h2>
+  <div class="rt">
+    <div class="rt-title">Не путать</div>
+    <div class="rt-row"><span class="dst">Терминал (эмулятор)</span><span>окно, в котором ты печатаешь: GNOME Terminal, Konsole, xterm, iTerm. Просто рисует текст и передаёт нажатия. Сам команд НЕ понимает</span></div>
+    <div class="rt-row"><span class="dst">Shell (оболочка)</span><span>программа внутри терминала: читает строку команды, запускает программы, поддерживает историю и дополнения. Виды: bash (стандарт), zsh (навороченный), fish (дружелюбный). Приглашение <code>$</code> — это shell говорит «жду команду»</span></div>
+    <div class="rt-row"><span class="dst">Консоль (tty)</span><span>текстовый экран без графики вообще — тот, что появляется при загрузке сервера. SSH-сессия — тоже «терминал», только по сети</span></div>
+  </div>
+  <h3 style="margin-top:24px">Анатомия приглашения</h3>
+  <pre class="code">hisoka@mybox:~/projects$ <span class="c"># обычный пользователь</span>
+root@mybox:/home/hisoka# <span class="c"># root — символ решётки предупреждает: ты за всё отвечаешь</span>
+
+<span class="c">└── кто ──┘└── где ────┘└── знак</span>
+<span class="c">  user@host  текущий каталог   $ = пользователь, # = root</span></pre>
+  <div class="note"><b>Почему в курсе всё через терминал:</b> он есть на любой линукс-машине (сервер, малина, чужой ноутбук по ssh), работает без графики и умеет всё, что умеет система. Графические утилиты — обёртки над теми же командами.</div>
+</section>
+
+<section id="anatomy" class="reveal">
+  <div class="kicker">Грамматика</div>
+  <h2>🧩 Анатомия команды</h2>
+  <pre class="code">ls -la /etc
+│  │   └── аргумент: ЧЕМ обрабатывать (файл, каталог…)
+│  └────── флаг (опция): КАК обрабатывать. -l подробно, -a показывать скрытые
+└───────── программа: ЧТО делать
+
+df -h            <span class="c"># короткий флаг -h (human-readable)</span>
+df --human       <span class="c"># то же самое длинным флагом (--…)</span>
+sudo apt update  <span class="c"># sudo = «выполни от имени администратора» (модуль 05)</span></pre>
+  <div class="rt">
+    <div class="rt-title">Что происходит после Enter</div>
+    <div class="rt-row"><span class="dst">Код возврата</span><span>каждая команда завершается числом: <code>0</code> = успех, 1–255 = что-то пошло не так. Последний код лежит в переменной <code>$?</code>: <code>echo $?</code></span></div>
+    <div class="rt-row"><span class="dst">stdout / stderr</span><span>у программы ДВА потока вывода: обычный (stdout) и ошибок (stderr). Оба рисуются в терминале, но перенаправлять их можно по отдельности (модуль 04)</span></div>
+    <div class="rt-row"><span class="dst">Ctrl+C</span><span>немедленно убить текущую команду (сигнал SIGINT). Ctrl+D — «ввод закончен» (EOF), выходит из shell. Это две кнопки, которые спасают всегда</span></div>
+  </div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 1 · путь с репликами</div>
+  <h2>⌨️ Путь команды: что случается после Enter</h2>
+  <p>Ты напечатал <code class="mono">ls -la /etc</code> и нажал Enter. Проведи команду по внутренностям системы («Авто» или «‹ Назад» / «Шаг ›»). Подпись над агентом — текущая стадия. Клик по станциям — карточки.</p>
+  <div class="scene-wrap">
+    <svg id="cmdScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции выполнения команды">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nType" data-node="type" tabindex="0" role="button" aria-label="Станция: ввод">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">⌨️ Ввод</text>
+        <text class="node-sub" x="70" y="214">ls -la /etc</text>
+      </g>
+      <g class="node-g" id="nParse" data-node="parse" tabindex="0" role="button" aria-label="Станция: разбор и PATH">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">🔍 Разбор</text>
+        <text class="node-sub" x="250" y="214">поиск по PATH</text>
+      </g>
+      <g class="node-g" id="nFork" data-node="fork" tabindex="0" role="button" aria-label="Станция: fork">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">🍴 fork()</text>
+        <text class="node-sub" x="430" y="214">клон shell'а</text>
+      </g>
+      <g class="node-g" id="nExec" data-node="exec" tabindex="0" role="button" aria-label="Станция: exec и ядро">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">⚙️ exec</text>
+        <text class="node-sub" x="610" y="214">syscalls к ядру</text>
+      </g>
+      <g class="node-g" id="nOut" data-node="out" tabindex="0" role="button" aria-label="Станция: вывод">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">📤 Вывод</text>
+        <text class="node-sub" x="790" y="214">stdout в терминал</text>
+      </g>
+      <g class="node-g" id="nPrompt" data-node="prompt" tabindex="0" role="button" aria-label="Станция: приглашение">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">💲 Prompt</text>
+        <text class="node-sub" x="970" y="214">$ ждёт новую</text>
+      </g>
+      <g id="cmdPkt" transform="translate(70,144)">
+        <rect id="cmdCore" x="-14" y="-10" width="28" height="20" rx="5" fill="var(--accent)" stroke="#3A9E63" stroke-width="2"></rect>
+        <text id="cmdW" class="node-sub" x="0" y="-26" style="font-size:12px;fill:var(--accent)">ls -la /etc</text>
+      </g>
+    </svg>
+    <div class="speech" id="cmdSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="cmdAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="cmdPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="cmdNext" type="button">Шаг ›</button>
+      <span class="step-count" id="cmdStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="cmdCards">
+    <div class="icard" data-for="type"><h3>⌨️ Ввод</h3><p>Пока ты печатаешь, shell уже работает: Tab дополняет имена (файлов и команд), стрелки листают историю, Ctrl+R ищет по истории. Enter отправляет строку shell'у на разбор.</p></div>
+    <div class="icard" data-for="parse"><h3>🔍 Разбор и PATH</h3><p>Shell делит строку на программу, флаги, аргументы. Программу <code>ls</code> он ищет в списке каталогов PATH (/usr/bin, /bin…): нашёл /usr/bin/ls — отлично. Не нашёл — знаменитое «command not found» (программа не установлена или не в PATH). <code>which ls</code> покажет, где живёт.</p></div>
+    <div class="icard" data-for="fork"><h3>🍴 fork()</h3><p>Shell делает системный вызов fork: ядро создаёт ПОЛНУЮ КОПИЮ shell'а — процесс-ребёнок. Родитель остаётся ждать, а ребёнок сейчас превратится в ls. Странно? Зато дёшево и надёжно — так UNIX делает всё уже 50 лет.</p></div>
+    <div class="icard" data-for="exec"><h3>⚙️ exec + ядро</h3><p>execve() стирает «мозги» ребёнка и загружает в него программу ls. Дальше ls сам обращается к ядру через syscall'ы: «открой каталог /etc», «прочитай список», «достань права и размеры каждого файла» (это делает -la).</p></div>
+    <div class="icard" data-for="out"><h3>📤 stdout</h3><p>Результат ls печатает в стандартный поток вывода (stdout) — по умолчанию он направлен в твой терминал. Но поток можно перенаправить: в файл (<code>&gt;</code>) или в другую программу (<code>|</code>) — фундамент конвейеров из модуля 04.</p></div>
+    <div class="icard" data-for="prompt"><h3>💲 Приглашение</h3><p>ls завершилась с кодом возврата (0 = успех, лежит в <code>$?</code>). Shell рисует новое приглашение $ — цикл замкнулся. Всё заняло десятки миллисекунд. Каждая следующая команда пройдёт тот же путь.</p></div>
+  </div>
+</section>
+
+<section id="builder" class="reveal">
+  <div class="kicker">Игра 2 · конструктор</div>
+  <h2>🔎 Собери команду: найти все логи больше 100 МБ</h2>
+  <p>Задача: «найти в системе все файлы <code>*.log</code> тяжелее 100 МБ». Собери команду из пяти частей — кликни чип, он встанет в свой слот. Три чипа — не то, чем кажутся.</p>
+  <div class="builder">
+    <div class="slots">
+      <div class="slot" id="slot0"><span class="hint">1. программа</span></div>
+      <div class="slot" id="slot1"><span class="hint">2. где искать</span></div>
+      <div class="slot" id="slot2"><span class="hint">3. условие: имя</span></div>
+      <div class="slot" id="slot3"><span class="hint">4. условие: размер</span></div>
+      <div class="slot" id="slot4"><span class="hint">5. действие</span></div>
+    </div>
+    <div class="chips" id="chipsRow"></div>
+    <div class="speech" id="builderSpeech" style="margin-top:18px"></div>
+    <div class="builder-done" id="builderDone">
+      <div class="cmd-demo" id="cmdDemo">find / -name "*.log" -size +100M -print</div>
+      <b>Команда собрана!</b> Обрати внимание на кавычки вокруг <code>*.log</code>: без них звёздочку раскроет SHELL до запуска find (в файлы текущего каталога) — классическая ловушка новичков. Правило: условия с <code>*</code>, <code>?</code>, <code>[]</code> для find всегда в кавычках. Дальше — модуль 04, где find и grep станут твоими лучшими друзьями.
+    </div>
+  </div>
+</section>
+
+<section id="help" class="reveal">
+  <div class="kicker">Самостоятельность</div>
+  <h2>📖 Как узнать что угодно без гугла</h2>
+  <div class="rt">
+    <div class="rt-title">Три уровня справки</div>
+    <div class="rt-row"><span class="dst">--help</span><span>быстрая шпаргалка прямо в терминале: <code>ls --help</code>. Коротко, с примерами флагов</span></div>
+    <div class="rt-row"><span class="dst">man</span><span>полное руководство: <code>man ls</code>. Пролистать — стрелки/PgUp, поиск — <code>/слово</code>, выход — <code>q</code>. Разделы: man 1 = команды, man 5 = форматы файлов, man 8 = админское (<code>man 5 passwd</code>)</span></div>
+    <div class="rt-row"><span class="dst">tldr</span><span>«too long; didn't read»: живые примеры вместо простыней. <code>tldr tar</code> — пять самых частых применений. Ставится пакетом tldr</span></div>
+    <div class="rt-row"><span class="dst">explainshell.com</span><span>вставляешь готовую команду — сайт разбирает каждый символ по косточкам. Идеален, чтобы понять чужие заклинания из интернета</span></div>
+  </div>
+  <div class="note"><b>Привычка №1:</b> не знаешь флаг — <code>man</code>/<code>--help</code>/<code>tldr</code>. Не понимаешь чужую команду — explainshell. Гугл — для «что вообще делает эта штука», справка — для «как точно ей пользоваться».</div>
+</section>
+
+<section id="dispatch" class="reveal">
+  <div class="kicker">Игра 3 · диспетчер</div>
+  <h2>🎛️ Пульт управления терминалом</h2>
+  <p>Жизненные ситуации за клавиатурой. Шпаргалка — над сценой. Таймера нет: кликай дверь, когда готов.</p>
+  <div class="rt" id="hCheat">
+    <div class="rt-title">Шпаргалка выживания</div>
+    <div class="rt-row" id="rowMan"><span class="dst">📖 Справка</span><span>man команда / команда --help / tldr команда; чужие заклинания — explainshell.com</span></div>
+    <div class="rt-row" id="rowHist"><span class="dst">🕘 История</span><span>Ctrl+R — поиск по истории; стрелки ↑↓ — листать; !! — повторить последнюю; history — весь список</span></div>
+    <div class="rt-row" id="rowLess"><span class="dst">📜 Много текста</span><span>команда | less — постранично: /поиск, q выход. Никогда не читай простыни «на лету»</span></div>
+    <div class="rt-row" id="rowKill"><span class="dst">🛑 Команда бесится</span><span>Ctrl+C — убить (SIGINT); Ctrl+Z — заморозить; Ctrl+D — «ввод окончен»/выход из shell</span></div>
+    <div class="rt-row" id="rowTab"><span class="dst">⌨️ Tab-дополнение</span><span>печатай первые буквы и жми Tab: имена файлов, каталогов и команд достраиваются сами; два Tab — список вариантов</span></div>
+    <div class="rt-row" id="rowPath"><span class="dst">🗺️ PATH</span><span>список каталогов, где shell ищет программы: echo $PATH; «command not found» = нет в PATH или не установлено; which команда — где найдётся</span></div>
+  </div>
+  <div class="scene-wrap">
+    <div class="speech" id="sSpeech"></div>
+    <svg id="sScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Три двери решений">
+      <line class="wire" x1="60" y1="60" x2="1000" y2="60"></line>
+      <g class="cable-g" id="sdoor0" tabindex="0" role="button" aria-label="Вариант 1">
+        <path class="cable-hit" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <path class="cable" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <rect class="out-box" x="95" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl0" x="200" y="187">дверь 1</text>
+      </g>
+      <g class="cable-g" id="sdoor1" tabindex="0" role="button" aria-label="Вариант 2">
+        <path class="cable-hit" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <path class="cable" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <rect class="out-box" x="425" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl1" x="530" y="187">дверь 2</text>
+      </g>
+      <g class="cable-g" id="sdoor2" tabindex="0" role="button" aria-label="Вариант 3">
+        <path class="cable-hit" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <path class="cable" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <rect class="out-box" x="755" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl2" x="860" y="187">дверь 3</text>
+      </g>
+      <text class="node-sub" x="60" y="34" style="font-size:12px">ситуация →</text>
+    </svg>
+    <div class="btn-row">
+      <span class="score" id="sScore">счёт: 0</span>
+      <button class="btn" id="sContinue" type="button" style="display:none">Понятно, продолжить ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="hotkeys" class="reveal">
+  <div class="kicker">Мышечная память</div>
+  <h2>⌨️ Горячие клавиши: выучи десять — сэкономь годы</h2>
+  <div class="rt">
+    <div class="rt-title">Работают в bash/zsh по умолчанию</div>
+    <div class="rt-row"><span class="dst">Tab</span><span>дополнить имя файла/команды; два раза — показать варианты</span></div>
+    <div class="rt-row"><span class="dst">Ctrl+R</span><span>поиск по истории: печатаешь кусок старой команды, Enter — выполнить</span></div>
+    <div class="rt-row"><span class="dst">↑ / ↓</span><span>листать историю команд</span></div>
+    <div class="rt-row"><span class="dst">Ctrl+C</span><span>убить текущую команду</span></div>
+    <div class="rt-row"><span class="dst">Ctrl+L</span><span>очистить экран (то же, что команда clear)</span></div>
+    <div class="rt-row"><span class="dst">Ctrl+A / Ctrl+E</span><span>курсор в начало / конец строки</span></div>
+    <div class="rt-row"><span class="dst">Ctrl+W / Ctrl+U</span><span>стереть слово / всю строку до курсора</span></div>
+    <div class="rt-row"><span class="dst">Ctrl+D</span><span>«ввод окончен»: выйти из shell (или послать EOF программе)</span></div>
+    <div class="rt-row"><span class="dst">!! и !$</span><span>последняя команда целиком / последний её аргумент: <code>sudo !!</code> — классика «забыл sudo»</span></div>
+  </div>
+  <h3 style="margin-top:24px">Переменные окружения и PATH</h3>
+  <pre class="code">echo $HOME           <span class="c"># твой домашний каталог: /home/hisoka</span>
+echo $PATH           <span class="c"># где shell ищет программы (список через :)</span>
+which python3        <span class="c"># где конкретно найдётся программа</span>
+MY_VAR=привет        <span class="c"># создать переменную</span>
+echo $MY_VAR         <span class="c"># прочитать</span>
+export MY_VAR        <span class="c"># передать дочерним программам (модуль 10)</span></pre>
+  <div class="note warn"><b>«command not found» — не значит «не установлено».</b> Программа может лежать вне PATH (тогда запускай с явным путём: <code>./program</code>) или не стоять вовсе (<code>apt install</code> — модуль 07). Текущий каталог в PATH НЕ входит — поэтому свои скрипты запускают через <code>./</code>.</div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <!-- edu-hub-nav -->
+  <a class="next-link" href="./01-chto-takoe-linux.html">Вперёд: Что такое Linux <span>→</span></a>
+  <a class="next-link" href="./01-chto-takoe-linux.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">← Назад: Что такое Linux</a>
+<!-- /edu-hub-nav -->
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>bash(1) — man-страница оболочки: <a href="https://man7.org/linux/man-pages/man1/bash.1.html">ссылка</a></li>
+      <li>Bash — Wikipedia (история, возможности): <a href="https://en.wikipedia.org/wiki/Bash_(Unix_shell)">ссылка</a></li>
+      <li>Man page — Wikipedia (разделы man): <a href="https://en.wikipedia.org/wiki/Man_page">ссылка</a></li>
+      <li>GNU Coreutils manual — ls, cp и прочие утилиты: <a href="https://www.gnu.org/software/coreutils/manual/">ссылка</a></li>
+      <li>explainshell — разбор команд по символам: <a href="https://explainshell.com/">ссылка</a></li>
+      <li>William Shotts, The Linux Command Line — главы 6–9 (бесплатно): <a href="https://sourceforge.net/projects/linuxcommand/">ссылка</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / linux · модуль 02 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА A: ПУТЬ КОМАНДЫ ============ */
+(function cmdGame(){
+  const pkt = document.getElementById('cmdPkt');
+  const wLabel = document.getElementById('cmdW');
+  const speech = document.getElementById('cmdSpeech');
+  const counter = document.getElementById('cmdStep');
+  const btnAuto = document.getElementById('cmdAuto');
+  const btnPrev = document.getElementById('cmdPrev');
+  const btnNext = document.getElementById('cmdNext');
+  const POS = {
+    type: [70, 144], parse: [250, 144], fork: [430, 144],
+    exec: [610, 144], out: [790, 144], prompt: [970, 144]
+  };
+  const LABELS = ['PATH: /usr/bin/ls', 'fork()', 'exec+syscall', 'stdout', '$ код 0'];
+  const intro = ['⌨️', 'Команда', 'Я — строка «ls -la /etc», ты только что нажал Enter. За десятки миллисекунд я пройду путь от текста до списка файлов на экране. Веди меня: «Шаг ›».'];
+  const STEPS = [
+    { to: 'parse', ava: '🔍', who: 'Shell', say: 'Разобрал строку: программа ls, флаги -l -a, аргумент /etc. Ищу ls в каталогах из PATH: /usr/local/bin — нет, /usr/bin — есть! Не нашёл бы — нарисовал бы «command not found». Флаги и аргументы пока просто лежат в стопке.' },
+    { to: 'fork', ava: '🍴', who: 'Ядро', say: 'fork(): у shell родился ребёнок — полная копия. Родитель замер в ожидании (wait), ребёнок сейчас превратится в ls. Каждая команда в терминале — отдельный процесс со своим PID; посмотри их в модуле 06.' },
+    { to: 'exec', ava: '⚙️', who: 'Процесс ls', say: 'execve() заменил содержимое ребёнка программой /usr/bin/ls. Теперь ls через syscall' + "'ы просит ядро: открыть каталог /etc, прочитать записи, достать права и размеры каждого файла — всё ради флагов -la." },
+    { to: 'out', ava: '📤', who: 'stdout', say: 'Список файлов уехал в стандартный поток вывода — по умолчанию в твой терминал. Но поток — это труба: его можно направить в файл или в следующую команду. На этом трюке держится вся магия конвейеров модуля 04.' },
+    { to: 'prompt', ava: '💲', who: 'Shell', say: 'ls завершилась с кодом 0 — успех (любое другое число — ошибка, оно ждёт в $?). Shell нарисовал свежее приглашение и слушает дальше. Цикл замкнулся: так выглядит КАЖДАЯ команда в Linux.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.type : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    wLabel.textContent = LABELS[i];
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    wLabel.textContent = 'ls -la /etc';
+    pkt.setAttribute('transform', `translate(${POS.type[0]},${POS.type[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.type : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#cmdScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#cmdScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#cmdCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#cmdCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА B: СОБЕРИ КОМАНДУ ============ */
+(function findGame(){
+  const speech = document.getElementById('builderSpeech');
+  const done = document.getElementById('builderDone');
+  const cmdDemo = document.getElementById('cmdDemo');
+  const chipsRow = document.getElementById('chipsRow');
+  const right = [
+    { slot: 0, text: 'find' },
+    { slot: 1, text: '/' },
+    { slot: 2, text: '-name "*.log"' },
+    { slot: 3, text: '-size +100M' },
+    { slot: 4, text: '-print' }
+  ];
+  const fakes = [
+    { text: 'grep "ERROR"', msg: 'grep ищет ТЕКСТ ВНУТРИ файлов, а нам нужны сами файлы по имени и размеру. Для «какие файлы подходят» — find; для «в каких файлах есть строчка» — grep. В связке они непобедимы: find находит, grep просеивает содержимое.' },
+    { text: 'rm -rf', msg: 'Стоп. rm -rf удаляет файлы БЕЗВОЗВРАТНО, и скормить ему результат поиска до того, как ты на него посмотрел, — классический способ снести систему. Сначала -print (показать), глазами проверить, и только потом осознанно удалять.' },
+    { text: '| less', msg: 'less — постраничный просмотр вывода, отличное дополнение (find … | less), но это НЕ часть команды поиска: условием или действием для find он не является. Слот ждёт действие над найденным.' }
+  ];
+  const shuffled = right.map((r, i) => ({...r, kind: 'right', id: i})).concat(fakes.map((f, i) => ({...f, kind: 'fake', id: i})));
+  for (let i = shuffled.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = t;
+  }
+  let filled = 0;
+  speak(speech, '🔎', 'Терминал', 'Пять слотов — программа, где искать, два условия и действие. Три чипа — ловушки для невнимательных. Собери безопасную команду поиска.', false);
+  shuffled.forEach(item => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = item.text;
+    b.addEventListener('click', () => {
+      if (item.kind === 'fake'){
+        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        speak(speech, '⚠️', 'Терминал', item.msg, true);
+        return;
+      }
+      const slot = document.getElementById('slot' + item.slot);
+      if (slot.classList.contains('done')) return;
+      slot.classList.add('done');
+      const f = document.createElement('div'); f.className = 'filled'; f.textContent = item.text;
+      slot.appendChild(f);
+      b.disabled = true;
+      filled++;
+      const praise = [
+        'find — царь поиска ФАЙЛОВ: обходит дерево каталогов и проверяет каждое условие. В отличие от grep, его не интересует содержимое — только свойства: имя, размер, дата, права.',
+        'Искать от / — значит обойти всю систему: /var/log, /home, /etc… Мощно, но медленно и потребует sudo для закрытых каталогов. На практике область часто сужают: find /var/log …',
+        '-name "*.log" — условие на имя, и ОБЯЗАТЕЛЬНО в кавычках: иначе shell раскроет звёздочку раньше времени (в имена файлов текущего каталога), и find получит мусор. Есть ещё -iname — без учёта регистра.',
+        '-size +100M: плюс = больше, минус = меньше; суффиксы K, M, G. Именно так находят «кто съел диск»: обычно это раздувшиеся логи и кэши.',
+        '-print — напечатать найденное (на самом деле find делает это по умолчанию, но явное действие — хорошая привычка). Бывают и другие: -delete (опасно!), -exec команда {} \\; (запустить команду над каждым).'
+      ];
+      speak(speech, '🔎', 'Терминал', praise[item.slot], false);
+      if (filled === 5){
+        done.classList.add('show');
+        cmdDemo.classList.add('lit');
+      }
+    });
+    chipsRow.appendChild(b);
+  });
+})();
+
+/* ============ ИГРА C: ПУЛЬТ УПРАВЛЕНИЯ ============ */
+(function dispatcher(){
+  const speech = document.getElementById('sSpeech');
+  const scoreEl = document.getElementById('sScore');
+  const continueBtn = document.getElementById('sContinue');
+  const doors = [document.getElementById('sdoor0'), document.getElementById('sdoor1'), document.getElementById('sdoor2')];
+  const lbls = [document.getElementById('sdoorLbl0'), document.getElementById('sdoorLbl1'), document.getElementById('sdoorLbl2')];
+  const rounds = [
+    {
+      sit: ['📦', 'Коллега', 'Раунд 1. Нужно распаковать архив, но флаги tar не помнишь, а интернет отключили. Что делать?'],
+      opts: ['☕ Вспоминать до вечера', '📖 man tar, tar --help или tldr tar — справка локальная', '🎲 Пробовать флаги наугад, авось получится'],
+      right: 1,
+      ok: 'Верно! man и --help работают без интернета — справка всегда с тобой. tldr покажет живые примеры (если установлен). Метод тыка опасен: у tar флаг -f значит «файл», и наугад легко перезаписать что-нибудь важное.',
+      err: 'Подсказка: справка в Linux встроена в саму систему и не требует сети. Какая тройка инструментов для этого?'
+    },
+    {
+      sit: ['🕘', 'Память', 'Раунд 2. Два часа назад запускал длинную команду с кучей флагов. Повторить бы… но набирать заново лень.'],
+      opts: ['🔍 Ctrl+R и вбить пару символов — история найдёт команду', '⌨️ Набрать заново по памяти', '🗑️ Команды старше часа стираются навсегда'],
+      right: 0,
+      ok: 'Верно! Ctrl+R — обратный поиск по истории: печатаешь фрагмент, shell подставляет команду, Enter — выполнить. Стрелка вверх листает последние. История живёт в ~/.bash_history — команды НЕ исчезают со временем.',
+      err: 'Подсказка: shell помнит сотни твоих прошлых команд. Какая комбинация их мгновенно находит?'
+    },
+    {
+      sit: ['📜', 'Простыня', 'Раунд 3. Команда выплюнула 10 000 строк, они пролетели за секунду и скрылись. Как прочитать спокойно?'],
+      opts: ['👀 Прищуриться и читать на лету', '📸 Сфотографировать экран телефоном', '📄 Перезапустить с | less — постраничный просмотр'],
+      right: 2,
+      ok: 'Верно! команда | less — и текст листается стрелками, ищется слэшем (/слово), выходит по q. Так читают логи, man-страницы и любые простыни. Привычка, которая экономит нервы каждый день.',
+      err: 'Подсказка: вывод любой команды можно передать программе-«листалке». Какая комбинация с pipe это делает?'
+    },
+    {
+      event: ['⌨️', 'Наблюдатель', 'СОБЫТИЕ: ты набираешь /etc/nginx/sites-available/ и каждый раз ошибаешься в буквах. В шпаргалке подсвечена строка про дополнение — терминал больше так не мучается.'],
+      sit: ['🗺️', 'Пути', 'Раунд 4. Как быстро и без ошибок ввести длинный путь до каталога?'],
+      opts: ['🐌 Печатать символ за символом, сверяясь', '⌨️ Tab-дополнение: первые буквы + Tab', '🙋 Спросить точный путь у коллег'],
+      right: 1,
+      ok: 'Верно! Tab достраивает имена файлов, каталогов и команд сам: набери /etc/ngi и нажми Tab — получится /etc/nginx/. Два Tab показывают все варианты. Опечатки в путях исчезают как класс.',
+      err: 'Подсказка: одна клавиша достраивает имя по первым буквам и показывает варианты. Она справа от Q.'
+    },
+    {
+      sit: ['🌀', 'Бесконечность', 'Раунд 5. Запущенная команда зависла, сыплет мусор и не реагирует. Как её немедленно остановить?'],
+      opts: ['🛑 Ctrl+C — послать сигнал прерывания', '💤 Подождать до утра, вдруг кончится', '🔌 Закрыть крышку ноутбука'],
+      right: 0,
+      ok: 'Верно! Ctrl+C посылает процессу SIGINT — «прекрати работу». Не помогает — Ctrl+Z заморозит, а добьёт kill (модуль 06). Закрытие крышки не убивает процесс: он продолжит крутиться в фоне.',
+      err: 'Подсказка: у терминала есть аварийный стоп-сигнал из двух клавиш. Ctrl + ?'
+    }
+  ];
+  let r = 0, score = 0, locked = false;
+  function waitContinue(){
+    return new Promise(res => {
+      continueBtn.style.display = 'inline-flex';
+      continueBtn.onclick = () => { continueBtn.style.display = 'none'; res(); };
+    });
+  }
+  function setDoorLabel(i, text){
+    const t = lbls[i];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const cand = cur ? cur + ' ' + w : w;
+      if (cand.length > 26 && cur){ lines.push(cur); cur = w; } else { cur = cand; }
+    });
+    if (cur) lines.push(cur);
+    const n = lines.length;
+    lines.forEach((ln, k) => {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', t.getAttribute('x'));
+      ts.setAttribute('y', String(187 - (n - 1) * 8.5 + k * 17));
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+  }
+  function paintRound(){
+    const rd = rounds[r];
+    rd.opts.forEach((o, i) => {
+      setDoorLabel(i, o);
+      doors[i].classList.remove('ok', 'err');
+    });
+    speak(speech, rd.sit[0], rd.sit[1], rd.sit[2], false);
+    locked = false;
+  }
+  function clickDoor(i){
+    if (locked || r >= rounds.length) return;
+    const rd = rounds[r];
+    if (i === rd.right){
+      locked = true;
+      score++; scoreEl.textContent = `счёт: ${score} из ${rounds.length}`;
+      doors[i].classList.add('ok');
+      speak(speech, '✅', 'Терминал', rd.ok, false);
+      setTimeout(async () => {
+        r++;
+        if (r < rounds.length){
+          if (rounds[r].event){
+            speak(speech, rounds[r].event[0], rounds[r].event[1], rounds[r].event[2], false);
+            document.getElementById('rowTab').classList.add('hl');
+            await waitContinue();
+          }
+          await sleep(RM ? 300 : 2200);
+          paintRound();
+        } else {
+          speak(speech, '🏆', 'Терминал', `Смена окончена! Твой счёт: ${score} из ${rounds.length}. Если 5 из 5 — терминал тебя больше не пугает. Меньше — перечитай шпаргалку и обнови страницу.`, false);
+        }
+      }, RM ? 300 : 2400);
+    } else {
+      const d = doors[i];
+      d.classList.add('err');
+      speak(speech, '⚠️', 'Терминал', rd.err, true);
+      setTimeout(() => d.classList.remove('err'), 600);
+    }
+  }
+  doors.forEach((d, i) => {
+    d.addEventListener('click', () => clickDoor(i));
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickDoor(i); } });
+  });
+  paintRound();
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Код возврата 0 означает:',
+    a: ['Команда не выполнилась', 'Успех: команда отработала без ошибок', 'Команда ещё работает'], right: 1,
+    ex: '0 = успех, всё остальное (1–255) = ошибки разного рода. Последний код всегда в переменной $?. Скрипты в модуле 10 строят всю логику на этих кодах.' },
+  { q: 'Ctrl+R в терминале:',
+    a: ['Перезагружает систему', 'Ищет команду в истории по набранному фрагменту', 'Удаляет слово слева от курсора'], right: 1,
+    ex: 'Обратный поиск по истории: нажимаешь Ctrl+R, печатаешь «apt» — shell подставляет последнюю подходящую команду. Enter выполнить, стрелки листать совпадения. Удаление слова — Ctrl+W.' },
+  { q: 'Что такое PATH?',
+    a: ['Путь к домашнему каталогу', 'Список каталогов, в которых shell ищет запускаемые программы', 'Имя текущего файла'], right: 1,
+    ex: 'Когда ты пишешь ls, shell перебирает каталоги из PATH (/usr/local/bin:/usr/bin:/bin…) в поисках исполняемого файла. «command not found» = программы нет ни в одном из них. echo $PATH — посмотреть, which ls — найти.' },
+  { q: 'Чем отличаются терминал и shell?',
+    a: ['Ничем, это одно и то же', 'Терминал — окно для текста, shell — программа, которая понимает и выполняет команды', 'Shell — это монитор'], right: 1,
+    ex: 'Терминал (GNOME Terminal, xterm) только рисует текст и передаёт нажатия. Shell (bash, zsh) — внутри: парсит команды, ищет программы по PATH, запускает процессы. Приглашение $ рисует именно shell.' },
+  { q: 'Почему find -name *.log без кавычек может сработать неправильно?',
+    a: ['Без кавычек звёздочку раньше find раскроет shell — в имена файлов текущего каталога', 'Кавычки замедляют поиск', 'find не принимает звёздочку'], right: 0,
+    ex: 'Shell раскрывает * ДО запуска программы. Если в текущем каталоге есть access.log, find получит -name access.log вместо шаблона. Правило: шаблоны для find/grep — всегда в кавычках: "*.log".' }
+]);
+
+/* ============ HERO: ПАДАЮЩИЕ СИМВОЛЫ ТЕРМИНАЛА ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  const toks = ['ls -la', '$', 'cd ~', 'grep', '|', 'man bash', 'sudo', 'echo $PATH', 'Ctrl+R', './', '>>', 'pwd'];
+  for (let i = 0; i < 18; i++){
+    const x = Math.random() * 1080;
+    const dur = 8 + Math.random() * 9;
+    const delay = -Math.random() * dur;
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x); t.setAttribute('y', '640');
+    t.setAttribute('font-size', String(11 + Math.random() * 10));
+    t.setAttribute('font-family', "'JetBrains Mono', monospace");
+    t.setAttribute('fill', Math.random() < .55 ? 'var(--accent)' : '#8A97A4');
+    t.style.opacity = String(.08 + Math.random() * .16);
+    t.textContent = toks[Math.floor(Math.random() * toks.length)];
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'y'); a.setAttribute('from', '640'); a.setAttribute('to', String(-30));
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    const f = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    f.setAttribute('attributeName', 'opacity'); f.setAttribute('values', '.24;0');
+    f.setAttribute('dur', dur + 's'); f.setAttribute('begin', delay + 's'); f.setAttribute('repeatCount', 'indefinite');
+    t.appendChild(a); t.appendChild(f); svg.appendChild(t);
+  }
+})();
+</script>
+</body>
+</html>
