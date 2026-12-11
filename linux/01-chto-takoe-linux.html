@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 01 · Что такое Linux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#F5C542; --accent-dim:rgba(245,197,66,.13);   /* золото ядра */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13);
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#141005}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#F2DE9E}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#241E10}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(245,197,66,.35))}
+.cable-g:focus{outline:none}
+.cable-g:focus-visible .out-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(245,197,66,.35))}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(245,197,66,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+.rt-row.hl{color:var(--accent)}
+.rt-row.hl .dst{color:var(--accent)}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.toggles{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tg{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:13px;background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--muted);transition:all .25s;user-select:none}
+.tg:hover{border-color:var(--accent)}
+.tg:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tg.on{color:var(--accent);border-color:var(--accent);background:var(--accent-dim)}
+.tg .led{width:9px;height:9px;border-radius:50%;background:var(--line);transition:background .25s,box-shadow .25s}
+.tg.on .led{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+
+.layer-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:opacity .4s,fill .4s,stroke .4s}
+.layer-box.alive{stroke:var(--accent);fill:#241E10}
+.layer-box.dead{opacity:.22}
+.layer-lbl{font-family:var(--font-body);font-size:15px;font-weight:600;fill:var(--ink);text-anchor:middle;transition:opacity .4s}
+.layer-sub{font-family:var(--font-mono);font-size:10.5px;fill:var(--muted);text-anchor:middle;transition:opacity .4s}
+.layer-dead .layer-lbl,.layer-dead .layer-sub{opacity:.3}
+
+.cable-g{cursor:pointer}
+.cable-hit{stroke:transparent;stroke-width:30;fill:none}
+.cable{stroke:var(--line);stroke-width:2.5;fill:none;transition:stroke .25s}
+.cable-g:hover .cable,.cable-g.ok .cable{stroke:var(--accent)}
+.cable-g.err .cable{stroke:var(--exposed)}
+.cable-g.err{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.out-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .25s}
+.cable-g:hover .out-box{stroke:var(--accent)}
+.cable-g.ok .out-box{stroke:var(--accent)}
+.cable-lbl{font-family:var(--font-body);font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(245,197,66,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#F2DE9E}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#unix" data-s="unix" aria-label="Философия"></a>
+  <a href="#layers" data-s="layers" aria-label="Слои системы"></a>
+  <a href="#journey" data-s="journey" aria-label="Путь загрузки"></a>
+  <a href="#distros" data-s="distros" aria-label="Дистрибутивы"></a>
+  <a href="#dispatch" data-s="dispatch" aria-label="Выбор дистрибутива"></a>
+  <a href="#where" data-s="where" aria-label="Где живёт Linux"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Курс «Linux» · <b>Модуль 01</b> / 11</div>
+  <h1>ЧТО ТАКОЕ LINUX</h1>
+  <p class="lead">Linux — это не «операционка с пингвином», а ядро: маленькая программа-диспетчер, которая делит процессор, память и устройства между остальными. Всё остальное — дистрибутив: конструктор, который ты собираешь вокруг ядра. Понял этот слой — понял всю систему. Дальше будет только удобнее.</p>
+  <div class="hero-games">
+    <span>🥞 слои системы</span><span>🔌 путь загрузки</span><span>🐧 выбери дистрибутив</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="unix" class="reveal">
+  <div class="kicker">Философия</div>
+  <h2>🧘 Три идеи UNIX, на которых стоит Linux</h2>
+  <p>Linux унаследовал философию UNIX 70-х. Она звучит как лозунги, но на практике экономит часы каждый день:</p>
+  <div class="rt">
+    <div class="rt-title">Три кита</div>
+    <div class="rt-row"><span class="dst">1. Всё — файл</span><span>Документ — файл. Диск — файл. Клавиатура — файл. Настройки — текстовые файлы. Один набор инструментов (открыть/прочитать/изменить) работает со ВСЕМ. Настройки не спрятаны в «реестр» — их можно прочитать глазами и починить редактором</span></div>
+    <div class="rt-row"><span class="dst">2. Маленькие программы</span><span>Каждая программа делает ОДНО дело, но хорошо. grep ищет текст и ничего больше. sort сортирует. wc считает. Нет комбайнов «всё в одном» — есть набор острых инструментов</span></div>
+    <div class="rt-row"><span class="dst">3. Программы соединяются текстом</span><span>Вывод одной программы — вход другой (это называется pipe, «труба»): <code>cat access.log | grep ERROR | wc -l</code> — три маленькие программы сложились в анализ логов за 3 секунды</span></div>
+  </div>
+  <div class="note"><b>Почему это удобно в быту:</b> любая задача = комбинация готовых кубиков. Не «есть ли в программе кнопка», а «какими кубиками собрать». Этому посвящён весь курс — а модуль 04 соберёт первый конвейер твоими руками.</div>
+</section>
+
+<section id="layers" class="reveal">
+  <div class="kicker">Игра 1 · тумблеры</div>
+  <h2>🥞 Слоёный пирог системы</h2>
+  <p>ОС — это слоёный пирог. Щёлкай тумблеры и смотри, что отключается вместе со слоем. Главное открытие: «Linux» — это только один слой (ядро), а твой комфорт живёт в верхних.</p>
+  <div class="toggles" id="layerToggles"></div>
+  <div class="scene-wrap">
+    <svg id="layerScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Слои операционной системы">
+      <g id="lyr-apps" class="layer-g">
+        <rect class="layer-box" x="130" y="24" width="800" height="56" rx="10"></rect>
+        <text class="layer-lbl" x="530" y="48">ПРИЛОЖЕНИЯ</text>
+        <text class="layer-sub" x="530" y="67">браузер, плеер, редактор, игры, твой код</text>
+      </g>
+      <g id="lyr-gui" class="layer-g">
+        <rect class="layer-box" x="130" y="92" width="800" height="56" rx="10"></rect>
+        <text class="layer-lbl" x="530" y="116">ГРАФИЧЕСКАЯ СРЕДА (необязательный слой!)</text>
+        <text class="layer-sub" x="530" y="135">GNOME / KDE / окна, мышь, рабочий стол</text>
+      </g>
+      <g id="lyr-shell" class="layer-g">
+        <rect class="layer-box" x="130" y="160" width="800" height="56" rx="10"></rect>
+        <text class="layer-lbl" x="530" y="184">SHELL + УТИЛИТЫ</text>
+        <text class="layer-sub" x="530" y="203">bash: команды, скрипты, ls/cp/grep — руки системы</text>
+      </g>
+      <g id="lyr-kernel" class="layer-g">
+        <rect class="layer-box" x="130" y="228" width="800" height="56" rx="10"></rect>
+        <text class="layer-lbl" x="530" y="252">ЯДРО (KERNEL) — вот ОНО, «Linux»</text>
+        <text class="layer-sub" x="530" y="271">процессы, память, драйверы, файловые системы, сеть</text>
+      </g>
+      <text class="layer-sub" x="60" y="256" style="font-size:11px">⬇ железо</text>
+    </svg>
+    <div class="speech" id="layerSpeech"></div>
+  </div>
+  <div class="info-cards" id="layerCards">
+    <div class="icard" data-for="kernel"><h3>🧠 Ядро (kernel)</h3><p>Единственная программа с полным доступом к железу. Делит процессор между программами, выдаёт память, превращает «прочитай файл» в сигналы диску, принимает пакеты с сетевой карты. Создано Линусом Торвальдсом в 1991 году, живёт на kernel.org, версия 6.x. Пользовательские программы не говорят с железом НАПРЯМУЮ — только через системные вызовы к ядру.</p></div>
+    <div class="icard" data-for="shell"><h3>💻 Shell + утилиты</h3><p>Оболочка (bash, zsh, fish) — программа, которая читает твои команды и запускает их. Утилиты (ls, cp, grep…) — те самые маленькие программы UNIX. Слой полностью текстовый и поэтому работает даже без монитора — по ssh-проводу на сервер в стойке. Серверы живут без графики десятилетиями.</p></div>
+    <div class="icard" data-for="gui"><h3>🖱️ Графическая среда</h3><p>Необязательный слой! GNOME, KDE, XFCE — оконные менеджеры и рабочий стол. На сервере и на Raspberry Pi этот слой часто вообще не ставят: за что купил, за то и продаёшь — графика ест 1–2 ГБ памяти и процессор. Терминал при этом никуда не девается: в графической среде он просто живёт в окошке.</p></div>
+    <div class="icard" data-for="apps"><h3>📦 Приложения</h3><p>Всё, ради чего система и ставится: браузер, музыка, редакторы, боты, твой код. Приложения не знают про железо — они просят всё у ядра через стандартные вызовы, поэтому одна и та же программа работает на ноутбуке, сервере и малине.</p></div>
+    <div class="icard" data-for="everything"><h3>🚫 Ядро выключено</h3><p>Без ядра нет ничего: это единственная программа, которая умеет общаться с железом. Всё выше — просто картинки в памяти. На реальной машине «выключить ядро» = выключить компьютер: паника ядра (kernel panic) останавливает систему целиком.</p></div>
+    <div class="icard" data-for="nogui"><h3>🖥️ Без графики — жизнь есть</h3><p>Графический слой мёртв, а shell и приложения-консоль живы: сервер так и работает. Зайди по ssh — и весь функционал на месте, только кнопками-буквами. Именно поэтому админы не плачут, когда «падает иксы».</p></div>
+  </div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 2 · путь с репликами</div>
+  <h2>🔌 Путь загрузки: от кнопки до приглашения</h2>
+  <p>Что происходит между нажатием кнопки питания и мигающим курсором? Проведи систему по станциям («Авто» или «‹ Назад» / «Шаг ›»). Подпись над агентом — кто сейчас главный. Клик по станциям — карточки.</p>
+  <div class="scene-wrap">
+    <svg id="bootScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции загрузки системы">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nPwr" data-node="pwr" tabindex="0" role="button" aria-label="Станция: питание и прошивка">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">🔌 Прошивка</text>
+        <text class="node-sub" x="70" y="214">BIOS/UEFI</text>
+      </g>
+      <g class="node-g" id="nBoot" data-node="boot" tabindex="0" role="button" aria-label="Станция: загрузчик">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">🚀 Загрузчик</text>
+        <text class="node-sub" x="250" y="214">GRUB</text>
+      </g>
+      <g class="node-g" id="nKern" data-node="kern" tabindex="0" role="button" aria-label="Станция: ядро">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">🧠 Ядро</text>
+        <text class="node-sub" x="430" y="214">Linux стартует</text>
+      </g>
+      <g class="node-g" id="nInit" data-node="init" tabindex="0" role="button" aria-label="Станция: init">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">⚙️ init</text>
+        <text class="node-sub" x="610" y="214">systemd, PID 1</text>
+      </g>
+      <g class="node-g" id="nLogin" data-node="login" tabindex="0" role="button" aria-label="Станция: вход">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">🔑 Вход</text>
+        <text class="node-sub" x="790" y="214">getty / ssh</text>
+      </g>
+      <g class="node-g" id="nShell" data-node="shell" tabindex="0" role="button" aria-label="Станция: shell">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">💻 Shell</text>
+        <text class="node-sub" x="970" y="214">приглашение $</text>
+      </g>
+      <g id="bootPkt" transform="translate(70,144)">
+        <circle r="13" fill="var(--accent)" opacity="0.25"></circle>
+        <circle id="bootCore" r="7" fill="var(--accent)" stroke="#B8912E" stroke-width="2"></circle>
+        <text id="bootW" class="node-sub" x="0" y="-26" style="font-size:12px;fill:var(--accent)">включение</text>
+      </g>
+    </svg>
+    <div class="speech" id="bootSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="bootAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="bootPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="bootNext" type="button">Шаг ›</button>
+      <span class="step-count" id="bootStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="bootCards">
+    <div class="icard" data-for="pwr"><h3>🔌 Прошивка (BIOS/UEFI)</h3><p>Первой просыпается не ОС, а маленькая программа в микросхеме материнской платы. Она проверяет железо (POST), ищет, с чего загрузиться (диск? флешка? сеть?), и передаёт управление найденному загрузчику. На малине вместо BIOS — свой bootcode в чипе.</p></div>
+    <div class="icard" data-for="boot"><h3>🚀 Загрузчик (GRUB)</h3><p>Меню на 3 секунды: какое ядро грузить. GRUB знает, где лежат ядра, умеет грузить несколько систем (дуалбут с Windows), передаёт ядру параметры (например «не поднимай графику»). Сломанный GRUB — классика жанра «система не грузится», лечится с LiveUSB за 10 минут.</p></div>
+    <div class="icard" data-for="kern"><h3>🧠 Ядро</h3><p>Ядро распаковывается в память, определяет устройства (через initramfs — временную мини-файловую систему с драйверами), монтирует настоящий корневой диск на / и… само больше программ не запускает — передаёт эстафету init. С этого момента все в системе — дети ядра.</p></div>
+    <div class="icard" data-for="init"><h3>⚙️ init (systemd)</h3><p>Процесс с номером 1 — предок всех процессов. systemd поднимает систему по «модулям» (units): сеть, логи (journald), фоновые службы (ssh, cron), графика. Параллельно, с зависимостями — поэтому грузится за секунды. <code>systemctl status</code> — пульт управления этим слоем (подробно в модулях 06 и 09).</p></div>
+    <div class="icard" data-for="login"><h3>🔑 Вход</h3><p>Система поднята — пускает людей. Локально: getty рисует приглашение login: на консоли или запускает графический вход. Удалённо: sshd слушает 22-й порт. Проверяет пароль (или ssh-ключ — модуль 05), заводит сессию от имени твоего пользователя.</p></div>
+    <div class="icard" data-for="shell"><h3>💻 Shell</h3><p>Последний вагон: оболочка bash читает настройки (~/.bashrc — твои aliases и PATH, модуль 10), рисует приглашение <code>$</code> и ждёт команд. Путь от нажатия кнопки до мигающего курсора занял 5–30 секунд и пять эстафетных передач.</p></div>
+  </div>
+</section>
+
+<section id="distros" class="reveal">
+  <div class="kicker">Зоопарк</div>
+  <h2>🐧 Дистрибутивы: одно ядро, разные сборки</h2>
+  <p>Дистрибутив = ядро Linux + утилиты GNU + пакетный менеджер + репозитории программ (+ часто графика). Ядро у всех одно — отличаются «магазин приложений», философия обновлений и целевая аудитория. Их сотни, но семейств фактически три:</p>
+  <div class="rt">
+    <div class="rt-title">Семейства дистрибутивов</div>
+    <div class="rt-row"><span class="dst">Debian / Ubuntu / Mint</span><span>пакеты .deb, команда apt. Стабильность и огромные репозитории. Ubuntu — «человеческое лицо» Debian, Mint — «лицо для беженцев с Windows». Raspberry Pi OS — тоже Debian. Лучший старт и лучший домашний сервер</span></div>
+    <div class="rt-row"><span class="dst">RHEL / Fedora / CentOS</span><span>пакеты .rpm, команда dnf. Корпоративный стандарт: RHEL за деньги и с поддержкой, Fedora — бесплатная передовая. Много в дата-центрах и госсекторе</span></div>
+    <div class="rt-row"><span class="dst">Arch / Manjaro</span><span>rolling release (обновляется непрерывно), пакеты .tar.zst, команда pacman + репозиторий пользовательских сборок AUR. Ставишь систему сам, по кубику — за это Arch любят те, кто хочет ПОНИМАТЬ. Знаменитая Arch Wiki — лучшая документация в мире Linux</span></div>
+    <div class="rt-row"><span class="dst">Специальные</span><span>Alpine (крошечный, для контейнеров и роутеров), OpenWrt (роутеры), Android (да, это Linux-ядро + свои утилиты), Kali (безопасность). Ядро то же — начинка под задачу</span></div>
+  </div>
+  <div class="note"><b>Какой учить?</b> Debian/Ubuntu — 80% рынка серверов и лучший старт: по нему больше всего документации, и все команды курса работают на нём и на Raspberry Pi OS. Знание одного дистрибутива переносится на остальные на 90% — различия только в пакетном менеджере.</div>
+</section>
+
+<section id="dispatch" class="reveal">
+  <div class="kicker">Игра 3 · диспетчер</div>
+  <h2>🎯 Подбери дистрибутив под задачу</h2>
+  <p>К тебе пришли соседи по поселению… то есть по форуму. Каждому нужен свой Linux. Шпаргалка — над сценой. Таймера нет: кликай дверь, когда готов.</p>
+  <div class="rt" id="dCheat">
+    <div class="rt-title">Шпаргалка по семействам</div>
+    <div class="rt-row" id="rowDeb"><span class="dst">Debian/Ubuntu</span><span>стабильность, apt, огромные репо; серверы и рабочий старт; Raspberry Pi OS — из этой семьи</span></div>
+    <div class="rt-row" id="rowMint"><span class="dst">Mint/Zorin</span><span>дружелюбный десктоп «как Windows»: всё из коробки, для новичков за обычным ноутбуком</span></div>
+    <div class="rt-row" id="rowArch"><span class="dst">Arch</span><span>собери сам по кубику, rolling-обновления, AUR; для тех, кто хочет понимать каждый винтик</span></div>
+    <div class="rt-row" id="rowLight"><span class="dst">Alpine/OpenWrt</span><span>десятки мегабайт, слабое железо, роутеры, контейнеры, встраиваемые устройства</span></div>
+    <div class="rt-row" id="rowEnt"><span class="dst">RHEL/Fedora</span><span>корпоративный стандарт с поддержкой (RHEL) или его бесплатная передовая (Fedora)</span></div>
+  </div>
+  <div class="scene-wrap">
+    <div class="speech" id="sSpeech"></div>
+    <svg id="sScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Три двери дистрибутивов">
+      <line class="wire" x1="60" y1="60" x2="1000" y2="60"></line>
+      <g class="cable-g" id="sdoor0" tabindex="0" role="button" aria-label="Вариант 1">
+        <path class="cable-hit" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <path class="cable" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <rect class="out-box" x="95" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl0" x="200" y="187">дверь 1</text>
+      </g>
+      <g class="cable-g" id="sdoor1" tabindex="0" role="button" aria-label="Вариант 2">
+        <path class="cable-hit" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <path class="cable" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <rect class="out-box" x="425" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl1" x="530" y="187">дверь 2</text>
+      </g>
+      <g class="cable-g" id="sdoor2" tabindex="0" role="button" aria-label="Вариант 3">
+        <path class="cable-hit" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <path class="cable" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <rect class="out-box" x="755" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl2" x="860" y="187">дверь 3</text>
+      </g>
+      <text class="node-sub" x="60" y="34" style="font-size:12px">задача →</text>
+    </svg>
+    <div class="btn-row">
+      <span class="score" id="sScore">счёт: 0</span>
+      <button class="btn" id="sContinue" type="button" style="display:none">Понятно, продолжить ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="where" class="reveal">
+  <div class="kicker">Масштаб</div>
+  <h2>🌍 Где уже живёт Linux (спойлер: везде)</h2>
+  <div class="rt">
+    <div class="rt-title">Статистика, которая объясняет, зачем его знать</div>
+    <div class="rt-row"><span class="dst">Серверы интернета</span><span>подавляющее большинство веб-серверов мира — Linux. Открывая любой сайт, ты опираешься на линукс-сервер</span></div>
+    <div class="rt-row"><span class="dst">Суперкомпьютеры</span><span>100% топ-500 суперкомпьютеров мира работают на Linux</span></div>
+    <div class="rt-row"><span class="dst">Android</span><span>миллиарды устройств: ядро Linux + свои утилиты. Самый массовый «Linux» живёт в твоём кармане</span></div>
+    <div class="rt-row"><span class="dst">Облака и контейнеры</span><span>AWS/GCP/Azure, Docker и Kubernetes — всё линуксовое; контейнер = процесс Linux в изоляции</span></div>
+    <div class="rt-row"><span class="dst">Мелкая техника</span><span>роутеры, телевизоры, машины (миллионы автомобилей), марсоход Perseverance, бортовые компьютеры SpaceX — ядро Linux везде, где нужна надёжность без лицензионных отчислений</span></div>
+    <div class="rt-row"><span class="dst">Десктопы</span><span>единственная ниша, где Linux — гость (несколько процентов). Зато Steam Deck от Valve — снова Linux: игровая консоль на Arch</span></div>
+  </div>
+  <div class="note"><b>Открытость — главная фича.</b> Исходный код ядра открыт (лицензия GPL): его читают, правят и улучшают тысячи разработчиков и все крупные IT-компании сразу. Никто не может его «закрыть» или продать твои данные — отсюда и доверие серверного мира.</div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>The Linux Kernel Organization — официальный сайт ядра: <a href="https://www.kernel.org/">ссылка</a></li>
+      <li>Linux kernel — Wikipedia (история, версия, архитектура): <a href="https://en.wikipedia.org/wiki/Linux_kernel">ссылка</a></li>
+      <li>Linux distribution — Wikipedia (семейства, пакеты): <a href="https://en.wikipedia.org/wiki/Linux_distribution">ссылка</a></li>
+      <li>Unix philosophy — Wikipedia («всё — файл», маленькие программы): <a href="https://en.wikipedia.org/wiki/Unix_philosophy">ссылка</a></li>
+      <li>Arch Wiki — Installation guide (эталон документации): <a href="https://wiki.archlinux.org/title/Installation_guide">ссылка</a></li>
+      <li>William Shotts, The Linux Command Line (бесплатно): <a href="https://sourceforge.net/projects/linuxcommand/">ссылка</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / linux · модуль 01 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+/* reveal + progress + dots (threshold 0 — длинные секции недостижимы для 0.12) */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА E: СЛОИ СИСТЕМЫ (тумблеры) ============ */
+(function layersGame(){
+  const speech = document.getElementById('layerSpeech');
+  const LAYERS = [
+    { id: 'kernel', label: '🧠 Ядро (Linux)', el: 'lyr-kernel' },
+    { id: 'shell', label: '💻 Shell + утилиты', el: 'lyr-shell' },
+    { id: 'gui', label: '🖱️ Графика', el: 'lyr-gui' },
+    { id: 'apps', label: '📦 Приложения', el: 'lyr-apps' }
+  ];
+  const state = { kernel: true, shell: true, gui: true, apps: true };
+  const box = document.getElementById('layerToggles');
+
+  function describe(){
+    if (!state.kernel) return { ava: '💀', who: 'Система', bad: true, say: 'Kernel panic. Без ядра нет ни shell, ни графики, ни программ — железо просто некому обслуживать. На реальном компьютере это остановка системы и перезагрузка. Включи ядро обратно — мир снова заработает.' };
+    if (!state.shell) return { ava: '🖱️', who: 'Система', bad: false, say: 'Shell и утилиты выключены: графика ещё жива (браузер открывается!), но команды выполнять нечем — терминал пуст. Сервер в таком состоянии бесполезен, а десктоп теряет половину силы. Включи shell — верни системе руки.' };
+    if (!state.gui) return { ava: '🖥️', who: 'Система', bad: false, say: 'Графика выключена — и… ничего страшного! Ядро, shell и консольные приложения работают как ни в чём не бывало. Так живут все серверы мира: только текст, только ssh. Попробуй выключить что-нибудь поважнее.' };
+    if (!state.apps) return { ava: '📦', who: 'Система', bad: false, say: 'Приложения закрыты, но система цела: ядро крутится, shell слушает команды. Это обычный «чистый» сервер или свежеустановленный Linux в минимальной комплектации — из этого состояния систему и собирают по кубикам.' };
+    return { ava: '🥞', who: 'Система', bad: false, say: 'Все слои живы — штатный режим десктопа: ядро делит ресурсы, shell исполняет команды, графика рисует окна, приложения делают своё дело. Выключай любой слой и смотри, что отвалится вместе с ним.' };
+  }
+  function paint(){
+    LAYERS.forEach(L => {
+      const g = document.getElementById(L.el);
+      const rect = g.querySelector('.layer-box');
+      const on = state[L.id];
+      rect.classList.toggle('alive', on);
+      rect.classList.toggle('dead', !on);
+      g.classList.toggle('layer-dead', !on);
+      // слои выше мёртвого ядра мертвы принудительно
+    });
+    const d = describe();
+    speak(speech, d.ava, d.who, d.say, d.bad);
+    const sel = !state.kernel ? 'everything' : !state.gui ? 'nogui' : null;
+    if (sel){
+      document.querySelectorAll('#layerCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#layerCards .icard[data-for="${sel}"]`);
+      if (card) card.classList.add('sel');
+    }
+  }
+  LAYERS.forEach(L => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tg on'; b.dataset.layer = L.id;
+    b.innerHTML = `<span class="led"></span>${L.label}`;
+    b.setAttribute('aria-pressed', 'true');
+    b.addEventListener('click', () => {
+      state[L.id] = !state[L.id];
+      // ядро выключает всё; возвращение ядра поднимает систему целиком
+      if (L.id === 'kernel'){
+        if (!state.kernel){ state.shell = false; state.gui = false; state.apps = false; }
+        else { state.shell = true; state.gui = true; state.apps = true; }
+      }
+      b.classList.toggle('on', state[L.id]);
+      b.setAttribute('aria-pressed', String(state[L.id]));
+      LAYERS.forEach(x => {
+        const bb = box.querySelector(`[data-layer="${x.id}"]`);
+        bb.classList.toggle('on', state[x.id]);
+        bb.setAttribute('aria-pressed', String(state[x.id]));
+      });
+      paint();
+    });
+    box.appendChild(b);
+  });
+  document.querySelectorAll('#layerScene .layer-g').forEach(g => {
+    const key = g.id.replace('lyr-', '');
+    g.style.cursor = 'pointer';
+    const act = () => {
+      document.querySelectorAll('#layerCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#layerCards .icard[data-for="${key}"]`);
+      if (card){ card.classList.add('sel'); card.scrollIntoView({ block: 'nearest' }); }
+    };
+    g.addEventListener('click', act);
+  });
+  paint();
+})();
+
+/* ============ ИГРА A: ПУТЬ ЗАГРУЗКИ ============ */
+(function bootGame(){
+  const pkt = document.getElementById('bootPkt');
+  const wLabel = document.getElementById('bootW');
+  const speech = document.getElementById('bootSpeech');
+  const counter = document.getElementById('bootStep');
+  const btnAuto = document.getElementById('bootAuto');
+  const btnPrev = document.getElementById('bootPrev');
+  const btnNext = document.getElementById('bootNext');
+  const POS = {
+    pwr: [70, 144], boot: [250, 144], kern: [430, 144],
+    init: [610, 144], login: [790, 144], shell: [970, 144]
+  };
+  const LABELS = ['меню GRUB', 'ядро грузится', 'systemd PID 1', 'login:', '$ prompt'];
+  const intro = ['🔌', 'Прошивка', 'Ты нажал кнопку питания. Прошивка (BIOS/UEFI) проверила железо и нашла загрузочный диск — я ещё не Linux, я только искра. Проведи меня до мигающего курсора: жми «Шаг ›».'];
+  const STEPS = [
+    { to: 'boot', ava: '🚀', who: 'GRUB', say: 'Загрузчик показал меню «какое ядро грузить» (у тебя 3 секунды выбора), распаковал ядро в память и передал ему параметры командной строки. Сломанный GRUB — классика «система не грузится», но лечится с LiveUSB за десять минут.' },
+    { to: 'kern', ava: '🧠', who: 'Ядро', say: 'Ядро Linux ожило: через initramfs (временную мини-систему с драйверами) нашло корневой диск, смонтировало его на / и готовится запустить ПЕРВЫЙ пользовательский процесс. С этой секунды ядро — диспетчер всего: процессы, память, устройства.' },
+    { to: 'init', ava: '⚙️', who: 'systemd', say: 'Процесс номер 1 — предок всех процессов. systemd поднимает остальные по графу зависимостей и параллельно: journald начал писать логи, sshd занял 22-й порт, сеть получила адрес. Поэтому загрузка занимает секунды, а не минуты.' },
+    { to: 'login', ava: '🔑', who: 'Вход', say: 'Система поднята — пускает людей. Локально: getty рисует login: на консоли. Удалённо: sshd проверяет пароль или ssh-ключ. Прошёл — заводится сессия от имени твоего пользователя, со своими правами (модуль 05).' },
+    { to: 'shell', ava: '💻', who: 'Shell', say: 'bash прочитал ~/.bashrc — твои aliases и настройки на месте — и нарисовал приглашение $. Путь от электричества до курсора: пять эстафет за несколько секунд. Теперь система твоя: каждая команда пойдёт обратно вниз по слоям — к ядру и железу.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.pwr : POS[STEPS[idx].to ?? 'shell']; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    wLabel.textContent = LABELS[i];
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    wLabel.textContent = 'включение';
+    pkt.setAttribute('transform', `translate(${POS.pwr[0]},${POS.pwr[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.pwr : POS[STEPS[target].to ?? 'shell'];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#bootScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#bootScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#bootCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#bootCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА C: ДИСПЕТЧЕР ДИСТРИБУТИВОВ ============ */
+(function dispatcher(){
+  const speech = document.getElementById('sSpeech');
+  const scoreEl = document.getElementById('sScore');
+  const continueBtn = document.getElementById('sContinue');
+  const doors = [document.getElementById('sdoor0'), document.getElementById('sdoor1'), document.getElementById('sdoor2')];
+  const lbls = [document.getElementById('sdoorLbl0'), document.getElementById('sdoorLbl1'), document.getElementById('sdoorLbl2')];
+  const rounds = [
+    {
+      sit: ['🖥️', 'Сосед', 'Раунд 1. Нужен домашний сервер на старой коробке: крутиться 24/7, держать файлы и vpn, не падать и не требовать внимания. Что ставить?'],
+      opts: ['🐧 Debian stable (без графики, apt)', '🌀 Arch: хочу самые свежие пакеты каждый день', '🎨 Ubuntu Desktop со всеми свистелками'],
+      right: 0,
+      ok: 'Верно! Debian stable — эталон серверной стабильности: консервативные проверенные пакеты, годы поддержки, apt. Rolling-дистрибутив на сервере без присмотра — лотерея обновлений, а графика на сервере — лишний гигабайт памяти и лишняя поверхность поломки.',
+      err: 'Подсказка: сервер должен стоять и молчать годами. Какое семейство славится стабильностью и огромными репозиториями, и нужна ли серверу графика?'
+    },
+    {
+      sit: ['👵', 'Родственница', 'Раунд 2. Ноутбук для человека, который «просто хочет интернет и фото»: чтоб как Windows, всё из коробки и не звала тебя каждые пять минут.'],
+      opts: ['🏗️ Arch: пусть поставит систему сама — научится', '🍵 Linux Mint: знакомый интерфейс, всё из коробки', '📦 Alpine: лёгкий и минималистичный'],
+      right: 1,
+      ok: 'Верно! Mint — «лицо для беженцев с Windows»: меню, панели, кодеки и драйверы из коробки, Ubuntu-база = тонны документации. Arch для такого сценария — издевательство, Alpine — для роутеров и контейнеров, а не для фото и ютуба.',
+      err: 'Подсказка: нужен дистрибутив, максимально похожий на привычный Windows-опыт, с драйверами и кодеками из коробки. Какое семейство для этого и сделано?'
+    },
+    {
+      sit: ['🎓', 'Студент', 'Раунд 3. Ты сам хочешь понять Linux до винтика: собрать систему руками с нуля, узнать, что такое каждый каталог и служба.'],
+      opts: ['🪟 Остаться на Windows и читать книжки', '🐧 Ubuntu: поставить и пользоваться', '🏔️ Arch: установка вручную по Wiki'],
+      right: 2,
+      ok: 'Верно! Установка Arch по знаменитой Arch Wiki — лучший курс анатомии Linux: разметка дисков, systemd-юниты, сетевые конфиги — всё руками. Понял Arch — понял всё остальное. Но как ПЕРВЫЙ Linux новичку лучше взять Debian/Ubuntu — сначала база, потом глубина.',
+      err: 'Подсказка: цель — понимание internals, а не комфорт. Какой дистрибутив собирается руками по кубику и славится своей Wiki?'
+    },
+    {
+      event: ['📦', 'Кладовщик', 'СОБЫТИЕ: в кладовке нашёлся древний роутер и Raspberry Pi Zero на 256 МБ памяти. Обычные дистрибутивы туда не влезают. В шпаргалке подсвечена строка про лёгкие системы.'],
+      sit: ['🔌', 'Железячник', 'Раунд 4. Роутер и малина Zero: память в обрез, задача узкая (сеть/сервис). Что ставить?'],
+      opts: ['🎨 Ubuntu Desktop — универсальный же', '🪶 Alpine/OpenWrt: десятки МБ, заточены под embedded', '💼 RHEL — корпоративный стандарт'],
+      right: 1,
+      ok: 'Верно! Alpine — мускул вместо жира: базовая система десятки мегабайт, musl-libc и busybox вместо тяжёлых аналогов; OpenWrt — специализирован под роутеры. Десктопные системы на таком железе задохнутся, а RHEL туда просто не встанет.',
+      err: 'Подсказка: 256 МБ памяти и узкая задача. Какое семейство весит десятки мегабайт и живёт в роутерах и контейнерах?'
+    },
+    {
+      sit: ['🤔', 'Скептик', 'Раунд 5. «Linux — это только для программистов, на обычный ноутбук его не ставят». Это миф или правда? Твой ход.'],
+      opts: ['Правда: без терминала там делать нечего', 'Миф: Mint/Ubuntu живут на десктопах как основная система, Steam Deck тому доказательство', 'Правда: драйверов под железо не существует'],
+      right: 1,
+      ok: 'Верно — миф! Десктопные Linux-системы годами работают у обычных пользователей: браузер, офис, фото, игры (Steam Deck от Valve — консоль на Arch, миллионы проданных штук). Терминал — суперсила, но не обязателен для жизни. Драйверы: ядро Linux содержит драйверы для огромного парка железа — часто лучше, чем в других ОС.',
+      err: 'Подсказка: на чём работает Steam Deck и миллионы десктопов? И правда ли, что для обычной жизни нужен терминал каждый день?'
+    }
+  ];
+  let r = 0, score = 0, locked = false;
+  function waitContinue(){
+    return new Promise(res => {
+      continueBtn.style.display = 'inline-flex';
+      continueBtn.onclick = () => { continueBtn.style.display = 'none'; res(); };
+    });
+  }
+  function setDoorLabel(i, text){
+    const t = lbls[i];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const cand = cur ? cur + ' ' + w : w;
+      if (cand.length > 26 && cur){ lines.push(cur); cur = w; } else { cur = cand; }
+    });
+    if (cur) lines.push(cur);
+    const n = lines.length;
+    lines.forEach((ln, k) => {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', t.getAttribute('x'));
+      ts.setAttribute('y', String(187 - (n - 1) * 8.5 + k * 17));
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+  }
+  function paintRound(){
+    const rd = rounds[r];
+    rd.opts.forEach((o, i) => {
+      setDoorLabel(i, o);
+      doors[i].classList.remove('ok', 'err');
+    });
+    speak(speech, rd.sit[0], rd.sit[1], rd.sit[2], false);
+    locked = false;
+  }
+  function clickDoor(i){
+    if (locked || r >= rounds.length) return;
+    const rd = rounds[r];
+    if (i === rd.right){
+      locked = true;
+      score++; scoreEl.textContent = `счёт: ${score} из ${rounds.length}`;
+      doors[i].classList.add('ok');
+      speak(speech, '✅', 'Советник', rd.ok, false);
+      setTimeout(async () => {
+        r++;
+        if (r < rounds.length){
+          if (rounds[r].event){
+            speak(speech, rounds[r].event[0], rounds[r].event[1], rounds[r].event[2], false);
+            document.getElementById('rowLight').classList.add('hl');
+            await waitContinue();
+          }
+          await sleep(RM ? 300 : 2200);
+          paintRound();
+        } else {
+          speak(speech, '🏆', 'Советник', `Форум закрыт! Твой счёт: ${score} из ${rounds.length}. Если 5 из 5 — можешь консультировать соседей по выбору Linux. Меньше — перечитай шпаргалку и обнови страницу.`, false);
+        }
+      }, RM ? 300 : 2400);
+    } else {
+      const d = doors[i];
+      d.classList.add('err');
+      speak(speech, '⚠️', 'Советник', rd.err, true);
+      setTimeout(() => d.classList.remove('err'), 600);
+    }
+  }
+  doors.forEach((d, i) => {
+    d.addEventListener('click', () => clickDoor(i));
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickDoor(i); } });
+  });
+  paintRound();
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Что такое «Linux» в строгом смысле?',
+    a: ['Любая бесплатная операционная система', 'Ядро — программа-диспетчер ресурсов; полная ОС вокруг него называется дистрибутивом', 'Операционная система от Google'], right: 1,
+    ex: 'Строго Linux — это ядро, созданное Линусом Торвальдсом в 1991 году. Debian, Ubuntu, Fedora, Arch — дистрибутивы: ядро + утилиты GNU + пакетный менеджер + репозитории. Android, кстати, тоже использует ядро Linux.' },
+  { q: 'Философия «всё — файл» означает:',
+    a: ['Все файлы хранятся в одной папке', 'К документам, устройствам, настройкам и данным ядра обращаются одинаково — как к файлам (читай/пиши)', 'Файлы нельзя удалять'], right: 1,
+    ex: 'Диск (/dev/sda), клавиатура (/dev/input/…), данные процессов (/proc/…) и настройки — всё читается и пишется одними и теми же инструментами. Отсюда сила grep и компании: один подход ко всей системе.' },
+  { q: 'Что делает загрузчик (GRUB)?',
+    a: ['Проверяет пароли пользователей', 'Показывает меню выбора и передаёт управление ядру, загружая его в память', 'Управляет окнами программ'], right: 1,
+    ex: 'Цепочка загрузки: прошивка (BIOS/UEFI) → загрузчик (GRUB) → ядро → init (systemd, PID 1) → login → shell. Каждый передаёт эстафету следующему.' },
+  { q: 'Процесс с PID 1 — это:',
+    a: ['Первая запущенная пользователем программа', 'init/systemd — предок всех процессов, поднимающий систему', 'Ядро Linux'], right: 1,
+    ex: 'Ядро запускает init (в современных системах — systemd) как первый пользовательский процесс с номером 1. Дальше он поднимает логирование, сеть, службы и вход. Ядро — не процесс в общем списке, оно «под» всеми.' },
+  { q: 'Сервер без графической среды — это:',
+    a: ['Сломанный сервер', 'Нормально и типично: shell и службы работают без GUI, доступ через ssh', 'Сервер, который скоро упадёт'], right: 1,
+    ex: 'Графический слой необязателен: абсолютное большинство серверов живут без него — экономят память и уменьшают поверхность поломки. Всё управление идёт через текстовый shell по ssh — поэтому терминал и учим первым.' }
+]);
+
+/* ============ HERO: ПАДАЮЩИЕ НОЛИКИ/ТЕРМИНАЛ ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  const chars = ['$', '#', '0', '1', '/', '~', '>', '_'];
+  for (let i = 0; i < 20; i++){
+    const x = Math.random() * 1080;
+    const dur = 7 + Math.random() * 8;
+    const delay = -Math.random() * dur;
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x); t.setAttribute('y', '640');
+    t.setAttribute('font-size', String(11 + Math.random() * 13));
+    t.setAttribute('font-family', "'JetBrains Mono', monospace");
+    t.setAttribute('fill', Math.random() < .6 ? 'var(--accent)' : '#8A97A4');
+    t.style.opacity = String(.08 + Math.random() * .18);
+    t.textContent = chars[Math.floor(Math.random() * chars.length)];
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'y'); a.setAttribute('from', '640'); a.setAttribute('to', String(-30));
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    const f = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    f.setAttribute('attributeName', 'opacity'); f.setAttribute('values', '.26;0');
+    f.setAttribute('dur', dur + 's'); f.setAttribute('begin', delay + 's'); f.setAttribute('repeatCount', 'indefinite');
+    t.appendChild(a); t.appendChild(f); svg.appendChild(t);
+  }
+})();
+</script>
+</body>
+</html>

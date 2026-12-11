@@ -93,7 +93,7 @@ for fn in files:
     r['focus_css'] = J("""[...document.querySelectorAll('style')].some(s => s.textContent.includes('focus-visible'))""")
 
     # 4. пакеты не летают сами
-    pkt_ids = "[]"
+    pkt_ids = "['bootPkt']"
     t1 = J(f"""(() => {{
       const el = {pkt_ids}.map(i => document.getElementById(i)).find(Boolean);
       return el ? el.id + '|' + el.getAttribute('transform') : 'none';
@@ -121,11 +121,11 @@ for fn in files:
     r['card_sel_persist'] = f"{node}: sel={sel_count}" + (" OK" if (node == 'no-node' or sel_count >= 1) else " FAIL")
 
     # 6. степ-навигация
-    has_step = J("[].some(i => document.getElementById(i))")
+    has_step = J("['bootNext'].some(i => document.getElementById(i))")
     if has_step:
-        J("""(() => { const nx = [].map(i=>document.getElementById(i)).find(Boolean); nx.click(); return 1; })()""")
+        J("""(() => { const nx = ['bootNext'].map(i=>document.getElementById(i)).find(Boolean); nx.click(); return 1; })()""")
         time.sleep(1.8)
-        counter = J("(() => { const c = [].map(i=>document.getElementById(i)).find(Boolean); return c ? c.textContent : ''; })()")
+        counter = J("(() => { const c = ['bootNext'].map(i=>document.getElementById(i)).find(Boolean); return c ? c.textContent : ''; })()")
         r['stepnav'] = counter + (" OK" if counter and 'шаг 0' not in counter else " FAIL")
     else:
         r['stepnav'] = 'n/a'
