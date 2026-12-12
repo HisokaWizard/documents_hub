@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 10 · Автоматизация</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#E8A04C; --accent-dim:rgba(232,160,76,.13);   /* оранжевый автоматизации */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13);
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#1A1105}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#F5D9AE}
+pre.code{font-family:var(--font-mono);font-size:13.5px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;overflow-x:auto;margin-top:14px;color:#F5D9AE;line-height:1.7}
+pre.code .c{color:var(--muted)}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#221808}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(232,160,76,.35))}
+.cable-g:focus{outline:none}
+.cable-g:focus-visible .out-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(232,160,76,.35))}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(232,160,76,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+.rt-row.hl{color:var(--accent)}
+.rt-row.hl .dst{color:var(--accent)}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.toggles{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tg{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:13px;background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--muted);transition:all .25s;user-select:none}
+.tg:hover{border-color:var(--accent)}
+.tg:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tg.on{color:var(--accent);border-color:var(--accent);background:var(--accent-dim)}
+.tg .led{width:9px;height:9px;border-radius:50%;background:var(--line);transition:background .25s,box-shadow .25s}
+.tg.on .led{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.script-demo{margin-top:16px;background:#0D1219;border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-family:var(--font-mono);font-size:13px;color:#F5D9AE;line-height:1.8;white-space:pre-wrap;min-height:120px}
+.script-demo .off{opacity:.25}
+.script-demo .c{color:var(--muted)}
+
+.cable-g{cursor:pointer}
+.cable-hit{stroke:transparent;stroke-width:30;fill:none}
+.cable{stroke:var(--line);stroke-width:2.5;fill:none;transition:stroke .25s}
+.cable-g:hover .cable,.cable-g.ok .cable{stroke:var(--accent)}
+.cable-g.err .cable{stroke:var(--exposed)}
+.cable-g.err{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.out-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .25s}
+.cable-g:hover .out-box{stroke:var(--accent)}
+.cable-g.ok .out-box{stroke:var(--accent)}
+.cable-lbl{font-family:var(--font-body);font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(232,160,76,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#F5D9AE}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#bash" data-s="bash" aria-label="Основы bash"></a>
+  <a href="#journey" data-s="journey" aria-label="Жизнь скрипта"></a>
+  <a href="#anatomy" data-s="anatomy" aria-label="Анатомия скрипта"></a>
+  <a href="#cron" data-s="cron" aria-label="Расписание"></a>
+  <a href="#dispatch" data-s="dispatch" aria-label="Ленивый админ"></a>
+  <a href="#units" data-s="units" aria-label="Сервисы"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Курс «Linux» · <b>Модуль 10</b> / 11</div>
+  <h1>АВТОМАТИЗАЦИЯ</h1>
+  <p class="lead">Лень — двигатель админского прогресса: один раз написал скрипт — и больше никогда не делаешь руками. Bash-скрипты, cron и systemd-юниты превращают рутину в фон: бэкапы, уборка логов, отчёты — всё само, по расписанию и с логом.</p>
+  <div class="hero-games">
+    <span>📜 жизнь скрипта</span><span>🧩 анатомия скрипта</span><span>🛋️ ленивый админ</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="bash" class="reveal">
+  <div class="kicker">Кирпичики</div>
+  <h2>📜 Bash-скрипты: основы за один экран</h2>
+  <pre class="code">#!/usr/bin/env bash          <span class="c"># shebang: КЕМ выполнять скрипт (всегда первая строка!)</span>
+set -euo pipefail            <span class="c"># страховка: -e стоп на ошибке, -u ошибка на пустой переменной, -o pipefail ловит ошибки в пайпах</span>
+
+NAME="мир"                   <span class="c"># переменные БЕЗ пробелов вокруг =</span>
+echo "Привет, $NAME"         <span class="c"># двойные кавычки подставляют переменные; одинарные — нет</span>
+echo "Файлов: $(ls | wc -l)" <span class="c"># $() — результат команды</span>
+
+if [[ -f /etc/hosts ]]; then echo "есть"; fi    <span class="c"># условие: -f файл, -d каталог, -z пусто</span>
+for f in *.txt; do echo "$f"; done              <span class="c"># цикл по файлам (кавычки обязательны!)</span>
+while read -r line; do echo "$line"; done &lt; file <span class="c"># построчное чтение</span>
+
+myfunc(){ echo "аргумент: $1"; }   <span class="c"># функция; $1 — её аргумент</span>
+myfunc "привет"
+exit 0                       <span class="c"># код возврата: 0 успех, всё остальное — ошибки</span></pre>
+  <div class="rt">
+    <div class="rt-title">Магические переменные</div>
+    <div class="rt-row"><span class="dst">$1 $2 $@ $#</span><span>аргументы скрипта: первый, второй, все, количество</span></div>
+    <div class="rt-row"><span class="dst">$?</span><span>код возврата ПОСЛЕДНЕЙ команды: 0 успех — на нём строятся все проверки</span></div>
+    <div class="rt-row"><span class="dst">$0 / $$</span><span>имя скрипта / PID самого скрипта</span></div>
+    <div class="rt-row"><span class="dst">$_ / $!</span><span>последний аргумент прошлой команды / PID последнего фонового процесса</span></div>
+  </div>
+  <div class="note warn"><b>Кавычки — это не косметика.</b> <code>rm -rf $DIR/</code> при пустой DIR превращается в <code>rm -rf /</code>. Всегда <code>"$VAR"</code>, а первая строка <code>set -euo pipefail</code> ловит неинициализированные переменные до беды. И не парсь вывод <code>ls</code> — используй glob (<code>*.txt</code>) или <code>find -print0</code>.</div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 1 · путь с репликами</div>
+  <h2>📜 Жизнь скрипта: от файла до ночной смены</h2>
+  <p>Проведи backup.sh от текста на диске до автоматической ночной работы. «Авто» или «‹ Назад» / «Шаг ›». Клик по станциям — карточки.</p>
+  <div class="scene-wrap">
+    <svg id="scrScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции жизни скрипта">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nWrite" data-node="write" tabindex="0" role="button" aria-label="Станция: написан">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">📝 backup.sh</text>
+        <text class="node-sub" x="70" y="214">текст на диске</text>
+      </g>
+      <g class="node-g" id="nCheck" data-node="check" tabindex="0" role="button" aria-label="Станция: проверка">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">🔎 shellcheck</text>
+        <text class="node-sub" x="250" y="214">ловим грабли</text>
+      </g>
+      <g class="node-g" id="nPerm" data-node="perm" tabindex="0" role="button" aria-label="Станция: права">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">🔑 chmod +x</text>
+        <text class="node-sub" x="430" y="214">право запуска</text>
+      </g>
+      <g class="node-g" id="nRun" data-node="run" tabindex="0" role="button" aria-label="Станция: запуск">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">▶ Запуск</text>
+        <text class="node-sub" x="610" y="214">bash -x отладка</text>
+      </g>
+      <g class="node-g" id="nExit" data-node="exit" tabindex="0" role="button" aria-label="Станция: код возврата">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">🚦 exit 0</text>
+        <text class="node-sub" x="790" y="214">успех → $? == 0</text>
+      </g>
+      <g class="node-g" id="nCron" data-node="cron" tabindex="0" role="button" aria-label="Станция: cron">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">⏰ crontab</text>
+        <text class="node-sub" x="970" y="214">каждую ночь в 3:00</text>
+      </g>
+      <g id="scrPkt" transform="translate(70,144)">
+        <rect id="scrCore" x="-13" y="-11" width="26" height="22" rx="4" fill="var(--accent)" stroke="#B37A33" stroke-width="2"></rect>
+        <text id="scrW" class="node-sub" x="0" y="-26" style="font-size:11px;fill:var(--accent)">vim backup.sh</text>
+      </g>
+    </svg>
+    <div class="speech" id="scrSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="scrAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="scrPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="scrNext" type="button">Шаг ›</button>
+      <span class="step-count" id="scrStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="scrCards">
+    <div class="icard" data-for="write"><h3>📝 Написан</h3><p>Первая строка — shebang (#!/usr/bin/env bash): ядро по нему решает, КЕМ выполнить файл. Без shebang поведение зависит от того, кто запускает. Храни скрипты в ~/bin или /usr/local/bin — они в PATH (модуль 02), вызываются по имени.</p></div>
+    <div class="icard" data-for="check"><h3>🔎 shellcheck</h3><p>Статический анализатор bash: ловит классические грабли ДО запуска — незакавыченные переменные, парсинг ls, битые условия. Ставится пакетом (apt install shellcheck) и лечит 90% багов ещё на бумаге. Второе имя — bash -n (только синтаксис).</p></div>
+    <div class="icard" data-for="perm"><h3>🔑 chmod +x</h3><p>Файл создан с правами rw-r--r-- (модуль 05): запускать нельзя. chmod +x backup.sh добавляет бит x — теперь ./backup.sh исполняется. Альтернатива без +x: явный bash backup.sh.</p></div>
+    <div class="icard" data-for="run"><h3>▶ Первый запуск</h3><p>Отлаживаем: bash -x backup.sh печатает каждую команду перед выполнением (+ строки) — видно, где и что пошло не так. Сложные места проверяем echo "$VAR" >&2. Скрипт, ни разу не запущенный вручную, в cron не ставят.</p></div>
+    <div class="icard" data-for="exit"><h3>🚦 Код возврата</h3><p>Последняя команда скрипта задаёт $?: 0 = успех, 1–255 = ошибки. Cron и мониторинг смотрят именно на него: exit 1 при провале бэкапа — и письмо/уведомление придёт. trap 'err $LINENO' ERR — ловушка с номером строки падения.</p></div>
+    <div class="icard" data-for="cron"><h3>⏰ Ночная смена</h3><p>crontab -e → «0 3 * * * /usr/local/bin/backup.sh >> /var/log/backup.log 2>&1» — и скрипт бегает сам. 2>&1 важно: cron пишет вывод в лог, иначе stderr молча утекает в почту. Для сервисов посерьёзнее — systemd-юнит с таймером.</p></div>
+  </div>
+</section>
+
+<section id="anatomy" class="reveal">
+  <div class="kicker">Игра 2 · тумблеры</div>
+  <h2>🧩 Анатомия боевого скрипта</h2>
+  <p>Щёлкай тумблеры — скрипт справа собирается по частям, а комментатор объясняет, зачем каждая.</p>
+  <div class="toggles" id="anToggles"></div>
+  <div class="script-demo" id="scriptDemo"></div>
+  <div class="speech" id="anSpeech"></div>
+</section>
+
+<section id="cron" class="reveal">
+  <div class="kicker">Расписание</div>
+  <h2>⏰ cron: пять полей времени</h2>
+  <pre class="code">crontab -e      <span class="c"># открыть СВОЙ crontab; sudo crontab -e — root-овский</span>
+crontab -l      <span class="c"># список своих задач</span></pre>
+  <div class="rt">
+    <div class="rt-title">Формат записи</div>
+    <div class="rt-row"><span class="dst">* * * * * команда</span><span>минута час день-месяца месяц день-недели; * = «каждый»</span></div>
+    <div class="rt-row"><span class="dst">0 3 * * *</span><span>каждую ночь в 03:00</span></div>
+    <div class="rt-row"><span class="dst">*/15 * * * *</span><span>каждые 15 минут</span></div>
+    <div class="rt-row"><span class="dst">30 8 * * 1-5</span><span>по будням в 08:30 (1-5 = пн-пт)</span></div>
+    <div class="rt-row"><span class="dst">@reboot /path/script.sh</span><span>один раз при загрузке (для сервисов лучше systemd!)</span></div>
+    <div class="rt-row"><span class="dst">>> /var/log/x.log 2>&1</span><span>обязательно пиши вывод в лог: иначе stderr теряется, и ты не узнаешь о провале</span></div>
+  </div>
+  <div class="note"><b>Правила cron-гигиены:</b> абсолютные пути везде (cron живёт с куцым PATH: /usr/bin:/bin), лог с 2>&1, блокировка от двойного запуска (<code>flock -n /tmp/x.lock script.sh</code>), проверка <code>grep CRON /var/log/syslog</code> — запускалась ли задача вообще.</div>
+</section>
+
+<section id="dispatch" class="reveal">
+  <div class="kicker">Игра 3 · диспетчер</div>
+  <h2>🛋️ Ленивый админ: автоматизируй всё</h2>
+  <p>Коллеги просят «просто сделать ручками» — твоя задача найти способ больше никогда этого не делать. Шпаргалка — над сценой. Таймера нет.</p>
+  <div class="rt" id="aCheat">
+    <div class="rt-title">Шпаргалка автоматизатора</div>
+    <div class="rt-row" id="rowScript"><span class="dst">📜 Скрипт</span><span>shebang + set -euo pipefail + "$кавычки" + exit-коды; shellcheck до запуска; bash -x для отладки</span></div>
+    <div class="rt-row" id="rowCron"><span class="dst">⏰ Расписание</span><span>crontab -e: «минута час день месяц неделя»; абсолютные пути; лог через >> file 2>&1; flock от двойного запуска</span></div>
+    <div class="rt-row" id="rowUnit"><span class="dst">⚙️ Сервис</span><span>для долгоживущего/при старте — systemd-юнит (Restart=always, таймер), НЕ @reboot в cron; enable + start</span></div>
+    <div class="rt-row" id="rowLog"><span class="dst">📣 Провал виден</span><span>скрипт обязан сообщать о неудаче: exit != 0 + лог + уведомление (почта/telegram); тихий провал хуже отсутствия автоматизации</span></div>
+    <div class="rt-row" id="rowIdem"><span class="dst">🔁 Идемпотентность</span><span>запуск дважды не должен ломать: проверки -f/-d, mkdir -p, rsync вместо cp; скрипт может перезапуститься после сбоя</span></div>
+  </div>
+  <div class="scene-wrap">
+    <div class="speech" id="sSpeech"></div>
+    <svg id="sScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Три двери решений">
+      <line class="wire" x1="60" y1="60" x2="1000" y2="60"></line>
+      <g class="cable-g" id="sdoor0" tabindex="0" role="button" aria-label="Вариант 1">
+        <path class="cable-hit" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <path class="cable" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <rect class="out-box" x="95" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl0" x="200" y="187">дверь 1</text>
+      </g>
+      <g class="cable-g" id="sdoor1" tabindex="0" role="button" aria-label="Вариант 2">
+        <path class="cable-hit" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <path class="cable" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <rect class="out-box" x="425" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl1" x="530" y="187">дверь 2</text>
+      </g>
+      <g class="cable-g" id="sdoor2" tabindex="0" role="button" aria-label="Вариант 3">
+        <path class="cable-hit" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <path class="cable" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <rect class="out-box" x="755" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl2" x="860" y="187">дверь 3</text>
+      </g>
+      <text class="node-sub" x="60" y="34" style="font-size:12px">просьба →</text>
+    </svg>
+    <div class="btn-row">
+      <span class="score" id="sScore">счёт: 0</span>
+      <button class="btn" id="sContinue" type="button" style="display:none">Понятно, продолжить ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="units" class="reveal">
+  <div class="kicker">Посерьёзнее cron</div>
+  <h2>⚙️ systemd-юниты и таймеры</h2>
+  <p>cron годится для «раз в сутки выполнил-забыл». Для сервисов (долгий процесс, автозапуск, перезапуск при падении) и умных расписаний — systemd (модуль 06).</p>
+  <pre class="code"><span class="c"># /etc/systemd/system/backup.service</span>
+[Unit]
+Description=Ежедневный бэкап
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backup.sh
+User=backup
+
+<span class="c"># /etc/systemd/system/backup.timer</span>
+[Unit]
+Description=Ночной запуск бэкапа
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+Persistent=true          <span class="c"># догнать пропущенный запуск (ноутбук спал!)</span>
+
+[Install]
+WantedBy=timers.target
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now backup.timer   <span class="c"># включить и запустить таймер</span>
+systemctl list-timers                      <span class="c"># все таймеры с датами следующих запусков</span></pre>
+  <div class="rt">
+    <div class="rt-title">Почему таймер круче cron-строки</div>
+    <div class="rt-row"><span class="dst">Persistent=true</span><span>пропущенный запуск (машина спала/была выключена) догонится при включении — cron просто промолчит</span></div>
+    <div class="rt-row"><span class="dst">Лог в journal</span><span>journalctl -u backup.service: вывод, коды возврата, время — всё в одном месте</span></div>
+    <div class="rt-row"><span class="dst">Зависимости и песочница</span><span>After=network-online.target, User=, защита FS — в cron этого нет</span></div>
+    <div class="rt-row"><span class="dst">Один сервис-юнит</span><span>Restart=always для долгоживущих процессов: упал — systemd поднял (модуль 06)</span></div>
+  </div>
+  <div class="note"><b>Что автоматизировать первым:</b> бэкапы (модуль 09) → уборка логов и кэшей → обновления безопасности (unattended-upgrades, модуль 07) → мониторинг диска (df + уведомление при >90%) → деплой своих проектов. Каждое действие руками больше двух раз — кандидат в скрипты.</div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <!-- edu-hub-nav -->
+  <a class="next-link" href="./01-chto-takoe-linux.html">Вперёд: Что такое Linux <span>→</span></a>
+  <a class="next-link" href="./09-diski-logi-backup.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">← Назад: Диски, логи, бэкап</a>
+<!-- /edu-hub-nav -->
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>Bash Guide — классический учебник Грега (Greg's Wiki): <a href="https://mywiki.wooledge.org/BashGuide">ссылка</a></li>
+      <li>bash(1) — man-страница: <a href="https://man7.org/linux/man-pages/man1/bash.1.html">ссылка</a></li>
+      <li>ShellCheck — статический анализатор: <a href="https://www.shellcheck.net/">ссылка</a></li>
+      <li>crontab(5) — man-страница формата: <a href="https://man7.org/linux/man-pages/man5/crontab.5.html">ссылка</a></li>
+      <li>systemd.timer(5) — man-страница таймеров: <a href="https://man7.org/linux/man-pages/man5/systemd.timer.5.html">ссылка</a></li>
+      <li>Advanced Bash-Scripting Guide — tldp: <a href="https://tldp.org/LDP/abs/html/">ссылка</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / linux · модуль 10 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА A: ЖИЗНЬ СКРИПТА ============ */
+(function scrGame(){
+  const pkt = document.getElementById('scrPkt');
+  const wLabel = document.getElementById('scrW');
+  const speech = document.getElementById('scrSpeech');
+  const counter = document.getElementById('scrStep');
+  const btnAuto = document.getElementById('scrAuto');
+  const btnPrev = document.getElementById('scrPrev');
+  const btnNext = document.getElementById('scrNext');
+  const POS = {
+    write: [70, 144], check: [250, 144], perm: [430, 144],
+    run: [610, 144], exit: [790, 144], cron: [970, 144]
+  };
+  const LABELS = ['shellcheck: 0 замечаний', '-rwxr-xr-x', 'bash -x: отладка', '$? == 0', '0 3 * * *'];
+  const intro = ['📝', 'Файл', 'Ты написал backup.sh в редакторе. Сейчас я просто текст в файле — проведи меня по пути до ночной смены в crontab. Веди: «Шаг ›».'];
+  const STEPS = [
+    { to: 'check', ava: '🔎', who: 'shellcheck', say: 'Статический анализ до запуска: shellcheck находит незакавыченные переменные, парсинг ls, подозрительные условия. Каждая его придирка — баг, который НЕ случится в три часа ночи. bash -n проверит хотя бы синтаксис.' },
+    { to: 'perm', ava: '🔑', who: 'chmod', say: 'Новый файл создан как rw-r--r-- (модуль 05): исполнять нельзя. chmod +x backup.sh добавляет бит x — права стали rwxr-xr-x, теперь ./backup.sh запускается. Либо запускай без +x явно: bash backup.sh.' },
+    { to: 'run', ava: '▶', who: 'Отладка', say: 'Первый прогон — вручную и с трассировкой: bash -x backup.sh печатает каждую команду с плюсиком перед выполнением. Видно, как раскрываются переменные и где логика сворачивает не туда. Скрипт, не обкатанный руками, в cron не ставят.' },
+    { to: 'exit', ava: '🚦', who: 'Код возврата', say: 'Финал скрипта — exit 0: успех. При любой беде (set -e) — ненулевой код, и cron/мониторинг узнают о провале. Добавь trap и понятные сообщения в stderr — будущий ты скажет спасибо.' },
+    { to: 'cron', ava: '⏰', who: 'crontab', say: '0 3 * * * /usr/local/bin/backup.sh >> /var/log/backup.log 2>&1 — и я работаю сам: каждую ночь, с логом, без напоминаний. Ты в это время спишь. Вот она, сила ленивого админа.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.write : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    wLabel.textContent = LABELS[i];
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    wLabel.textContent = 'vim backup.sh';
+    pkt.setAttribute('transform', `translate(${POS.write[0]},${POS.write[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.write : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#scrScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#scrScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#scrCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#scrCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА E: АНАТОМИЯ СКРИПТА ============ */
+(function anatomyGame(){
+  const box = document.getElementById('anToggles');
+  const demo = document.getElementById('scriptDemo');
+  const speech = document.getElementById('anSpeech');
+  const PARTS = [
+    { k: 'shebang', tg: '📜 shebang', line: '#!/usr/bin/env bash', say: 'Первая строка, без вариантов: ядро читает её и знает, КЕМ выполнять файл. /usr/bin/env bash — переносимый вариант: bash найдётся по PATH даже там, где живёт не в /bin. Без shebang результат запуска зависит от родителя — лотерея, которая не нужна.' },
+    { k: 'setflags', tg: '🛡️ set -euo pipefail', line: 'set -euo pipefail', say: 'Три предохранителя: -e — смерть при первой ошибке (иначе скрипт весело продолжает после провала); -u — ошибка при обращении к незаданной переменной (спасает от rm -rf "$EMPTYDIR"/ в rm -rf /); -o pipefail — ошибка в любом звене пайпа делает весь пайп ошибкой. Строка, которая окупается с первого же запуска.' },
+    { k: 'vars', tg: '📦 переменные и кавычки', line: 'SRC="/home"; DST="/backup/$(date +%F)"', say: 'Переменные присваиваются БЕЗ пробелов вокруг = (NAME=x, не NAME = x), а используются ВСЕГДА в двойных кавычках: "$SRC". Одинарные кавычки не подставляют переменные — это полезно для литералов. $(date +%F) — подстановка результата команды: сегодня станет 2026-12-10.' },
+    { k: 'flow', tg: '🔀 условия и циклы', line: 'if [[ -d "$SRC" ]]; then\n  mkdir -p "$DST"\nfi\nfor f in "$SRC"/*; do\n  echo "копирую $f"\ndone', say: '[[ ]] — современный тест: -d каталог, -f файл, -z пусто, = строки равны. Цикл for по glob "*.txt" безопаснее парсинга ls. mkdir -p не падает, если каталог уже есть, — это идемпотентность: скрипт можно запускать дважды без сюрпризов.' },
+    { k: 'exitlog', tg: '🚦 лог и exit-код', line: 'echo "OK: бэкап $DST" >> /var/log/backup.log\nexit 0', say: 'Финал: понятная строка в лог (с датой, если нужен разбор полётов) и явный exit 0. При ошибке set -e уронит скрипт с ненулевым кодом — cron это заметит. Опционально trap \'echo "падение на строке $LINENO" >&2\' ERR — сообщение с номером строки.' }
+  ];
+  const state = {};
+  PARTS.forEach(p => state[p.k] = false);
+  function render(){
+    demo.innerHTML = '';
+    const onCount = PARTS.filter(p => state[p.k]).length;
+    PARTS.forEach(p => {
+      const div = document.createElement('span');
+      div.className = state[p.k] ? '' : 'off';
+      div.textContent = (state[p.k] ? '' : '# ') + p.line.split('\n').map(l => state[p.k] ? l : '# ' + l).join('\n');
+      div.textContent = state[p.k] ? p.line : '## ' + p.line.replace(/\n/g, '\n## ');
+      demo.appendChild(div);
+      demo.appendChild(document.createTextNode('\n'));
+    });
+    let say, ava = '🧩', bad = false;
+    if (onCount === 0){
+      say = 'Пустой файл. Включай тумблеры — скрипт соберётся по частям, а я объясню каждую.';
+    } else if (onCount === PARTS.length){
+      ava = '🏆';
+      say = 'Боевой скрипт собран целиком: shebang, предохранители, кавычки, логика, лог и exit-код. Прогони через shellcheck, chmod +x — и в crontab. Такой скрипт не страшно оставить работать по ночам.';
+    } else {
+      say = 'Собрано частей: ' + onCount + ' из ' + PARTS.length + '. Серые строки — закомментированы: скрипт пока неполный. Добавляй тумблеры.';
+    }
+    speak(speech, ava, 'Скриптер', say, bad);
+  }
+  PARTS.forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tg';
+    b.dataset.part = p.k;
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `<span class="led"></span>${p.tg}`;
+    b.addEventListener('click', () => {
+      state[p.k] = !state[p.k];
+      b.classList.toggle('on', state[p.k]);
+      b.setAttribute('aria-pressed', String(state[p.k]));
+      render();
+      if (state[p.k]) speak(speech, '🧩', 'Скриптер', p.say, false);
+    });
+    box.appendChild(b);
+  });
+  render();
+})();
+
+/* ============ ИГРА C: ЛЕНИВЫЙ АДМИН ============ */
+(function dispatcher(){
+  const speech = document.getElementById('sSpeech');
+  const scoreEl = document.getElementById('sScore');
+  const continueBtn = document.getElementById('sContinue');
+  const doors = [document.getElementById('sdoor0'), document.getElementById('sdoor1'), document.getElementById('sdoor2')];
+  const lbls = [document.getElementById('sdoorLbl0'), document.getElementById('sdoorLbl1'), document.getElementById('sdoorLbl2')];
+  const rounds = [
+    {
+      sit: ['📋', 'Коллега', 'Раунд 1. Каждый понедельник вручную собираешь отчёт: три команды в терминале. Что сделать?'],
+      opts: ['📜 Скрипт report.sh + cron-строка на утро понедельника + лог', '🙌 Продолжать руками — это всего три команды', '📊 Попросить стажёра делать это'],
+      right: 0,
+      ok: 'Верно! Действие руками больше двух раз — кандидат в скрипты. report.sh (shebang, set -euo pipefail, лог) + «0 8 * * 1 /usr/local/bin/report.sh >> /var/log/report.log 2>&1» — и по понедельникам отчёт ждёт тебя готовым. Стажёр — это не автоматизация, а делегирование рутины.',
+      err: 'Подсказка: принцип ленивого админа — написал один раз, забыл навсегда. Скрипт + что ещё?'
+    },
+    {
+      sit: ['⏰', 'Ночная смена', 'Раунд 2. Как записать в cron задачу «каждую ночь в 3:00»?'],
+      opts: ['⏰ cron 3:00 backup.sh', '🕒 cron --daily --at 3 backup.sh', '🌙 0 3 * * * /usr/local/bin/backup.sh >> /var/log/backup.log 2>&1'],
+      right: 2,
+      ok: 'Верно! Пять полей: минута(0) час(3) день месяц неделя — звёздочки. Абсолютный путь к скрипту (cron живёт с куцым PATH), лог с 2>&1 (иначе stderr молча утечёт). crontab -e — редактирование своих задач.',
+      err: 'Подсказка: формат cron — «минута час день месяц неделя команда». В 3:00 минута = 0. Как?'
+    },
+    {
+      sit: ['💥', 'Ночной кошмар', 'Раунд 3. Скрипт бэкапа упал на середине, но молча — узнали через месяц. Как сделать провал ВИДИМЫМ?'],
+      opts: ['👁️ Поставить человека следить за сервером', '🛡️ set -euo pipefail + ненулевой exit + лог с 2>&1 + уведомление о провале', '🍀 Положиться на удачу: в следующий раз повезёт'],
+      right: 1,
+      ok: 'Верно! Тихий провал хуже отсутствия автоматизации: set -euo pipefail роняет скрипт на первой ошибке с ненулевым кодом, 2>&1 пишет stderr в лог, а мониторинг/mail/telegram-бот шлёт уведомление при exit != 0. Автоматизация обязана УМЕТЬ жаловаться.',
+      err: 'Подсказка: скрипт должен упасть ГРОМКО: предохранители bash + код возврата + лог + уведомление. Что в комплексе?'
+    },
+    {
+      event: ['⚙️', 'Перезагрузка', 'СОБЫТИЕ: сервер перезагрузили после сбоя питания — и самодельный «веб-сервер» (python -m http.server из @reboot в cron) не поднялся. В шпаргалке подсвечена строка про сервисы.'],
+      sit: ['🔧', 'Сервис', 'Раунд 4. Долгоживущий процесс должен стартовать при загрузке и подниматься при падении. Чем оформить?'],
+      opts: ['⏰ @reboot в crontab — там же галочка «перезапускать»', '📜 Скрипт с while true; do …; done в фоне', '⚙️ systemd-юнит: Restart=always + enable'],
+      right: 2,
+      ok: 'Верно! cron @reboot запускает один раз, без контроля: процесс упал — никто не поднимет, порядка запуска нет, логов нет. systemd-юнит даёт Restart=always, зависимости (After=network-online.target), журнал (journalctl -u) и enable для автозапуска. Долгоживущие процессы — территория systemd (модуль 06).',
+      err: 'Подсказка: нужен надзиратель с автоперезапуском, зависимостями и журналом. cron этого не умеет. Что умеет?'
+    },
+    {
+      sit: ['🧪', 'Перфекционист', 'Раунд 5. Скрипт написан. Что сделать ДО того, как вешать его в cron?'],
+      opts: ['🔎 shellcheck + ручной прогон (bash -x) + проверить повторный запуск (идемпотентность)', '⏰ Сразу в cron: ночью само протестируется', '🖨️ Распечатать и повесить на стену'],
+      right: 0,
+      ok: 'Верно! Порядок: shellcheck (статические грабли) → bash -x вручную (динамика) → запустить ВТОРОЙ раз (идемпотентность: mkdir -p, rsync, проверки -f не должны ломаться при повторе) → и только потом cron/таймер. Ночь — не время для экспериментов: там должны работать обкатанные скрипты.',
+      err: 'Подсказка: обкатка перед автоматизацией: линтер, ручной прогон, повторный запуск. Какой набор?'
+    }
+  ];
+  let r = 0, score = 0, locked = false;
+  function waitContinue(){
+    return new Promise(res => {
+      continueBtn.style.display = 'inline-flex';
+      continueBtn.onclick = () => { continueBtn.style.display = 'none'; res(); };
+    });
+  }
+  function setDoorLabel(i, text){
+    const t = lbls[i];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const cand = cur ? cur + ' ' + w : w;
+      if (cand.length > 26 && cur){ lines.push(cur); cur = w; } else { cur = cand; }
+    });
+    if (cur) lines.push(cur);
+    const n = lines.length;
+    lines.forEach((ln, k) => {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', t.getAttribute('x'));
+      ts.setAttribute('y', String(187 - (n - 1) * 8.5 + k * 17));
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+  }
+  function paintRound(){
+    const rd = rounds[r];
+    rd.opts.forEach((o, i) => {
+      setDoorLabel(i, o);
+      doors[i].classList.remove('ok', 'err');
+    });
+    speak(speech, rd.sit[0], rd.sit[1], rd.sit[2], false);
+    locked = false;
+  }
+  function clickDoor(i){
+    if (locked || r >= rounds.length) return;
+    const rd = rounds[r];
+    if (i === rd.right){
+      locked = true;
+      score++; scoreEl.textContent = `счёт: ${score} из ${rounds.length}`;
+      doors[i].classList.add('ok');
+      speak(speech, '✅', 'Ленивый админ', rd.ok, false);
+      setTimeout(async () => {
+        r++;
+        if (r < rounds.length){
+          if (rounds[r].event){
+            speak(speech, rounds[r].event[0], rounds[r].event[1], rounds[r].event[2], false);
+            document.getElementById('rowUnit').classList.add('hl');
+            await waitContinue();
+          }
+          await sleep(RM ? 300 : 2200);
+          paintRound();
+        } else {
+          speak(speech, '🏆', 'Ленивый админ', `Смена автоматизирована! Твой счёт: ${score} из ${rounds.length}. Если 5 из 5 — ты официально ленив высшей пробы, а лень — двигатель прогресса. Меньше — перечитай шпаргалку и обнови страницу.`, false);
+        }
+      }, RM ? 300 : 2400);
+    } else {
+      const d = doors[i];
+      d.classList.add('err');
+      speak(speech, '⚠️', 'Ленивый админ', rd.err, true);
+      setTimeout(() => d.classList.remove('err'), 600);
+    }
+  }
+  doors.forEach((d, i) => {
+    d.addEventListener('click', () => clickDoor(i));
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickDoor(i); } });
+  });
+  paintRound();
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Зачем нужна строка set -euo pipefail?',
+    a: ['Ускоряет скрипт', 'Страховка: стоп на ошибке (-e), ошибка при пустой переменной (-u), провал любого звена пайпа виден (pipefail)', 'Включает цветной вывод'], right: 1,
+    ex: 'Без неё скрипт после провала команды весело продолжает и, например, делает rm по несуществующей переменной. Три флага превращают молчаливую катастрофу в немедленную остановку с ненулевым кодом.' },
+  { q: 'Что значит «$? == 0»?',
+    a: ['Скрипт ещё не запускался', 'Последняя команда завершилась успешно', 'В скрипте ноль строк'], right: 1,
+    ex: '$? хранит код возврата последней команды: 0 — успех, 1–255 — разные ошибки. На нём строятся проверки: if ! команда; then … и мониторинг cron-задач.' },
+  { q: 'Запись «*/15 * * * *» в crontab означает:',
+    a: ['Каждые 15 минут', 'Каждый день в 15:15', 'Раз в 15 часов'], right: 0,
+    ex: 'Первое поле — минуты, */15 = «каждые 15 минут» (0, 15, 30, 45). «Каждый день в 15:15» выглядело бы как 15 15 * * *.' },
+  { q: 'Почему в cron-задаче нужен » >> /var/log/x.log 2>&1»?',
+    a: ['Чтобы лог был красивым', 'cron по умолчанию не показывает вывод: без перенаправления stderr молча потеряется и о провале никто не узнает', 'Так скрипт работает быстрее'], right: 1,
+    ex: '2>&1 направляет stderr туда же, куда stdout (в лог). Без этого ошибки исчезают в локальную почту root, которую никто не читает. Тихий провал — худший вид провала.' },
+  { q: 'Когда вместо cron-строки лучше взять systemd-таймер/сервис?',
+    a: ['Никогда, cron всегда лучше', 'Для долгоживущих процессов (Restart=always), догона пропущенных запусков (Persistent=true), зависимостей и лога в journal', 'Только для графических программ'], right: 1,
+    ex: 'cron — «выполнил и забыл» без контроля. systemd даёт перезапуск при падении, Persistent для спящих машин, After=network-online.target, журнал в journalctl -u. Для «бэкап раз в сутки» хватит обоих, для сервиса — только systemd.' }
+]);
+
+/* ============ HERO: ШЕСТЕРЁНКИ И СТРОКИ ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  const toks = ['#!/usr/bin/env bash', 'set -euo pipefail', '⚙️', 'crontab -e', '0 3 * * *', 'bash -x', '$?', 'trap ERR', 'exit 0', 'systemctl enable'];
+  for (let i = 0; i < 18; i++){
+    const y = 40 + Math.random() * 540;
+    const dur = 7 + Math.random() * 8;
+    const delay = -Math.random() * dur;
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', '-300'); t.setAttribute('y', y);
+    t.setAttribute('font-size', String(11 + Math.random() * 9));
+    t.setAttribute('font-family', "'JetBrains Mono', monospace");
+    t.setAttribute('fill', Math.random() < .55 ? 'var(--accent)' : '#8A97A4');
+    t.style.opacity = String(.08 + Math.random() * .16);
+    t.textContent = toks[Math.floor(Math.random() * toks.length)];
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'x'); a.setAttribute('from', '-300'); a.setAttribute('to', '1120');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    t.appendChild(a); svg.appendChild(t);
+  }
+})();
+</script>
+</body>
+</html>
