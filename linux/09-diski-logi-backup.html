@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 09 · Диски, логи, бэкап</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#64C8B4; --accent-dim:rgba(100,200,180,.13);   /* бирюза бэкапов */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13);
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#07130F}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#B8E8DC}
+pre.code{font-family:var(--font-mono);font-size:13.5px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;overflow-x:auto;margin-top:14px;color:#B8E8DC;line-height:1.7}
+pre.code .c{color:var(--muted)}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#0F211D}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(100,200,180,.35))}
+.cable-g:focus{outline:none}
+.cable-g:focus-visible .out-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(100,200,180,.35))}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(100,200,180,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+.rt-row.hl{color:var(--accent)}
+.rt-row.hl .dst{color:var(--accent)}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.toggles{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tg{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:13px;background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--muted);transition:all .25s;user-select:none}
+.tg:hover{border-color:var(--accent)}
+.tg:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tg.on{color:var(--accent);border-color:var(--accent);background:var(--accent-dim)}
+.tg .led{width:9px;height:9px;border-radius:50%;background:var(--line);transition:background .25s,box-shadow .25s}
+.tg.on .led{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+
+.cable-g{cursor:pointer}
+.cable-hit{stroke:transparent;stroke-width:30;fill:none}
+.cable{stroke:var(--line);stroke-width:2.5;fill:none;transition:stroke .25s}
+.cable-g:hover .cable,.cable-g.ok .cable{stroke:var(--accent)}
+.cable-g.err .cable{stroke:var(--exposed)}
+.cable-g.err{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.out-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .25s}
+.cable-g:hover .out-box{stroke:var(--accent)}
+.cable-g.ok .out-box{stroke:var(--accent)}
+.cable-lbl{font-family:var(--font-body);font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(100,200,180,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#B8E8DC}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#disks" data-s="disks" aria-label="Диски"></a>
+  <a href="#journey" data-s="journey" aria-label="Путь бэкапа"></a>
+  <a href="#strategy" data-s="strategy" aria-label="Стратегия 3-2-1"></a>
+  <a href="#logs" data-s="logs" aria-label="Логи"></a>
+  <a href="#dispatch" data-s="dispatch" aria-label="Дежурный админ"></a>
+  <a href="#snap" data-s="snap" aria-label="Снапшоты"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Курс «Linux» · <b>Модуль 09</b> / 11</div>
+  <h1>ДИСКИ, ЛОГИ, БЭКАП</h1>
+  <p class="lead">Диск забился, сервис упал, «обновление сломало систему» — три классические беды админа, и у каждой есть противоядие: df/du, journalctl и снапшот плюс честный бэкап. Бэкап, который никто не восстанавливал, — это не бэкап, а надежда. Учимся проверять.</p>
+  <div class="hero-games">
+    <span>💾 путь бэкапа</span><span>🔢 стратегия 3-2-1</span><span>🚨 дежурный админ</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="disks" class="reveal">
+  <div class="kicker">Земля под ногами</div>
+  <h2>💽 Диски: сколько, где и чем занято</h2>
+  <pre class="code">df -h                      <span class="c"># свободное место по разделам (h = человекочитаемо)</span>
+du -sh /var/*              <span class="c"># размеры каталогов: кто съел место</span>
+ncdu /                     <span class="c"># интерактивный du: стрелками по каталогам (пакет ncdu)</span>
+lsblk                      <span class="c"># дерево дисков и разделов: sda → sda1, sda2…</span>
+lsblk -f                   <span class="c"># + файловые системы, UUID и точки монтирования</span>
+sudo fdisk -l /dev/sda     <span class="c"># таблица разделов диска</span>
+mount | column -t          <span class="c"># что куда примонтировано</span>
+cat /etc/fstab             <span class="c"># что монтируется при КАЖДОЙ загрузке</span></pre>
+  <div class="rt">
+    <div class="rt-title">Классический путь нового диска</div>
+    <div class="rt-row"><span class="dst">lsblk</span><span>нашли новый диск: /dev/sdb</span></div>
+    <div class="rt-row"><span class="dst">sudo mkfs.ext4 /dev/sdb1</span><span>создали файловую систему (раздел через fdisk/parted или весь диск сразу)</span></div>
+    <div class="rt-row"><span class="dst">sudo mount /dev/sdb1 /mnt</span><span>примонтировали ВРЕМЕННО — до перезагрузки</span></div>
+    <div class="rt-row"><span class="dst">/etc/fstab + UUID</span><span>навсегда: blkid дал UUID, строка в fstab: «UUID=… /backup ext4 defaults 0 2». Монтировать по UUID, НЕ по /dev/sdb1 — имена дисков могут меняться!</span></div>
+    <div class="rt-row"><span class="dst">sudo mount -a</span><span>проверить fstab БЕЗ перезагрузки: ошибка в fstab = незагружающаяся система, поэтому проверяем всегда</span></div>
+  </div>
+  <div class="note warn"><b>Диск забит на 100%?</b> Порядок действий: <code>df -h</code> → найти раздел → <code>sudo du -sh /путь/* | sort -h | tail</code> → виновники. Обычно это: журнал systemd (<code>journalctl --vacuum-size=200M</code>), кэш apt (<code>apt clean</code>), старые логи в /var/log, docker-образы (<code>docker system prune</code>), чей-то забытый дамп базы. Удалять логи работающих сервисов через <code>truncate -s 0 файл</code>, а не rm — иначе место не вернётся, пока процесс держит файл (модуль 06, «удалён, но открыт»).</div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 1 · путь с репликами</div>
+  <h2>💾 Путь бэкапа: от папки до «восстановлено»</h2>
+  <p>Бэкап живёт только если прошёл ВСЮ цепочку — включая последнюю станцию, которую все пропускают. Веди («Авто» или «‹ Назад» / «Шаг ›»). Клик по станциям — карточки.</p>
+  <div class="scene-wrap">
+    <svg id="bkpScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции создания бэкапа">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nData" data-node="data" tabindex="0" role="button" aria-label="Станция: данные">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">📄 Данные</text>
+        <text class="node-sub" x="70" y="214">что спасать?</text>
+      </g>
+      <g class="node-g" id="nPack" data-node="pack" tabindex="0" role="button" aria-label="Станция: упаковка">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">🗜️ Упаковка</text>
+        <text class="node-sub" x="250" y="214">tar / restic</text>
+      </g>
+      <g class="node-g" id="nCrypt" data-node="crypt" tabindex="0" role="button" aria-label="Станция: шифрование">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">🔐 Шифрование</text>
+        <text class="node-sub" x="430" y="214">ключ / passphrase</text>
+      </g>
+      <g class="node-g" id="nLocal" data-node="local" tabindex="0" role="button" aria-label="Станция: локальный диск">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">💿 Локально</text>
+        <text class="node-sub" x="610" y="214">второй диск/NAS</text>
+      </g>
+      <g class="node-g" id="nRemote" data-node="remote" tabindex="0" role="button" aria-label="Станция: удалённая копия">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">☁️ Off-site</text>
+        <text class="node-sub" x="790" y="214">другой город</text>
+      </g>
+      <g class="node-g" id="nRestore" data-node="restore" tabindex="0" role="button" aria-label="Станция: восстановление">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">✅ Restore-тест</text>
+        <text class="node-sub" x="970" y="214">восстановили!</text>
+      </g>
+      <g id="bkpPkt" transform="translate(70,144)">
+        <rect id="bkpCore" x="-13" y="-11" width="26" height="22" rx="4" fill="var(--accent)" stroke="#3E9A87" stroke-width="2"></rect>
+        <text id="bkpW" class="node-sub" x="0" y="-26" style="font-size:11px;fill:var(--accent)">/home + /etc</text>
+      </g>
+    </svg>
+    <div class="speech" id="bkpSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="bkpAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="bkpPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="bkpNext" type="button">Шаг ›</button>
+      <span class="step-count" id="bkpStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="bkpCards">
+    <div class="icard" data-for="data"><h3>📄 Что спасать</h3><p>/home (документы, dotfiles — модуль 11), /etc (конфиги), дампы баз (pg_dump/mysqldump), список пакетов (dpkg --get-selections). НЕ нужно: /proc, /sys, /tmp, кэши. Переустановка системы дёшева — данные незаменимы. Начни со списка каталогов на бумаге.</p></div>
+    <div class="icard" data-for="pack"><h3>🗜️ Упаковка</h3><p>tar czf — классика: архив + сжатие, «всё в одном файле». restic/borg — умнее: дедупликация (изменился один файл — допишется только он), версии-снапшоты, проверка целостности. Для ежедневных бэкапов умные инструменты экономят место и время в разы.</p></div>
+    <div class="icard" data-for="crypt"><h3>🔐 Шифрование</h3><p>Бэкап — это ВСЕ твои данные в одной корзине: утёк бэкап — утекло всё. restic/borg шифруют сами (passphrase!), для tar — gpg/age поверх. Ключ/пароль храни ОТДЕЛЬНО от бэкапа: забыл пароль = данные потеряны надёжнее, чем без бэкапа.</p></div>
+    <div class="icard" data-for="local"><h3>💿 Локальная копия</h3><p>Второй диск, NAS или флешка рядом: быстрое восстановление, удобно для ежедневных версий. Но: пожар, кража и контроллер, спаливший все диски сразу, убивают и оригинал, и копию. Локальной копии МАЛО — отсюда следующий шаг.</p></div>
+    <div class="icard" data-for="remote"><h3>☁️ Off-site копия</h3><p>Копия в другом физическом месте: облако (Backblaze B2, Hetzner Storage Box), VPS друга, сервер в другом городе. rsync/restic ходят туда по ssh. Правило 3-2-1: ТРИ копии, ДВА типа носителей, ОДНА вне дома. Паранойя уровня «дом сгорел» — оправдана.</p></div>
+    <div class="icard" data-for="restore"><h3>✅ Restore-тест</h3><p>Станция, которую пропускают все — и зря: битый архив, забытый пароль, отсутствующий ключ — всё это выясняется ТОЛЬКО при восстановлении. Раз в месяц: достать случайный файл из бэкапа и реально восстановить. Бэкап без restore-теста — не бэкап, а надежда.</p></div>
+  </div>
+</section>
+
+<section id="strategy" class="reveal">
+  <div class="kicker">Игра 2 · тумблеры</div>
+  <h2>🔢 Стратегия 3-2-1: собери свою</h2>
+  <p>Щёлкай тумблеры — счётчик покажет, дотягивает ли твоя конфигурация до правила 3-2-1: три копии данных, два разных носителя, одна вне дома.</p>
+  <div class="toggles" id="stToggles"></div>
+  <div class="scene-wrap">
+    <svg id="stScene" class="scene-svg" viewBox="0 0 1060 150" role="img" aria-label="Схема копий">
+      <rect id="boxOrig" x="30" y="35" width="200" height="80" rx="12" fill="var(--surface2)" stroke="var(--accent)" stroke-width="1.5"></rect>
+      <text class="node-label" x="130" y="70">💻 Оригинал</text>
+      <text class="node-sub" x="130" y="92">диск машины</text>
+      <rect id="boxLocal" x="430" y="35" width="200" height="80" rx="12" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"></rect>
+      <text class="node-label" x="530" y="70">💿 Локальная копия</text>
+      <text class="node-sub" x="530" y="92">второй диск / NAS</text>
+      <rect id="boxRemote" x="830" y="35" width="200" height="80" rx="12" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"></rect>
+      <text class="node-label" x="930" y="70">☁️ Off-site</text>
+      <text class="node-sub" x="930" y="92">другой город</text>
+      <line id="linkL" class="wire" x1="230" y1="75" x2="430" y2="75" stroke-dasharray="6 6"></line>
+      <line id="linkR" class="wire" x1="630" y1="75" x2="830" y2="75" stroke-dasharray="6 6"></line>
+      <text class="node-sub" id="stScore321" x="530" y="24" style="font-size:13px;fill:var(--accent)">3-2-1: 0/3 · 0/2 · 0/1</text>
+    </svg>
+    <div class="speech" id="stSpeech"></div>
+  </div>
+  <div class="rt">
+    <div class="rt-title">Инструменты под задачу</div>
+    <div class="rt-row"><span class="dst">rsync -avz --delete src/ dst/</span><span>синхронизация каталогов (локально и по ssh): быстро, только изменившиеся файлы; ВНИМАНИЕ: --delete зеркалит удаления</span></div>
+    <div class="rt-row"><span class="dst">restic / borg</span><span>снапшот-бэкапы: дедупликация, шифрование, версии, restore отдельных файлов; restic backup → restic snapshots → restic restore</span></div>
+    <div class="rt-row"><span class="dst">tar czf + gpg</span><span>минимализм без зависимостей: архив, сжатие, шифрование вручную; минус — нет дедупликации и версий</span></div>
+    <div class="rt-row"><span class="dst">timeshift</span><span>снапшоты СИСТЕМЫ (не данных!) для отката после обновлений: rsync- или btrfs-режим</span></div>
+    <div class="rt-row"><span class="dst">cron + скрипт (модуль 10)</span><span>бэкап, который нужно запускать руками, не делается НИКОГДА: расписание решает</span></div>
+  </div>
+</section>
+
+<section id="logs" class="reveal">
+  <div class="kicker">Память системы</div>
+  <h2>📜 Логи: journalctl и /var/log</h2>
+  <pre class="code">journalctl -e                    <span class="c"># конец журнала (e = end)</span>
+journalctl -u nginx -f           <span class="c"># лог сервиса nginx в реальном времени (f = follow)</span>
+journalctl -p err -b             <span class="c"># ошибки (err) с текущей загрузки (b = boot)</span>
+journalctl --since "10 min ago"  <span class="c"># за последние 10 минут</span>
+journalctl -b -1                 <span class="c"># журнал ПРЕДЫДУЩЕЙ загрузки: почему упали вчера?</span>
+sudo journalctl --vacuum-size=200M   <span class="c"># урезать журнал до 200 МБ</span>
+sudo journalctl --vacuum-time=7d     <span class="c"># или оставить 7 дней</span>
+ls -lah /var/log                 <span class="c"># классические файлы: syslog, auth.log, …</span>
+sudo tail -f /var/log/auth.log   <span class="c"># кто ломится по ssh (Debian/Ubuntu)</span></pre>
+  <div class="note"><b>Логи занимают диск.</b> Ротация по умолчанию есть (logrotate для файлов, лимиты journald для журнала), но на маленьких дисках (привет, Raspberry Pi с SD-картой) стоит ограничить явно: <code>/etc/systemd/journald.conf → SystemMaxUse=200M</code>, затем <code>sudo systemctl restart systemd-journald</code>. SD-карты, кстати, бэкапить и мониторить нужно отдельно — они умирают молча (smartctl для них не панацея, держите две копии).</div>
+</section>
+
+<section id="dispatch" class="reveal">
+  <div class="kicker">Игра 3 · диспетчер</div>
+  <h2>🚨 Дежурный админ: ночная смена</h2>
+  <p>Серверы жалуются — выбирай правильный инструмент. Шпаргалка — над сценой. Таймера нет.</p>
+  <div class="rt" id="dCheat">
+    <div class="rt-title">Шпаргалка дежурного</div>
+    <div class="rt-row" id="rowDisk"><span class="dst">💽 Место</span><span>df -h → du -sh /путь/* → виновники: журнал (vacuum), кэш apt (clean), docker (prune), старые логи; rm открытых файлов НЕ освобождает место — truncate</span></div>
+    <div class="rt-row" id="rowJournal"><span class="dst">📜 Почему упало</span><span>systemctl status сервис → journalctl -u сервис -e → journalctl -p err -b; предыдущая загрузка: -b -1</span></div>
+    <div class="rt-row" id="rowBackup"><span class="dst">💾 Бэкап</span><span>rsync/restic/borg + cron; 3-2-1: три копии, два носителя, одна off-site; шифруй, пароль храни отдельно</span></div>
+    <div class="rt-row" id="rowSnap"><span class="dst">📸 Снапшот</span><span>timeshift/btrfs ПЕРЕД рискованными действиями (обновления, правка конфигов); откат = restore снапшота; снапшот НЕ бэкап: живёт на том же диске</span></div>
+    <div class="rt-row" id="rowRestore"><span class="dst">✅ Проверка</span><span>раз в месяц реальный restore случайного файла; бэкап без restore-теста = надежда, не бэкап</span></div>
+  </div>
+  <div class="scene-wrap">
+    <div class="speech" id="sSpeech"></div>
+    <svg id="sScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Три двери действий">
+      <line class="wire" x1="60" y1="60" x2="1000" y2="60"></line>
+      <g class="cable-g" id="sdoor0" tabindex="0" role="button" aria-label="Вариант 1">
+        <path class="cable-hit" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <path class="cable" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <rect class="out-box" x="95" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl0" x="200" y="187">дверь 1</text>
+      </g>
+      <g class="cable-g" id="sdoor1" tabindex="0" role="button" aria-label="Вариант 2">
+        <path class="cable-hit" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <path class="cable" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <rect class="out-box" x="425" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl1" x="530" y="187">дверь 2</text>
+      </g>
+      <g class="cable-g" id="sdoor2" tabindex="0" role="button" aria-label="Вариант 3">
+        <path class="cable-hit" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <path class="cable" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <rect class="out-box" x="755" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl2" x="860" y="187">дверь 3</text>
+      </g>
+      <text class="node-sub" x="60" y="34" style="font-size:12px">авария →</text>
+    </svg>
+    <div class="btn-row">
+      <span class="score" id="sScore">счёт: 0</span>
+      <button class="btn" id="sContinue" type="button" style="display:none">Понятно, продолжить ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="snap" class="reveal">
+  <div class="kicker">Машина времени</div>
+  <h2>📸 Снапшоты: откат за секунды</h2>
+  <p>Снапшот — слепок состояния ФС в момент времени. Делай ПЕРЕД рискованными действиями: большими обновлениями, правкой конфигов, экспериментами с ядром.</p>
+  <pre class="code">timeshift --create --comments "перед обновлением ядра"   <span class="c"># снапшот системы</span>
+timeshift --list && timeshift --restore --snapshot '…'   <span class="c"># откат</span>
+<span class="c"># btrfs (если ФС btrfs — снапшоты бесплатны и мгновенны):</span>
+sudo btrfs subvolume snapshot / /.snapshots/pre-upd
+<span class="c"># LVM:</span>
+sudo lvcreate -s -n snap -L 5G /dev/vg0/root</pre>
+  <div class="note warn"><b>Снапшот ≠ бэкап.</b> Снапшот живёт НА ТОМ ЖЕ диске: диск умер — умерли оба. Снапшот спасает от «руки кривые» (откат конфигурации), бэкап — от «диск умер / украли ноутбук / ransomware». Нужны ОБА: снапшот перед операцией, бэкап — по расписанию и off-site.</div>
+  <h3 style="margin-top:20px">Если система не грузится</h3>
+  <div class="rt">
+    <div class="rt-title">Аварийный набор</div>
+    <div class="rt-row"><span class="dst">Live USB</span><span>грузимся с флешки Ubuntu/Debian: доступ к дискам мертвой системы (примонтировать, спасти данные, поправить fstab/grub)</span></div>
+    <div class="rt-row"><span class="dst">chroot</span><span>«вселиться» в установленную систему с live-носителя: mount --bind /dev /proc /sys, chroot /mnt, переустановить grub/ядро</span></div>
+    <div class="rt-row"><span class="dst">GRUB rescue</span><span>если сломан загрузчик: загрузка с правильного раздела вручную или восстановление из chroot (grub-install, update-grub)</span></div>
+    <div class="rt-row"><span class="dst">Журнал прошлой загрузки</span><span>journalctl -b -1 с live-системы (если /var на месте) — почему падали перед смертью</span></div>
+  </div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <!-- edu-hub-nav -->
+  <a class="next-link" href="./01-chto-takoe-linux.html">Вперёд: Что такое Linux <span>→</span></a>
+  <a class="next-link" href="./08-set-iznutri.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">← Назад: Сеть изнутри</a>
+<!-- /edu-hub-nav -->
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>rsync(1) — man-страница: <a href="https://man7.org/linux/man-pages/man1/rsync.1.html">ссылка</a></li>
+      <li>Restic — официальная документация: <a href="https://restic.readthedocs.io/">ссылка</a></li>
+      <li>BorgBackup — документация: <a href="https://borgbackup.readthedocs.io/">ссылка</a></li>
+      <li>journalctl(1) — man-страница: <a href="https://man7.org/linux/man-pages/man1/journalctl.1.html">ссылка</a></li>
+      <li>Timeshift — проект: <a href="https://github.com/linuxmint/timeshift">ссылка</a></li>
+      <li>Правило бэкапа 3-2-1 — Wikipedia: <a href="https://en.wikipedia.org/wiki/Backup#3-2-1_rule">ссылка</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / linux · модуль 09 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА A: ПУТЬ БЭКАПА ============ */
+(function bkpGame(){
+  const pkt = document.getElementById('bkpPkt');
+  const wLabel = document.getElementById('bkpW');
+  const speech = document.getElementById('bkpSpeech');
+  const counter = document.getElementById('bkpStep');
+  const btnAuto = document.getElementById('bkpAuto');
+  const btnPrev = document.getElementById('bkpPrev');
+  const btnNext = document.getElementById('bkpNext');
+  const POS = {
+    data: [70, 144], pack: [250, 144], crypt: [430, 144],
+    local: [610, 144], remote: [790, 144], restore: [970, 144]
+  };
+  const LABELS = ['tar/restic снапшот', 'зашифровано', '/backup: копия 2', 'off-site: копия 3', 'restore ✅'];
+  const intro = ['💾', 'Задание', 'Тебе доверили единственные копии фотографий семьи за десять лет. Я — твой бэкап: проведи меня по всей цепочке до станции «восстановлено». Веди: «Шаг ›».'];
+  const STEPS = [
+    { to: 'pack', ava: '🗜️', who: 'Упаковщик', say: 'Что спасать: /home, /etc, дампы баз, список пакетов. tar czf — просто и вечно; restic backup /home — умно: дедупликация и снапшот-версии. Первый бэкап долгий, следующие — только изменения.' },
+    { to: 'crypt', ava: '🔐', who: 'Шифровальщик', say: 'В бэкапе ВСЁ: переписка, документы, пароли в конфигах. restic/borg шифруют сами, tar закрываем gpg/age. Passphrase записываем в менеджер паролей и НА БУМАГУ в сейф: утерянный ключ = потерянный бэкап.' },
+    { to: 'local', ava: '💿', who: 'Локальный диск', say: 'Копия №2 на втором диске/NAS: восстановление быстрое (гигабайты по локальной сети), ежедневные версии под рукой. Но одна корзина с оригиналом: пожар/кража/сгоревший контроллер забирают всё.' },
+    { to: 'remote', ava: '☁️', who: 'Off-site', say: 'Копия №3 в другом городе: restic -r sftp:backup@server:repo или облако (B2, Storage Box). Медленнее, зато дом может сгореть целиком — данные выживут. Правило 3-2-1 выполнено: 3 копии, 2 носителя, 1 off-site.' },
+    { to: 'restore', ava: '✅', who: 'Restore-тест', say: 'Финальная станция, которую пропускают все: restic restore / restic mount, распаковать tar, ввести пароль… И ТОЛЬКО теперь бэкап существует. Тестируй восстановление раз в месяц — битый архив или забытый пароль обнаруживаются только здесь.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.data : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    wLabel.textContent = LABELS[i];
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    wLabel.textContent = '/home + /etc';
+    pkt.setAttribute('transform', `translate(${POS.data[0]},${POS.data[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.data : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#bkpScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#bkpScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#bkpCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#bkpCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА E: СТРАТЕГИЯ 3-2-1 ============ */
+(function strategyGame(){
+  const box = document.getElementById('stToggles');
+  const speech = document.getElementById('stSpeech');
+  const score321 = document.getElementById('stScore321');
+  const boxLocal = document.getElementById('boxLocal');
+  const boxRemote = document.getElementById('boxRemote');
+  const linkL = document.getElementById('linkL');
+  const linkR = document.getElementById('linkR');
+  const TOGGLES = [
+    { k: 'disk2', label: '💿 Второй диск/NAS (копия 2)' },
+    { k: 'remote', label: '☁️ Off-site облако/VPS (копия 3)' },
+    { k: 'crypt', label: '🔐 Шифрование бэкапов' },
+    { k: 'cron', label: '⏰ Автозапуск по cron' },
+    { k: 'test', label: '✅ Ежемесячный restore-тест' }
+  ];
+  const state = { disk2: false, remote: false, crypt: false, cron: false, test: false };
+  function render(){
+    const copies = 1 + (state.disk2 ? 1 : 0) + (state.remote ? 1 : 0);
+    const media = 1 + (state.disk2 ? 1 : 0);
+    const offsite = state.remote ? 1 : 0;
+    score321.textContent = `3-2-1: копий ${copies}/3 · носителей ${media}/2 · off-site ${offsite}/1`;
+    const st = (on) => on ? 'var(--accent)' : 'var(--line)';
+    boxLocal.setAttribute('stroke', st(state.disk2));
+    boxRemote.setAttribute('stroke', st(state.remote));
+    const dash = (on) => { if (on) { return null; } return '6 6'; };
+    linkL.setAttribute('stroke', st(state.disk2));
+    linkR.setAttribute('stroke', st(state.remote));
+    linkL.setAttribute('stroke-dasharray', dash(state.disk2) || '');
+    linkR.setAttribute('stroke-dasharray', dash(state.remote) || '');
+    if (!linkL.getAttribute('stroke-dasharray')) linkL.removeAttribute('stroke-dasharray');
+    if (!linkR.getAttribute('stroke-dasharray')) linkR.removeAttribute('stroke-dasharray');
+    let say, ava = '🔢', bad = false;
+    if (!state.disk2 && !state.remote){
+      ava = '☠️'; bad = true;
+      say = 'Один оригинал и ноль копий. Смерть диска, кража ноутбука или ransomware — и данные исчезнут навсегда. Начни СЕГОДНЯ: второй диск + rsync/restic займёт полчаса, а спать будешь спокойнее.';
+    } else if (state.disk2 && !state.remote){
+      say = 'Есть локальная копия — уже лучше, но обе копии в ОДНОМ физическом месте: пожар, потоп и вор заберут всё сразу. Добавь off-site: облако или VPS за пару долларов в месяц закрывают последнюю дыру.';
+    } else if (copies >= 3 && state.crypt && state.cron && state.test){
+      ava = '🏆';
+      say = 'ИДЕАЛ: 3-2-1 собран, шифрование на месте, cron запускает без напоминаний, restore-тест подтверждает, что это бэкап, а не надежда. Именно так живут данные взрослых админов.';
+    } else if (copies >= 3){
+      const missing = [];
+      if (!state.crypt) missing.push('шифрование');
+      if (!state.cron) missing.push('автозапуск по cron (ручной бэкап не делается никогда)');
+      if (!state.test) missing.push('restore-тест (без него бэкап = надежда)');
+      say = '3-2-1 собран: три копии, два носителя, одна off-site. Не хватает: ' + missing.join(', ') + '. Добавь — и конфигурация станет образцовой.';
+    } else {
+      say = 'Копии есть, но до полного 3-2-1 не хватает off-site: локальный диск + облако/VPS = два носителя и одна копия вне дома.';
+    }
+    speak(speech, ava, 'Стратегия', say, bad);
+  }
+  TOGGLES.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tg' + (state[t.k] ? ' on' : '');
+    b.dataset.toggle = t.k;
+    b.setAttribute('aria-pressed', String(state[t.k]));
+    b.innerHTML = `<span class="led"></span>${t.label}`;
+    b.addEventListener('click', () => {
+      state[t.k] = !state[t.k];
+      b.classList.toggle('on', state[t.k]);
+      b.setAttribute('aria-pressed', String(state[t.k]));
+      render();
+    });
+    box.appendChild(b);
+  });
+  render();
+})();
+
+/* ============ ИГРА C: ДЕЖУРНЫЙ АДМИН ============ */
+(function dispatcher(){
+  const speech = document.getElementById('sSpeech');
+  const scoreEl = document.getElementById('sScore');
+  const continueBtn = document.getElementById('sContinue');
+  const doors = [document.getElementById('sdoor0'), document.getElementById('sdoor1'), document.getElementById('sdoor2')];
+  const lbls = [document.getElementById('sdoorLbl0'), document.getElementById('sdoorLbl1'), document.getElementById('sdoorLbl2')];
+  const rounds = [
+    {
+      sit: ['💽', 'Мониторинг', 'Раунд 1. Ночью сработала сирена: диск сервера заполнен на 100%. Твои действия?'],
+      opts: ['🧨 rm -rf /var/log — логи не нужны', '💸 Купить диск побольше и лечь спать', '🩺 df -h → du -sh → виновники: vacuum журнала, apt clean, docker prune, truncate живых логов'],
+      right: 2,
+      ok: 'Верно! Сначала диагноз: df -h покажет раздел, du -sh (или ncdu) — кто съел. Потом штатная уборка: journalctl --vacuum-size=200M, apt clean, docker system prune, logrotate. Живые логи — только truncate: rm открытого файла место НЕ вернёт (процесс держит inode). rm -rf /var/log убьёт диагностику на будущее.',
+      err: 'Подсказка: сначала найти виновника (df → du), потом штатные чистилки. Что безопасно освобождает место?'
+    },
+    {
+      sit: ['📉', 'Паникёр', 'Раунд 2. Сервис nginx не стартует после обновления. Где искать причину?'],
+      opts: ['📜 systemctl status nginx + journalctl -u nginx -e', '🎲 Метод тыка: перезапускать, пока не заработает', '🔮 Спросить у нейросети без единого лога'],
+      right: 0,
+      ok: 'Верно! status покажет код падения и последние строки, journalctl -u nginx -e — полный лог сервиса с ошибками (обычно там прямым текстом: «неверная директива в nginx.conf:42»). nginx -t проверит конфиг. Логи — не магия, а инструкция к действию: читай их ПЕРЕД тыком.',
+      err: 'Подсказка: у systemd есть журнал с логом каждого сервиса. Какие две команды покажут причину?'
+    },
+    {
+      sit: ['💾', 'Семья', 'Раунд 3. Родственники просят «сохранить все фотографии, мало ли». Правильная схема?'],
+      opts: ['💾 restic: шифрованные снапшоты на второй диск + off-site, по cron, с restore-тестами', '📂 Просто скопировать папку рядом на том же диске', '☁️ Залить в одно облако без шифрования и забыть'],
+      right: 0,
+      ok: 'Верно! restic/borg дают версии, дедупликацию и шифрование; второй диск + off-site закрывают 3-2-1; cron делает это без напоминаний; restore-тест раз в месяц доказывает, что данные достаются. «Папка рядом» умирает вместе с диском, одно облако — единая точка отказа + чужие админы видят твой архив.',
+      err: 'Подсказка: вспомни правило 3-2-1 + шифрование + автоматизацию + проверку. Какая схема покрывает всё?'
+    },
+    {
+      event: ['📸', 'Дежурство', 'СОБЫТИЕ: утром на сервер накатили крупное обновление — и оно не грузится. В шпаргалке подсвечена строка про снапшоты: вчера дежурный как раз сделал снапшот перед обновлением.'],
+      sit: ['🆘', 'Утро', 'Раунд 4. Система не грузится после обновления, снапшот вчерашний есть. Что делать?'],
+      opts: ['💿 Переустановить систему с нуля, потом неделю настраивать', '⏪ Откатиться на снапшот (timeshift --restore / btrfs), проверить, обновиться аккуратнее', '🙈 Подождать пару дней — авось само загрузится'],
+      right: 1,
+      ok: 'Верно! Снапшот для того и делался: timeshift --restore или откат btrfs-снапшота возвращают рабочую систему за минуты. Потом разбираемся спокойно: journalctl -b -1, тест обновления на копии/стенде. Переустановка с нуля — потерянный день там, где откат — пять минут. Именно поэтому снапшот ПЕРЕД обновлением — рефлекс.',
+      err: 'Подсказка: вчерашний снапшот — машина времени. Какой инструмент возвращает систему к нему?'
+    },
+    {
+      sit: ['🤔', 'Скептик', 'Раунд 5. «У меня бэкап есть: скрипт пишет архив на флешку раз в месяц». Чего не хватает, чтобы спать спокойно?'],
+      opts: ['✅ Ничего, идеальная схема', '📅 Делать раз в день вместо месяца', '🧪 Проверить restore + off-site копию + автоматизацию: архив на флешке рядом с машиной — не бэкап, а лотерея'],
+      right: 2,
+      ok: 'Верно! Три дыры: (1) бэкап никогда не восстанавливали — а вдруг архив битый или пароль утерян; (2) флешка лежит РЯДОМ: кража/пожар забирают и её; (3) раз в месяц руками = теряется до месяца работы. Рецепт: restore-тест сейчас, off-site копия, cron вместо «когда вспомню».',
+      err: 'Подсказка: вспомни 3-2-1 и станцию restore-теста. Сколько дыр в схеме «флешка раз в месяц»?'
+    }
+  ];
+  let r = 0, score = 0, locked = false;
+  function waitContinue(){
+    return new Promise(res => {
+      continueBtn.style.display = 'inline-flex';
+      continueBtn.onclick = () => { continueBtn.style.display = 'none'; res(); };
+    });
+  }
+  function setDoorLabel(i, text){
+    const t = lbls[i];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const cand = cur ? cur + ' ' + w : w;
+      if (cand.length > 26 && cur){ lines.push(cur); cur = w; } else { cur = cand; }
+    });
+    if (cur) lines.push(cur);
+    const n = lines.length;
+    lines.forEach((ln, k) => {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', t.getAttribute('x'));
+      ts.setAttribute('y', String(187 - (n - 1) * 8.5 + k * 17));
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+  }
+  function paintRound(){
+    const rd = rounds[r];
+    rd.opts.forEach((o, i) => {
+      setDoorLabel(i, o);
+      doors[i].classList.remove('ok', 'err');
+    });
+    speak(speech, rd.sit[0], rd.sit[1], rd.sit[2], false);
+    locked = false;
+  }
+  function clickDoor(i){
+    if (locked || r >= rounds.length) return;
+    const rd = rounds[r];
+    if (i === rd.right){
+      locked = true;
+      score++; scoreEl.textContent = `счёт: ${score} из ${rounds.length}`;
+      doors[i].classList.add('ok');
+      speak(speech, '✅', 'Старший админ', rd.ok, false);
+      setTimeout(async () => {
+        r++;
+        if (r < rounds.length){
+          if (rounds[r].event){
+            speak(speech, rounds[r].event[0], rounds[r].event[1], rounds[r].event[2], false);
+            document.getElementById('rowSnap').classList.add('hl');
+            await waitContinue();
+          }
+          await sleep(RM ? 300 : 2200);
+          paintRound();
+        } else {
+          speak(speech, '🏆', 'Старший админ', `Смена закрыта! Твой счёт: ${score} из ${rounds.length}. Если 5 из 5 — твои данные под защитой. Меньше — перечитай шпаргалку и обнови страницу.`, false);
+        }
+      }, RM ? 300 : 2400);
+    } else {
+      const d = doors[i];
+      d.classList.add('err');
+      speak(speech, '⚠️', 'Старший админ', rd.err, true);
+      setTimeout(() => d.classList.remove('err'), 600);
+    }
+  }
+  doors.forEach((d, i) => {
+    d.addEventListener('click', () => clickDoor(i));
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickDoor(i); } });
+  });
+  paintRound();
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Почему rm открытого процесса большого лога не освобождает место на диске?',
+    a: ['Это миф, освобождает', 'Файл удалён из каталога, но процесс держит inode — место вернётся только когда процесс закроет файл или умрёт; поэтому truncate -s 0', 'rm не работает с /var/log'], right: 1,
+    ex: 'df показывает занятое, du — файлы в каталогах; расхождение между ними — признак «удалённых, но открытых». Лечение: truncate -s 0 файл (обнуляет, не удаляя) или перезапуск процесса. Найти держателей: lsof | grep deleted.' },
+  { q: 'Как посмотреть, почему сервис упал ВЧЕРА, если машина с тех пор перезагружалась?',
+    a: ['Никак — журнал живёт одну загрузку', 'journalctl -b -1 — журнал предыдущей загрузки', 'cat /var/log/yesterday'], right: 1,
+    ex: 'journald хранит историю загрузок (если Storage=persistent, на Debian/Ubuntu обычно да): -b — текущая, -b -1 — предыдущая, --list-boots — все. Плюс journalctl -p err -b -1 — только ошибки вчерашней сессии.' },
+  { q: 'Правило бэкапа 3-2-1 — это:',
+    a: ['3 копии данных, на 2 разных носителях, 1 из них off-site', 'Бэкапить 3 раза в день в 2:1 ночи', '3 диска в одном RAID'], right: 0,
+    ex: 'Три копии (оригинал + две), два типа носителей (диск + облако), одна вне дома/офиса. RAID — НЕ бэкап: случайное удаление и ransomware зеркалируются в RAID мгновенно.' },
+  { q: 'Чем снапшот отличается от бэкапа?',
+    a: ['Ничем, синонимы', 'Снапшот живёт на том же диске и спасает от кривых рук; бэкап — отдельная копия, спасает от смерти диска/кражи', 'Снапшот делается только в облаке'], right: 1,
+    ex: 'Дополняют друг друга: timeshift/btrfs-снапшот ПЕРЕД обновлением = откат за минуты; бэкап off-site = выживание при потере железа. Только снапшоты — смерть диска унесёт и их.' },
+  { q: 'Какая команда безопасно синхронизирует каталог с бэкап-диском по ssh?',
+    a: ['rsync -avz --delete /home/ user@backup:/home/', 'cp -r /home/ user@backup', 'mv /home/* user@backup:/'], right: 0,
+    ex: 'rsync -a сохраняет права/симлинки/время, -z жмёт трафик, --delete приводит копию в точное соответствие (осторожно: зеркалирует и удаления!). По ssh — из коробки. Для версий и шифрования поверх — restic/borg.' }
+]);
+
+/* ============ HERO: ПАДАЮЩИЕ АРХИВЫ ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  const toks = ['rsync -avz', '💾', 'journalctl -e', 'restic snapshots', 'df -h', '3-2-1', 'tar czf', 'vacuum', 'timeshift', 'restore ✅'];
+  for (let i = 0; i < 18; i++){
+    const x = Math.random() * 1080;
+    const dur = 8 + Math.random() * 9;
+    const delay = -Math.random() * dur;
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x); t.setAttribute('y', '-30');
+    t.setAttribute('font-size', String(11 + Math.random() * 10));
+    t.setAttribute('font-family', "'JetBrains Mono', monospace");
+    t.setAttribute('fill', Math.random() < .55 ? 'var(--accent)' : '#8A97A4');
+    t.style.opacity = String(.08 + Math.random() * .16);
+    t.textContent = toks[Math.floor(Math.random() * toks.length)];
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'y'); a.setAttribute('from', '-30'); a.setAttribute('to', '640');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    t.appendChild(a); svg.appendChild(t);
+  }
+})();
+</script>
+</body>
+</html>
