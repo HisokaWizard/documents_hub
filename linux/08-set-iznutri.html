@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 08 · Сеть изнутри</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#B39DDB; --accent-dim:rgba(179,157,219,.13);   /* фиолет сети */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13);
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#14101C}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#DCD0F2}
+pre.code{font-family:var(--font-mono);font-size:13.5px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;overflow-x:auto;margin-top:14px;color:#DCD0F2;line-height:1.7}
+pre.code .c{color:var(--muted)}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#1A1626}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(179,157,219,.35))}
+.cable-g:focus{outline:none}
+.cable-g:focus-visible .out-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(179,157,219,.35))}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(179,157,219,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+.rt-row.hl{color:var(--accent)}
+.rt-row.hl .dst{color:var(--accent)}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.toggles{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tg{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:13px;background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--muted);transition:all .25s;user-select:none}
+.tg:hover{border-color:var(--accent)}
+.tg:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tg.on{color:var(--accent);border-color:var(--accent);background:var(--accent-dim)}
+.tg .led{width:9px;height:9px;border-radius:50%;background:var(--line);transition:background .25s,box-shadow .25s}
+.tg.on .led{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+
+.cable-g{cursor:pointer}
+.cable-hit{stroke:transparent;stroke-width:30;fill:none}
+.cable{stroke:var(--line);stroke-width:2.5;fill:none;transition:stroke .25s}
+.cable-g:hover .cable,.cable-g.ok .cable{stroke:var(--accent)}
+.cable-g.err .cable{stroke:var(--exposed)}
+.cable-g.err{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.out-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .25s}
+.cable-g:hover .out-box{stroke:var(--accent)}
+.cable-g.ok .out-box{stroke:var(--accent)}
+.cable-lbl{font-family:var(--font-body);font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(179,157,219,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#DCD0F2}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#ip" data-s="ip" aria-label="Адреса и маршруты"></a>
+  <a href="#journey" data-s="journey" aria-label="Путь запроса"></a>
+  <a href="#ifaces" data-s="ifaces" aria-label="Интерфейсы"></a>
+  <a href="#dns" data-s="dns" aria-label="DNS"></a>
+  <a href="#dispatch" data-s="dispatch" aria-label="Сетевой диагност"></a>
+  <a href="#ssh" data-s="ssh" aria-label="SSH"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Курс «Linux» · <b>Модуль 08</b> / 11</div>
+  <h1>СЕТЬ ИЗНУТРИ</h1>
+  <p class="lead">«Интернета нет» — это не диагноз, а четыре возможных поломки: адрес, маршрут, DNS, файрвол. У Linux есть команда на каждую проверку, и за десять минут ты научишься проходить весь чек-лист. Бонус: ssh — инструмент, которым админы пользуются каждый день чаще, чем браузером.</p>
+  <div class="hero-games">
+    <span>📡 путь запроса</span><span>🔌 интерфейсы</span><span>🩺 сетевой диагност</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="ip" class="reveal">
+  <div class="kicker">Паспорт машины</div>
+  <h2>🪪 Адреса и маршруты: ip вместо ifconfig</h2>
+  <pre class="code">ip a                       <span class="c"># все интерфейсы и их адреса (ifconfig устарел!)</span>
+ip r                       <span class="c"># таблица маршрутов: куда идёт трафик</span>
+ip link set eth0 down      <span class="c"># выключить интерфейс (up — включить)</span>
+ip -s link                 <span class="c"># статистика: пакеты, ошибки, дропы</span>
+hostnamectl                <span class="c"># имя машины; hostnamectl set-hostname newname</span>
+ping -c 4 8.8.8.8          <span class="c"># жив ли путь до конкретного IP</span>
+ping -c 4 ya.ru            <span class="c"># заодно проверяет DNS</span></pre>
+  <div class="rt">
+    <div class="rt-title">Как читать ip r</div>
+    <div class="rt-row"><span class="dst">default via 192.168.1.1 dev eth0</span><span>ГЛАВНАЯ строка: всё, что не локальная сеть, уходит через шлюз 192.168.1.1 (роутер) через eth0. Нет строки default — нет интернета, точка</span></div>
+    <div class="rt-row"><span class="dst">192.168.1.0/24 dev eth0</span><span>локальная сеть доступна напрямую, без шлюза</span></div>
+    <div class="rt-row"><span class="dst">metric / src</span><span>приоритет маршрута (меньше = приоритетнее) и исходящий адрес; при двух интерфейсах выигрывает меньший metric</span></div>
+  </div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 1 · путь с репликами</div>
+  <h2>📡 Путь запроса: curl example.com</h2>
+  <p>Одна команда — и пакет проделывает путь от твоей клавиатуры до дата-центра и обратно. Веди его по станциям («Авто» или «‹ Назад» / «Шаг ›»). Клик по станциям — карточки.</p>
+  <div class="scene-wrap">
+    <svg id="reqScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции сетевого запроса">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nCurl" data-node="curl" tabindex="0" role="button" aria-label="Станция: curl">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">⌨️ curl</text>
+        <text class="node-sub" x="70" y="214">example.com:443</text>
+      </g>
+      <g class="node-g" id="nDns" data-node="dns" tabindex="0" role="button" aria-label="Станция: DNS">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">🔍 DNS</text>
+        <text class="node-sub" x="250" y="214">имя → IP</text>
+      </g>
+      <g class="node-g" id="nRoute" data-node="route" tabindex="0" role="button" aria-label="Станция: маршрутизация">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">🗺️ Маршрут</text>
+        <text class="node-sub" x="430" y="214">default via …</text>
+      </g>
+      <g class="node-g" id="nNic" data-node="nic" tabindex="0" role="button" aria-label="Станция: интерфейс">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">🔌 eth0</text>
+        <text class="node-sub" x="610" y="214">кадр в провод</text>
+      </g>
+      <g class="node-g" id="nNet" data-node="net" tabindex="0" role="button" aria-label="Станция: интернет">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">🌍 Интернет</text>
+        <text class="node-sub" x="790" y="214">хопы и ASN</text>
+      </g>
+      <g class="node-g" id="nResp" data-node="resp" tabindex="0" role="button" aria-label="Станция: ответ">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">📥 Ответ</text>
+        <text class="node-sub" x="970" y="214">200 OK + HTML</text>
+      </g>
+      <g id="reqPkt" transform="translate(70,144)">
+        <circle r="13" fill="var(--accent)" opacity="0.25"></circle>
+        <circle id="reqCore" r="7" fill="var(--accent)" stroke="#8E76BE" stroke-width="2"></circle>
+        <text id="reqW" class="node-sub" x="0" y="-26" style="font-size:11px;fill:var(--accent)">GET /</text>
+      </g>
+    </svg>
+    <div class="speech" id="reqSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="reqAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="reqPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="reqNext" type="button">Шаг ›</button>
+      <span class="step-count" id="reqStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="reqCards">
+    <div class="icard" data-for="curl"><h3>⌨️ curl</h3><p>Клиент разбирает команду: протокол https, хост example.com, порт 443 (по умолчанию для https). Первым делом нужно имя превратить в IP-адрес — машины между собой говорят цифрами, имена — для людей.</p></div>
+    <div class="icard" data-for="dns"><h3>🔍 DNS-резолвер</h3><p>Сначала /etc/hosts (локальные подстановки), затем резолвер из /etc/resolv.conf (обычно systemd-resolved на 127.0.0.53). Кэш → корневые серверы → серверы .com → серверы example.com. Ответ: 93.184.216.34. Не отвечает DNS — «сайт не открывается», хотя интернет есть.</p></div>
+    <div class="icard" data-for="route"><h3>🗺️ Маршрутизация</h3><p>Ядро смотрит таблицу маршрутов (ip r): 93.184.216.34 не входит ни в одну локальную сеть → срабатывает default via 192.168.1.1 — «если не знаешь куда, неси роутеру». Нет default-маршрута — трафик никуда не уходит.</p></div>
+    <div class="icard" data-for="nic"><h3>🔌 Интерфейс</h3><p>Пакет упаковывается в кадр с MAC-адресом роутера и уходит через eth0 (или wlan0). Файрвол (nftables/ufw) проверяет пакет на OUTPUT — если правило запрещает, здесь он и умрёт, а curl скажет «Operation not permitted».</p></div>
+    <div class="icard" data-for="net"><h3>🌍 Интернет</h3><p>Роутер провайдера, магистральные каналы, десятки хопов между автономными системами — путь видно в traceroute/mtr. Каждый хоп уменьшает TTL пакета; на этом, кстати, и работает traceroute: слушает «time exceeded» от промежуточных роутеров.</p></div>
+    <div class="icard" data-for="resp"><h3>📥 Ответ</h3><p>Сервер example.com отвечает: TLS-рукопожатие (сертификат, ключи), затем HTTP 200 OK + HTML. Обратный путь по тем же таблицам маршрутов. curl печатает страницу; -v показал бы каждый шаг — полезнейший флаг диагностики.</p></div>
+  </div>
+</section>
+
+<section id="ifaces" class="reveal">
+  <div class="kicker">Игра 2 · тумблеры</div>
+  <h2>🔌 Интерфейсы: что включено, то и работает</h2>
+  <p>У машины может быть несколько сетевых «дверей» одновременно. Щёлкай тумблеры — комментатор расскажет, что происходит со связностью при каждой комбинации.</p>
+  <div class="toggles" id="ifaceToggles"></div>
+  <div class="scene-wrap">
+    <svg id="ifaceScene" class="scene-svg" viewBox="0 0 1060 150" role="img" aria-label="Схема интерфейсов и связности">
+      <rect id="boxHost" x="30" y="35" width="240" height="80" rx="12" fill="var(--surface2)" stroke="var(--accent)" stroke-width="1.5"></rect>
+      <text class="node-label" x="150" y="70">🖥️ Твоя машина</text>
+      <text class="node-sub" id="hostAddr" x="150" y="92">адреса: —</text>
+      <rect id="boxNet" x="790" y="35" width="240" height="80" rx="12" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"></rect>
+      <text class="node-label" x="910" y="70">🌍 Интернет</text>
+      <text class="node-sub" x="910" y="92">example.com</text>
+      <line id="linkMain" class="wire" x1="270" y1="75" x2="790" y2="75" stroke-dasharray="6 6"></line>
+      <text class="node-sub" id="linkLbl" x="530" y="60" style="font-size:12px">нет связи</text>
+      <rect id="boxLo" x="380" y="42" width="300" height="66" rx="12" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"></rect>
+      <text class="node-label" x="530" y="70">🔁 lo (127.0.0.1)</text>
+      <text class="node-sub" x="530" y="90">локальные сервисы всегда живы</text>
+    </svg>
+    <div class="speech" id="ifaceSpeech"></div>
+  </div>
+  <div class="info-cards" id="ifaceCards">
+    <div class="icard" data-for="eth0"><h3>🔌 eth0 — провод</h3><p>Проводной Ethernet: надёжнее и быстрее Wi-Fi, поэтому на серверах и малинах — только он. Имя может быть другим (enp3s0 — «предсказуемые имена» systemd). Адрес получает по DHCP от роутера или статикой из netplan/NetworkManager.</p></div>
+    <div class="icard" data-for="wlan0"><h3>📶 wlan0 — Wi-Fi</h3><p>Беспроводной интерфейс: управляется wpa_supplicant/NetworkManager, сеть выбирается по SSID и паролю. Если включены и провод, и Wi-Fi — трафик пойдёт по маршруту с меньшим metric (обычно провод).</p></div>
+    <div class="icard" data-for="tun0"><h3>🛡️ tun0 — VPN</h3><p>Виртуальный интерфейс VPN-туннеля (<a href="../vpn/README.md">курс VPN</a>): весь трафик (или его часть — split tunneling) заворачивается в шифрованный туннель до VPN-сервера. Для системы это обычный сетевой интерфейс со своим адресом и маршрутом.</p></div>
+    <div class="icard" data-for="lo"><h3>🔁 lo — loopback</h3><p>127.0.0.1: машина говорит сама с собой, не выходя в провод. На нём живут локальные сервисы (база данных для локального приложения, systemd-resolved). lo выключить практически невозможно — и не нужно.</p></div>
+    <div class="icard" data-for="all-off"><h3>🚫 Всё выключено</h3><p>Ни одного адреса, кроме lo: пинг 8.8.8.8 не проходит, default-маршрута нет. Так выглядит « Network is unreachable» — ошибка, которую curl выдаёт ещё ДО обращения к DNS.</p></div>
+    <div class="icard" data-for="two-up"><h3>⚖️ Два интерфейса вверх</h3><p>Когда подняты и eth0, и wlan0, решает таблица маршрутов: default-маршрут с меньшим metric побеждает. Второй интерфейс остаётся запасным или обслуживает свою подсеть — конфликта нет, Linux умеет в мультихоуминг.</p></div>
+  </div>
+</section>
+
+<section id="dns" class="reveal">
+  <div class="kicker">Имена</div>
+  <h2>🔍 DNS: кто переводит имена</h2>
+  <pre class="code">dig +short example.com      <span class="c"># IP домена (современный инструмент)</span>
+dig example.com             <span class="c"># полный ответ: какой сервер ответил, TTL, записи</span>
+nslookup example.com        <span class="c"># старый аналог dig</span>
+getent hosts example.com    <span class="c"># ЧЕСТНЫЙ путь резолвинга: и /etc/hosts, и DNS</span>
+cat /etc/resolv.conf        <span class="c"># какой резолвер настроен (nameserver …)</span>
+cat /etc/hosts              <span class="c"># локальные подстановки имён — проверяются ПЕРЕД DNS</span>
+resolvectl status           <span class="c"># systemd-resolved: DNS по интерфейсам, DNSSEC</span></pre>
+  <div class="rt">
+    <div class="rt-title">Порядок поиска имени</div>
+    <div class="rt-row"><span class="dst">1. /etc/hosts</span><span>локальная таблица: «127.0.0.1 localhost», можно прописать свой домен на любой IP — работает без DNS вообще</span></div>
+    <div class="rt-row"><span class="dst">2. Кэш резолвера</span><span>systemd-resolved хранит недавние ответы (resolvectl flush-caches — очистить)</span></div>
+    <div class="rt-row"><span class="dst">3. DNS-серверы</span><span>из resolv.conf/настроек интерфейса: рекурсивный запрос до корневого сервера и вниз по дереву</span></div>
+    <div class="rt-row"><span class="dst">Симптом поломки</span><span>ping 8.8.8.8 работает, ping ya.ru — «Name or service not known» → сломан DNS, а не интернет. Лечится: смена nameserver или /etc/hosts на время</span></div>
+  </div>
+</section>
+
+<section id="dispatch" class="reveal">
+  <div class="kicker">Игра 3 · диспетчер</div>
+  <h2>🩺 Сетевой диагност: чек-лист поломки</h2>
+  <p>Пользователи жалуются на сеть — твоя задача выбрать правильный инструмент диагностики. Шпаргалка — над сценой. Таймера нет.</p>
+  <div class="rt" id="nCheat">
+    <div class="rt-title">Шпаргалка диагноста</div>
+    <div class="rt-row" id="rowDiag"><span class="dst">🩺 Лестница диагностики</span><span>ip a (адрес есть?) → ip r (default есть?) → ping шлюз → ping 8.8.8.8 → dig домен → curl -v сайт: каждый шаг сужает круг</span></div>
+    <div class="rt-row" id="rowPorts"><span class="dst">🔌 Порты</span><span>ss -tulpn: кто какие порты слушает (t TCP, u UDP, l слушающие, p процесс); ss -tn — активные соединения</span></div>
+    <div class="rt-row" id="rowAddr"><span class="dst">🪪 Адреса</span><span>ip a — свои адреса; curl ifconfig.me — внешний IP; hostnamectl — имя машины</span></div>
+    <div class="rt-row" id="rowSsh"><span class="dst">🔐 SSH-гигиена</span><span>ключи вместо пароля, PermitRootLogin no, запасная сессия при правке sshd_config, консоль хостера как план Б</span></div>
+    <div class="rt-row" id="rowTrace"><span class="dst">🗺️ Где тормозит</span><span>mtr адрес — путь по хопам с потерями и задержками вживую; traceroute — классика; ping -c 100 — статистика потерь</span></div>
+  </div>
+  <div class="scene-wrap">
+    <div class="speech" id="sSpeech"></div>
+    <svg id="sScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Три двери диагностики">
+      <line class="wire" x1="60" y1="60" x2="1000" y2="60"></line>
+      <g class="cable-g" id="sdoor0" tabindex="0" role="button" aria-label="Вариант 1">
+        <path class="cable-hit" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <path class="cable" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <rect class="out-box" x="95" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl0" x="200" y="187">дверь 1</text>
+      </g>
+      <g class="cable-g" id="sdoor1" tabindex="0" role="button" aria-label="Вариант 2">
+        <path class="cable-hit" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <path class="cable" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <rect class="out-box" x="425" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl1" x="530" y="187">дверь 2</text>
+      </g>
+      <g class="cable-g" id="sdoor2" tabindex="0" role="button" aria-label="Вариант 3">
+        <path class="cable-hit" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <path class="cable" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <rect class="out-box" x="755" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl2" x="860" y="187">дверь 3</text>
+      </g>
+      <text class="node-sub" x="60" y="34" style="font-size:12px">жалоба →</text>
+    </svg>
+    <div class="btn-row">
+      <span class="score" id="sScore">счёт: 0</span>
+      <button class="btn" id="sContinue" type="button" style="display:none">Понятно, продолжить ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="ssh" class="reveal">
+  <div class="kicker">Главный инструмент</div>
+  <h2>🔐 SSH: удалённый доступ по-взрослому</h2>
+  <pre class="code">ssh user@server                 <span class="c"># вход (порт 22); ssh -p 2222 user@server — свой порт</span>
+ssh -i ~/.ssh/work_key user@srv <span class="c"># конкретный ключ</span>
+scp file.txt user@srv:/tmp/     <span class="c"># копирование файла по ssh</span>
+rsync -avz dir/ user@srv:/backup/dir/  <span class="c"># синхронизация каталога (модуль 09)</span>
+ssh user@srv "df -h"            <span class="c"># выполнить команду и выйти</span></pre>
+  <h3 style="margin-top:20px">~/.ssh/config — алиасы вместо длинных команд</h3>
+  <pre class="code">Host pi
+    HostName 192.168.1.50
+    User hisoka
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519
+<span class="c"># теперь просто: ssh pi</span></pre>
+  <div class="rt">
+    <div class="rt-title">Закалка серверного sshd (/etc/ssh/sshd_config)</div>
+    <div class="rt-row"><span class="dst">PasswordAuthentication no</span><span>только ключи: брутфорс по паролям становится бессмысленным (ключи ставим ДО отключения паролей!)</span></div>
+    <div class="rt-row"><span class="dst">PermitRootLogin no</span><span>root заходит только через sudo из-под своего логина — журнал знает, кто это был</span></div>
+    <div class="rt-row"><span class="dst">AllowUsers hisoka</span><span>белый список пользователей ssh (опционально, но дёшево и сердито)</span></div>
+    <div class="rt-row"><span class="dst">sudo systemctl reload ssh</span><span>применить; ПЕРЕД этим держи вторую открытую сессию — если конфиг кривой, ты не окажешься за дверью</span></div>
+    <div class="rt-row"><span class="dst">fail2ban</span><span>бонус-слой: банит IP за серию неудачных попыток входа</span></div>
+  </div>
+  <div class="note warn"><b>Золотое правило удалёнщика:</b> правя сеть или sshd на удалённой машине, ДЕРЖИ ЗАПАСНУЮ сессию открытой и знай, где у хостера веб-консоль (VNC/IPMI/serial). Половина историй «сервер недоступен» начинается со «я поменял конфиг и сохранил».</div>
+  <h3 style="margin-top:20px">Файрвол за пять минут (ufw)</h3>
+  <pre class="code">sudo ufw default deny incoming   <span class="c"># запретить всё входящее</span>
+sudo ufw default allow outgoing  <span class="c"># исходящее разрешить</span>
+sudo ufw allow 22/tcp            <span class="c"># ssh (или свой порт!)</span>
+sudo ufw allow 80,443/tcp        <span class="c"># веб, если сервер смотрит в интернет</span>
+sudo ufw enable && sudo ufw status numbered</pre>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <!-- edu-hub-nav -->
+  <a class="next-link" href="./01-chto-takoe-linux.html">Вперёд: Что такое Linux <span>→</span></a>
+  <a class="next-link" href="./07-pakety-i-soft.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">← Назад: Пакеты и софт</a>
+<!-- /edu-hub-nav -->
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>ip(8) — man-страница: <a href="https://man7.org/linux/man-pages/man8/ip.8.html">ссылка</a></li>
+      <li>ss(8) — man-страница: <a href="https://man7.org/linux/man-pages/man8/ss.8.html">ссылка</a></li>
+      <li>dig(1) — man-страница Ubuntu: <a href="https://manpages.ubuntu.com/manpages/noble/man1/dig.1.html">ссылка</a></li>
+      <li>OpenSSH — официальная документация: <a href="https://www.openssh.com/manual.html">ссылка</a></li>
+      <li>ssh_config(5) — man-страница клиентского конфига: <a href="https://man7.org/linux/man-pages/man5/ssh_config.5.html">ссылка</a></li>
+      <li>UFW — Ubuntu wiki: <a href="https://help.ubuntu.com/community/UFW">ссылка</a></li>
+      <li>Курс VPN в этом хабе — туннели и шифрование: <a href="../vpn/README.md">vpn/README</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / linux · модуль 08 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА A: ПУТЬ ЗАПРОСА ============ */
+(function reqGame(){
+  const pkt = document.getElementById('reqPkt');
+  const wLabel = document.getElementById('reqW');
+  const speech = document.getElementById('reqSpeech');
+  const counter = document.getElementById('reqStep');
+  const btnAuto = document.getElementById('reqAuto');
+  const btnPrev = document.getElementById('reqPrev');
+  const btnNext = document.getElementById('reqNext');
+  const POS = {
+    curl: [70, 144], dns: [250, 144], route: [430, 144],
+    nic: [610, 144], net: [790, 144], resp: [970, 144]
+  };
+  const LABELS = ['93.184.216.34', 'default via 192.168.1.1', 'кадр → eth0', '14 хопов', '200 OK'];
+  const intro = ['⌨️', 'Запрос', 'Ты набрал curl https://example.com и нажал Enter. Я — твой запрос, и мне предстоит превратиться в IP, дойти до дата-центра и вернуться HTML-страницей. Веди: «Шаг ›».'];
+  const STEPS = [
+    { to: 'dns', ava: '🔍', who: 'DNS-резолвер', say: 'Сначала /etc/hosts — пусто. Потом systemd-resolved (127.0.0.53): кэш пуст, спрашиваем у вышестоящего DNS. Ответ: example.com = 93.184.216.34. Если бы DNS сломался, curl умер бы здесь с «Could not resolve host» — при живом интернете.' },
+    { to: 'route', ava: '🗺️', who: 'Таблица маршрутов', say: 'Ядро сверяет 93.184.216.34 с маршрутами: ни в одну локальную сеть не попадает → default via 192.168.1.1 dev eth0: «не знаешь куда — неси роутеру». Без строки default ошибка была бы «Network is unreachable».' },
+    { to: 'nic', ava: '🔌', who: 'Интерфейс eth0', say: 'TLS-рукопожатие упаковано в IP-пакет, пакет — в кадр Ethernet с MAC-адресом роутера. Файрвол на OUTPUT проверил и пропустил. Кадр уходит в провод. Дальше — не наша зона ответственности: эстафета роутеров.' },
+    { to: 'net', ava: '🌍', who: 'Магистрали', say: 'Роутер провайдера → магистраль → ещё несколько автономных систем. TTL тает на каждом хопе; именно поэтому mtr/traceroute видят путь: роутеры отвечают «time exceeded», когда TTL обнуляется.' },
+    { to: 'resp', ava: '📥', who: 'Ответ', say: 'Сервер завершил TLS, обработал GET / и вернул 200 OK с HTML. Пакеты вернулись обратным путём, curl напечатал страницу. Весь круг — десятки миллисекунд. Теперь ты знаешь ВСЕ места, где это может сломаться.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.curl : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    wLabel.textContent = LABELS[i];
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    wLabel.textContent = 'GET /';
+    pkt.setAttribute('transform', `translate(${POS.curl[0]},${POS.curl[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.curl : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#reqScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#reqScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#reqCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#reqCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА E: ИНТЕРФЕЙСЫ ============ */
+(function ifaceGame(){
+  const box = document.getElementById('ifaceToggles');
+  const speech = document.getElementById('ifaceSpeech');
+  const linkMain = document.getElementById('linkMain');
+  const linkLbl = document.getElementById('linkLbl');
+  const hostAddr = document.getElementById('hostAddr');
+  const boxNet = document.getElementById('boxNet');
+  const IFACES = [
+    { k: 'eth0', label: '🔌 eth0 (провод)', addr: '192.168.1.50' },
+    { k: 'wlan0', label: '📶 wlan0 (Wi-Fi)', addr: '192.168.1.77' },
+    { k: 'tun0', label: '🛡️ tun0 (VPN)', addr: '10.8.0.2' }
+  ];
+  const state = { eth0: true, wlan0: false, tun0: false };
+
+  function pickCard(){
+    const up = IFACES.filter(i => state[i.k]).map(i => i.k);
+    if (up.length === 0) return 'all-off';
+    if (up.length >= 2 && up.includes('eth0')) return 'two-up';
+    return up[0];
+  }
+  function render(){
+    const up = IFACES.filter(i => state[i.k]);
+    const hasOut = up.some(i => i.k !== 'lo');
+    hostAddr.textContent = 'адреса: ' + (up.length ? up.map(i => i.addr).join(', ') : 'только 127.0.0.1');
+    if (hasOut){
+      linkMain.setAttribute('stroke', 'var(--accent)');
+      linkMain.removeAttribute('stroke-dasharray');
+      linkLbl.textContent = state.tun0 ? 'через шифрованный туннель' : 'связь есть';
+      boxNet.setAttribute('stroke', 'var(--accent)');
+    } else {
+      linkMain.setAttribute('stroke', 'var(--line)');
+      linkMain.setAttribute('stroke-dasharray', '6 6');
+      linkLbl.textContent = 'нет связи';
+      boxNet.setAttribute('stroke', 'var(--line)');
+    }
+    let say, ava = '🌐', bad = false;
+    if (!hasOut){
+      ava = '🚫'; bad = true;
+      say = 'Все внешние интерфейсы лежат: остался только lo (127.0.0.1). Локальные сервисы живы, но наружу — никак: curl выдаст «Network is unreachable» ещё до DNS. Лечим: ip link set eth0 up / переподключение Wi-Fi / проверка кабеля.';
+    } else if (state.tun0 && state.eth0){
+      say = 'VPN поверх провода: default-маршрут уходит в tun0, трафик шифруется до VPN-сервера. Внешний IP теперь адрес сервера, а не провайдера. Провод при этом остаётся физической дорогой — VPN не работает без нижнего интерфейса.';
+    } else if (state.eth0 && state.wlan0){
+      say = 'Провод и Wi-Fi одновременно: работают оба, но default-маршрут один — с меньшим metric (обычно провод). Wi-Fi — горячий резерв: при обрыве кабеля маршрут перестроится (NetworkManager) или не перестроится (статика) — зависит от настроек.';
+    } else if (state.tun0 && !state.eth0 && !state.wlan0){
+      ava = '⚠️'; bad = true;
+      say = 'Странная картина: tun0 поднят, а нижнего интерфейса нет. Туннель — виртуальная дорога, ей нужна физическая: без eth0/wlan0 пакеты в tun0 не дойдут до VPN-сервера. Сначала поднимаем носитель.';
+    } else if (state.eth0){
+      say = 'Классика сервера: один провод, адрес 192.168.1.50 по DHCP, default через роутер. Всё внешнее общение — через него. Проверь себя: ip a, ip r, ping шлюза.';
+    } else if (state.wlan0){
+      say = 'Работаем по Wi-Fi: адрес 192.168.1.77 от роутера. Для ноутбука норма, для сервера — компромисс: провод надёжнее и быстрее. wpa_supplicant/NetworkManager держат ассоциацию с точкой доступа.';
+    } else {
+      say = 'Поднят только tun0 — и это почти бесполезно без нижнего интерфейса (см. предупреждение). Включи eth0 или wlan0.';
+    }
+    speak(speech, ava, 'Связность', say, bad);
+    const cardKey = pickCard();
+    document.querySelectorAll('#ifaceCards .icard').forEach(c => c.classList.toggle('sel', c.dataset.for === cardKey));
+  }
+  IFACES.forEach(f => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tg' + (state[f.k] ? ' on' : '');
+    b.dataset.iface = f.k;
+    b.setAttribute('aria-pressed', String(state[f.k]));
+    b.innerHTML = `<span class="led"></span>${f.label}`;
+    b.addEventListener('click', () => {
+      state[f.k] = !state[f.k];
+      b.classList.toggle('on', state[f.k]);
+      b.setAttribute('aria-pressed', String(state[f.k]));
+      render();
+    });
+    box.appendChild(b);
+  });
+  render();
+})();
+
+/* ============ ИГРА C: СЕТЕВОЙ ДИАГНОСТ ============ */
+(function dispatcher(){
+  const speech = document.getElementById('sSpeech');
+  const scoreEl = document.getElementById('sScore');
+  const continueBtn = document.getElementById('sContinue');
+  const doors = [document.getElementById('sdoor0'), document.getElementById('sdoor1'), document.getElementById('sdoor2')];
+  const lbls = [document.getElementById('sdoorLbl0'), document.getElementById('sdoorLbl1'), document.getElementById('sdoorLbl2')];
+  const rounds = [
+    {
+      sit: ['🌐', 'Пользователь', 'Раунд 1. «Сайты не открываются!» С чего начать диагностику на его машине?'],
+      opts: ['🔁 Переустановить систему — наверняка поможет', '🩺 Лестница: ip a → ip r → ping шлюз → ping 8.8.8.8 → dig домен', '📞 Позвонить провайдеру и ждать'],
+      right: 1,
+      ok: 'Верно! Лестница диагностики сужает круг на каждом шаге: нет адреса — проблема интерфейса/DHCP; нет default — маршруты; пинг IP не идёт — физика/провайдер; пинг IP идёт, dig падает — DNS; всё работает, кроме сайтов — файрвол/прокси. Звонок провайдеру — после проверки своей стороны.',
+      err: 'Подсказка: диагностика идёт от своего к чужому: адрес → маршрут → шлюз → внешний IP → DNS. Какая последовательность?'
+    },
+    {
+      sit: ['🔌', 'Админ', 'Раунд 2. Нужно узнать, какие порты слушает сервер и какие процессы за ними стоят.'],
+      opts: ['🔌 ss -tulpn', '📊 top — там всё видно', '📁 ls /etc/ports'],
+      right: 0,
+      ok: 'Верно! ss -tulpn: t — TCP, u — UDP, l — слушающие, p — процесс с PID, n — числа вместо имён. Вывод вида *:22 sshd — сразу видно и порт, и владельца. netstat — устаревший аналог, /etc/ports не существует, top показывает CPU/память, а не порты.',
+      err: 'Подсказка: слушающие сокеты с привязкой к процессам показывает специальная команда из iproute2. ss -…?'
+    },
+    {
+      sit: ['🪪', 'Любопытный', 'Раунд 3. Как узнать свой локальный IP и свой внешний IP (тот, что видят сайты)?'],
+      opts: ['🪪 ip a — локальный; curl ifconfig.me — внешний', '🌍 Оба показывает ping', '📄 Оба лежат в /etc/hosts'],
+      right: 0,
+      ok: 'Верно! ip a показывает адреса интерфейсов (локальные, за NAT роутера), а внешний — это адрес, под которым тебя видит интернет: его знает только внешняя сторона, поэтому спрашиваем у сервиса: curl ifconfig.me. За NAT они почти всегда разные.',
+      err: 'Подсказка: локальный адрес виден на интерфейсе, внешний — только снаружи. Какая команда спрашивает внешний сервис?'
+    },
+    {
+      event: ['🔐', 'Тревога', 'СОБЫТИЕ: поправил sshd_config на удалённом сервере, сохранил — и ssh перестал пускать. В шпаргалке подсвечена строка SSH-гигиены: там и план спасения.'],
+      sit: ['🆘', 'Спасение', 'Раунд 4. ssh не пускает после правки конфига. Что делать?'],
+      opts: ['🔁 Ждать — само починится', '💥 Перезагрузить сервер вслепую', '🖥️ Веб-консоль хостера (VNC/IPMI): зайти мимо ssh и откатить конфиг'],
+      right: 2,
+      ok: 'Верно! Консоль хостера — независимый от сети вход: правим/откатываем sshd_config, reload ssh. Профилактика на будущее: перед reload держать ВТОРУЮ открытую сессию, проверять конфиг (sshd -t), а серьёзные правки делать на стенде. Перезагрузка вслепую может добить машину, если ошибка была не только в sshd.',
+      err: 'Подсказка: нужен вход, который НЕ зависит от ssh. Что есть у любого хостера на крайний случай?'
+    },
+    {
+      sit: ['🐌', 'Тормоз', 'Раунд 5. «Интернет медленный, страницы грузятся вечно». Как найти, где именно теряются пакеты?'],
+      opts: ['🗺️ mtr адрес: путь по хопам с потерями и задержками в реальном времени', '📏 Измерить линейкой длину кабеля', '🔊 Пинговать роутер соседа'],
+      right: 0,
+      ok: 'Верно! mtr объединяет traceroute и ping: видно каждый хоп, процент потерь и задержку — где начинаются звёздочки и рост ms, там и проблема (часто — hop провайдера или беспроводной сегмент). traceroute — статичный аналог, ping -c 100 даст общую статистику потерь.',
+      err: 'Подсказка: нужен инструмент, показывающий КАЖДЫЙ хоп пути с потерями и задержками. Traceroute + ping в одном флаконе.'
+    }
+  ];
+  let r = 0, score = 0, locked = false;
+  function waitContinue(){
+    return new Promise(res => {
+      continueBtn.style.display = 'inline-flex';
+      continueBtn.onclick = () => { continueBtn.style.display = 'none'; res(); };
+    });
+  }
+  function setDoorLabel(i, text){
+    const t = lbls[i];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const cand = cur ? cur + ' ' + w : w;
+      if (cand.length > 26 && cur){ lines.push(cur); cur = w; } else { cur = cand; }
+    });
+    if (cur) lines.push(cur);
+    const n = lines.length;
+    lines.forEach((ln, k) => {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', t.getAttribute('x'));
+      ts.setAttribute('y', String(187 - (n - 1) * 8.5 + k * 17));
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+  }
+  function paintRound(){
+    const rd = rounds[r];
+    rd.opts.forEach((o, i) => {
+      setDoorLabel(i, o);
+      doors[i].classList.remove('ok', 'err');
+    });
+    speak(speech, rd.sit[0], rd.sit[1], rd.sit[2], false);
+    locked = false;
+  }
+  function clickDoor(i){
+    if (locked || r >= rounds.length) return;
+    const rd = rounds[r];
+    if (i === rd.right){
+      locked = true;
+      score++; scoreEl.textContent = `счёт: ${score} из ${rounds.length}`;
+      doors[i].classList.add('ok');
+      speak(speech, '✅', 'Диагност', rd.ok, false);
+      setTimeout(async () => {
+        r++;
+        if (r < rounds.length){
+          if (rounds[r].event){
+            speak(speech, rounds[r].event[0], rounds[r].event[1], rounds[r].event[2], false);
+            document.getElementById('rowSsh').classList.add('hl');
+            await waitContinue();
+          }
+          await sleep(RM ? 300 : 2200);
+          paintRound();
+        } else {
+          speak(speech, '🏆', 'Диагност', `Обход завершён! Твой счёт: ${score} из ${rounds.length}. Если 5 из 5 — сеть для тебя открытая книга. Меньше — перечитай шпаргалку и обнови страницу.`, false);
+        }
+      }, RM ? 300 : 2400);
+    } else {
+      const d = doors[i];
+      d.classList.add('err');
+      speak(speech, '⚠️', 'Диагност', rd.err, true);
+      setTimeout(() => d.classList.remove('err'), 600);
+    }
+  }
+  doors.forEach((d, i) => {
+    d.addEventListener('click', () => clickDoor(i));
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickDoor(i); } });
+  });
+  paintRound();
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Куда система смотрит ПЕРЕД обращением к DNS?',
+    a: ['В браузерный кэш', 'В /etc/hosts — локальная таблица имён', 'В /etc/passwd'], right: 1,
+    ex: 'Порядок резолвинга (nsswitch.conf): сначала /etc/hosts, потом кэш systemd-resolved, потом DNS-серверы. Поэтому запись в hosts перекрывает любой DNS — этим пользуются для локальной разработки и… рекламные блокировщики.' },
+  { q: 'Строка «default via 192.168.1.1 dev eth0» означает:',
+    a: ['Весь трафик ходит только на 192.168.1.1', 'Всё, что не подходит под другие маршруты, отправляется шлюзу 192.168.1.1 через eth0', 'Это адрес твоей машины'], right: 1,
+    ex: 'Default-маршрут — «правило последней надежды»: локальные сети достижимы напрямую, а всё остальное несётся роутеру (шлюзу). Без этой строки в ip r интернета нет, даже если адрес и кабель в порядке.' },
+  { q: 'Что показывает ss -tulpn?',
+    a: ['Список пользователей сети', 'Все слушающие TCP/UDP-порты с процессами-владельцами', 'Скорость сети'], right: 1,
+    ex: 't — TCP, u — UDP, l — listening, p — process (имя и PID), n — числовые адреса/порты. Первая команда при вопросе «а что у нас торчит наружу?»: каждый лишний слушающий порт — поверхность атаки.' },
+  { q: 'Почему при правке sshd_config нужно держать вторую сессию открытой?',
+    a: ['Чтобы быстрее печатать', 'Если конфиг сломает доступ — через старую сессию можно откатить правки, не потеряв управление', 'Это ускоряет ssh'], right: 1,
+    ex: 'Ошибка в sshd_config + reload = дверь захлопнулась. Живая вторая сессия не зависит от нового конфига: откатываем файл, делаем reload заново. Плюс sshd -t проверяет синтаксис до применения, а веб-консоль хостера — план Б.' },
+  { q: 'mtr отличается от traceroute тем, что:',
+    a: ['Работает только по Wi-Fi', 'Показывает путь по хопам В ДИНАМИКЕ: потери и задержки на каждом хопе обновляются в реальном времени', 'Шифрует трафик'], right: 1,
+    ex: 'traceroute показывает путь один раз; mtr гоняет пакеты непрерывно и рисует статистику по каждому хопу: Loss% и задержки. Где начинаются потери/скачки — там и узкое место (важно: промежуточные роутеры могут занижать приоритет ответов — смотри на КОНЕЧНЫЙ хоп).' }
+]);
+
+/* ============ HERO: ВОЛНЫ И ПАКЕТЫ ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  const toks = ['ping', '93.184.216.34', 'ssh pi', 'dig +short', 'default via', ':443', 'ss -tulpn', '200 OK', 'ttl=54', 'mtr'];
+  for (let i = 0; i < 18; i++){
+    const y = 40 + Math.random() * 540;
+    const dur = 7 + Math.random() * 8;
+    const delay = -Math.random() * dur;
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', '-260'); t.setAttribute('y', y);
+    t.setAttribute('font-size', String(11 + Math.random() * 9));
+    t.setAttribute('font-family', "'JetBrains Mono', monospace");
+    t.setAttribute('fill', Math.random() < .55 ? 'var(--accent)' : '#8A97A4');
+    t.style.opacity = String(.08 + Math.random() * .16);
+    t.textContent = toks[Math.floor(Math.random() * toks.length)];
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'x'); a.setAttribute('from', '-260'); a.setAttribute('to', '1120');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    t.appendChild(a); svg.appendChild(t);
+  }
+})();
+</script>
+</body>
+</html>
