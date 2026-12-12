@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 11 · Комфортная среда</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#E86D9C; --accent-dim:rgba(232,109,156,.13);   /* розовый уюта */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13);
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#1C0A12}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#F7C3D7}
+pre.code{font-family:var(--font-mono);font-size:13.5px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;overflow-x:auto;margin-top:14px;color:#F7C3D7;line-height:1.7}
+pre.code .c{color:var(--muted)}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#240E18}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(232,109,156,.35))}
+.cable-g:focus{outline:none}
+.cable-g:focus-visible .out-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(232,109,156,.35))}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(232,109,156,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+.rt-row.hl{color:var(--accent)}
+.rt-row.hl .dst{color:var(--accent)}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.toggles{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tg{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:13px;background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--muted);transition:all .25s;user-select:none}
+.tg:hover{border-color:var(--accent)}
+.tg:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tg.on{color:var(--accent);border-color:var(--accent);background:var(--accent-dim)}
+.tg .led{width:9px;height:9px;border-radius:50%;background:var(--line);transition:background .25s,box-shadow .25s}
+.tg.on .led{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.script-demo{margin-top:16px;background:#0D1219;border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-family:var(--font-mono);font-size:13px;color:#F7C3D7;line-height:1.8;white-space:pre-wrap;min-height:120px}
+.script-demo .off{opacity:.25}
+
+.cable-g{cursor:pointer}
+.cable-hit{stroke:transparent;stroke-width:30;fill:none}
+.cable{stroke:var(--line);stroke-width:2.5;fill:none;transition:stroke .25s}
+.cable-g:hover .cable,.cable-g.ok .cable{stroke:var(--accent)}
+.cable-g.err .cable{stroke:var(--exposed)}
+.cable-g.err{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.out-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .25s}
+.cable-g:hover .out-box{stroke:var(--accent)}
+.cable-g.ok .out-box{stroke:var(--accent)}
+.cable-lbl{font-family:var(--font-body);font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(232,109,156,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#F7C3D7}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#rcfiles" data-s="rcfiles" aria-label="rc-файлы"></a>
+  <a href="#journey" data-s="journey" aria-label="Рождение среды"></a>
+  <a href="#comfort" data-s="comfort" aria-label="Слои комфорта"></a>
+  <a href="#tmux" data-s="tmux" aria-label="tmux"></a>
+  <a href="#dispatch" data-s="dispatch" aria-label="Хранитель уюта"></a>
+  <a href="#dotfiles" data-s="dotfiles" aria-label="dotfiles"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Курс «Linux» · <b>Модуль 11</b> / 11</div>
+  <h1>КОМФОРТНАЯ СРЕДА</h1>
+  <p class="lead">Терминал может быть уютным домом: свои алиасы, умная история, tmux с несколькими сессиями, настроенный prompt и dotfiles в git — на любой машине за пять минут как дома. Финальный модуль курса: превращаем голую систему в СВОЮ.</p>
+  <div class="hero-games">
+    <span>🏡 рождение среды</span><span>🧸 слои комфорта</span><span>🛋️ хранитель уюта</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="rcfiles" class="reveal">
+  <div class="kicker">Фундамент</div>
+  <h2>📄 rc-файлы: где живёт твоя настройка</h2>
+  <pre class="code">~/.bashrc        <span class="c"># настройки ИНТЕРАКТИВНОЙ оболочки: алиасы, prompt, history (читается каждым новым терминалом)</span>
+~/.profile       <span class="c"># логин-настройки: PATH, переменные среды (читается при входе)</span>
+~/.bash_aliases  <span class="c"># отдельный файл алиасов (подключается из .bashrc — порядок!)</span>
+~/.inputrc       <span class="c"># readline: поведение строки ввода (стрелки, Tab, история)</span>
+~/.gitconfig     <span class="c"># git: имя, алиасы, цвета</span>
+~/.ssh/config    <span class="c"># алиасы ssh (модуль 08)</span>
+~/.tmux.conf     <span class="c"># tmux: префикс, мышь, статус-бар</span></pre>
+  <div class="rt">
+    <div class="rt-title">Порядок загрузки (bash)</div>
+    <div class="rt-row"><span class="dst">login-сессия (ssh, вход)</span><span>/etc/profile → ~/.profile (или ~/.bash_profile) — здесь PATH и переменные</span></div>
+    <div class="rt-row"><span class="dst">интерактивный терминал</span><span>/etc/bash.bashrc → ~/.bashrc — здесь алиасы, prompt, history</span></div>
+    <div class="rt-row"><span class="dst">изменил rc-файл</span><span>source ~/.bashrc — применить СЕЙЧАС, без перезахода</span></div>
+    <div class="rt-row"><span class="dst">правило</span><span>не складывать всё в один файл: алиасы отдельно (.bash_aliases), PATH в .profile — переносимость и читаемость</span></div>
+  </div>
+  <div class="note warn"><b>Никогда не редактируй rc-файлы наспех вслепую</b> — ошибка в .bashrc может сделать каждый новый терминал нерабочим. Правка → <code>bash -n ~/.bashrc</code> (синтаксис) → source → проверить. И держи dotfiles в git (ниже): откат = одна команда.</div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 1 · путь с репликами</div>
+  <h2>🏡 Рождение среды: голая машина → свой дом</h2>
+  <p>Ты купил новый сервер/ноутбук: чистая система, всё чужое. Проведи настройку по станциям до состояния «как дома». «Авто» или «‹ Назад» / «Шаг ›». Клик по станциям — карточки.</p>
+  <div class="scene-wrap">
+    <svg id="envScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции настройки среды">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nBare" data-node="bare" tabindex="0" role="button" aria-label="Станция: голая машина">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">💻 Голая</text>
+        <text class="node-sub" x="70" y="214">чистая система</text>
+      </g>
+      <g class="node-g" id="nDot" data-node="dot" tabindex="0" role="button" aria-label="Станция: dotfiles">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">📦 dotfiles</text>
+        <text class="node-sub" x="250" y="214">git clone</text>
+      </g>
+      <g class="node-g" id="nLink" data-node="link" tabindex="0" role="button" aria-label="Станция: симлинки">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">🔗 Ссылки</text>
+        <text class="node-sub" x="430" y="214">stow / ln -s</text>
+      </g>
+      <g class="node-g" id="nAlias" data-node="alias" tabindex="0" role="button" aria-label="Станция: алиасы и PATH">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">⚡ Алиасы</text>
+        <text class="node-sub" x="610" y="214">ll, g, ~/bin в PATH</text>
+      </g>
+      <g class="node-g" id="nTmux" data-node="tmux" tabindex="0" role="button" aria-label="Станция: tmux">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">🪟 tmux</text>
+        <text class="node-sub" x="790" y="214">сессии и окна</text>
+      </g>
+      <g class="node-g" id="nHome" data-node="home" tabindex="0" role="button" aria-label="Станция: дом">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">🏡 Дом</text>
+        <text class="node-sub" x="970" y="214">всё своё</text>
+      </g>
+      <g id="envPkt" transform="translate(70,144)">
+        <circle r="13" fill="var(--accent)" opacity="0.25"></circle>
+        <circle id="envCore" r="7" fill="var(--accent)" stroke="#B84E77" stroke-width="2"></circle>
+        <text id="envW" class="node-sub" x="0" y="-26" style="font-size:11px;fill:var(--accent)">~ чужой</text>
+      </g>
+    </svg>
+    <div class="speech" id="envSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="envAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="envPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="envNext" type="button">Шаг ›</button>
+      <span class="step-count" id="envStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="envCards">
+    <div class="icard" data-for="bare"><h3>💻 Голая машина</h3><p>Чистая система: prompt унылый, алиасов нет, история короткая, tmux не стоит. Работать можно, но каждый раз как в гостях. Цель — за пять минут (а не пять дней) превратить ЛЮБУЮ машину в свою: для этого всё своё живёт в git-репозитории.</p></div>
+    <div class="icard" data-for="dot"><h3>📦 dotfiles из git</h3><p>git clone git@github.com:you/dotfiles — и ВСЯ твоя среда в одном каталоге: .bashrc, .bash_aliases, .tmux.conf, .gitconfig, .inputrc. Правил на одной машине — commit+push, на другой — pull. Репозиторий приватный (в конфигах бывают секреты — их туда НЕ класть!).</p></div>
+    <div class="icard" data-for="link"><h3>🔗 Симлинки: stow</h3><p>GNU stow раскладывает файлы из репозитория по местам симлинками: cd ~/dotfiles && stow bash tmux git — и ~/.bashrc ссылается на репозиторий. Правка через ссылку = правка в репо: git diff сразу видит изменения. Без stow — ln -s руками.</p></div>
+    <div class="icard" data-for="alias"><h3>⚡ Алиасы и PATH</h3><p>ll, la, g, .. — десятки мелких сокращений экономят часы за год. ~/bin и ~/.local/bin в PATH: свои скрипты (модуль 10) вызываются по имени отовсюду. Всё это приехало из репо и применилось само — руки ничего не набирали.</p></div>
+    <div class="icard" data-for="tmux"><h3>🪟 tmux</h3><p>Терминальный мультиплексор: сессии живут на сервере даже после обрыва ssh, окна и панели делят экран. tmux new -s work → работаешь → обрыв связи → tmux attach — и всё на месте. Для удалённой работы — как кресло с подогревом: однажды попробовав, назад не захочется.</p></div>
+    <div class="icard" data-for="home"><h3>🏡 Как дома</h3><p>Prompt свой, история длинная с Ctrl+R, алиасы на месте, tmux помнит сессии, git знает твоё имя. Новая машина перестала быть чужой за пять команд. И главное: следующий переезд (работа, новый ноутбук, VPS) стоит тех же пяти минут — dotfiles в git переносят дом целиком.</p></div>
+  </div>
+</section>
+
+<section id="comfort" class="reveal">
+  <div class="kicker">Игра 2 · тумблеры</div>
+  <h2>🧸 Слои комфорта: собери свой ~/.bashrc</h2>
+  <p>Щёлкай тумблеры — конфиг справа оживает по слоям, комментатор объясняет каждый. Собери все пять — и среда станет обитаемой.</p>
+  <div class="toggles" id="cfToggles"></div>
+  <div class="script-demo" id="cfDemo"></div>
+  <div class="speech" id="cfSpeech"></div>
+</section>
+
+<section id="tmux" class="reveal">
+  <div class="kicker">Живучие сессии</div>
+  <h2>🪟 tmux: терминал, который не умирает</h2>
+  <pre class="code">tmux new -s work        <span class="c"># новая сессия с именем work</span>
+tmux ls                 <span class="c"># список сессий</span>
+tmux attach -t work     <span class="c"># вернуться в сессию (после обрыва ssh!)</span>
+<span class="c"># внутри (префикс Ctrl+b, затем):</span>
+<span class="c">#   c — новое окно;  n/p — следующее/предыдущее окно</span>
+<span class="c">#   % — деление по вертикали;  " — по горизонтали</span>
+<span class="c">#   стрелки — между панелями;  x — закрыть панель</span>
+<span class="c">#   d — detach: выйти, оставив сессию жить</span></pre>
+  <div class="rt">
+    <div class="rt-title">Зачем</div>
+    <div class="rt-row"><span class="dst">Обрыв ssh</span><span>процессы в tmux продолжают жить на сервере; attach — и ты снова в той же картине (nohup из модуля 06 больше не нужен для интерактива)</span></div>
+    <div class="rt-row"><span class="dst">Многозадачность</span><span>окно 1: логи -f; окно 2: редактор; окно 3: shell — всё в одном терминале, переключение Ctrl+b n</span></div>
+    <div class="rt-row"><span class="dst">Парная работа</span><span>два человека в одной сессии: attach к одному имени — общий экран (объяснять по телефону больше не нужно)</span></div>
+    <div class="rt-row"><span class="dst">Аналоги</span><span>screen (старее, проще), zellij (моднее, дружелюбнее к новичкам) — идея одна: сессии переживают терминал</span></div>
+  </div>
+  <div class="note"><b>Минимум для ~/.tmux.conf:</b> <code>set -g mouse on</code> (панели кликабельны, скролл мышью), <code>set -g history-limit 50000</code> (длинный скроллбек), <code>set -g base-index 1</code> (нумерация окон с 1 — пальцам ближе). Применить: <code>tmux source ~/.tmux.conf</code>.</div>
+</section>
+
+<section id="dispatch" class="reveal">
+  <div class="kicker">Игра 3 · диспетчер</div>
+  <h2>🛋️ Хранитель уюта</h2>
+  <p>Жизнь подкидывает бытовые IT-ситуации — выбирай уютное и правильное решение. Шпаргалка — над сценой. Таймера нет.</p>
+  <div class="rt" id="cfCheat">
+    <div class="rt-title">Шпаргалка уюта</div>
+    <div class="rt-row" id="rowDot"><span class="dst">📦 Переезд</span><span>dotfiles в приватном git + stow/ln -s: новая машина = clone + stow + apt install базового; секреты в репо НЕ класть</span></div>
+    <div class="rt-row" id="rowTmux"><span class="dst">🪟 Долгие задачи</span><span>tmux new -s имя: обрыв ssh не убивает процесс; tmux attach — вернуться; d — выйти и оставить жить</span></div>
+    <div class="rt-row" id="rowAlias"><span class="dst">⚡ Ежедневка</span><span>алиасы и функции в ~/.bash_aliases: ll, g, ..; команды длиннее 5 символов, набранные 100 раз, — кандидаты; source ~/.bashrc применить</span></div>
+    <div class="rt-row" id="rowHist"><span class="dst">📜 История</span><span>HISTSIZE=100000, HISTCONTROL=ignoredups, shopt histappend; Ctrl+R — поиск по истории (главная хоткея терминала); !! — повторить прошлую, sudo !! — с sudo</span></div>
+    <div class="rt-row" id="rowEditor"><span class="dst">✍️ Редактор</span><span>один, но ВЫУЧЕННЫЙ: nano (порог входа ноль), vim/neovim (мощь после :tutor), VS Code Remote (gui); споры о «лучшем» бессмысленны — лучший тот, что в пальцах</span></div>
+  </div>
+  <div class="scene-wrap">
+    <div class="speech" id="sSpeech"></div>
+    <svg id="sScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Три двери решений">
+      <line class="wire" x1="60" y1="60" x2="1000" y2="60"></line>
+      <g class="cable-g" id="sdoor0" tabindex="0" role="button" aria-label="Вариант 1">
+        <path class="cable-hit" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <path class="cable" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <rect class="out-box" x="95" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl0" x="200" y="187">дверь 1</text>
+      </g>
+      <g class="cable-g" id="sdoor1" tabindex="0" role="button" aria-label="Вариант 2">
+        <path class="cable-hit" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <path class="cable" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <rect class="out-box" x="425" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl1" x="530" y="187">дверь 2</text>
+      </g>
+      <g class="cable-g" id="sdoor2" tabindex="0" role="button" aria-label="Вариант 3">
+        <path class="cable-hit" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <path class="cable" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <rect class="out-box" x="755" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl2" x="860" y="187">дверь 3</text>
+      </g>
+      <text class="node-sub" x="60" y="34" style="font-size:12px">ситуация →</text>
+    </svg>
+    <div class="btn-row">
+      <span class="score" id="sScore">счёт: 0</span>
+      <button class="btn" id="sContinue" type="button" style="display:none">Понятно, продолжить ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="dotfiles" class="reveal">
+  <div class="kicker">Переносимый дом</div>
+  <h2>📦 dotfiles в git: рецепт</h2>
+  <pre class="code">mkdir ~/dotfiles && cd ~/dotfiles && git init
+mkdir bash tmux git                    <span class="c"># каталог = пакет для stow</span>
+mv ~/.bashrc ~/.bash_aliases bash/     <span class="c"># переезжаем в репо</span>
+mv ~/.tmux.conf tmux/
+mv ~/.gitconfig git/
+cd ~ && stow -d dotfiles bash tmux git <span class="c"># симлинки обратно в ~</span>
+cd ~/dotfiles && git add -A && git commit -m "my dotfiles"
+git remote add origin git@github.com:you/dotfiles && git push -u origin main</pre>
+  <div class="rt">
+    <div class="rt-title">Правила гигиены</div>
+    <div class="rt-row"><span class="dst">Секреты — НЕ в git</span><span>токены, пароли, приватные ключи: держи в менеджере паролей или отдельном зашифрованном хранилище (age/sops); в репо — только ссылки на них</span></div>
+    <div class="rt-row"><span class="dst">install.sh</span><span>скрипт-бутстрап (модуль 10): apt install stow tmux git + stow пакетов + напоминание о секретах; новая машина = 2 команды</span></div>
+    <div class="rt-row"><span class="dst">Машино-зависимое</span><span>рабочий ноут vs домашний сервер: ветки или host-переменная в .bashrc (case $HOSTNAME in …)</span></div>
+    <div class="rt-row"><span class="dst">Коммить часто</span><span>dotfiles — живой организм: сломал .bashrc — git checkout ~/.bashrc… то есть git restore вернёт рабочую версию за секунду</span></div>
+  </div>
+  <div class="note"><b>Курс закончен — что дальше?</b> Ты прошёл путь от «что такое ядро» до своего переносимого дома в git. Дальше — практика: <a href="../vpn/README.md">курс VPN</a> этого хаба (свой WireGuard-сервер — идеальная песочница для всего курса), <a href="../rebuild/README.md">курс «цивилизация с нуля»</a> (если вдруг апокалипсис), и главное — живая система под руками: VPS за 300₽/месяц или Raspberry Pi ломаются безопасно и учат лучше любых статей. Команды забываешь? Это нормально — man и Ctrl+R не забыты.</div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <!-- edu-hub-nav -->
+  <a class="next-link" href="./01-chto-takoe-linux.html">Вперёд: Что такое Linux <span>→</span></a>
+  <a class="next-link" href="./10-avtomatizaciya.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">← Назад: Автоматизация</a>
+<!-- /edu-hub-nav -->
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>GNU Stow — официальная документация: <a href="https://www.gnu.org/software/stow/manual/stow.html">ссылка</a></li>
+      <li>tmux — домашняя страница: <a href="https://tmux.github.io/">ссылка</a></li>
+      <li>bash(1) — man-страница (раздел INVOCATION — порядок загрузки): <a href="https://man7.org/linux/man-pages/man1/bash.1.html">ссылка</a></li>
+      <li>Bash Guide — Greg's Wiki (интерактивные файлы запуска): <a href="https://mywiki.wooledge.org/BashGuide">ссылка</a></li>
+      <li>Vim tutor — встроенный учебник: команда vimtutor</li>
+      <li>Oh My Zsh / Starship — если захочется больше украшений: <a href="https://starship.rs/">ссылка</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / linux · модуль 11 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА A: РОЖДЕНИЕ СРЕДЫ ============ */
+(function envGame(){
+  const pkt = document.getElementById('envPkt');
+  const wLabel = document.getElementById('envW');
+  const speech = document.getElementById('envSpeech');
+  const counter = document.getElementById('envStep');
+  const btnAuto = document.getElementById('envAuto');
+  const btnPrev = document.getElementById('envPrev');
+  const btnNext = document.getElementById('envNext');
+  const POS = {
+    bare: [70, 144], dot: [250, 144], link: [430, 144],
+    alias: [610, 144], tmux: [790, 144], home: [970, 144]
+  };
+  const LABELS = ['git clone dotfiles', 'stow bash tmux git', 'll, g, ~/bin', 'tmux attach', 'как дома 🏡'];
+  const intro = ['💻', 'Новая машина', 'Чистая система: ни алиасов, ни своей истории, ни tmux. Я — твой профиль пользователя, и сейчас мы превратим эту голую машину в дом за пять станций. Веди: «Шаг ›».'];
+  const STEPS = [
+    { to: 'dot', ava: '📦', who: 'dotfiles', say: 'git clone git@github.com:you/dotfiles — весь твой дом приехал одним каталогом: .bashrc, .bash_aliases, .tmux.conf, .gitconfig. Секретов внутри нет (они в менеджере паролей) — репозиторий можно держать приватным на всякий случай.' },
+    { to: 'link', ava: '🔗', who: 'stow', say: 'cd ~/dotfiles && stow bash tmux git — GNU stow создаёт симлинки из ~ на файлы репозитория. ~/.bashrc теперь ССЫЛКА: правишь её — git diff видит изменения, коммит — и все машины обновятся при следующем pull.' },
+    { to: 'alias', ava: '⚡', who: 'Алиасы', say: '.bashrc подхватил .bash_aliases: ll, la, g, .. на месте; ~/bin добавлен в PATH — свои скрипты из модуля 10 вызываются по имени. Руки уже печатают двухбуквенные команды, мозг счастлив.' },
+    { to: 'tmux', ava: '🪟', who: 'tmux', say: 'tmux new -s work: сессия с окнами для логов, редактора и shell. Обрыв ssh больше не катастрофа: процессы живут на сервере, tmux attach возвращает картину целиком. Мышь включена (set -g mouse on), скроллбек 50000 строк.' },
+    { to: 'home', ava: '🏡', who: 'Дом', say: 'Prompt свой, история длинная, Ctrl+R ищет команды, git знает твоё имя, tmux помнит сессии. Пять минут — и чужая машина стала своей. Следующий переезд будет стоить столько же: в этом и есть сила dotfiles.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.bare : POS[STEPS[idx].to]; }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    wLabel.textContent = LABELS[i];
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    wLabel.textContent = '~ чужой';
+    pkt.setAttribute('transform', `translate(${POS.bare[0]},${POS.bare[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.bare : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#envScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#envScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#envCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#envCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА E: СЛОИ КОМФОРТА ============ */
+(function comfortGame(){
+  const box = document.getElementById('cfToggles');
+  const demo = document.getElementById('cfDemo');
+  const speech = document.getElementById('cfSpeech');
+  const PARTS = [
+    { k: 'hist', tg: '📜 Умная история', line: 'HISTSIZE=100000\nHISTCONTROL=ignoredups\nshopt -s histappend', say: 'История по умолчанию коротка и забывает дубликаты напрасно. 100000 строк, ignoredups (повторы не пишутся), histappend (сессии дописываются, а не перезаписывают друг друга). Главное следствие: Ctrl+R находит команду, которую ты набирал полгода назад. Вторая жизнь терминала.' },
+    { k: 'alias', tg: '⚡ Алиасы', line: "alias ll='ls -alh'\nalias la='ls -A'\nalias ..='cd ..'\nalias g='git'", say: 'Алиасы — сокращения на каждый день: ll вместо ls -alh, g вместо git. Правило: команду длиннее пяти символов, набранную сто раз, пора сокращать. Живут в ~/.bash_aliases (подключён из .bashrc) — отдельно от остального конфига, так чище и переносимее.' },
+    { k: 'path', tg: '🛤️ PATH для своих', line: 'export PATH="$HOME/bin:$HOME/.local/bin:$PATH"', say: 'Добавляем ~/bin и ~/.local/bin В ПЕРЕД PATH: свои скрипты (модуль 10) вызываются по имени из любого каталога и перекрывают системные при совпадении имён (осторожно с этим). $PATH в конце обязательно — иначе системные команды исчезнут.' },
+    { k: 'prompt', tg: '🎨 Prompt с гитом', line: "PS1='\\u@\\h \\w \\$(__git_ps1 \"(%s)\")\\$ '", say: 'Промпт показывает: кто, где и В КАКОЙ ветке git (__git_ps1 из bash-completion). Ветка прямо в строке ввода спасает от коммитов не туда — мелочь, которая бережёт нервы каждый день. Хочешь красивее — starship.rs или oh-my-posh: кросс-оболочечные промпты из коробки.' },
+    { k: 'qol', tg: '🧸 Мелочи жизни', line: 'shopt -s checkwinsize cdspell\nexport EDITOR=vim\nalias sudo=\'sudo \'', say: 'checkwinsize — команды знают реальный размер окна; cdspell — прощает опечатки в cd (cd Pgoject → cd Project); EDITOR — git и systemctl знают, каким редактором открывать; alias sudo с пробелом — алиасы работают и после sudo. Мелочи, из которых соткан уют.' }
+  ];
+  const state = {};
+  PARTS.forEach(p => state[p.k] = false);
+  function render(){
+    demo.innerHTML = '';
+    const onCount = PARTS.filter(p => state[p.k]).length;
+    PARTS.forEach(p => {
+      const div = document.createElement('span');
+      div.className = state[p.k] ? '' : 'off';
+      div.textContent = state[p.k] ? p.line : '## ' + p.line.replace(/\n/g, '\n## ');
+      demo.appendChild(div);
+      demo.appendChild(document.createTextNode('\n'));
+    });
+    let say, ava = '🧸';
+    if (onCount === 0){
+      say = 'Пустой .bashrc — как голая комната. Включай тумблеры: каждый слой добавляет уюта, а я рассказываю, зачем он.';
+    } else if (onCount === PARTS.length){
+      ava = '🏡';
+      say = 'Все пять слоёв на месте: умная история, алиасы, PATH, живой prompt и мелочи. source ~/.bashrc — и терминал обжит. Не забудь закоммитить это в dotfiles: уют должен переезжать вместе с тобой.';
+    } else {
+      say = 'Слоёв комфорта: ' + onCount + ' из ' + PARTS.length + '. Серые строки выключены — добавляй тумблеры, пока не станет уютно.';
+    }
+    speak(speech, ava, 'Домовой', say, false);
+  }
+  PARTS.forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tg';
+    b.dataset.layer = p.k;
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `<span class="led"></span>${p.tg}`;
+    b.addEventListener('click', () => {
+      state[p.k] = !state[p.k];
+      b.classList.toggle('on', state[p.k]);
+      b.setAttribute('aria-pressed', String(state[p.k]));
+      render();
+      if (state[p.k]) speak(speech, '🧸', 'Домовой', p.say, false);
+    });
+    box.appendChild(b);
+  });
+  render();
+})();
+
+/* ============ ИГРА C: ХРАНИТЕЛЬ УЮТА ============ */
+(function dispatcher(){
+  const speech = document.getElementById('sSpeech');
+  const scoreEl = document.getElementById('sScore');
+  const continueBtn = document.getElementById('sContinue');
+  const doors = [document.getElementById('sdoor0'), document.getElementById('sdoor1'), document.getElementById('sdoor2')];
+  const lbls = [document.getElementById('sdoorLbl0'), document.getElementById('sdoorLbl1'), document.getElementById('sdoorLbl2')];
+  const rounds = [
+    {
+      sit: ['💻', 'Новосёл', 'Раунд 1. Новый рабочий ноутбук с чистой системой. Как сделать его своим БЫСТРО?'],
+      opts: ['🐌 Настраивать неделю по памяти, как в прошлый раз', '📄 Скопировать .bashrc с флешки — и хватит', '📦 git clone dotfiles + stow + install.sh: вся среда за пять минут'],
+      right: 2,
+      ok: 'Верно! Вся среда живёт в приватном git-репозитории: clone → stow (симлинки) → install.sh (пакеты: tmux, git, stow…). Пять минут — и алиасы, история, prompt, tmux.conf на месте. «По памяти» — это неделя и потерянные мелочи; одна флешка с .bashrc — полумера: а tmux.conf, gitconfig, ssh config?',
+      err: 'Подсказка: всё своё должно жить в git и разворачиваться скриптом. Какой вариант — полный рецепт?'
+    },
+    {
+      sit: ['🪟', 'Дальнобойщик', 'Раунд 2. На удалённом сервере нужно запустить многочасовую задачу по ssh. Обрыв связи её убьёт. Как?'],
+      opts: ['🙏 Держать терминал открытым и молиться на стабильный Wi-Fi', '🪟 tmux new -s job: запустить в сессии; при обрыве — tmux attach', '📞 Позвонить провайдеру и попросить не рвать связь'],
+      right: 1,
+      ok: 'Верно! В tmux задача живёт НА СЕРВЕРЕ независимо от твоего соединения: ноутбук закрыл, Wi-Fi отвалился, поезд въехал в туннель — процесс продолжается. Вернулся: tmux attach -t job, и картина та же. nohup/& (модуль 06) — для «запустил и ушёл», tmux — когда нужно ещё и ВЕРНУТЬСЯ к живому терминалу.',
+      err: 'Подсказка: нужна сессия на сервере, которая переживает обрыв ssh и позволяет вернуться. Какой инструмент?'
+    },
+    {
+      sit: ['⚡', 'Рутина', 'Раунд 3. Сто раз в день набираешь длинные команды (git status, ls -la, cd ../../projects). Как ускорить?'],
+      opts: ['⚡ Алиасы и функции в ~/.bash_aliases: g=git, ll=ls -alh, proj=cd ~/projects', '🖱️ Завести мышку и кликать по файловому менеджеру', '🧠 Тренировать память: печатать быстрее'],
+      right: 0,
+      ok: 'Верно! Алиас — секунда на настройку, часы экономии за год: g=git status, ll=ls -alh, proj="cd ~/projects". Для составных действий — функции (умеют аргументы). Всё в ~/.bash_aliases → dotfiles-репо → переезжает на каждую новую машину. Тренировка печати не отменяет лишние символы — автоматизация отменяет.',
+      err: 'Подсказка: частые длинные команды сокращают до двух букв специальным механизмом bash. Каким?'
+    },
+    {
+      event: ['📜', 'Потеря', 'СОБЫТИЕ: набирал гениальную команду из 12 аргументов полчаса назад — и не можешь вспомнить. В шпаргалке подсвечена строка про историю.'],
+      sit: ['🧠', 'Склероз', 'Раунд 4. Как быстро найти команду, набранную ранее сегодня?'],
+      opts: ['📝 Вспоминать, почесывая затылок', '🔎 Ctrl+R и начать печатать фрагмент — живой поиск по истории', '⬆️ Давить стрелку вверх, пока не найдётся (их там 500)'],
+      right: 1,
+      ok: 'Верно! Ctrl+R — reverse-search: печатаешь фрагмент (sudo, rsync, порт) — история ищет вживую, повторный Ctrl+R листает совпащения, Enter выполняет. Стрелка вверх годится для «последних двух-трёх», а для получасовой давности из 500 команд — только поиск. Если HISTSIZE маленький — увеличь (шпаргалка!).',
+      err: 'Подсказка: у истории bash есть встроенный ЖИВОЙ ПОИСК по одной хоткее. Ctrl+…?'
+    },
+    {
+      sit: ['✍️', 'Холивар', 'Раунд 5. Коллеги спорят: vim, nano или VS Code — чем «правильно» править конфиги?'],
+      opts: ['✍️ vim — единственно верный выбор профессионалов', '🐹 nano — всё остальное от лукавого', '🧘 Любым ВЫУЧЕННЫМ: знать свой инструмент важнее, чем его название'],
+      right: 2,
+      ok: 'Верно! Лучший редактор — тот, который в пальцах: nano для быстрых правок без обучения, vim/neovim после vimtutor — скорость и мощь (и он есть на ЛЮБОМ сервере), VS Code Remote — когда нужен GUI и проект. Холивары бессмысленны; осмысленно — знать хотя бы nano+базовый vim: на сервере без GUI мышка не поможет.',
+      err: 'Подсказка: вопрос с подвохом — «правильный» ответ не про конкретный редактор. Какой?'
+    }
+  ];
+  let r = 0, score = 0, locked = false;
+  function waitContinue(){
+    return new Promise(res => {
+      continueBtn.style.display = 'inline-flex';
+      continueBtn.onclick = () => { continueBtn.style.display = 'none'; res(); };
+    });
+  }
+  function setDoorLabel(i, text){
+    const t = lbls[i];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const cand = cur ? cur + ' ' + w : w;
+      if (cand.length > 26 && cur){ lines.push(cur); cur = w; } else { cur = cand; }
+    });
+    if (cur) lines.push(cur);
+    const n = lines.length;
+    lines.forEach((ln, k) => {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', t.getAttribute('x'));
+      ts.setAttribute('y', String(187 - (n - 1) * 8.5 + k * 17));
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+  }
+  function paintRound(){
+    const rd = rounds[r];
+    rd.opts.forEach((o, i) => {
+      setDoorLabel(i, o);
+      doors[i].classList.remove('ok', 'err');
+    });
+    speak(speech, rd.sit[0], rd.sit[1], rd.sit[2], false);
+    locked = false;
+  }
+  function clickDoor(i){
+    if (locked || r >= rounds.length) return;
+    const rd = rounds[r];
+    if (i === rd.right){
+      locked = true;
+      score++; scoreEl.textContent = `счёт: ${score} из ${rounds.length}`;
+      doors[i].classList.add('ok');
+      speak(speech, '✅', 'Домовой', rd.ok, false);
+      setTimeout(async () => {
+        r++;
+        if (r < rounds.length){
+          if (rounds[r].event){
+            speak(speech, rounds[r].event[0], rounds[r].event[1], rounds[r].event[2], false);
+            document.getElementById('rowHist').classList.add('hl');
+            await waitContinue();
+          }
+          await sleep(RM ? 300 : 2200);
+          paintRound();
+        } else {
+          speak(speech, '🏆', 'Домовой', `Уют наведён! Твой счёт: ${score} из ${rounds.length}. Если 5 из 5 — твой терминал обжит, а dotfiles в git. Курс Linux пройден — дальше только практика: живая система под руками и любопытство. Удачи, братишка! 🐧`, false);
+        }
+      }, RM ? 300 : 2400);
+    } else {
+      const d = doors[i];
+      d.classList.add('err');
+      speak(speech, '⚠️', 'Домовой', rd.err, true);
+      setTimeout(() => d.classList.remove('err'), 600);
+    }
+  }
+  doors.forEach((d, i) => {
+    d.addEventListener('click', () => clickDoor(i));
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickDoor(i); } });
+  });
+  paintRound();
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Какой файл настраивает интерактивный bash-терминал (алиасы, prompt, история)?',
+    a: ['/etc/passwd', '~/.bashrc', '~/.ssh/config'], right: 1,
+    ex: '~/.bashrc читается каждым новым интерактивным терминалом: алиасы, PS1, HISTSIZE, shopt. PATH и логин-переменные — в ~/.profile. Изменения применяют без перезахода: source ~/.bashrc.' },
+  { q: 'Что делает Ctrl+R в терминале?',
+    a: ['Перезапускает оболочку', 'Живой поиск по истории команд: печатаешь фрагмент — находится команда', 'Открывает файл на чтение'], right: 1,
+    ex: 'Reverse-search: печатаешь sudo или rsync — история ищет вживую; повторный Ctrl+R листает совпащения назад, Enter выполняет, стрелки — правят перед запуском. Самая полезная хоткея терминала после Tab.' },
+  { q: 'Зачем tmux на удалённом сервере?',
+    a: ['Ускоряет интернет', 'Сессии переживают обрыв ssh: процессы живут на сервере, tmux attach возвращает картину', 'Шифрует трафик вместо VPN'], right: 1,
+    ex: 'tmux — терминальный мультиплексор: окна, панели и главное — живучие сессии. Обрыв связи, закрытый ноутбук, поезд в туннеле: задача продолжается, attach -t имя возвращает всё как было. Трафик шифрует сам ssh (модуль 08).' },
+  { q: 'Как stow помогает с dotfiles?',
+    a: ['Шифрует конфиги', 'Создаёт симлинки из домашнего каталога на файлы git-репозитория: правка = коммит', 'Удаляет дубликаты файлов'], right: 1,
+    ex: 'Структура: ~/dotfiles/bash/.bashrc → stow bash из ~/dotfiles создаёт ~/.bashrc как ссылку. Правка ссылки меняет файл в репо — git diff видит, commit+push разносит на другие машины. Порядок и версионируемость без копипасты.' },
+  { q: 'Почему секреты (токены, пароли) нельзя класть в dotfiles-репозиторий?',
+    a: ['Они замедляют git', 'Репозиторий может утечь или стать публичным — а история git хранит секреты даже после удаления; их место в менеджере паролей или зашифрованном хранилище (age/sops)', 'Секреты ломают стилизацию консоли'], right: 1,
+    ex: 'Даже приватный репо — не сейф: утечки, случайный public, совместный доступ. И git помнит ВСЁ: удалённый в свежем коммите токен живёт в истории. Правильно: менеджер паролей, sops/age-шифрованные файлы, или ссылки на секрет из внешнего хранилища.' }
+]);
+
+/* ============ HERO: УЮТНЫЕ ОГОНЬКИ ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  const toks = ['alias ll', '~/.bashrc', '🏡', 'Ctrl+R', 'tmux attach', 'stow', 'HISTSIZE', 'PS1', 'git restore', 'source ~/.bashrc'];
+  for (let i = 0; i < 18; i++){
+    const x = Math.random() * 1080;
+    const dur = 8 + Math.random() * 9;
+    const delay = -Math.random() * dur;
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x); t.setAttribute('y', '-30');
+    t.setAttribute('font-size', String(11 + Math.random() * 10));
+    t.setAttribute('font-family', "'JetBrains Mono', monospace");
+    t.setAttribute('fill', Math.random() < .55 ? 'var(--accent)' : '#8A97A4');
+    t.style.opacity = String(.08 + Math.random() * .16);
+    t.textContent = toks[Math.floor(Math.random() * toks.length)];
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'y'); a.setAttribute('from', '-30'); a.setAttribute('to', '640');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    t.appendChild(a); svg.appendChild(t);
+  }
+})();
+</script>
+</body>
+</html>
