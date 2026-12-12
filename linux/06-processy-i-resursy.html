@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 06 · Процессы и ресурсы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E13; --surface:#111823; --surface2:#18212E; --line:#232F3F;
+  --ink:#E8EEF4; --muted:#8A97A4;
+  --accent:#58A6FF; --accent-dim:rgba(88,166,255,.13);   /* синий процессов */
+  --exposed:#FF7A6B; --exposed-dim:rgba(255,122,107,.13);
+  --radius:14px;
+  --font-head:'Unbounded',system-ui,sans-serif;
+  --font-body:'Golos Text',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#06101F}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width .15s linear}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+#dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:all .3s}
+#dots a.on{background:var(--accent);transform:scale(1.45)}
+@media(max-width:900px){#dots{display:none}}
+
+main{max-width:1060px;margin:0 auto;padding:0 28px}
+section{padding:96px 0 40px;min-height:60vh}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.kicker{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin-bottom:18px}
+h3{font-size:17px;font-weight:700}
+p.lead{color:var(--muted);font-size:19px;max-width:680px;margin-top:18px}
+p+p{margin-top:14px}
+.term{color:var(--accent);font-weight:600}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#B6D4FF}
+pre.code{font-family:var(--font-mono);font-size:13.5px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;overflow-x:auto;margin-top:14px;color:#B6D4FF;line-height:1.7}
+pre.code .c{color:var(--muted)}
+
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-bottom:26px;width:max-content}
+.hero-badge b{color:var(--accent);font-weight:600}
+.scroll-hint{margin-top:56px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint .arrow{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero-games{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-games span{font-family:var(--font-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+
+.scene-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:26px;position:relative}
+.scene-svg{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g .node-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,fill .3s,opacity .5s}
+.node-g:hover .node-box,.node-g.sel .node-box{stroke:var(--accent)}
+.node-g.sel .node-box{fill:#101D30}
+.node-label{font-family:var(--font-body);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.node-sub{font-family:var(--font-mono);font-size:10px;fill:var(--muted);text-anchor:middle}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.node-g:focus{outline:none}
+.node-g:focus-visible .node-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(88,166,255,.35))}
+.cable-g:focus{outline:none}
+.cable-g:focus-visible .out-box{stroke:var(--accent);stroke-width:2.5;filter:drop-shadow(0 0 9px rgba(88,166,255,.35))}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:11px;padding:11px 20px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 20px rgba(88,166,255,.2)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:none;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.step-count{font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+
+.speech{display:flex;gap:13px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 17px;margin-top:16px;font-size:15px;min-height:56px;line-height:1.5}
+.speech .ava{font-size:22px;line-height:1.2;flex:0 0 auto}
+.speech .who{font-family:var(--font-mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+.speech .say{color:var(--ink)}
+.speech.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.speech.bad .who{color:var(--exposed)}
+
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:980px){.info-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.info-cards{grid-template-columns:1fr}}
+.icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:110px;transition:border-color .35s,background .35s}
+.icard h3{font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.icard p{font-size:13.5px;color:var(--muted)}
+.icard.sel{border-color:var(--accent);background:var(--accent-dim)}
+
+.rt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt-title{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.rt-row{display:grid;grid-template-columns:minmax(170px,.9fr) 2fr;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rt-row:last-child{border-bottom:none}
+.rt-row .dst{color:var(--ink)}
+.rt-row.hl{color:var(--accent)}
+.rt-row.hl .dst{color:var(--accent)}
+
+.note{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--exposed)}
+
+.states{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.st-chip{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:14px;background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;color:var(--muted);transition:all .25s;user-select:none}
+.st-chip:hover{border-color:var(--accent)}
+.st-chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.st-chip.on{color:var(--accent);border-color:var(--accent);background:var(--accent-dim)}
+.st-chip .led{width:10px;height:10px;border-radius:50%;background:var(--line);transition:background .25s,box-shadow .25s}
+.st-chip.on .led{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+
+.cable-g{cursor:pointer}
+.cable-hit{stroke:transparent;stroke-width:30;fill:none}
+.cable{stroke:var(--line);stroke-width:2.5;fill:none;transition:stroke .25s}
+.cable-g:hover .cable,.cable-g.ok .cable{stroke:var(--accent)}
+.cable-g.err .cable{stroke:var(--exposed)}
+.cable-g.err{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.out-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:stroke .25s}
+.cable-g:hover .out-box{stroke:var(--accent)}
+.cable-g.ok .out-box{stroke:var(--accent)}
+.cable-lbl{font-family:var(--font-body);font-size:13.5px;fill:var(--ink);text-anchor:middle}
+.score{font-family:var(--font-mono);font-size:14px;color:var(--accent)}
+
+.quiz{margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.q h3{font-size:16.5px;margin-bottom:16px;font-weight:600}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;cursor:pointer;font-size:15px;transition:border-color .25s,background .25s}
+.q label:hover{border-color:var(--muted)}
+.q input{accent-color:var(--accent);margin-top:4px;flex:0 0 auto}
+.q label.right{border-color:var(--accent);background:var(--accent-dim)}
+.q label.wrong{border-color:var(--exposed);background:var(--exposed-dim)}
+.q .expl{display:none;font-size:14px;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.q.answered .expl{display:block}
+.quiz-score{font-family:var(--font-mono);color:var(--accent);font-size:15px;margin-top:6px;min-height:24px}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
+.next-link{display:inline-flex;align-items:center;gap:12px;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.next-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(88,166,255,.2)}
+.sources{margin-top:34px}
+.sources h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+.sources li{font-size:14px;color:var(--muted);margin-left:20px;padding:2px 0}
+.sources a{color:#B6D4FF}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="dots" aria-label="Навигация по секциям">
+  <a href="#hero" data-s="hero" aria-label="Начало"></a>
+  <a href="#watch" data-s="watch" aria-label="Наблюдение"></a>
+  <a href="#states" data-s="states" aria-label="Состояния"></a>
+  <a href="#journey" data-s="journey" aria-label="Жизнь процесса"></a>
+  <a href="#dispatch" data-s="dispatch" aria-label="Дежурный"></a>
+  <a href="#signals" data-s="signals" aria-label="Сигналы"></a>
+  <a href="#bg" data-s="bg" aria-label="Фоновые задачи"></a>
+  <a href="#quiz" data-s="quiz" aria-label="Квиз"></a>
+</nav>
+
+<main>
+
+<section id="hero">
+  <svg id="hero-bg" aria-hidden="true"></svg>
+  <div class="hero-badge">Курс «Linux» · <b>Модуль 06</b> / 11</div>
+  <h1>ПРОЦЕССЫ И РЕСУРСЫ</h1>
+  <p class="lead">Каждая запущенная программа — процесс со своим номером (PID), памятью и отношением с ядром. «Система висит», «всё тормозит», «кто съел память» — на каждый вопрос есть команда, а у каждой команды — своё место в расследовании. Этот модуль делает из тебя дежурного по процессам.</p>
+  <div class="hero-games">
+    <span>💀 состояния процессов</span><span>🍴 жизнь процесса</span><span>🚨 дежурный</span><span>🧠 мини-квиз</span>
+  </div>
+  <div class="scroll-hint"><span class="arrow">↓</span> Листай</div>
+</section>
+
+<section id="watch" class="reveal">
+  <div class="kicker">Наблюдение</div>
+  <h2>👀 Кто что делает: ps, top, htop</h2>
+  <pre class="code">ps aux                     <span class="c"># снимок ВСЕХ процессов: пользователь, PID, %CPU, %MEM, команда</span>
+ps aux --sort=-%mem | head <span class="c"># топ-10 по памяти</span>
+ps -ef --forest            <span class="c"># дерево: кто кого породил</span>
+top                        <span class="c"># живой монитор: CPU, память, процессы (q — выход)</span>
+htop                       <span class="c"># top на стероидах: цвета, мышь, F6-сортировка (пакет htop)</span>
+free -h                    <span class="c"># память и swap в человеческом виде</span>
+uptime                     <span class="c"># load average: средняя очередь задач за 1/5/15 минут</span>
+df -h                      <span class="c"># место на дисках (модуль 09)</span></pre>
+  <div class="rt">
+    <div class="rt-title">Как читать top/ps</div>
+    <div class="rt-row"><span class="dst">load average</span><span>очередь задач к CPU: 1.0 на 4-ядерной машине = загрузка 25%. Если load выше числа ядер — система захлёбывается</span></div>
+    <div class="rt-row"><span class="dst">%CPU / %MEM</span><span>доля процессора и памяти процесса; в top сортировка — клавиши P и M (htop: F6)</span></div>
+    <div class="rt-row"><span class="dst">wa (iowait)</span><span>процессор ПРОСТАИВАЕТ в ожидании диска: высокий wa = проблема с диском/сетевой ФС, а не с CPU</span></div>
+    <div class="rt-row"><span class="dst">PPID</span><span>родитель процесса: прежде чем убивать, пойми, кто его породил (systemd? твой shell? другой сервис?)</span></div>
+  </div>
+</section>
+
+<section id="states" class="reveal">
+  <div class="kicker">Игра 1 · состояния</div>
+  <h2>💀 Состояния процессов: что значит буква в STAT</h2>
+  <p>В колонке STAT (ps/top) каждая процесса носит букву-настроение. Кликай по состояниям — комментатор объяснит, что оно значит и когда паниковать (спойлер: почти никогда).</p>
+  <div class="states" id="stateChips"></div>
+  <div class="scene-wrap">
+    <div class="speech" id="stateSpeech"></div>
+    <div class="info-cards" id="stateCards" style="margin-top:14px">
+      <div class="icard" data-for="R"><h3>🏃 R — Running</h3><p>Исполняется на ядре прямо сейчас или стоит в очереди на CPU. Много R одновременно при высоком load — процессам тесно: либо апгрейд железа, либо кто-то жрёт лишнее.</p></div>
+      <div class="icard" data-for="S"><h3>😴 S — Sleeping</h3><p>Прерывистый сон: ждёт события (ввод, таймер, сетевой пакет). НОРМАЛЬНОЕ состояние 99% процессов — веб-сервер спит между запросами. Не трогай спящих.</p></div>
+      <div class="icard" data-for="D"><h3>🗿 D — Disk sleep</h3><p>Непрерываемый сон: ждёт ответа железа (диск, NFS). Сигналами НЕ убивается — даже kill -9 бесполезен, пока операция не завершится. Много D + высокий iowait = диск умирает или сеть-ФС висит.</p></div>
+      <div class="icard" data-for="Z"><h3>👻 Z — Zombie</h3><p>Процесс УМЕР, но запись о нём осталась: родитель не забрал код возврата (не сделал wait). Ресурсов не ест (память уже освобождена), занимает только строчку в таблице. Лечится через родителя.</p></div>
+      <div class="icard" data-for="T"><h3>⏸️ T — sTopped</h3><p>Остановлен сигналом SIGSTOP/SIGTSTP (Ctrl+Z в терминале). Продолжить — fg/bg, добить — kill. Иногда T+ означает остановку отладчиком.</p></div>
+      <div class="icard" data-for="X"><h3>💀 X — Dead</h3><p>Уже почти всё: процесс завершается. В списках мелькает редко — ядро убирает его раньше, чем ты успеешь моргнуть.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="journey" class="reveal">
+  <div class="kicker">Игра 2 · путь с репликами</div>
+  <h2>🍴 Жизнь процесса: от fork() до похорон</h2>
+  <p>Полный жизненный цикл: рождение, работа, сигнал, смерть и… посмертные формальности. Веди процесс по станциям («Авто» или «‹ Назад» / «Шаг ›»). Клик по станциям — карточки.</p>
+  <div class="scene-wrap">
+    <svg id="procScene" class="scene-svg" viewBox="0 0 1060 300" role="img" aria-label="Станции жизненного цикла процесса">
+      <line class="wire" x1="40" y1="200" x2="1020" y2="200"></line>
+      <g class="node-g" id="nFork" data-node="fork" tabindex="0" role="button" aria-label="Станция: fork">
+        <rect class="node-box" x="10" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="70" y="196">🍴 fork()</text>
+        <text class="node-sub" x="70" y="214">рождение, PID</text>
+      </g>
+      <g class="node-g" id="nExec" data-node="exec" tabindex="0" role="button" aria-label="Станция: exec">
+        <rect class="node-box" x="190" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="250" y="196">⚙️ exec()</text>
+        <text class="node-sub" x="250" y="214">стать программой</text>
+      </g>
+      <g class="node-g" id="nRun" data-node="run" tabindex="0" role="button" aria-label="Станция: работа">
+        <rect class="node-box" x="370" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="430" y="196">🏃 Работа</text>
+        <text class="node-sub" x="430" y="214">R / S / D</text>
+      </g>
+      <g class="node-g" id="nSig" data-node="sig" tabindex="0" role="button" aria-label="Станция: сигнал">
+        <rect class="node-box" x="550" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="610" y="196">📨 Сигнал</text>
+        <text class="node-sub" x="610" y="214">TERM или KILL</text>
+      </g>
+      <g class="node-g" id="nZomb" data-node="zomb" tabindex="0" role="button" aria-label="Станция: зомби">
+        <rect class="node-box" x="730" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="790" y="196">👻 Зомби</text>
+        <text class="node-sub" x="790" y="214">ждёт родителя</text>
+      </g>
+      <g class="node-g" id="nReap" data-node="reap" tabindex="0" role="button" aria-label="Станция: wait">
+        <rect class="node-box" x="910" y="173" width="120" height="54" rx="12"></rect>
+        <text class="node-label" x="970" y="196">🏁 wait()</text>
+        <text class="node-sub" x="970" y="214">родитель забрал</text>
+      </g>
+      <g id="procPkt" transform="translate(70,144)">
+        <circle r="13" fill="var(--accent)" opacity="0.25"></circle>
+        <circle id="procCore" r="7" fill="var(--accent)" stroke="#3A76C4" stroke-width="2"></circle>
+        <text id="procW" class="node-sub" x="0" y="-26" style="font-size:11px;fill:var(--accent)">зародыш</text>
+      </g>
+    </svg>
+    <div class="speech" id="procSpeech"></div>
+    <div class="btn-row">
+      <button class="btn" id="procAuto" type="button">▶ Авто</button>
+      <button class="btn ghost" id="procPrev" type="button" disabled>‹ Назад</button>
+      <button class="btn ghost" id="procNext" type="button">Шаг ›</button>
+      <span class="step-count" id="procStep">шаг 0 из 5</span>
+    </div>
+  </div>
+  <div class="info-cards" id="procCards">
+    <div class="icard" data-for="fork"><h3>🍴 fork()</h3><p>Родитель (shell, сервис) просит ядро создать копию себя. Новый процесс получает свой PID, копию памяти и файлов. Родитель обычно тут же ждёт (wait) — или продолжает жить своей жизнью.</p></div>
+    <div class="icard" data-for="exec"><h3>⚙️ exec()</h3><p>Свежесозданная копия стирает свои «мозги» и загружает нужную программу: так <code>ls</code> появляется на свет. Пара fork+exec — способ Linux запускать ВСЁ: от ls до веб-сервера.</p></div>
+    <div class="icard" data-for="run"><h3>🏃 Работа</h3><p>Процесс живёт: считается (R), спит в ожидании (S), ждёт диск (D). Ядро делит между всеми CPU и память; в /proc/PID лежит полное досье: cmdline, environ, открытые файлы.</p></div>
+    <div class="icard" data-for="sig"><h3>📨 Сигнал</h3><p>Пора умирать: kill -15 (SIGTERM) ВЕЖЛИВО просит завершиться — сохранить данные, закрыть файлы. kill -9 (SIGKILL) убивает мгновенно без права на прощание. Правило: сначала 15, потом (если не умер) 9.</p></div>
+    <div class="icard" data-for="zomb"><h3>👻 Зомби</h3><p>Процесс умер, память освобождена, но в таблице осталась запись с кодом возврата — ждёт, пока родитель её заберёт. Зомби не ест ресурсы и НЕ убивается (нельзя убить мёртвого). Много зомби = виноват родитель.</p></div>
+    <div class="icard" data-for="reap"><h3>🏁 wait()</h3><p>Родитель забирает код возврата — запись исчезает, цикл завершён. Если родитель умер раньше, сироту усыновляет systemd (PID 1) и хоронит по всем правилам. Правильные родители зомби не копят.</p></div>
+  </div>
+</section>
+
+<section id="dispatch" class="reveal">
+  <div class="kicker">Игра 3 · диспетчер</div>
+  <h2>🚨 Дежурный по процессам</h2>
+  <p>Ночная смена: система жалуется, ты решаешь. Шпаргалка — над сценой. Таймера нет.</p>
+  <div class="rt" id="pCheat">
+    <div class="rt-title">Шпаргалка дежурного</div>
+    <div class="rt-row" id="rowTop"><span class="dst">📊 Кто жрёт</span><span>htop/top: P — по CPU, M — по памяти; ps aux --sort=-%mem | head</span></div>
+    <div class="rt-row" id="rowKill"><span class="dst">📨 Как убивать</span><span>сначала kill PID (SIGTERM, вежливо), подождал — kill -9 (SIGKILL); pkill -f по имени</span></div>
+    <div class="rt-row" id="rowBg"><span class="dst">🌙 Долгоиграющее</span><span>nohup cmd & — переживёт закрытие терминала; tmux — сессия живёт сама (модуль 11)</span></div>
+    <div class="rt-row" id="rowLoad"><span class="dst">⚖️ Load average</span><span>очередь к CPU за 1/5/15 мин; больше числа ядер = захлёб; wa% высокий — виноват диск</span></div>
+    <div class="rt-row" id="rowZomb"><span class="dst">👻 Зомби</span><span>не убиваются (уже мертвы), ресурсы не едят; виноват родитель: ps -o ppid= -p PID зомби</span></div>
+  </div>
+  <div class="scene-wrap">
+    <div class="speech" id="sSpeech"></div>
+    <svg id="sScene" class="scene-svg" viewBox="0 0 1060 240" role="img" aria-label="Три двери решений дежурного">
+      <line class="wire" x1="60" y1="60" x2="1000" y2="60"></line>
+      <g class="cable-g" id="sdoor0" tabindex="0" role="button" aria-label="Вариант 1">
+        <path class="cable-hit" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <path class="cable" d="M 200 60 C 200 120, 200 120, 200 150"></path>
+        <rect class="out-box" x="95" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl0" x="200" y="187">дверь 1</text>
+      </g>
+      <g class="cable-g" id="sdoor1" tabindex="0" role="button" aria-label="Вариант 2">
+        <path class="cable-hit" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <path class="cable" d="M 530 60 C 530 120, 530 120, 530 150"></path>
+        <rect class="out-box" x="425" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl1" x="530" y="187">дверь 2</text>
+      </g>
+      <g class="cable-g" id="sdoor2" tabindex="0" role="button" aria-label="Вариант 3">
+        <path class="cable-hit" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <path class="cable" d="M 860 60 C 860 120, 860 120, 860 150"></path>
+        <rect class="out-box" x="755" y="150" width="210" height="64" rx="12"></rect>
+        <text class="cable-lbl" id="sdoorLbl2" x="860" y="187">дверь 3</text>
+      </g>
+      <text class="node-sub" x="60" y="34" style="font-size:12px">жалоба →</text>
+    </svg>
+    <div class="btn-row">
+      <span class="score" id="sScore">счёт: 0</span>
+      <button class="btn" id="sContinue" type="button" style="display:none">Понятно, продолжить ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="signals" class="reveal">
+  <div class="kicker">Управление</div>
+  <h2>📨 Сигналы: как команды говорят с процессами</h2>
+  <div class="rt">
+    <div class="rt-title">Главные сигналы</div>
+    <div class="rt-row"><span class="dst">SIGTERM (15)</span><span>kill PID: «завершайся вежливо» — процесс успевает сохранить данные, закрыть файлы, отпустить ресурсы. ВСЕГДА начинай с него</span></div>
+    <div class="rt-row"><span class="dst">SIGKILL (9)</span><span>kill -9 PID: ядро убивает мгновенно, процесс не может ни перехватить, ни проигнорировать. Данные могут не сохраниться. Последний аргумент</span></div>
+    <div class="rt-row"><span class="dst">SIGHUP (1)</span><span>«терминал закрылся»; многие сервисы трактуют как «перечитай конфиг»: kill -HUP nginx</span></div>
+    <div class="rt-row"><span class="dst">SIGINT (2)</span><span>то, что шлёт Ctrl+C в терминале</span></div>
+    <div class="rt-row"><span class="dst">SIGSTOP (19) / SIGCONT (18)</span><span>заморозить / продолжить процесс (Ctrl+Z = SIGTSTP, родня SIGSTOP)</span></div>
+  </div>
+  <pre class="code">kill 1234              <span class="c"># SIGTERM процессу 1234</span>
+kill -9 1234           <span class="c"># SIGKILL, если не умер</span>
+pkill -f "python bot"  <span class="c"># по имени/паттерну команды</span>
+killall nginx          <span class="c"># все процессы с именем nginx</span>
+ps -o ppid= -p 1234    <span class="c"># кто родитель (для зомби-расследований)</span>
+kill -HUP 1234         <span class="c"># сервису: перечитать конфиг</span></pre>
+  <div class="note warn"><b>Два «не убивается»:</b> (1) зомби — уже мёртв, лечить надо родителя; (2) процесс в состоянии D (ждёт диск/NFS) — сигналы копятся и сработают, когда операция завершится. В обоих случаях kill -9 бессилен, и это не баг.</div>
+</section>
+
+<section id="bg" class="reveal">
+  <div class="kicker">Фон и память</div>
+  <h2>🌙 Фоновые задачи, nohup и OOM</h2>
+  <pre class="code">команда &                <span class="c"># запустить в фоне (в рамках ЭТОГО терминала)</span>
+jobs                     <span class="c"># фоновые задачи текущей сессии</span>
+fg %1 / bg %1            <span class="c"># вернуть на передний план / отправить в фон</span>
+Ctrl+Z                   <span class="c"># заморозить (T), потом fg или bg</span>
+
+nohup ./backup.sh &      <span class="c"># переживёт закрытие терминала (SIGHUP не дойдёт)</span>
+                         <span class="c"># вывод — в nohup.out</span>
+
+tmux new -s work         <span class="c"># правильная замена nohup: сессия живёт сама,</span>
+                         <span class="c"># можно отключиться и вернуться (модуль 11)</span></pre>
+  <div class="rt">
+    <div class="rt-title">Память и OOM-killer</div>
+    <div class="rt-row"><span class="dst">free -h</span><span>available — вот сколько РЕАЛЬНО доступно (кэш освободится). «Съеденная» память под кэш — не утечка: Linux использует свободное под кэш дисков, это хорошо</span></div>
+    <div class="rt-row"><span class="dst">swap</span><span>подстраховка на диске: медленнее RAM в 1000 раз. Постоянный свопинг (si/so в vmstat) = памяти не хватает</span></div>
+    <div class="rt-row"><span class="dst">OOM-killer</span><span>когда память кончилась ВПЛОТНУЮ, ядро убивает самого «жирного» процесса. Жертва видна в dmesg | grep -i oom и journalctl -k. У сервера пропал процесс и не оставил следов? Проверь OOM</span></div>
+    <div class="rt-row"><span class="dst">ulimit / cgroups</span><span>ограничить ресурсы процессу: ulimit -v 500000 (память); systemd-юниты: MemoryMax=512M (модуль 09)</span></div>
+  </div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="kicker">Проверка</div>
+  <h2>Мини-квиз</h2>
+  <div class="quiz" id="quizBox"></div>
+  <div class="quiz-score" id="quizScore"></div>
+</section>
+
+<footer>
+  <!-- edu-hub-nav -->
+  <a class="next-link" href="./01-chto-takoe-linux.html">Вперёд: Что такое Linux <span>→</span></a>
+  <a class="next-link" href="./05-prava-i-polzovateli.html" style="margin-left:12px;background:none;border-color:var(--line);color:var(--muted)">← Назад: Права и пользователи</a>
+<!-- /edu-hub-nav -->
+  <div class="sources">
+    <h3>Источники</h3>
+    <ul>
+      <li>signal(7) — man-страница всех сигналов: <a href="https://man7.org/linux/man-pages/man7/signal.7.html">ссылка</a></li>
+      <li>kill(1) — man: <a href="https://man7.org/linux/man-pages/man1/kill.1.html">ссылка</a></li>
+      <li>proc(5) — файловая система /proc: <a href="https://man7.org/linux/man-pages/man5/proc.5.html">ссылка</a></li>
+      <li>Process (computing) — Wikipedia (состояния, зомби, сироты): <a href="https://en.wikipedia.org/wiki/Process_(computing)">ссылка</a></li>
+      <li>Zombie process — Wikipedia: <a href="https://en.wikipedia.org/wiki/Zombie_process">ссылка</a></li>
+      <li>Load (computing) — Wikipedia (load average): <a href="https://en.wikipedia.org/wiki/Load_(computing)">ссылка</a></li>
+    </ul>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / linux · модуль 06 · статус: draft</p>
+</footer>
+
+</main>
+
+<script>
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? Math.min(ms, 300) : ms));
+
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const sections = [...document.querySelectorAll('section')];
+const dots = [...document.querySelectorAll('#dots a')];
+function onScroll(){
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = sections[0].id;
+  for (const s of sections){ if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; }
+  dots.forEach(d => d.classList.toggle('on', d.dataset.s === cur));
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+function speak(strip, ava, who, text, bad){
+  strip.className = 'speech pop' + (bad ? ' bad' : '');
+  strip.innerHTML = '';
+  const a = document.createElement('span'); a.className = 'ava'; a.textContent = ava;
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+  const s = document.createElement('span'); s.className = 'say'; s.textContent = text;
+  const wrap = document.createElement('span'); wrap.appendChild(w); wrap.appendChild(s);
+  strip.appendChild(a); strip.appendChild(wrap);
+}
+
+function movePkt(g, from, to, dur, cancelFn){
+  return new Promise(res => {
+    const t0 = performance.now();
+    if (RM){ g.setAttribute('transform', `translate(${to[0]},${to[1]})`); res(); return; }
+    function step(now){
+      if (cancelFn && cancelFn()){ res(); return; }
+      const k = Math.min((now - t0) / dur, 1);
+      const x = from[0] + (to[0] - from[0]) * k;
+      const y = from[1] + (to[1] - from[1]) * k;
+      g.setAttribute('transform', `translate(${x},${y})`);
+      if (k < 1) requestAnimationFrame(step); else res();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============ ИГРА E: СОСТОЯНИЯ ПРОЦЕССОВ ============ */
+(function statesGame(){
+  const box = document.getElementById('stateChips');
+  const speech = document.getElementById('stateSpeech');
+  const STATES = [
+    { k: 'R', name: 'R running', ava: '🏃', say: 'Исполняется или стоит в очереди к CPU. Нормально поодиночке; толпа R при load выше числа ядер — процессам тесно, ищи обжору (htop, P) или готовь апгрейд.' },
+    { k: 'S', name: 'S sleeping', ava: '😴', say: 'Прерывистый сон — ждёт события: ввода, таймера, пакета. Так живут 99% процессов, включая веб-сервер между запросами. Спящих не будят и не убивают без причины.' },
+    { k: 'D', name: 'D disk sleep', ava: '🗿', say: 'Непрерываемый сон в ожидании ЖЕЛЕЗА: диска или сетевой файловой системы. Не убивается никаким сигналом, пока операция не завершится. Много D + высокий wa в top = диск умирает или NFS висит — проверяй SMART и сеть (модуль 09).' },
+    { k: 'Z', name: 'Z zombie', ava: '👻', say: 'Умер, но не похоронен: родитель не вызвал wait(). Память уже освобождена — зомби занимает только строчку в таблице процессов. Убить нельзя (уже мёртв): лечи родителя — ps -o ppid= -p PID, потом сигнал родителю. Пара зомби — норма, кладбище — баг родителя.' },
+    { k: 'T', name: 'T stopped', ava: '⏸️', say: 'Остановлен: Ctrl+Z в терминале (SIGTSTP) или kill -STOP. Продолжить: fg / bg / kill -CONT. Иногда с флагом + означает остановку отладчиком.' },
+    { k: 'X', name: 'X dead', ava: '💀', say: 'Процесс в финальной стадии завершения. В списках почти не виден — ядро убирает запись быстрее, чем обновляется top. Если увидел — просто моргни, его уже нет.' }
+  ];
+  let cur = null;
+  STATES.forEach((st, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'st-chip' + (i === 0 ? ' on' : '');
+    b.dataset.state = st.k;
+    b.setAttribute('aria-pressed', String(i === 0));
+    b.innerHTML = `<span class="led"></span>${st.name}`;
+    b.addEventListener('click', () => {
+      cur = st.k;
+      document.querySelectorAll('#stateChips .st-chip').forEach(x => {
+        const on = x.dataset.state === st.k;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', String(on));
+      });
+      speak(speech, st.ava, 'STAT ' + st.k, st.say, st.k === 'D' || st.k === 'Z');
+      document.querySelectorAll('#stateCards .icard').forEach(c => c.classList.toggle('sel', c.dataset.for === st.k));
+    });
+    box.appendChild(b);
+  });
+  // старт: показать R
+  speak(speech, STATES[0].ava, 'STAT R', STATES[0].say, false);
+  const firstCard = document.querySelector('#stateCards .icard[data-for="R"]');
+  if (firstCard) firstCard.classList.add('sel');
+  cur = 'R';
+})();
+
+/* ============ ИГРА A: ЖИЗНЬ ПРОЦЕССА ============ */
+(function procGame(){
+  const pkt = document.getElementById('procPkt');
+  const core = document.getElementById('procCore');
+  const wLabel = document.getElementById('procW');
+  const speech = document.getElementById('procSpeech');
+  const counter = document.getElementById('procStep');
+  const btnAuto = document.getElementById('procAuto');
+  const btnPrev = document.getElementById('procPrev');
+  const btnNext = document.getElementById('procNext');
+  const POS = {
+    fork: [70, 144], exec: [250, 144], run: [430, 144],
+    sig: [610, 144], zomb: [790, 144], reap: [970, 144]
+  };
+  const LABELS = ['PID 4242', 'bash → nginx', 'R/S/D', 'SIGTERM…', 'Z (зомби)', 'R.I.P. 🪦'];
+  const intro = ['🍴', 'Процесс', 'Я — будущий процесс. Сейчас родитель вызовет fork(), и я получу свой PID. Проведи меня через жизнь, сигнал и посмертные формальности: «Шаг ›».'];
+  const STEPS = [
+    { to: 'exec', ava: '⚙️', who: 'exec()', say: 'Я родился копией родителя (PID 4242), а теперь execve() стирает мои «мозги» и загружает настоящую программу. Так рождается каждая команда: bash делает fork, ребёнок делает exec — и вот я уже nginx, а не копия shell.' },
+    { to: 'run', ava: '🏃', who: 'Планировщик', say: 'Работаю: то кручусь на CPU (R), то сплю в ожидании запроса (S), то жду диск (D). Ядро делит процессор между сотнями таких же, как я, тысячу раз в секунду — каждому кажется, что машина в его полном распоряжении.' },
+    { to: 'sig', ava: '📨', who: 'kill', say: 'Пришёл сигнал. SIGTERM (15) — вежливая просьба: успеваю сохранить данные, закрыть соединения, удалить pid-файл. SIGKILL (9) — расстрел на месте: ядро стирает меня без права на прощание. Порядок приличия: сначала 15, ждём, только потом 9.' },
+    { to: 'zomb', ava: '👻', who: 'Зомби', say: 'Я умер, память освобождена… но в таблице процессов осталась моя запись с кодом возврата. Я — зомби (Z): не ем ресурсы, не убиваюсь (нельзя убить мёртвого) и жду, пока родитель заберёт мой код возврата. Если родитель забыл — я буду торчать здесь вечно.' },
+    { to: 'reap', ava: '🏁', who: 'wait()', say: 'Родитель вызвал wait() — забрал код возврата, и моя запись удалена. Круг жизни замкнулся. А если родитель умер раньше меня, сироту усыновляет systemd (PID 1): он хоронит всех правильно. Поэтому настоящие кладбища зомби — всегда баг живых родителей.' }
+  ];
+  const N = STEPS.length;
+  let idx = -1, busy = false, running = false, autoCancel = false;
+  function curPos(){ return idx < 0 ? POS.fork : POS[STEPS[idx].to]; }
+  function paintCore(i){
+    // визуальная смерть: зомби — серый пунктир, reap — исчез
+    if (i === 3){ core.setAttribute('fill', '#8A97A4'); core.setAttribute('opacity', '0.6'); }
+    else if (i === 4){ core.setAttribute('opacity', '0.25'); }
+    else { core.setAttribute('fill', 'var(--accent)'); core.setAttribute('opacity', '1'); }
+  }
+  function applyStep(i){
+    const st = STEPS[i];
+    speak(speech, st.ava, st.who, st.say, false);
+    wLabel.textContent = LABELS[i];
+    counter.textContent = `шаг ${i + 1} из ${N}`;
+    paintCore(i);
+    updateBtns();
+  }
+  function updateBtns(){
+    btnPrev.disabled = idx < 0;
+    btnNext.disabled = idx >= N - 1;
+    btnAuto.disabled = false;
+  }
+  function resetToStart(){
+    idx = -1;
+    wLabel.textContent = 'зародыш';
+    paintCore(-1);
+    pkt.setAttribute('transform', `translate(${POS.fork[0]},${POS.fork[1]})`);
+    speak(speech, intro[0], intro[1], intro[2], false);
+    counter.textContent = `шаг 0 из ${N}`;
+    updateBtns();
+    btnPrev.disabled = true;
+  }
+  async function goto(target){
+    busy = true;
+    btnPrev.disabled = true; btnNext.disabled = true; btnAuto.disabled = true;
+    const from = curPos();
+    const to = target < 0 ? POS.fork : POS[STEPS[target].to];
+    await movePkt(pkt, from, to, 900, () => autoCancel);
+    if (!autoCancel){
+      idx = target;
+      applyStep(idx);
+    }
+    busy = false;
+    if (!autoCancel) updateBtns();
+  }
+  async function arrow(delta){
+    while (busy || running){ autoCancel = true; await sleep(60); }
+    autoCancel = false;
+    const t = idx + delta;
+    if (t < 0 || t > N - 1) return;
+    await goto(t);
+  }
+  btnNext.addEventListener('click', () => arrow(1));
+  btnPrev.addEventListener('click', () => arrow(-1));
+  btnAuto.addEventListener('click', async () => {
+    if (running){ autoCancel = true; running = false; btnAuto.textContent = '▶ Авто'; return; }
+    running = true; autoCancel = false; btnAuto.textContent = '⏸ Стоп';
+    btnPrev.disabled = true; btnNext.disabled = true;
+    while (running && !autoCancel && idx < N - 1){
+      await goto(idx + 1);
+      for (let w = 0; w < 34 && !autoCancel && running; w++) await sleep(60);
+    }
+    running = false; autoCancel = false;
+    btnAuto.textContent = '▶ Авто';
+    updateBtns();
+  });
+  document.querySelectorAll('#procScene .node-g').forEach(g => {
+    const act = () => {
+      document.querySelectorAll('#procScene .node-g').forEach(x => x.classList.remove('sel'));
+      g.classList.add('sel');
+      document.querySelectorAll('#procCards .icard').forEach(c => c.classList.remove('sel'));
+      const card = document.querySelector(`#procCards .icard[data-for="${g.dataset.node}"]`);
+      if (card){
+        card.classList.add('sel');
+        card.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    g.addEventListener('click', act);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+  resetToStart();
+})();
+
+/* ============ ИГРА C: ДЕЖУРНЫЙ ПО ПРОЦЕССАМ ============ */
+(function dispatcher(){
+  const speech = document.getElementById('sSpeech');
+  const scoreEl = document.getElementById('sScore');
+  const continueBtn = document.getElementById('sContinue');
+  const doors = [document.getElementById('sdoor0'), document.getElementById('sdoor1'), document.getElementById('sdoor2')];
+  const lbls = [document.getElementById('sdoorLbl0'), document.getElementById('sdoorLbl1'), document.getElementById('sdoorLbl2')];
+  const rounds = [
+    {
+      sit: ['🐌', 'Пользователь', 'Раунд 1. «Сервер тормозит!» С чего начать расследование?'],
+      opts: ['📊 htop: нагрузка, топ по CPU (P) и памяти (M), uptime — load average', '💾 df -h: проверить место на диске', '🔁 Перезагрузить сразу — обычно помогает'],
+      right: 0,
+      ok: 'Верно! Диагностика начинается с картины целиком: htop покажет, кто ест CPU и память, а uptime/строка load — велика ли очередь к процессору. df — следующий шаг, если тормоза похожи на диск (высокий wa). Перезагрузка без диагноза уничтожает улики и обычно возвращает проблему через час.',
+      err: 'Подсказка: сначала смотрим, КТО грузит систему и велика ли очередь к CPU. Какой инструмент показывает это вживую?'
+    },
+    {
+      sit: ['🧊', 'Зависший', 'Раунд 2. Процесс завис и не отвечает. Как его правильно снять?'],
+      opts: ['💥 Сразу kill -9 — наверняка', '📨 Сначала kill PID (SIGTERM), подождать, потом kill -9, если жив', '⏳ Ждать, пока сам отвиснет'],
+      right: 1,
+      ok: 'Верно! SIGTERM даёт процессу шанс: сохранить данные, закрыть файлы, отпустить блокировки. SIGKILL бьёт мгновенно — несохранённое теряется, временные файлы остаются. Порядок этикета: 15 → пауза 5–10 с → 9. (И помни: зомби и D-процессы не убиваются ничем.)',
+      err: 'Подсказка: у процесса должно быть право на вежливое завершение. Какой сигнал просит, а какой убивает?'
+    },
+    {
+      sit: ['🌙', 'Ночная задача', 'Раунд 3. Нужно запустить бэкап на 3 часа, а ssh-сессию придётся закрыть. Как?',
+      ],
+      opts: ['🌙 nohup ./backup.sh & (или tmux) — задача переживёт закрытие сессии', '🏃 Просто ./backup.sh & и закрыть терминал', '⏰ Поставить будильник на 3 часа ночи и запустить вручную'],
+      right: 0,
+      ok: 'Верно! Обычный & привязан к терминалу: закрыл сессию — дети получат SIGHUP и умрут. nohup игнорирует SIGHUP и пишет вывод в nohup.out, а tmux — ещё лучше: сессию можно закрыть и вернуть (модуль 11). Для регулярных задач — cron/systemd timer (модуль 10).',
+      err: 'Подсказка: при закрытии терминала процессы получают SIGHUP. Что игнорирует этот сигнал или живёт вне терминала?'
+    },
+    {
+      event: ['⚖️', 'Мониторинг', 'СОБЫТИЕ: алерт: load average 12.4 при четырёх ядрах, а CPU у процессов скромный. В шпаргалке подсвечена строка про load — разбираемся, что к чему.'],
+      sit: ['🗿', 'Диски', 'Раунд 4. Load высокий, CPU почти свободен, в top много процессов в состоянии D, wa зашкаливает. Диагноз?'],
+      opts: ['🦠 Вирусы грузят процессор', '💥 Ядро сломалось — только переустановка', '🐌 Упираемся в диск/сеть: процессы стоят в очереди за IO, а не за CPU'],
+      right: 2,
+      ok: 'Верно! load average считает и спящих в D — очередь к ДИСКУ, а не только к CPU. Высокий wa (iowait) подтверждает: система ждёт ввода-вывода. Виновники: умирающий диск (SMART), сетевая ФС, свопинг при нехватке памяти. Лечить железо или нагрузку на него, вирусы ни при чём.',
+      err: 'Подсказка: D-состояние + высокий wa в top = ожидание ввода-вывода. Load растёт от очереди к ДИСКУ тоже.'
+    },
+    {
+      sit: ['👻', 'Кладбище', 'Раунд 5. В ps появилась дюжина процессов с STAT=Z. Твои действия?'],
+      opts: ['💥 kill -9 на каждого зомби', '🔍 Найти родителя (ps -o ppid= -p PID) и разобраться с ним', '🔁 Срочно перезагрузить сервер'],
+      right: 1,
+      ok: 'Верно! Зомби уже мертвы: kill на них не действует (нельзя убить мёртвого), ресурсы они не едят — только строку в таблице. Проблема в РОДИТЕЛЕ, который не делает wait(): обычно это кривой скрипт или сервис. Чинят родителя (перезапуск/обновление), а перезагрузка — грубая маскировка симптома.',
+      err: 'Подсказка: зомби нельзя убить — он уже мёртв. Кто виноват в том, что труп не похоронен?'
+    }
+  ];
+  let r = 0, score = 0, locked = false;
+  function waitContinue(){
+    return new Promise(res => {
+      continueBtn.style.display = 'inline-flex';
+      continueBtn.onclick = () => { continueBtn.style.display = 'none'; res(); };
+    });
+  }
+  function setDoorLabel(i, text){
+    const t = lbls[i];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const cand = cur ? cur + ' ' + w : w;
+      if (cand.length > 26 && cur){ lines.push(cur); cur = w; } else { cur = cand; }
+    });
+    if (cur) lines.push(cur);
+    const n = lines.length;
+    lines.forEach((ln, k) => {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', t.getAttribute('x'));
+      ts.setAttribute('y', String(187 - (n - 1) * 8.5 + k * 17));
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+  }
+  function paintRound(){
+    const rd = rounds[r];
+    rd.opts.forEach((o, i) => {
+      setDoorLabel(i, o);
+      doors[i].classList.remove('ok', 'err');
+    });
+    speak(speech, rd.sit[0], rd.sit[1], rd.sit[2], false);
+    locked = false;
+  }
+  function clickDoor(i){
+    if (locked || r >= rounds.length) return;
+    const rd = rounds[r];
+    if (i === rd.right){
+      locked = true;
+      score++; scoreEl.textContent = `счёт: ${score} из ${rounds.length}`;
+      doors[i].classList.add('ok');
+      speak(speech, '✅', 'Дежурный', rd.ok, false);
+      setTimeout(async () => {
+        r++;
+        if (r < rounds.length){
+          if (rounds[r].event){
+            speak(speech, rounds[r].event[0], rounds[r].event[1], rounds[r].event[2], false);
+            document.getElementById('rowLoad').classList.add('hl');
+            await waitContinue();
+          }
+          await sleep(RM ? 300 : 2200);
+          paintRound();
+        } else {
+          speak(speech, '🏆', 'Дежурный', `Смена сдана! Твой счёт: ${score} из ${rounds.length}. Если 5 из 5 — тебя можно оставлять дежурить одного. Меньше — перечитай шпаргалку и обнови страницу.`, false);
+        }
+      }, RM ? 300 : 2400);
+    } else {
+      const d = doors[i];
+      d.classList.add('err');
+      speak(speech, '⚠️', 'Дежурный', rd.err, true);
+      setTimeout(() => d.classList.remove('err'), 600);
+    }
+  }
+  doors.forEach((d, i) => {
+    d.addEventListener('click', () => clickDoor(i));
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clickDoor(i); } });
+  });
+  paintRound();
+})();
+
+/* ============ КВИЗ ============ */
+function buildQuiz(QUIZ){
+  const qBox = document.getElementById('quizBox');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, qi) => {
+    const d = document.createElement('div'); d.className = 'q reveal';
+    const h = document.createElement('h3'); h.textContent = `Вопрос ${qi+1}. ${item.q}`;
+    d.appendChild(h);
+    item.a.forEach((txt, ai) => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="radio" name="q${qi}" value="${ai}"><span>${txt}</span>`;
+      l.querySelector('input').addEventListener('change', () => {
+        if (d.classList.contains('answered')) return;
+        d.classList.add('answered');
+        const labels = [...d.querySelectorAll('label')];
+        labels[item.right].classList.add('right');
+        if (ai !== item.right) labels[ai].classList.add('wrong'); else correct++;
+        answered++;
+        const ex = document.createElement('div'); ex.className = 'expl'; ex.textContent = item.ex; d.appendChild(ex);
+        labels.forEach(x => x.querySelector('input').disabled = true);
+        document.getElementById('quizScore').textContent = answered === QUIZ.length ? `Результат: ${correct} / ${QUIZ.length}` : '';
+      });
+      d.appendChild(l);
+    });
+    qBox.appendChild(d);
+    io.observe(d);
+  });
+}
+buildQuiz([
+  { q: 'Чем kill -15 отличается от kill -9?',
+    a: ['Ничем, просто два номера', '15 (SIGTERM) просит завершиться вежливо — процесс успевает убраться; 9 (SIGKILL) убивает мгновенно без его участия', '9 — вежливый, 15 — жёсткий'], right: 1,
+    ex: 'SIGTERM можно перехватить и обработать: сохранить данные, закрыть файлы. SIGKILL обрабатывает само ядро — процесс не может ни защититься, ни проигнорировать. Этикет: сначала 15, через 5–10 секунд — 9.' },
+  { q: 'Почему зомби нельзя убить даже через kill -9?',
+    a: ['Это баг ядра', 'Он уже мёртв: осталась только запись с кодом возврата, которую должен забрать родитель через wait()', 'Нужны права root'], right: 1,
+    ex: 'Зомби не исполняется и не владеет памятью — убивать нечего. Лечится РОДИТЕЛЬ: найти его (ps -o ppid= -p PID) и перезапустить/починить. Сирот, наоборот, усыновляет PID 1 и хоронит корректно.' },
+  { q: 'Load average 12 на 4-ядерной машине означает:',
+    a: ['CPU загружен на 12%', 'В очереди к ресурсам стоит в среднем 12 задач — система перегружена втрое', '12 процессов запущено'], right: 1,
+    ex: 'Load — длина очереди к CPU (и к диску для D-процессов). Норма — до числа ядер: 4.0 на 4 ядрах = 100% без запаса. 12 при 4 ядрах = задачи ждут втрое дольше. Смотри также wa: высокий iowait — очередь к диску.' },
+  { q: 'Что делает nohup?',
+    a: ['Ускоряет процесс', 'Заставляет команду игнорировать SIGHUP — она переживёт закрытие терминала', 'Переводит процесс в режим сна'], right: 1,
+    ex: 'При закрытии сессии терминал рассылает SIGHUP всем детям — они умирают. nohup cmd & игнорирует сигнал и пишет вывод в nohup.out. Современная альтернатива — tmux: сессия продолжает жить, к ней можно переподключиться.' },
+  { q: 'free -h показывает: used 7 ГБ из 8, available 5 ГБ. Это утечка памяти?',
+    a: ['Да, срочно перезагружать', 'Нет: Linux держит в памяти кэш диска, который мгновенно освободится; смотреть надо на available', 'available врёт'], right: 1,
+    ex: 'Свободная память — бесполезная память: ядро кэширует в ней диски для скорости. Реальный запас — колонка available. Паниковать нужно, когда available близок к нулю и растёт свопинг (si/so в vmstat) или в логах появился OOM-killer.' }
+]);
+
+/* ============ HERO: ПУЛЬСИРУЮЩИЕ ПРОЦЕССЫ ============ */
+(function heroBg(){
+  if (RM) return;
+  const svg = document.getElementById('hero-bg');
+  svg.setAttribute('viewBox', '0 0 1060 600');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  for (let i = 0; i < 16; i++){
+    const x = 60 + Math.random() * 940;
+    const y = 60 + Math.random() * 480;
+    const r = 3 + Math.random() * 5;
+    const dur = 2.5 + Math.random() * 3;
+    const delay = -Math.random() * dur;
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r);
+    c.setAttribute('fill', Math.random() < .6 ? 'var(--accent)' : '#8A97A4');
+    c.style.opacity = String(.1 + Math.random() * .25);
+    const a = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    a.setAttribute('attributeName', 'opacity');
+    a.setAttribute('values', '.35;.08;.35');
+    a.setAttribute('dur', dur + 's'); a.setAttribute('begin', delay + 's'); a.setAttribute('repeatCount', 'indefinite');
+    c.appendChild(a); svg.appendChild(c);
+  }
+})();
+</script>
+</body>
+</html>
