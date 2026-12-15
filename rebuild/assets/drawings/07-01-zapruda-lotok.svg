@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw701" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid701" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+<pattern id="water701" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 q3 -3 6 0 t6 0" fill="none" stroke="#2e5d8a" stroke-width="1.2"/></pattern>
+<pattern id="earth701" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 L10 0" stroke="#3d4f63" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid701)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-01 · ЗАПРУДА И ЛОТОК — создание напора</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">вид сбоку · масштаб: 1 м = 100 px · течение слева направо</text>
+
+<g class="asm-step" data-n="1" data-name="Рельеф и верхний бьеф" data-note="Река запружена: уровень воды перед плотиной поднялся. Разница уровней с нижним бьефом и есть напор H — весь смысл запруды.">
+<path d="M0 500 H260" stroke="#8fa6bf" stroke-width="2.5" fill="none"/>
+<path d="M430 500 H960" stroke="#8fa6bf" stroke-width="2.5" fill="none"/>
+<rect x="0" y="310" width="352" height="190" fill="url(#water701)" opacity="0.8"/>
+<path d="M0 310 H352" stroke="#4d9fe8" stroke-width="2" fill="none"/>
+<rect x="430" y="450" width="530" height="50" fill="url(#water701)" opacity="0.5"/>
+<path d="M430 450 H960" stroke="#4d9fe8" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>
+<rect x="0" y="500" width="960" height="30" fill="url(#earth701)"/>
+<text x="120" y="300" fill="#4d9fe8" font-size="13">верхний бьеф (пруд)</text>
+<text x="620" y="440" fill="#4d9fe8" font-size="13">нижний бьеф</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Плотина (запруда)" data-note="Трапеция из грунта и камня, вершина на 30–50 см выше воды. Низовой откос круче, верховой — положе (1:2…1:3), иначе сползёт.">
+<path d="M260 500 L352 310 L430 310 L430 500 Z" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M352 310 H430" stroke="#F5D547" stroke-width="3"/>
+<text x="300" y="400" fill="#D6E3F0" font-size="13" transform="rotate(-64 300 400)">грунт+камень</text>
+<text x="356" y="298" fill="#F5D547" font-size="12">гребень</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Глиняный замок" data-note="Слой мятой глины 30–50 см перед плотиной по дну. Без него вода найдёт дорогу ПОД плотиной, и она поплывёт вместе с твоим напором.">
+<path d="M180 500 L180 478 H340 L352 500 Z" fill="#7a5c3e" stroke="#c99b6a" stroke-width="2"/>
+<text x="185" y="527" fill="#c99b6a" font-size="12">глина 30–50 см (замок)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Водозабор и решётка" data-note="Прорезь в гребне, закрытая решёткой из прутьев: держит ветки и лёд. Засорённая решётка = мёртвая мельница.">
+<rect x="424" y="318" width="46" height="40" fill="#0B1B2E" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M432 318 V358 M440 318 V358 M448 318 V358 M456 318 V358 M464 318 V358" stroke="#8fa6bf" stroke-width="2"/>
+<text x="410" y="382" fill="#8fa6bf" font-size="12">решётка</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Шлюз-шибер" data-note="Доска-затвор на штоке: поднял — вода пошла в лоток, опустил — колесо стоит на обслуживании. Зазоры промазать смолой.">
+<rect x="452" y="296" width="12" height="62" fill="#9a6b3f" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M458 296 V252" stroke="#D6E3F0" stroke-width="3"/>
+<circle cx="458" cy="248" r="6" fill="#F5D547"/>
+<text x="472" y="262" fill="#F5D547" font-size="12">шток с рукоятью</text>
+<text x="472" y="330" fill="#c99b6a" font-size="12">шибер (затвор)</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Лоток (headrace flume)" data-note="Деревянный жёлоб с уклоном 5–20 мм на 1 м: вода идёт самотёком почти без потерь. Доски внахлёст, швы — смола/береста. Укорачивает путь и бережёт напор.">
+<path d="M470 322 L850 352 L850 384 L470 354 Z" fill="#5c4326" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M472 330 L848 360" stroke="#4d9fe8" stroke-width="2" stroke-dasharray="8 5"/>
+<path d="M560 358 V500 M568 358 V500" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M540 500 H590" stroke="#8fa6bf" stroke-width="2"/>
+<path d="M700 368 V500 M708 368 V500" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M680 500 H730" stroke="#8fa6bf" stroke-width="2"/>
+<path d="M545 440 H585 M685 445 H725" stroke="#8fa6bf" stroke-width="2" transform="rotate(-80 565 440)"/>
+<text x="580" y="410" fill="#8fa6bf" font-size="12">эстакада</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Выпуск к колесу" data-note="Конец лотка нависает над верхнебойным колесом (чертёж 07-03): вода падает в ковши. Срез выпуска — ровный, без брызг мимо колеса.">
+<path d="M850 352 L880 356 L880 392 L850 384 Z" fill="#5c4326" stroke="#F5D547" stroke-width="2"/>
+<path d="M866 396 q6 30 2 52" stroke="#4d9fe8" stroke-width="3" fill="none" marker-end="url(#arw701)"/>
+<path d="M890 400 q8 26 4 46" stroke="#4d9fe8" stroke-width="2" fill="none"/>
+<text x="820" y="480" fill="#F5D547" font-size="12">к колесу (07-03)</text>
+</g>
+
+<g class="dim-layer">
+<path d="M200 310 V500" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw701)" marker-end="url(#arw701)"/>
+<path d="M190 310 H212 M190 500 H212" stroke="#F5D547" stroke-width="1.2"/>
+<text x="118" y="405" fill="#F5D547" font-size="14" font-weight="bold">H = напор, м</text>
+<text x="118" y="422" fill="#F5D547" font-size="11">(цель: 2–4 м)</text>
+<path d="M360 286 H430" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw701)" marker-end="url(#arw701)"/>
+<text x="352" y="278" fill="#F5D547" font-size="12">гребень 0,5–1 м</text>
+<path d="M472 340 H850" stroke="#F5D547" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M850 300 V340" stroke="#F5D547" stroke-width="1"/>
+<text x="540" y="308" fill="#F5D547" font-size="12">уклон лотка i = 5–20 мм/м</text>
+<path d="M260 545 H430" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw701)" marker-end="url(#arw701)"/>
+<text x="268" y="562" fill="#F5D547" font-size="12">основание 1,5–2,5 м</text>
+</g>
+
+<g>
+<rect x="24" y="452" width="150" height="0" fill="none"/>
+</g>
+
+<rect x="600" y="80" width="336" height="176" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="102" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="614" y="124" fill="#D6E3F0" font-size="12">1 рельеф, верхний/нижний бьеф</text>
+<text x="614" y="143" fill="#D6E3F0" font-size="12">2 плотина (трапеция, грунт+камень)</text>
+<text x="614" y="162" fill="#D6E3F0" font-size="12">3 глиняный замок (30–50 см)</text>
+<text x="614" y="181" fill="#D6E3F0" font-size="12">4 водозабор с решёткой</text>
+<text x="614" y="200" fill="#D6E3F0" font-size="12">5 шлюз-шибер со штоком</text>
+<text x="614" y="219" fill="#D6E3F0" font-size="12">6 лоток на эстакаде, i=5–20 мм/м</text>
+<text x="614" y="238" fill="#D6E3F0" font-size="12">7 выпуск к колесу</text>
+
+<rect x="600" y="556" width="336" height="60" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="578" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-01</text>
+<text x="614" y="598" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Sluice, Flume, Micro hydro)</text>
+</svg>

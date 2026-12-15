@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw713" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid713" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid713)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-13 · МИНИ-ЭЛЕКТРОСЕТЬ ПОСЕЛЕНИЯ 12 В: однолинейная схема</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">колесо → диод → АКБ → шина → ветки · каждая ветка со СВОИМ предохранителем</text>
+
+<g class="asm-step" data-n="1" data-name="Генератор (колесо/ветряк)" data-note="Источник у реки или на мачте. Воздушная линия до дома — на изоляторах (стеклянные бутылки/керамика), не по сгораемым стенам.">
+<circle cx="90" cy="200" r="34" fill="#2a3b52" stroke="#F5D547" stroke-width="3"/>
+<text x="80" y="206" fill="#F5D547" font-size="16">G</text>
+<path d="M90 234 V300" stroke="#b06a3a" stroke-width="4"/>
+<text x="40" y="160" fill="#8fa6bf" font-size="12">генератор у реки</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Разрядник на вводе" data-note="Мачта и длинная линия ловят молнию и статику: искровой промежуток 1–2 мм на вводе в дом, второй конец — в землю. Дешевле сгоревшего генератора и дома.">
+<path d="M90 300 h30 M120 300 l10 8 M120 308 h30" stroke="#FF7B93" stroke-width="3" fill="none"/>
+<path d="M125 308 v40" stroke="#7BC96F" stroke-width="3"/>
+<text x="140" y="330" fill="#FF7B93" font-size="12">разрядник → земля</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Запирающий диод / контроллер" data-note="Между генератором и АКБ ОБЯЗАТЕЛЬНО: иначе ночью батарея крутит генератор как мотор и разряжается в реку. Готовый контроллер лучше: ещё и не перезарядит.">
+<rect x="200" y="280" width="90" height="44" rx="6" fill="#0d2038" stroke="#93B5CF" stroke-width="2.5"/>
+<path d="M222 302 l16 -11 v22 Z M252 302 l16 -11 v22 Z" fill="#93B5CF"/>
+<path d="M120 300 H200 M290 302 H340" stroke="#b06a3a" stroke-width="4"/>
+<text x="196" y="348" fill="#93B5CF" font-size="12">диод/контроллер</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Банка аккумуляторов" data-note="2–4 АКБ 12 В параллельно (+ к +, − к −) = ёмкость ×N. Стоят на доске в проветриваемом ящике ВНЕ жилья (водород + кислота). Клеммы смазаны.">
+<rect x="340" y="270" width="80" height="64" rx="6" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="430" y="270" width="80" height="64" rx="6" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M360 270 v-12 M490 270 v-12 M420 282 h10 M420 322 h10" stroke="#D6E3F0" stroke-width="3"/>
+<text x="350" y="360" fill="#D6E3F0" font-size="12">АКБ ×2–4 (параллельно)</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Главный предохранитель + рубильник" data-note="Между банкой и шиной: рубильник (обслуживание без искр) и главный предохранитель на ПОЛНЫЙ ток системы. Это защита всей проводки.">
+<rect x="560" y="286" width="60" height="30" rx="4" fill="#0d2038" stroke="#FF7B93" stroke-width="2.5"/>
+<path d="M568 301 h44" stroke="#FF7B93" stroke-width="2"/>
+<path d="M640 286 l24 -18" stroke="#D6E3F0" stroke-width="4"/>
+<circle cx="640" cy="290" r="4" fill="#D6E3F0"/>
+<path d="M510 302 H560 M620 301 H700" stroke="#b06a3a" stroke-width="5"/>
+<text x="548" y="340" fill="#FF7B93" font-size="12">главный предохранитель</text>
+<text x="636" y="262" fill="#D6E3F0" font-size="12">рубильник</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Шина (толстая медь)" data-note="Плюсовая шина сечением на ПОЛНЫЙ ток (падение &lt;0,5 В на всю длину). Минус — вторая шина или корпус-шина. Все ветки берут с шин, не «друг от дружки» гирляндой.">
+<rect x="700" y="296" width="220" height="10" fill="#b06a3a" stroke="#D6E3F0" stroke-width="1"/>
+<rect x="700" y="380" width="220" height="10" fill="#8fa6bf" stroke="#D6E3F0" stroke-width="1"/>
+<path d="M700 301 H700 M470 334 h230 v-33 M470 302 v80 h230" stroke="#b06a3a" stroke-width="4" fill="none"/>
+<text x="760" y="286" fill="#b06a3a" font-size="12">шина +</text>
+<text x="760" y="410" fill="#8fa6bf" font-size="12">шина −</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Ветки со своими предохранителями" data-note="Свет / радио-связь / мастерская: каждая ветка = свой предохранитель на СВОЙ ток (1,25–1,5× тока ветки). Сгорела лампа-коротыш — гаснет ветка, а не всё поселение.">
+<g stroke="#F5D547" stroke-width="3" fill="none">
+<path d="M740 296 v-40 M810 296 v-40 M880 296 v-40"/>
+</g>
+<g fill="#0d2038" stroke="#FF7B93" stroke-width="2">
+<rect x="726" y="236" width="28" height="14" rx="3"/>
+<rect x="796" y="236" width="28" height="14" rx="3"/>
+<rect x="866" y="236" width="28" height="14" rx="3"/>
+</g>
+<circle cx="740" cy="200" r="12" fill="#F5D547"/>
+<rect x="798" y="188" width="24" height="24" rx="3" fill="none" stroke="#93B5CF" stroke-width="2.5"/>
+<rect x="866" y="188" width="28" height="24" rx="3" fill="none" stroke="#c99b6a" stroke-width="2.5"/>
+<text x="700" y="170" fill="#F5D547" font-size="11">свет</text>
+<text x="780" y="170" fill="#93B5CF" font-size="11">связь</text>
+<text x="856" y="170" fill="#c99b6a" font-size="11">мастерская</text>
+<path d="M740 212 v24 M810 212 v24 M880 212 v24" stroke="#F5D547" stroke-width="2" fill="none"/>
+</g>
+
+<g class="asm-step" data-n="8" data-name="Заземление" data-note="Стержень 1,5–2 м (труба/уголок) во влажный грунт у банки АКБ и у мачты, провод ≥6 мм². Молния и статика уходят в землю, а не через тебя.">
+<path d="M470 384 v60 M90 300 v0" stroke="#7BC96F" stroke-width="4" fill="none"/>
+<path d="M450 444 h40 M456 456 h28 M462 468 h16" stroke="#7BC96F" stroke-width="3"/>
+<text x="500" y="452" fill="#7BC96F" font-size="12">заземлитель 1,5–2 м,</text>
+<text x="500" y="470" fill="#7BC96F" font-size="12">влажный грунт, R &lt; 25–50 Ом</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="520" fill="#F5D547" font-size="13" font-weight="bold">ПРАВИЛА МОНТАЖА</text>
+<text x="60" y="544" fill="#F5D547" font-size="12">предохранитель ВСЕГДА в плюсе, у источника</text>
+<text x="60" y="564" fill="#F5D547" font-size="12">сечения по 07-12: ΔV ≤ 5–10% на ветку</text>
+<text x="60" y="584" fill="#F5D547" font-size="12">контакты: плотно, сухо, смазано (жир/вазелин)</text>
+<text x="60" y="604" fill="#F5D547" font-size="12">проводка на изоляторах, не голой по дереву</text>
+</g>
+
+<rect x="620" y="60" width="316" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="82" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="634" y="104" fill="#D6E3F0" font-size="12">1 генератор · 2 разрядник · 3 диод</text>
+<text x="634" y="123" fill="#D6E3F0" font-size="12">4 банка АКБ · 5 гл. предохранитель+рубильник</text>
+<text x="634" y="142" fill="#D6E3F0" font-size="12">6 шины · 7 ветки · 8 заземление</text>
+
+<rect x="620" y="560" width="316" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="579" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-13</text>
+<text x="634" y="597" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Earthing system, Lightning rod)</text>
+</svg>

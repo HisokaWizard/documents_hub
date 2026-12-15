@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwB08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58A6FF"/></marker>
+<pattern id="gridB08" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#12233c" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridB08)"/>
+<text x="24" y="34" fill="#58A6FF" font-size="17" font-weight="bold">01-08 · ДИСТИЛЛЯЦИЯ: вода из того, что пить нельзя</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">пар = чистая вода: соли, тяжёлые металлы, большинство токсинов остаются в кубе · солнечный дистиллятор: 0,5–1,5 л/сут</text>
+
+<g class="asm-step" data-n="1" data-name="Солнечный грунтовый дистиллятор" data-note="Яма 1 м × 1 м × 0,5–0,6 м, на дне посреди — приёмная ёмкость, вокруг влажный грунт/листва/даже моча и грязная вода (НЕ в приёмник!). Сверху — плёнка, края прижаты землёй/камнями, в центр плёнки камешек — конус над ёмкостью. Солнце греет яму → испарение → конденсат на плёнке → стекает в конус → капает в ёмкость. Выход: 0,5–1,5 л/сут в жару.">
+<path d="M80 300 L420 300" stroke="#8a6a44" stroke-width="4"/>
+<path d="M80 300 l60 90 h220 l60 -90" fill="#3d3428" stroke="#8a6a44" stroke-width="3"/>
+<path d="M60 296 L250 250 L440 296" fill="none" stroke="#D6E3F0" stroke-width="2.5" opacity="0.8"/>
+<circle cx="250" cy="250" r="8" fill="#5c6a72"/>
+<rect x="220" y="350" width="60" height="38" rx="6" fill="#12345a" stroke="#58A6FF" stroke-width="2.5"/>
+<g fill="#4d9fe8" opacity="0.7">
+<circle cx="246" cy="290" r="3"/><circle cx="252" cy="316" r="3"/><circle cx="248" cy="340" r="3"/>
+</g>
+<g fill="#5c4f3a" stroke="#8a6a44" stroke-width="1.5">
+<rect x="110" y="372" width="90" height="16" rx="4"/><rect x="300" y="372" width="90" height="16" rx="4"/>
+</g>
+<text x="460" y="270" fill="#8fa6bf" font-size="11">плёнка, конус камешком,</text>
+<text x="460" y="286" fill="#8fa6bf" font-size="11">края прижаты герметично</text>
+<text x="460" y="310" fill="#4d9fe8" font-size="11">капли → в приёмник</text>
+<text x="460" y="340" fill="#8fa6bf" font-size="11">вокруг — влажный грунт/листва,</text>
+<text x="460" y="356" fill="#8fa6bf" font-size="11">грязная вода — НЕ в приёмник</text>
+<text x="460" y="380" fill="#58A6FF" font-size="11">выход 0,5–1,5 л/сут, пик в полдень</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Огневой дистиллятор (перегонный куб 08-14)" data-note="Кипячение грязной/солёной/мочевой воды в закрытом кубе, пар по трубке-змеевику в холодную ёмкость — конденсат и есть дистиллят. Производительность: 1–3 л/ч (зависит от огня и охлаждения). Для морской воды: 4 л морской = ~3 л дистиллята (остаток — рапа, вылить). Первые 50–100 мл слить (летучая гадость).">
+<path d="M80 460 q0 -60 60 -60 h60 q60 0 60 60 Z" fill="#3d4a5a" stroke="#93B5CF" stroke-width="3"/>
+<path d="M230 400 q40 -40 90 -10 q50 30 90 -10 q40 -40 90 0" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<rect x="500" y="400" width="70" height="80" rx="8" fill="#12345a" stroke="#58A6FF" stroke-width="2.5"/>
+<path d="M520 396 v-10" stroke="#93B5CF" stroke-width="3"/>
+<g stroke="#FF7B93" stroke-width="3" fill="none">
+<path d="M140 480 q-8 -14 4 -22 q10 10 4 18 q12 -8 6 -20 q14 12 4 24 Z"/>
+</g>
+<text x="80" y="530" fill="#8fa6bf" font-size="11">куб + змеевик в холодной воде: 1–3 л/ч</text>
+<text x="80" y="548" fill="#8fa6bf" font-size="11">первые 50–100 мл слить; рапу морской — вылить</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Что дистилляция убирает и не убирает" data-note="Убирает: соли (морская вода), тяжёлые металлы, бактерии/вирусы (остаются в кубе), нитраты, большинство токсинов. НЕ убирает: летучие органические соединения (спирты, бензин, растворители — идут вместе с паром!) — потому первые фракции сливать и источники с химическим запахом не перегонять. Дистиллят «пустой» на вкус (нет солей) и при долгом питье только дистиллята вымывает электролиты — щепотка соли/зола-электролит (05).">
+<rect x="620" y="110" width="316" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="134" fill="#58A6FF" font-size="12" font-weight="bold">3 · ЧЕСТНАЯ ТАБЛИЦА</text>
+<g font-size="11.5" fill="#D6E3F0">
+<text x="636" y="158">✅ соль морская · ✅ металлы · ✅ нитраты</text>
+<text x="636" y="176">✅ микробы (остаются в кубе)</text>
+<text x="636" y="194">✅ токсины нелетучие (цветение)</text>
+<text x="636" y="216" fill="#FF7B93">❌ спирты/бензин/растворители (летучие —</text>
+<text x="636" y="232" fill="#FF7B93">идут с паром; химзапах = не перегонять)</text>
+<text x="636" y="254" fill="#8fa6bf">минус: «пустая» вода — щепотка соли</text>
+<text x="636" y="270" fill="#8fa6bf">или минерализация золой/камнями</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Экстренные источники дистиллята" data-note="Моча/морская вода/болотная жижа — только через дистилляцию. Растения: транспирация — пакет на ветке лиственного дерева (завязать герметично, угол вниз) даёт 0,3–1 л/сутки чистой воды силой дерева. Кактусы/берёзовый сок — жевать/цедить, не «пить из ствола» напрямую (смолы, щёлочи). Роса: промокнуть ткань утром и отжать — до 0,5 л с поляны.">
+<rect x="620" y="310" width="316" height="170" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="334" fill="#58A6FF" font-size="12" font-weight="bold">4 · КОГДА БОЛЬШЕ НЕЧЕГО</text>
+<text x="636" y="358" fill="#D6E3F0" font-size="11">моча/морская/болото → ТОЛЬКО дистиллят</text>
+<text x="636" y="376" fill="#D6E3F0" font-size="11">пакет на ветке (транспирация): 0,3–1 л/сут</text>
+<text x="636" y="394" fill="#D6E3F0" font-size="11">роса с травы тканью: до 0,5 л с поляны</text>
+<text x="636" y="412" fill="#D6E3F0" font-size="11">лёд топить: старше снега, выход выше</text>
+<text x="636" y="434" fill="#FF7B93" font-size="11">пить мочу/морскую НАПРЯМУЮ нельзя:</text>
+<text x="636" y="450" fill="#FF7B93" font-size="11">почки добьёшь быстрее, чем жажду утолишь</text>
+<text x="636" y="470" fill="#8fa6bf">хвойные пакеты — смола, воду не пить</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="570" width="876" height="56" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="592" fill="#58A6FF" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="96" y="612" fill="#D6E3F0" font-size="11">1 солнечный грунтовый · 2 куб 08-14 · 3 убирает/не убирает · 4 экстренные источники · 01-08 · Wikipedia: Solar still, Distillation</text>
+</g>
+
+<rect x="620" y="500" width="316" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="524" fill="#58A6FF" font-size="12" font-weight="bold">СКОРОСТЬ И ЭНЕРГИЯ</text>
+<text x="636" y="546" fill="#D6E3F0" font-size="11">огневая: ~2,5 МДж на литр (дрова 0,3–0,5 кг)</text>
+<text x="636" y="564" fill="#D6E3F0" font-size="11">солнечная: бесплатно, но 0,5–1,5 л/сут/м² плёнки</text>
+<text x="636" y="586" fill="#8fa6bf" font-size="11">вывод: дистилляция — резерв и спецзадача</text>
+<text x="636" y="602" fill="#8fa6bf" font-size="11">(морская вода, химия), а не ежедневный источник</text>
+</svg>

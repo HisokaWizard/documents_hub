@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw910" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#93B5CF"/></marker>
+<pattern id="grid910" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#122a41" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid910)"/>
+<text x="24" y="34" fill="#93B5CF" font-size="17" font-weight="bold">09-10 · КОЛЕСО, ОСЬ И ТЕЛЕГА: транспорт без двигателя</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">колесо уменьшает трение в 10–50 раз · слабое место — ступица: смазка обязательна · диаметр 0,8–1,2 м для леса</text>
+
+<g class="asm-step" data-n="1" data-name="Физика: почему колесо" data-note="Волочение: трение скольжения всей массы о землю (μ≈0,4–0,6). Колесо: трение качения (μ≈0,02–0,05) + трение в оси. Волокуша тянет 100 кг усилием 40–60 кг; телега на колёсах — 3–6 кг. Цена: сложность изготовления и ремонт в поле.">
+<rect x="80" y="150" width="120" height="60" rx="6" fill="#8a6a44" stroke="#c99b6a" stroke-width="2.5"/>
+<path d="M200 180 h60" stroke="#FF7B93" stroke-width="3" marker-end="url(#arw910)"/>
+<text x="60" y="128" fill="#FF7B93" font-size="11">волокуша: тяга 40–60 кг на 100 кг</text>
+<g fill="#c99b6a" stroke="#8a6a44" stroke-width="2">
+<rect x="80" y="230" width="140" height="30"/>
+</g>
+<circle cx="105" cy="272" r="16" fill="none" stroke="#93B5CF" stroke-width="6"/>
+<circle cx="195" cy="272" r="16" fill="none" stroke="#93B5CF" stroke-width="6"/>
+<path d="M220 244 h50" stroke="#7BC96F" stroke-width="3" marker-end="url(#arw910)"/>
+<text x="290" y="248" fill="#7BC96F" font-size="11">телега: 3–6 кг на 100 кг</text>
+<text x="290" y="266" fill="#8fa6bf" font-size="11">выигрыш ×10–20</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Колесо: ступица, спицы, обод" data-note="Ступица — вяз/дуб/берёза (не трескается), спицы — дуб/ясень (колотые, не пиленые: волокна целые), обод — гнутые сегменты (6–8 фелл) из ясеня/вяза на шкантах. Обод стягивают шиной: железный обруч надевают ГОРЯЧИМ, остывая — сжимает всё колесо в монолит (08-09 кузница). Диаметр 0,8–1,2 м: меньше — вязнет и бьётся о пни.">
+<circle cx="180" cy="430" r="100" fill="none" stroke="#c99b6a" stroke-width="14"/>
+<circle cx="180" cy="430" r="110" fill="none" stroke="#5c6a72" stroke-width="6"/>
+<circle cx="180" cy="430" r="24" fill="#8a6a44" stroke="#c99b6a" stroke-width="4"/>
+<g stroke="#c99b6a" stroke-width="8">
+<path d="M180 336 v70 M180 454 v70 M86 430 h70 M204 430 h70 M114 364 l50 50 M196 446 l50 50 M246 364 l-50 50 M164 446 l-50 50"/>
+</g>
+<text x="300" y="380" fill="#8fa6bf" font-size="11">ступица: вяз/дуб</text>
+<text x="300" y="398" fill="#8fa6bf" font-size="11">спицы: колотый дуб/ясень, 8–12 шт</text>
+<text x="300" y="416" fill="#8fa6bf" font-size="11">обод: 6–8 фелл на шкантах</text>
+<text x="300" y="434" fill="#E07A5F" font-size="11">шина горячим обручем: остывая —</text>
+<text x="300" y="452" fill="#E07A5F" font-size="11">стягивает колесо в монолит</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Ось и подшипник: дерево по дереву + смазка" data-note="Ось — сухой дуб/ясень, круглый, диаметр 8–12 см; в ступице отверстие с запасом 2–3 мм. Смазка: топлёное сало/дёготь пополам с золой/воск с маслом. Без смазки ось стирается за месяц, со смазкой — годы. Ось фиксируется чекой (шплинтом-шкантом), чтобы колесо не уехало.">
+<rect x="560" y="120" width="330" height="26" rx="13" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<circle cx="640" cy="133" r="40" fill="#0B1B2E" stroke="#93B5CF" stroke-width="10"/>
+<path d="M600 133 a40 40 0 0 1 80 0" fill="none" stroke="#e8c84a" stroke-width="5" stroke-dasharray="3 6"/>
+<path d="M880 120 l16 13 l-16 13" fill="none" stroke="#FF7B93" stroke-width="3"/>
+<text x="560" y="200" fill="#8fa6bf" font-size="11">смазка (сало/дёготь+зола) каждые 2–4 недели,</text>
+<text x="560" y="218" fill="#8fa6bf" font-size="11">чека на конце оси, зазор в ступице 2–3 мм</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Рама телеги и развесовка" data-note="Две продольные балки + поперечины (шипы 09-06), дышло/оглобли впереди. Центр груза — НАД осью или чуть впереди: задний перевес поднимает дышло и душит тягловое животное/человека, передний перегруз — зарывает передок. Кузов съёмный: телега = шасси + кузова (дрова, сено, бочки).">
+<g fill="#8a6a44" stroke="#c99b6a" stroke-width="2">
+<rect x="560" y="280" width="330" height="16"/>
+<rect x="600" y="250" width="16" height="34"/>
+<rect x="830" y="250" width="16" height="34"/>
+</g>
+<circle cx="660" cy="330" r="30" fill="none" stroke="#93B5CF" stroke-width="8"/>
+<circle cx="810" cy="330" r="30" fill="none" stroke="#93B5CF" stroke-width="8"/>
+<path d="M560 288 l-60 12" stroke="#c99b6a" stroke-width="10"/>
+<path d="M560 288 l-60 -8" stroke="#c99b6a" stroke-width="10"/>
+<rect x="600" y="210" width="180" height="44" rx="4" fill="#3d4a5a" opacity="0.6" stroke="#8fa6bf" stroke-width="2"/>
+<text x="560" y="390" fill="#8fa6bf" font-size="11">груз над осью: перевес назад душит тягу,</text>
+<text x="560" y="408" fill="#8fa6bf" font-size="11">вперёд — зарывает; съёмный кузов</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Тачка: колесо несёт, ты — направляешь" data-note="Одно колесо впереди, груз МЕЖДУ колесом и телом: 80–90% веса несёт колесо, руки только балансируют. Тачка проходит там, где телега не пройдёт (тропа, доска, грядка). Ошибка новичка: груз у рукоятей — вся масса на руках. Колесо: то же, что у телеги, но меньше (Ø40–60 см).">
+<path d="M120 520 l80 -60 h120 l20 30" fill="none" stroke="#c99b6a" stroke-width="8"/>
+<circle cx="140" cy="530" r="26" fill="none" stroke="#93B5CF" stroke-width="8"/>
+<rect x="180" y="440" width="110" height="40" rx="6" fill="#3d4a5a" stroke="#8fa6bf" stroke-width="2"/>
+<path d="M320 490 l80 24" stroke="#c99b6a" stroke-width="8"/>
+<text x="410" y="500" fill="#7BC96F" font-size="11">груз НАД колесом:</text>
+<text x="410" y="518" fill="#7BC96F" font-size="11">колесо несёт, руки ведут</text>
+<text x="410" y="540" fill="#FF7B93" font-size="11">груз у ручек = всё на руках</text>
+</g>
+
+<g class="dim-layer">
+<rect x="560" y="440" width="376" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="464" fill="#93B5CF" font-size="12" font-weight="bold">ПОЗИЦИИ И УХОД</text>
+<text x="576" y="486" fill="#D6E3F0" font-size="11">1 физика качения · 2 колесо в сборе</text>
+<text x="576" y="504" fill="#D6E3F0" font-size="11">3 ось/смазка/чека · 4 рама/развесовка · 5 тачка</text>
+<text x="576" y="526" fill="#8fa6bf" font-size="11">осмотр перед выездом: чеки, трещины спиц,</text>
+<text x="576" y="544" fill="#8fa6bf" font-size="11">люфт ступицы, смазка</text>
+<text x="576" y="566" fill="#FF7B93" font-size="11">STOP: колесо с треснувшей спицей не чинится</text>
+<text x="576" y="582" fill="#FF7B93" font-size="11">в пути — заменить до загрузки; руки не в спицах</text>
+</g>
+
+<rect x="380" y="80" width="150" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="394" y="102" fill="#93B5CF" font-size="12" font-weight="bold">ДИАМЕТР</text>
+<text x="394" y="124" fill="#D6E3F0" font-size="11">0,8–1,2 м лес</text>
+<text x="394" y="142" fill="#D6E3F0" font-size="11">0,6–0,8 м поле</text>
+<text x="394" y="160" fill="#D6E3F0" font-size="11">0,4–0,6 м тачка</text>
+<text x="394" y="180" fill="#8fa6bf" font-size="11">больше катится —</text>
+<text x="394" y="194" fill="#8fa6bf" font-size="11">меньше вязнет</text>
+</svg>

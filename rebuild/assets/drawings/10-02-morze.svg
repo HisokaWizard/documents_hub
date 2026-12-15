@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA02" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA02)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-02 · АЗБУКА МОРЗЕ: ритм важнее алфавита</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">точка = 1 ед. · тире = 3 ед. · пауза внутри знака 1 · между буквами 3 · между словами 7 · скорость задаёт ТОЧКА</text>
+
+<g class="asm-step" data-n="1" data-name="Единицы времени: основа всего" data-note="Вся азбука — пропорции, а не длительности. Единица = точка. При 15 зн/мин точка ~80 мс. Ошибки новичка: тире короче 3 точек, паузы между буквами сливаются со знаком. Метроном: щёлкать пальцами ровно — точка на каждый щелчок, тире держишь три.">
+<g fill="#B39DDB">
+<rect x="80" y="120" width="16" height="16" rx="4"/>
+<rect x="110" y="120" width="52" height="16" rx="4"/>
+</g>
+<g stroke="#8fa6bf" stroke-width="2" stroke-dasharray="4 4">
+<path d="M170 116 v24 M206 116 v24"/>
+</g>
+<text x="80" y="160" fill="#8fa6bf" font-size="11">точка 1ед · тире 3ед · пауза в знаке 1ед</text>
+<g fill="#B39DDB">
+<rect x="80" y="180" width="88" height="16" rx="4"/>
+</g>
+<g stroke="#8fa6bf" stroke-width="2" stroke-dasharray="4 4">
+<path d="M176 176 v24 M262 176 v24"/>
+</g>
+<text x="80" y="220" fill="#8fa6bf" font-size="11">между буквами 3ед</text>
+<g fill="#B39DDB">
+<rect x="80" y="240" width="200" height="16" rx="4"/>
+</g>
+<text x="80" y="280" fill="#8fa6bf" font-size="11">между словами 7ед</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Русский алфавит: учи блоками" data-note="Не по алфавиту — группами по звучанию: ЕИСТ (короткие), АУРЖВ (точка+тире), ДЛПНБ (тире+точка), ГЗЫЩЧ (длинные), ЪЬ (специальные). 2–3 группы в день, 15 минут. Порядок: сначала приём, потом передача (передавать легче, чем понимать).">
+<rect x="420" y="100" width="516" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="124" fill="#B39DDB" font-size="12" font-weight="bold">БЛОКИ ДЛЯ ЗАУЧИВАНИЯ</text>
+<g font-size="13" fill="#D6E3F0">
+<text x="436" y="150">Е ·    И ··   С ···  Т −    (только точки/тире)</text>
+<text x="436" y="172">А ·−   У ··−  Р ·−·  Ж ···− В ·−−</text>
+<text x="436" y="194">Д −··  Л ·−·· П ·−−· Н −·   Б −···</text>
+<text x="436" y="216">Г −−·  З −−·· Ы −·−− Щ −−·− Ч −−−·</text>
+<text x="436" y="238">К −·−  Х ····  Ц −·−· Ш −−−− Ю ··−− Я ·−·−</text>
+<text x="436" y="260">1 ·−−−− 2 ··−−− 3 ···−− 4 ····− 5 ·····</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Сигнал SOS и стандартные Q-коды" data-note="SOS: ···−−−··· БЕЗ пауз внутри — единый знак бедствия, знают все. Q-коды сокращают эфир: QRA (как меня слышно?), QTH (моё местоположение), QSL (принял/подтверждаю), QRZ (кто меня звал?), QRT (прекращаю передачу). Три буквы = целая фраза.">
+<g fill="#FF7B93">
+<rect x="420" y="310" width="10" height="10" rx="2"/><rect x="436" y="310" width="10" height="10" rx="2"/><rect x="452" y="310" width="10" height="10" rx="2"/>
+<rect x="474" y="310" width="34" height="10" rx="2"/><rect x="514" y="310" width="34" height="10" rx="2"/><rect x="554" y="310" width="34" height="10" rx="2"/>
+<rect x="600" y="310" width="10" height="10" rx="2"/><rect x="616" y="310" width="10" height="10" rx="2"/><rect x="632" y="310" width="10" height="10" rx="2"/>
+</g>
+<text x="660" y="320" fill="#FF7B93" font-size="13">SOS ···−−−···</text>
+<rect x="420" y="340" width="516" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="362" fill="#B39DDB" font-size="12" font-weight="bold">Q-КОДЫ (минимум)</text>
+<text x="436" y="384" fill="#D6E3F0" font-size="12">QRA слышимость · QTH местоположение · QSL принял/подтверждаю</text>
+<text x="436" y="402" fill="#D6E3F0" font-size="12">QRZ кто вызывал · QRT заканчиваю · QSY смените частоту/канал</text>
+<text x="436" y="420" fill="#8fa6bf" font-size="11">ответ QSL = «принял» — закрывает любую передачу</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Приём на слух: метод «та-ти-та»" data-note="Не считать точки мысленно — воспринимать знак ЦЕЛИКОМ как звук-мелодию («та-ти-та» = Р). Так читают телеграфисты: ритм-мелодия вместо разбора. Тренировка: запись/напарник шлёт 5 зн/мин, записываешь буквы; +1 зн/мин каждую неделю. 12 зн/мин — рабочая скорость линии.">
+<rect x="80" y="320" width="300" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="344" fill="#B39DDB" font-size="12" font-weight="bold">4 · СЛУХ</text>
+<text x="96" y="366" fill="#D6E3F0" font-size="11">знак = мелодия, не счёт точек</text>
+<text x="96" y="384" fill="#D6E3F0" font-size="11">«та» = точка, «ти/таа» = тире</text>
+<text x="96" y="402" fill="#D6E3F0" font-size="11">5 зн/мин старт → 12 зн/мин работа</text>
+<text x="96" y="420" fill="#8fa6bf" font-size="11">15 мин в день &gt; 3 часа раз в неделю</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Передача: ключ, фонарь, флаги" data-note="Один носитель = один ритм: телеграфный ключ (10-01), фонарь (вкл/выкл), флаги семафора (10-06), гелиограф (10-05), дым/звук (10-07/08). Держи ровный темп: приём на слух ломается от «плавающей» точки больше, чем от медленной скорости. Передавай медленнее, чем умеешь принимать.">
+<g fill="#B39DDB">
+<circle cx="500" cy="470" r="12"/><rect x="540" y="464" width="40" height="12" rx="3"/><circle cx="620" cy="470" r="12"/><rect x="660" y="464" width="40" height="12" rx="3"/>
+</g>
+<text x="420" y="510" fill="#8fa6bf" font-size="11">ключ · фонарь · флаги · зеркало · звук — ритм один</text>
+</g>
+
+<g class="dim-layer">
+<rect x="420" y="540" width="516" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="564" fill="#B39DDB" font-size="12" font-weight="bold">ПОЗИЦИИ И ПРАВИЛА</text>
+<text x="436" y="586" fill="#D6E3F0" font-size="11">1 единицы времени · 2 блоки алфавита · 3 SOS/Q-коды · 4 слух · 5 передача</text>
+<text x="436" y="606" fill="#8fa6bf" font-size="11">каждая передача заканчивается QSL от принимающего; нет QSL — повтор через 30 с</text>
+</g>
+
+<rect x="80" y="470" width="300" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="492" fill="#B39DDB" font-size="12" font-weight="bold">ПРАКТИКА</text>
+<text x="96" y="514" fill="#D6E3F0" font-size="11">день 1–3: ЕИСТ + своё имя</text>
+<text x="96" y="532" fill="#D6E3F0" font-size="11">неделя 2: весь алфавит, 5 зн/мин</text>
+<text x="96" y="550" fill="#D6E3F0" font-size="11">неделя 4: диктант 12 зн/мин, цифры</text>
+</svg>

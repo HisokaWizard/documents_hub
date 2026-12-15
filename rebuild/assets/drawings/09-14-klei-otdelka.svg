@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw914" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#93B5CF"/></marker>
+<pattern id="grid914" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#122a41" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid914)"/>
+<text x="24" y="34" fill="#93B5CF" font-size="17" font-weight="bold">09-14 · КЛЕИ И ОТДЕЛКА: мездровой клей, смола, масло-воск</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">животный клей обратим (паром) — мебель живёт веками · синдетикон несъедобен грызунами · масло-воск чинится руками</text>
+
+<g class="asm-step" data-n="1" data-name="Мездровой/костный клей: варка" data-note="Обрезки шкур, сухожилия, рога, кости (06-07/08) вывариваются 4–8 часов на медленном огне в густой раствор. Остудить — получится студень; высушить — плитки/чешуйки, хранятся годами. Перед работой: замочить в холодной воде 2–4 ч (набухнет), нагреть на водяной бане 60–70 °C до жидкого мёда. Горячее 80 °C — клей «убит» (коллаген разрушен).">
+<path d="M80 110 h140 v90 q0 20 -20 20 h-100 q-20 0 -20 -20 Z" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5"/>
+<path d="M90 150 q30 -10 60 0 q30 10 60 0" fill="none" stroke="#e8c84a" stroke-width="4"/>
+<g stroke="#FF7B93" stroke-width="2.5" fill="none" opacity="0.8">
+<path d="M120 100 q-6 -14 4 -22 M150 100 q-6 -14 4 -22 M180 100 q-6 -14 4 -22"/>
+</g>
+<rect x="60" y="230" width="180" height="26" rx="6" fill="none" stroke="#8fa6bf" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M70 243 q20 -12 40 0 q20 12 40 0" fill="none" stroke="#4d9fe8" stroke-width="3"/>
+<text x="60" y="286" fill="#8fa6bf" font-size="11">4–8 ч варки → студень → сушка = плитки</text>
+<text x="60" y="302" fill="#8fa6bf" font-size="11">замочить 2–4 ч → баня 60–70 °C → мёд</text>
+<text x="60" y="320" fill="#FF7B93" font-size="11">выше 80 °C = клей мёртв навсегда</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Склеивание: тонкий слой, давление, сутки" data-note="Поверхности ровные, чистые, сухие, подогнанные (клеевая линия ≤0,2 мм — зазоры клей не заполняет, а трескается). Клей тёплый, тонким слоем на ОБЕ поверхности, сложить и сдвинуть туда-обратно (выгнать воздух), зажать (струбцина/груз/обмотка) на 12–24 ч при +15 °C и выше. Холодно — не схватится; мокро — сгниёт.">
+<g fill="#c99b6a" stroke="#8a6a44" stroke-width="2">
+<rect x="320" y="140" width="180" height="26"/><rect x="320" y="176" width="180" height="26"/>
+</g>
+<rect x="320" y="166" width="180" height="10" fill="#e8c84a" opacity="0.85"/>
+<g stroke="#93B5CF" stroke-width="3">
+<path d="M300 130 v80 M520 130 v80"/>
+</g>
+<path d="M286 170 h-24 M534 170 h24" stroke="#93B5CF" stroke-width="3" marker-start="url(#arw914)" marker-end="url(#arw914)"/>
+<text x="300" y="240" fill="#8fa6bf" font-size="11">давление равномерное:</text>
+<text x="300" y="256" fill="#8fa6bf" font-size="11">струбцины/груз/обмотка шнуром</text>
+<text x="300" y="274" fill="#E07A5F" font-size="11">12–24 ч, ≥+15 °C, тонкий слой</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Обратимость: пар и ремонт" data-note="Главное свойство животного клея: он ОБРАТИМ. Сустав рассохся — прогреть паром/мокрой горячей тряпкой, раскрыть, снять старый клей, нанести свежий. Мебель так живёт 300 лет. Синтетические клеи (если найдены) необратимы: ремонт = вырезать и вклеивать новое. Оборотная сторона: животный клей боится сырости и грызунов — для улицы см. шаг 4.">
+<rect x="620" y="110" width="280" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="134" fill="#93B5CF" font-size="12" font-weight="bold">3 · РЕМОНТ ПАРОМ</text>
+<text x="636" y="156" fill="#D6E3F0" font-size="11">горячая мокрая тряпка/пар на стык</text>
+<text x="636" y="174" fill="#D6E3F0" font-size="11">10–20 мин → раскрыть ножом-лопаткой</text>
+<text x="636" y="192" fill="#D6E3F0" font-size="11">счистить старый → свежий клей → зажать</text>
+<text x="636" y="212" fill="#8fa6bf" font-size="11">обратимость = ремонтопригодность навсегда</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Смоляной клей для улицы и воды" data-note="Смола/вар (08-16) + угольная пыль/зола 1:1 (наполнитель снижает хрупкость) + немного воска/жира (эластичность): варить вместе, наносить горячим. Клеит дерево к камню, кожу к дереву, герметизирует швы лодок/бочек/крыш. Водостоек (в отличие от мездрового), но хрупок на удар и плывёт в жару. Для стрел, топоров-насадок, посуды — смола; для мебели — мездровой.">
+<path d="M80 380 q0 -40 50 -40 h60 q50 0 50 40 v40 h-160 Z" fill="#241a10" stroke="#8a5a3a" stroke-width="2.5"/>
+<g fill="#5c6a72" opacity="0.8">
+<circle cx="120" cy="392" r="4"/><circle cx="150" cy="404" r="3"/><circle cx="180" cy="390" r="4"/><circle cx="205" cy="402" r="3"/>
+</g>
+<path d="M260 380 h60" stroke="#E07A5F" stroke-width="3" marker-end="url(#arw914)"/>
+<text x="80" y="452" fill="#8fa6bf" font-size="11">смола + уголь/зола 1:1 + воск:</text>
+<text x="80" y="468" fill="#8fa6bf" font-size="11">горячим, на сухое; водостоек, хрупкий</text>
+<text x="80" y="486" fill="#8fa6bf" font-size="11">лодки, бочки, стрелы, насадки топоров</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Масло-воск: отделка, которая чинится руками" data-note="Льняное масло (выжатое из семян льна 06-02; НЕ олифа с сиккативом из магазина — она горюча в тряпке!) + пчелиный воск 3:1 на водяной бане. Втереть тряпкой, через 20 минут убрать лишнее, сутки сохнет — 2–3 слоя. Дерево дышит, вода скатывается, царапина лечится новой втиркой. Тряпки с маслом сушить РАЗВЁРНУТЫМИ (самовозгорание!).">
+<rect x="420" y="350" width="120" height="80" rx="10" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<path d="M420 370 q30 10 60 0 q30 -10 60 0" fill="none" stroke="#e8c84a" stroke-width="5" opacity="0.8"/>
+<path d="M420 390 q30 10 60 0 q30 -10 60 0" fill="none" stroke="#e8c84a" stroke-width="5" opacity="0.5"/>
+<circle cx="578" cy="380" r="26" fill="#e8c84a" opacity="0.85" stroke="#c99b6a" stroke-width="2.5"/>
+<text x="558" y="422" fill="#8fa6bf" font-size="11">воск</text>
+<text x="420" y="460" fill="#8fa6bf" font-size="11">льняное масло + воск 3:1, втирать,</text>
+<text x="420" y="476" fill="#8fa6bf" font-size="11">2–3 слоя с сушкой сутки</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Что куда: таблица выбора" data-note="Мебель/шкатулки: мездровой. Улица/вода/кожа: смоляной. Обувь/седельные швы: вар+воск (06-09). Отделка любой деревяшки: масло-воск. Найденные тюбики «со свалки»: ПВА (вода боится), эпоксидка (вечна, необратима), цианокрилат (мелочи, пальцы склеивает мгновенно — хранить с умом).">
+<rect x="620" y="260" width="316" height="170" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="284" fill="#93B5CF" font-size="12" font-weight="bold">6 · ЧТО КУДА</text>
+<text x="636" y="306" fill="#D6E3F0" font-size="11">мебель, музыка, инструмент → мездровой</text>
+<text x="636" y="324" fill="#D6E3F0" font-size="11">улица, лодки, бочки, стрелы → смоляной</text>
+<text x="636" y="342" fill="#D6E3F0" font-size="11">отделка дерева → масло-воск</text>
+<text x="636" y="360" fill="#D6E3F0" font-size="11">кожа/нить → вар+воск</text>
+<text x="636" y="382" fill="#8fa6bf" font-size="11">со свалки: ПВА (боится воды), эпоксидка</text>
+<text x="636" y="398" fill="#8fa6bf" font-size="11">(вечна/необратима), цианокрилат (мелочи)</text>
+<text x="636" y="418" fill="#FF7B93" font-size="11">эпоксидка + отвердитель — перчатки, воздух</text>
+</g>
+
+<g class="dim-layer">
+<rect x="420" y="500" width="516" height="126" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="436" y="524" fill="#FF7B93" font-size="13" font-weight="bold">STOP! САМОВОЗГОРАНИЕ И ПАРЫ</text>
+<text x="436" y="546" fill="#F3D9DD" font-size="11">тряпки с льняным маслом самовозгораются за часы:</text>
+<text x="436" y="563" fill="#F3D9DD" font-size="11">сушить развёрнутыми на улице или сжигать после работы</text>
+<text x="436" y="585" fill="#F3D9DD" font-size="11">варка смолы/клея: только на углях в стороне от огня (08-16)</text>
+<text x="436" y="607" fill="#F3D9DD" font-size="11">клееварня воняет — не в жилой комнате, вентиляция</text>
+</g>
+
+<rect x="80" y="500" width="320" height="126" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="524" fill="#93B5CF" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="96" y="546" fill="#D6E3F0" font-size="11">1 варка мездрового · 2 склеивание под давлением</text>
+<text x="96" y="564" fill="#D6E3F0" font-size="11">3 ремонт паром · 4 смоляной для улицы</text>
+<text x="96" y="582" fill="#D6E3F0" font-size="11">5 масло-воск · 6 таблица выбора</text>
+<text x="96" y="604" fill="#8fa6bf" font-size="11">09-14 · Источники: Wikipedia (Hide glue, Animal glue,</text>
+<text x="96" y="620" fill="#8fa6bf" font-size="11">Wood finish, Pine pitch)</text>
+</svg>

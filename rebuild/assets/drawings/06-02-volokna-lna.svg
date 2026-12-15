@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw602" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid602" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+<pattern id="water602" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 q3 -3 6 0 t6 0" fill="none" stroke="#2e5d8a" stroke-width="1.2"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid602)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-02 · ЛЁН/КРАПИВА: от стебля до нити — полный цикл</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">шесть стадий, 3–5 недель · волокно живёт в КОРЕ стебля, сердцевина — отход (костра)</text>
+
+<g class="asm-step" data-n="1" data-name="Теребление (сбор)" data-note="Лён НЕ косят — выдёргивают с корнем (теребят): волокно идёт до самого низа стебля. Собирают при пожелтении нижних коробочек, сушат в снопах стоя. Крапиву берут в июле-августе, стебли 1,5–2,5 м.">
+<g stroke="#7BC96F" stroke-width="3">
+<path d="M110 250 V150 M130 250 V140 M150 250 V155 M170 250 V145"/>
+</g>
+<g fill="#B8D94F">
+<circle cx="110" cy="146" r="6"/><circle cx="130" cy="136" r="6"/><circle cx="150" cy="151" r="6"/><circle cx="170" cy="141" r="6"/>
+</g>
+<path d="M96 252 h90" stroke="#8fa6bf" stroke-width="2"/>
+<path d="M140 268 v22" stroke="#E07A5F" stroke-width="3" marker-end="url(#arw602)"/>
+<text x="60" y="310" fill="#8fa6bf" font-size="12">с корнем, снопами,</text>
+<text x="60" y="326" fill="#8fa6bf" font-size="12">сушка стоя</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Мочка (реттинг)" data-note="Стебли в воде (пруд/бочка с гнётом) 5–14 дней: бактерии съедают клей (пектин), держащий кору. Признак готовности: стебель ломается с сухим треском, кора снимается чулком. Воняет ужасно — это норма. Передержал — волокно гниёт.">
+<rect x="60" y="350" width="200" height="110" rx="8" fill="url(#water602)"/>
+<rect x="60" y="350" width="200" height="110" rx="8" fill="none" stroke="#4d9fe8" stroke-width="2.5"/>
+<g stroke="#7BC96F" stroke-width="4">
+<path d="M84 440 V370 M112 444 V374 M140 440 V368 M168 444 V372 M196 440 V370 M224 442 V372"/>
+</g>
+<rect x="80" y="356" width="160" height="14" fill="#5c6a72" opacity="0.8"/>
+<text x="60" y="486" fill="#8fa6bf" font-size="12">гнёт сверху · 5–14 дней · ломкий треск = готово</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Сушка и мятьё (трепало)" data-note="Просушить снопы до хруста. Мялка/трепало: стебель ломают поперёк — костра (деревянная сердцевина) крошится и вываливается, волокно остаётся. Альтернатива без мялки: бить палкой по разложенным стеблям.">
+<g stroke="#c99b6a" stroke-width="6" stroke-linecap="round">
+<path d="M320 200 h140"/>
+</g>
+<path d="M330 216 l30 -32 h80 l30 32" fill="none" stroke="#8fa6bf" stroke-width="4"/>
+<g fill="#5c4f3a">
+<circle cx="352" cy="230" r="4"/><circle cx="380" cy="236" r="3"/><circle cx="404" cy="228" r="4"/><circle cx="430" cy="234" r="3"/>
+</g>
+<text x="320" y="260" fill="#8fa6bf" font-size="12">мялка: костра крошится,</text>
+<text x="320" y="276" fill="#8fa6bf" font-size="12">волокно целое</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Трепание (scutching)" data-note="Деревянным ножом-скребком счищают остатки костры, ударяя по пучку вдоль волокон. Выход — «длинное волокно» (горсть блестящих нитей 40–90 см). Короткий очёс — на верёвки и набивку.">
+<g stroke="#B8D94F" stroke-width="2.5">
+<path d="M520 150 v120 M528 150 v120 M536 150 v120 M544 150 v120 M552 150 v120"/>
+</g>
+<path d="M570 170 l40 100" stroke="#c99b6a" stroke-width="10" stroke-linecap="round"/>
+<text x="500" y="296" fill="#8fa6bf" font-size="12">скребок вдоль пучка,</text>
+<text x="500" y="312" fill="#8fa6bf" font-size="12">костра осыпается</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Чесание (hackling)" data-note="Гребни от редкого к частому: распутать, удалить очёс, уложить волокна параллельно. Железные гребни (гвозди в доске) или костяные. После частого гребня — «кудель»: лента готовая к прядению.">
+<g stroke="#93B5CF" stroke-width="2">
+<path d="M660 200 v-40 M672 200 v-46 M684 200 v-40 M696 200 v-46 M708 200 v-40 M720 200 v-46"/>
+</g>
+<rect x="650" y="200" width="80" height="14" fill="#5c6a72"/>
+<g stroke="#B8D94F" stroke-width="2" opacity="0.9">
+<path d="M660 196 q40 -30 90 -20 M666 200 q40 -22 92 -12"/>
+</g>
+<text x="640" y="246" fill="#8fa6bf" font-size="12">редкий → частый гребень</text>
+<text x="640" y="262" fill="#8fa6bf" font-size="12">выход: кудель</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Прядение (веретено)" data-note="Веретено с пряслицем: вытягивай кудель левой, крути правой — скрутка бежит вверх и превращает ленту в нить. Нить наматывается на веретено. Производительность: 50–100 м/час у новичка — на рубаху уйдёт неделя чистого прядения.">
+<path d="M820 340 v120" stroke="#c99b6a" stroke-width="5"/>
+<circle cx="820" cy="430" r="26" fill="#5c6a72" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M820 340 q-40 -30 -80 -20" stroke="#B8D94F" stroke-width="2.5" fill="none"/>
+<path d="M830 352 a14 14 0 1 0 -20 0" fill="none" stroke="#E07A5F" stroke-width="2.5" marker-end="url(#arw602)"/>
+<text x="770" y="306" fill="#8fa6bf" font-size="12">кудель → вытяжка</text>
+<text x="770" y="322" fill="#8fa6bf" font-size="12">→ скрутка → нить</text>
+<text x="846" y="440" fill="#8fa6bf" font-size="12">пряслице</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="510" width="876" height="116" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="534" fill="#E07A5F" font-size="13" font-weight="bold">ЦИФРЫ ЦИКЛА</text>
+<text x="76" y="556" fill="#D6E3F0" font-size="12">1 м² грядки льна ≈ 100–200 г волокна ≈ 800–1600 м нити · рубаха ≈ 3–5 км нити</text>
+<text x="76" y="576" fill="#D6E3F0" font-size="12">весь цикл (поле → нить): 3–5 недель работы · альтернативы: крапива (дичком), конопля, липовое лыко (кора)</text>
+<text x="76" y="596" fill="#FF7B93" font-size="12">мочка в стоячей воде = сероводород: не дышать над бочкой вблизи, не в питьевом водоёме</text>
+<text x="76" y="616" fill="#8fa6bf" font-size="12">лыко (липа): кора снята в мае-июне, мочка 1–2 недели → прочные верёвки и лапти без прядения</text>
+</g>
+
+<rect x="560" y="80" width="376" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="102" fill="#E07A5F" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="576" y="124" fill="#D6E3F0" font-size="12">1 теребление · 2 мочка · 3 мятьё</text>
+<text x="576" y="143" fill="#D6E3F0" font-size="12">4 трепание · 5 чесание · 6 прядение</text>
+<text x="576" y="165" fill="#8fa6bf" font-size="12">волокно льна: 20–90 см, прочнее хлопка,</text>
+<text x="576" y="183" fill="#8fa6bf" font-size="12">гладкое, антибактериальное — но мнётся и</text>
+<text x="576" y="200" fill="#8fa6bf" font-size="12">не тянется (крой свободный!)</text>
+
+<rect x="280" y="80" width="240" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="296" y="102" fill="#E07A5F" font-size="13" font-weight="bold">ЧТО ДЕЛАТЬ ИЗ ЧЕГО</text>
+<text x="296" y="124" fill="#D6E3F0" font-size="12">длинное волокно → нить,</text>
+<text x="296" y="142" fill="#D6E3F0" font-size="12">ткань, шитьё</text>
+<text x="296" y="164" fill="#D6E3F0" font-size="12">очёс → верёвки (06-03),</text>
+<text x="296" y="182" fill="#D6E3F0" font-size="12">набивка, трут</text>
+<text x="296" y="200" fill="#D6E3F0" font-size="12">костра → подстилка скоту</text>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwE01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7BC96F"/></marker>
+<pattern id="gridE01" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1a2b12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridE01)"/>
+<text x="24" y="34" fill="#7BC96F" font-size="17" font-weight="bold">04-01 · ПОЧВА: тест с банкой, текстура, чем кормить</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">почва — не грязь, а живой реактор: 45% минералы, 25% вода, 25% воздух, 5% органика · сначала диагноз, потом рецепт</text>
+
+<g class="asm-step" data-n="1" data-name="Баночный тест: 3 слоя за 24 часа" data-note="Банка 0,5–1 л: 1/3 почвы (без мусора), вода почти доверху, ложка соли (флокулянт — слипание глины), трясти 3 мин, отставить. Через 1 мин — песок на дне, через 2 ч — ил, через 24 ч — глина сверху; сверху плавает органика. Толщины слоёв = состав в процентах. Идеал — суглинок: ~40/40/20 (песок/ил/глина).">
+<g stroke="#93B5CF" stroke-width="3" fill="none">
+<path d="M90 110 h110 v150 a14 14 0 0 1 -14 14 h-82 a14 14 0 0 1 -14 -14 Z"/>
+</g>
+<rect x="94" y="240" width="102" height="24" fill="#c99b6a"/>
+<rect x="94" y="216" width="102" height="24" fill="#8a7a5a"/>
+<rect x="94" y="196" width="102" height="20" fill="#5c6a72"/>
+<rect x="94" y="180" width="102" height="16" fill="#3d4a2a"/>
+<g stroke="#8fa6bf" stroke-width="1.5">
+<path d="M210 252 h26 M210 228 h26 M210 206 h26 M210 188 h26"/>
+</g>
+<text x="242" y="256" fill="#8fa6bf" font-size="11">песок (1 мин)</text>
+<text x="242" y="232" fill="#8fa6bf" font-size="11">ил (2 ч)</text>
+<text x="242" y="210" fill="#8fa6bf" font-size="11">глина (24 ч)</text>
+<text x="242" y="192" fill="#8fa6bf" font-size="11">органика (плавает)</text>
+<text x="90" y="304" fill="#8fa6bf" font-size="11">+ ложка соли, трясти 3 мин;</text>
+<text x="90" y="320" fill="#8fa6bf" font-size="11">идеал-суглинок: 40/40/20</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Диагноз по текстуре" data-note="ПЕСЧАНАЯ: вода и питание утекают — лечить органикой (компост 5–10 см/год, мульча всегда). ГЛИНИСТАЯ: плотная, холодная, вода стоит — лечить песком+органикой, НЕ копать сырую (слитает в кирпич), грядки приподнять. Торфяная: кислая — зола/известь (08-12), дренаж. Диагностика в кулаке: песок рассыпается, глина лепится в кольцо, суглинок — колбаска трескается при изгибе.">
+<rect x="430" y="100" width="506" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="446" y="124" fill="#7BC96F" font-size="12" font-weight="bold">2 · ДИАГНОЗ И ЛЕЧЕНИЕ</text>
+<text x="446" y="146" fill="#D6E3F0" font-size="11">песок: утекает всё → компост 5–10 см/год + мульча</text>
+<text x="446" y="164" fill="#D6E3F0" font-size="11">глина: вода стоит → песок+органика, высокие грядки,</text>
+<text x="446" y="180" fill="#D6E3F0" font-size="11">не копать сырой (кирпич)</text>
+<text x="446" y="200" fill="#D6E3F0" font-size="11">торф: кисло → зола/известь (08-12), дренаж</text>
+<text x="446" y="222" fill="#D6E3F0" font-size="11">тест в кулаке: песок сыпется, глина — кольцо,</text>
+<text x="446" y="238" fill="#D6E3F0" font-size="11">суглинок — колбаска с трещинами</text>
+<text x="446" y="262" fill="#8fa6bf" font-size="11">любую почву улучшает органика — вопрос дозы и лет</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Чем кормить: азот, фосфор, калий" data-note="N (рост, лист): навоз, моча разведённая 1:10, компост, бобовые-сидераты (фиксируют азот из воздуха — люпин/клевер/вика). P (корни, плоды): костная мука (жжёные кости, 08), зола, птичий помёт. K (плоды, зимостойкость): зола (главный источник!), компост. Зола: 100–150 г/м² под перекопку, НЕ вместе со свежим навозом (теряет азот) и не на щелочных почвах. Кислотность гасит: известь/мел/зола (08-12).">
+<g fill="#7BC96F">
+<text x="60" y="380" font-size="13" font-weight="bold">N</text>
+<text x="60" y="398" fill="#8fa6bf" font-size="10.5">навоз, моча 1:10,</text>
+<text x="60" y="412" fill="#8fa6bf" font-size="10.5">бобовые-сидераты</text>
+</g>
+<g fill="#E07A5F">
+<text x="200" y="380" font-size="13" font-weight="bold">P</text>
+<text x="200" y="398" fill="#8fa6bf" font-size="10.5">костная мука,</text>
+<text x="200" y="412" fill="#8fa6bf" font-size="10.5">зола, помёт</text>
+</g>
+<g fill="#e8c84a">
+<text x="330" y="380" font-size="13" font-weight="bold">K</text>
+<text x="330" y="398" fill="#8fa6bf" font-size="10.5">зола 100–150 г/м²,</text>
+<text x="330" y="412" fill="#8fa6bf" font-size="10.5">компост</text>
+</g>
+<text x="60" y="446" fill="#FF7B93" font-size="11">золу НЕ с навозом (−азот) и не на щёлочи</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Сидераты: удобрение, которое растёт само" data-note="После уборки — засеять: люпин/вика/клевер (азот), горчица/редька масличная (фитосанитар, быстророст), рожь/овёс (структура, корни рыхлят). Заделывать в фазе бутонизации (стебли ещё мягкие): скосить, порубить, неглубоко заделать или оставить мульчей. Один цикл сидератов ≈ 2–3 кг органики с м². Горчица не перед капустными (родня — общие болезни).">
+<path d="M560 460 v-40 M620 460 v-52 M680 460 v-36 M740 460 v-46" stroke="#7BC96F" stroke-width="3"/>
+<g fill="#7BC96F">
+<circle cx="560" cy="414" r="8"/><circle cx="620" cy="400" r="9"/><circle cx="680" cy="418" r="7"/><circle cx="740" cy="408" r="8"/>
+</g>
+<path d="M540 460 h220" stroke="#8a6a44" stroke-width="6"/>
+<g stroke="#c99b6a" stroke-width="2" fill="none" opacity="0.8">
+<path d="M560 470 q-8 14 -20 16 M620 470 q8 14 20 16 M680 470 q-8 14 -20 16 M740 470 q8 14 20 16"/>
+</g>
+<text x="540" y="512" fill="#8fa6bf" font-size="11">люпин/вика/клевер/горчица/рожь;</text>
+<text x="540" y="528" fill="#8fa6bf" font-size="11">заделка в бутонизации; ≈2–3 кг/м² за цикл</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="470" width="420" height="156" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="494" fill="#7BC96F" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="76" y="516" fill="#D6E3F0" font-size="11">1 баночный тест · 2 диагноз по текстуре</text>
+<text x="76" y="534" fill="#D6E3F0" font-size="11">3 NPK и зола · 4 сидераты</text>
+<text x="76" y="558" fill="#FF7B93" font-size="11">STOP: свежий человеческий фекалий на съедобные</text>
+<text x="76" y="574" fill="#FF7B93" font-size="11">грядки — НЕЛЬЗЯ (гельминты, 05-медицина);</text>
+<text x="76" y="590" fill="#FF7B93" font-size="11">навоз только перепревший/компостированный 6+ мес;</text>
+<text x="76" y="606" fill="#FF7B93" font-size="11">почву у дорог/промплощадок не использовать</text>
+</g>
+
+<rect x="540" y="546" width="396" height="80" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="556" y="570" fill="#7BC96F" font-size="12" font-weight="bold">ФОРМУЛА ЖИЗНИ ПОЧВЫ</text>
+<text x="556" y="592" fill="#D6E3F0" font-size="11">органика → гумус → структура + питание + влага;</text>
+<text x="556" y="610" fill="#8fa6bf" font-size="11">04-01 · Wikipedia: Soil texture, Jar test, Green manure</text>
+</svg>

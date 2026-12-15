@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw907" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#93B5CF"/></marker>
+<pattern id="grid907" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#122a41" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid907)"/>
+<text x="24" y="34" fill="#93B5CF" font-size="17" font-weight="bold">09-07 · СВЕРЛЕНИЕ: лучковое, помповое, коловорот</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">от лучковой дрели (огонь 02, шканты 09-06) до помповой с маховиком: скорость ×5</text>
+
+<g class="asm-step" data-n="1" data-name="Лучковая дрель: база всего" data-note="Тетива из шнура (06-03) обёрнута вокруг сверла/веретена 1 раз; движение туда-обратно = вращение в обе стороны. Упор сверху — костяная/деревянная пятка с жиром (меньше трения). Одна рука давит вниз, вторая водит луком. Тот же механизм: добыча огня (02), сверление шкантов, токарный привод (09-13).">
+<path d="M100 120 q120 -50 240 0" fill="none" stroke="#c99b6a" stroke-width="6"/>
+<path d="M100 120 v8 M340 120 v8" stroke="#c99b6a" stroke-width="6"/>
+<path d="M220 100 v140" stroke="#93B5CF" stroke-width="6"/>
+<path d="M150 128 q70 -26 140 0" fill="none" stroke="#B8D94F" stroke-width="3" stroke-dasharray="1 0"/>
+<path d="M150 128 q70 26 140 0" fill="none" stroke="#B8D94F" stroke-width="3"/>
+<circle cx="220" cy="96" r="10" fill="#5c6a72" stroke="#8fa6bf" stroke-width="2"/>
+<path d="M220 240 l-6 16 h12 Z" fill="#D6E3F0"/>
+<text x="380" y="196" fill="#8fa6bf" font-size="11">тетива 1 виток · упор с жиром</text>
+<text x="380" y="214" fill="#8fa6bf" font-size="11">туда-обратно = вращение в обе стороны</text>
+<text x="380" y="232" fill="#8fa6bf" font-size="11">давить всем весом, водить плавно</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Помповая дрель: маховик меняет всё" data-note="Веретено + тяжёлый диск-маховик (камень/дерево Ø15–25 см) + перекладина с тетивой. Надавил — маховик раскрутился; отпустил — маховик по инерции ПЕРЕМАТЫВАЕТ тетиву обратно и поднимает перекладину. Непрерывное вращение в одну сторону, скорость ×3–5 против лучковой. Ключевой узел: шнур наматывать всегда в одну сторону.">
+<rect x="80" y="300" width="180" height="12" rx="4" fill="#8a6a44"/>
+<path d="M170 300 v-40 M170 340 v40" stroke="#93B5CF" stroke-width="6"/>
+<circle cx="170" cy="356" r="34" fill="#3d4a5a" stroke="#93B5CF" stroke-width="4"/>
+<circle cx="170" cy="356" r="8" fill="#5c6a72"/>
+<path d="M88 340 q80 30 164 0" fill="none" stroke="#B8D94F" stroke-width="3"/>
+<path d="M88 306 q80 -28 164 0" fill="none" stroke="#B8D94F" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="290" y="320" fill="#8fa6bf" font-size="11">маховик Ø15–25 см: инерция</text>
+<text x="290" y="338" fill="#8fa6bf" font-size="11">сама перематывает шнур обратно</text>
+<text x="290" y="356" fill="#8fa6bf" font-size="11">ритм: надавил — отпустил — надавил</text>
+<text x="290" y="374" fill="#E07A5F" font-size="11">сверло — то же, что в лучковой</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Свёрла из подручного" data-note="Лучшее: найденное перовое/спиральное со свалки. Свои: гвоздь (расплющить кончик, заточить «лопаточкой» — для мягкого дерева и кожи), трубчатое (кусок трубки + песок внутри — круглые отверстия в камне/кости!), ложечное (выбить ложку из прутка). Закалка сверла: нагреть до вишни, калить в масло только кончик.">
+<g stroke="#93B5CF" stroke-width="4">
+<path d="M560 120 l20 40 M575 118 l14 42 M590 120 l8 40"/>
+</g>
+<path d="M556 160 h50 v12 h-50 Z" fill="#5c6a72"/>
+<path d="M660 120 q14 26 0 52 h24 q-14 -26 0 -52 Z" fill="#93B5CF" opacity="0.8"/>
+<text x="700" y="140" fill="#8fa6bf" font-size="11">гвоздь-«лопаточка» · трубка+песок</text>
+<text x="700" y="158" fill="#8fa6bf" font-size="11">(круглое в камне) · ложечное из прутка</text>
+<text x="700" y="176" fill="#8fa6bf" font-size="11">закалка: вишнёвый цвет → масло (кончик)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Точность: наколоть и начать" data-note="Центр наколоть шилом/кернером — сверло не «убежит». Начало: малые обороты, лёгкое давление, перпендикуляр проверять с двух сторон (на глаз по двум граням или угольником 09-08). Глубокое отверстие: каждые 10–15 мм выводить сверло — стружка клинит и жжёт дерево. Сквозное: подкладка под выход (сколы уйдут в неё).">
+<rect x="560" y="230" width="340" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="254" fill="#93B5CF" font-size="12" font-weight="bold">4 · ТОЧНОСТЬ</text>
+<text x="576" y="276" fill="#D6E3F0" font-size="11">наколоть центр → малые обороты → давление весом</text>
+<text x="576" y="294" fill="#D6E3F0" font-size="11">глубокое: выводить каждые 10–15 мм (стружка)</text>
+<text x="576" y="312" fill="#D6E3F0" font-size="11">сквозное: подкладка-жертва под выход · ⊥ с двух сторон</text>
+<text x="576" y="330" fill="#FF7B93" font-size="11">дым от трения = тупое сверло или клин стружки</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Коловорот и большие отверстия" data-note="Коловорот (brace): U-образная рукоять + патрон — непрерывное вращение кистью, момент выше, чем у дрели: для отверстий 10–30 мм. Большие (под шканты сруба, трубы): бур-ложечник или выпилить по кругу сверлом и дочистить стамеской/рашпилем.">
+<path d="M120 440 a40 40 0 1 1 80 0" fill="none" stroke="#93B5CF" stroke-width="8"/>
+<circle cx="160" cy="430" r="12" fill="#5c6a72" stroke="#8fa6bf" stroke-width="2"/>
+<path d="M160 480 v60" stroke="#93B5CF" stroke-width="6"/>
+<path d="M150 540 l10 24 l10 -24 Z" fill="#D6E3F0"/>
+<text x="240" y="470" fill="#8fa6bf" font-size="11">коловорот: момент ×3,</text>
+<text x="240" y="488" fill="#8fa6bf" font-size="11">отверстия 10–30 мм;</text>
+<text x="240" y="506" fill="#8fa6bf" font-size="11">большое: сверло по кругу</text>
+<text x="240" y="524" fill="#8fa6bf" font-size="11">+ стамеска/рашпиль</text>
+</g>
+
+<g class="dim-layer">
+<rect x="560" y="400" width="376" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="424" fill="#93B5CF" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="576" y="446" fill="#D6E3F0" font-size="11">1 лучковая · 2 помповая с маховиком</text>
+<text x="576" y="464" fill="#D6E3F0" font-size="11">3 свёрла из подручного + закалка</text>
+<text x="576" y="482" fill="#D6E3F0" font-size="11">4 точность/стружка · 5 коловорот</text>
+<text x="576" y="504" fill="#FF7B93" font-size="11">STOP: заготовка закреплена (в руке =</text>
+<text x="576" y="520" fill="#FF7B93" font-size="11">сверло рванёт и проткнёт ладонь);</text>
+<text x="576" y="536" fill="#FF7B93" font-size="11">пальцы выше сверла не держать</text>
+</g>
+
+<rect x="80" y="576" width="440" height="50" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="606" fill="#8fa6bf" font-size="11">09-07 · Источники: Wikipedia (Bow drill, Pump drill, Brace (tool))</text>
+</svg>

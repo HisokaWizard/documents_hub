@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwD02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8D94F"/></marker>
+<pattern id="gridD02" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#252c12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridD02)"/>
+<text x="24" y="34" fill="#B8D94F" font-size="17" font-weight="bold">03-02 · КОПТИЛЬНЯ: холодное и горячее копчение</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">холодное 20–30 °C × 12–48 ч = консервация на месяцы · горячее 65–85 °C × 1–4 ч = готовое блюдо на сегодня</text>
+
+<g class="asm-step" data-n="1" data-name="Два режима — две задачи" data-note="ГОРЯЧЕЕ (65–85 °C, 1–4 ч): продукт СРАЗУ готовится — вкусно, но хранится 3–7 дней в прохладе. ХОЛОДНОЕ (20–30 °C, 12–48 ч): дым консервирует + подсушивает, продукт не готов к немедленной еде для толстых кусков, но живёт недели и месяцы. Ошибка новичка: «коптил холодным 2 часа» — ни консервации, ни готовки.">
+<rect x="60" y="100" width="420" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="124" fill="#B8D94F" font-size="12" font-weight="bold">1 · РЕЖИМЫ</text>
+<text x="76" y="146" fill="#D6E3F0" font-size="11">горячее: 65–85 °C, 1–4 ч → еда на сегодня</text>
+<text x="76" y="164" fill="#D6E3F0" font-size="11">холодное: 20–30 °C, 12–48 ч → запас на месяцы</text>
+<text x="76" y="186" fill="#FF7B93" font-size="11">температура выше 30 °C при холодном = рост бактерий</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Схема: топка — дымоход — камера" data-note="Классика холодного копчения: топка ВЫНЕСЕНА, дым идёт по трубе/траншее 1,5–3 м и остывает до 20–30 °C перед камерой. Траншея в земле + дёрн/доски сверху = идеальный теплообменник. Камера: бочка без дна/сруб/тканевый мешок на каркасе, тяга вверх через щели/отверстие сверху. Расстояние короче — холодным не выйдет.">
+<rect x="60" y="260" width="90" height="60" rx="6" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5"/>
+<g stroke="#FF7B93" stroke-width="2.5" fill="none">
+<path d="M90 250 q-6 -12 4 -18 M110 250 q-6 -12 4 -18"/>
+</g>
+<path d="M150 300 h230" stroke="#5c4f3a" stroke-width="16"/>
+<path d="M150 300 h230" stroke="#8fa6bf" stroke-width="2" stroke-dasharray="8 8"/>
+<path d="M380 300 v-60 h120 v120 h-120 v-60" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<rect x="380" y="240" width="120" height="120" rx="8" fill="none" stroke="#B8D94F" stroke-width="4"/>
+<g fill="#8a5a3a">
+<rect x="400" y="270" width="14" height="44" rx="4"/><rect x="430" y="270" width="14" height="44" rx="4"/><rect x="460" y="270" width="14" height="44" rx="4"/>
+</g>
+<g stroke="#8fa6bf" stroke-width="2" fill="none">
+<path d="M420 240 q-8 -16 4 -24 M450 240 q-8 -16 4 -24"/>
+</g>
+<text x="60" y="360" fill="#8fa6bf" font-size="11">топка вынесена → траншея 1,5–3 м (дым остывает) → камера</text>
+<text x="60" y="378" fill="#8fa6bf" font-size="11">траншея в земле с дёрном — лучший охладитель дыма</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Дрова: только лиственные" data-note="Ольха (классика, мягкий цвет), яблоня/вишня (аромат), дуб, бук, клён. ХВОЙНЫЕ — никогда: смола даёт горечь и копоть-канцероген. Берёза — без коры (дёготь горчит). Щепа/стружка тлеют, поленья горят — нужен режим ТЛЕНИЯ с малым дымком, пламя = сажа и испорченный продукт. Мокрая щепа — больше дыма, но следить за температурой.">
+<g fill="#8a6a44" stroke="#c99b6a" stroke-width="2">
+<rect x="560" y="120" width="80" height="24" rx="6"/><rect x="600" y="150" width="80" height="24" rx="6"/><rect x="560" y="180" width="80" height="24" rx="6"/>
+</g>
+<g fill="#FF7B93" opacity="0.25">
+<rect x="660" y="120" width="80" height="24" rx="6"/><rect x="660" y="150" width="80" height="24" rx="6"/>
+</g>
+<text x="560" y="234" fill="#8fa6bf" font-size="11">ольха/яблоня/дуб — ДА</text>
+<text x="560" y="250" fill="#FF7B93" font-size="11">хвоя/берёза с корой — НЕТ</text>
+<text x="560" y="268" fill="#8fa6bf" font-size="11">режим: тление, не пламя</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Подготовка продукта: посол обязателен" data-note="Коптят ПОСЛЕ засола (03-04): сухая засолка 12–48 ч или рассол, затем промывка, обсушка на воздухе до плёнки (пеликулы) 2–6 ч. На влажный продукт дым ложится пятнами и даёт кислоту. Куски: рыба целиком/пластом, мясо полосами 3–5 см (толще — не прокоптится и не просолится внутри). Решётки/шпагаты — не проволока оцинкованная (цинк ядовит при нагреве!).">
+<rect x="540" y="300" width="396" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="556" y="324" fill="#B8D94F" font-size="12" font-weight="bold">4 · ПОДГОТОВКА</text>
+<text x="556" y="346" fill="#D6E3F0" font-size="11">① засол 12–48 ч (03-04) ② промывка</text>
+<text x="556" y="364" fill="#D6E3F0" font-size="11">③ обсушка до плёнки 2–6 ч ④ копчение</text>
+<text x="556" y="386" fill="#D6E3F0" font-size="11">полосы мяса ≤3–5 см; рыба — пластом/целиком</text>
+<text x="556" y="408" fill="#FF7B93" font-size="11">оцинкованная проволока/жесть при нагреве = яд;</text>
+<text x="556" y="424" fill="#FF7B93" font-size="11">только нержавеющая/деревянные шпагаты</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Контроль температуры без термометра" data-note="Рука на решётке камеры: держишь 5+ секунд — холодно (&lt;45 °C); 2–3 секунды — горячее копчение; не держишь — перегрев. Для холодного: рука на выходе из трубы — чуть тёплый воздух. Капля воды на решётке: шипит и скачет — уже за 85 °C (горячее переходит в запекание). Тлеющая щепа в закрытой топке с малой подачей воздуха — стабильные 65–80 °C.">
+<path d="M140 430 q24 -20 40 8" fill="none" stroke="#e8c8a0" stroke-width="6" stroke-linecap="round"/>
+<rect x="100" y="450" width="200" height="12" rx="4" fill="#5c6a72"/>
+<g stroke="#8fa6bf" stroke-width="2" fill="none">
+<path d="M150 470 q0 14 8 20 M200 470 q0 14 -8 20"/>
+</g>
+<text x="60" y="516" fill="#8fa6bf" font-size="11">тест рукой: 5 с = холодно, 2–3 с = горячее,</text>
+<text x="60" y="532" fill="#8fa6bf" font-size="11">капля скачет = перегрев &gt;85 °C</text>
+</g>
+
+<g class="dim-layer">
+<rect x="540" y="470" width="396" height="156" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="556" y="494" fill="#FF7B93" font-size="13" font-weight="bold">STOP! КОПЧЕНИЕ И БЕЗОПАСНОСТЬ</text>
+<text x="556" y="518" fill="#F3D9DD" font-size="11">холодное копчение НЕ готовит продукт: без предварительного</text>
+<text x="556" y="534" fill="#F3D9DD" font-size="11">засола и при 30–60 °C «тёплом» режиме мясо = инкубатор бактерий;</text>
+<text x="556" y="556" fill="#F3D9DD" font-size="11">толстые куски холодного копчения + хранение в тепле = риск</text>
+<text x="556" y="572" fill="#F3D9DD" font-size="11">ботулизма (03-06): солить полноценно, хранить в холоде;</text>
+<text x="556" y="594" fill="#F3D9DD" font-size="11">коптильня не под навесом/деревом (искра), ночь холодного</text>
+<text x="556" y="610" fill="#F3D9DD" font-size="11">копчения — с дежурным; рукавицы, дым не вдыхать лицом</text>
+</g>
+
+<rect x="60" y="230" width="0" height="0" fill="none"/>
+</svg>

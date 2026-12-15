@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA05" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA05)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-05 · ГЕЛИОГРАФ: зеркалом на 30 км</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">солнечный зайчик виден дальше любого дыма и флага · азбука Морзе заслонкой/наклоном · только солнце + прямая видимость</text>
+
+<g class="asm-step" data-n="1" data-name="Инструмент: два зеркала или одно" data-note="Одно зеркало (10×15 см и больше) + заслонка (ладонь/дощечка) для ритма. Два зеркала лучше: второе сверлит отверстие в центре первого — пятно на цели, а «зайчик» с дыркой наводится по тени/солнечному лучу через отверстие. Любой полированный металл (крышка, жесть, отполированная сталь) работает слабее, но работает.">
+<rect x="80" y="110" width="90" height="130" rx="6" fill="#3d4a5a" stroke="#93B5CF" stroke-width="3"/>
+<rect x="90" y="120" width="70" height="110" fill="#D6E3F0" opacity="0.25"/>
+<circle cx="125" cy="175" r="7" fill="#0B1B2E" stroke="#E07A5F" stroke-width="2.5"/>
+<path d="M190 130 l110 -30" stroke="#e8c84a" stroke-width="3" marker-end="url(#arwA05)"/>
+<circle cx="310" cy="88" r="22" fill="#e8c84a" opacity="0.9"/>
+<path d="M180 200 q60 30 140 20" fill="none" stroke="#B39DDB" stroke-width="3" marker-end="url(#arwA05)"/>
+<text x="330" y="140" fill="#8fa6bf" font-size="11">луч через центральное отверстие —</text>
+<text x="330" y="158" fill="#8fa6bf" font-size="11">маркер наводки: тень отверстия</text>
+<text x="330" y="176" fill="#8fa6bf" font-size="11">лежит на цели = зайчик там же</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Наводка на цель" data-note="Метод V-пальцев: смотришь на цель через растопыренные пальцы, ловишь зайчик так, чтобы он шёл между пальцами к цели. Или тень головы/зеркала: наводишь тень отверстия на цель. Проверка: напарник на цели подтверждает приём (QSL зеркалом или флагом). Без подтверждения — работа вслепую.">
+<path d="M100 300 l60 -50 M100 300 l80 -20" stroke="#e8c8a0" stroke-width="5" stroke-linecap="round"/>
+<path d="M180 250 l160 -40" stroke="#e8c84a" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arwA05)"/>
+<circle cx="360" cy="204" r="14" fill="none" stroke="#7BC96F" stroke-width="3"/>
+<path d="M354 204 h12 M360 198 v12" stroke="#7BC96F" stroke-width="2"/>
+<text x="390" y="210" fill="#8fa6bf" font-size="11">V-пальцы: цель между пальцами,</text>
+<text x="390" y="226" fill="#8fa6bf" font-size="11">зайчик идёт к цели</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Ритм Морзе: заслонка или наклон" data-note="Точка = закрыть/открыть 0,2 с, тире = 0,6 с, по азбуке единиц 10-02. Способы: заслонка перед зеркалом (чище), наклон зеркала в сторону (пятно уходит с цели), или «качание» пятна вверх-вниз. Стабильность важнее скорости: адресат на 20 км различает пятно 1–2 м.">
+<g fill="#e8c84a" opacity="0.9">
+<circle cx="110" cy="410" r="8"/>
+<rect x="134" y="404" width="28" height="12" rx="3"/>
+<circle cx="180" cy="410" r="8"/>
+</g>
+<rect x="200" y="396" width="16" height="28" fill="#5c6a72"/>
+<text x="230" y="416" fill="#8fa6bf" font-size="11">заслонка: та-ти-та... ритм 1:3</text>
+<text x="80" y="456" fill="#8fa6bf" font-size="11">0,2 с точка · 0,6 с тире · паузы как в 10-02</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Дальность и условия" data-note="Ясное солнце: зеркало 10×15 см — уверенно 10–20 км, до 30+ км в чистом воздухе (горы/степь). Угловой размер зайчика растёт с дистанцией: на 20 км пятно ~2 м — всё ещё заметно. Не работает: облака, дымка, низкое солнце (углы), сумерки. Запасной канал обязателен (дым/флаги/звук).">
+<rect x="420" y="360" width="240" height="100" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="384" fill="#B39DDB" font-size="12" font-weight="bold">4 · ДАЛЬНОСТЬ</text>
+<text x="436" y="406" fill="#D6E3F0" font-size="11">10×15 см: 10–20 км уверенно</text>
+<text x="436" y="424" fill="#D6E3F0" font-size="11">горы/чистый воздух: до 30+ км</text>
+<text x="436" y="442" fill="#FF7B93" font-size="11">облако = молчание: дубль каналом</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Дисциплина света" data-note="Зайчик виден ВСЕМ в округе, не только адресату: гелиограф — открытый канал (шифр обязателен, 10-10). Демаскирует позицию. «Не свети» — правило военного связиста: сеансы короткие, по расписанию, зеркало хранится закрытым (блики выдают даже случайно).">
+<rect x="700" y="360" width="236" height="100" fill="#2a1214" stroke="#FF7B93" stroke-width="2" rx="6"/>
+<text x="716" y="384" fill="#FF7B93" font-size="12" font-weight="bold">5 · СВЕТОМАСКИРОВКА</text>
+<text x="716" y="406" fill="#F3D9DD" font-size="11">зайчик виден всем → шифр</text>
+<text x="716" y="424" fill="#F3D9DD" font-size="11">сеансы по расписанию, короткие</text>
+<text x="716" y="442" fill="#F3D9DD" font-size="11">зеркало чехлится между сеансами</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="490" width="856" height="136" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="514" fill="#B39DDB" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="96" y="536" fill="#D6E3F0" font-size="11">1 зеркала (отверстие в центре) · 2 наводка V-пальцами · 3 ритм заслонкой</text>
+<text x="96" y="554" fill="#D6E3F0" font-size="11">4 дальность 10–30 км, солнце · 5 дисциплина света и шифр</text>
+<text x="96" y="580" fill="#FF7B93" font-size="11">STOP: не наводить зайчик в глаза людям и животным (солнечный ожог сетчатки — мгновенно</text>
+<text x="96" y="598" fill="#FF7B93" font-size="11">и необратимо); наводить ТОЛЬКО на цель-приёмника; не пускать зайчик на сухую траву/лес;</text>
+<text x="96" y="616" fill="#FF7B93" font-size="11">зеркалом не сигнализировать самолётам/незнакомым группам без решения старшего</text>
+</g>
+
+<rect x="700" y="100" width="236" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="716" y="124" fill="#B39DDB" font-size="12" font-weight="bold">НОЧНОЙ ВАРИАНТ</text>
+<text x="716" y="146" fill="#D6E3F0" font-size="11">фонарь за щитом (открыл/закрыл) —</text>
+<text x="716" y="164" fill="#D6E3F0" font-size="11">тот же Морзе, дальность 1–5 км;</text>
+<text x="716" y="182" fill="#D6E3F0" font-size="11">красный фильтр/слабый огонь —</text>
+<text x="716" y="200" fill="#D6E3F0" font-size="11">меньше демаскирует позицию</text>
+</svg>

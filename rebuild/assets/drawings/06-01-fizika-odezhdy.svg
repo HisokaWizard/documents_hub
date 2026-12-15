@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw601" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid601" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid601)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-01 · ФИЗИКА ОДЕЖДЫ: слои и пять каналов утечки</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">одежда не греет — она держит СВОЙ воздух · мокрая одежда = −90% изоляции (вода проводит тепло в 25 раз лучше воздуха)</text>
+
+<g class="asm-step" data-n="1" data-name="Тело и каналы потерь" data-note="Тело — печка на 100 Вт в покое. Теряет тепло пятью путями: излучение (~60% на морозе), конвекция (ветер!), теплопроводность (контакт с холодным), испарение (пот), дыхание. Одежда бьёт по первым трём.">
+<circle cx="180" cy="150" r="34" fill="#e8c8a0"/>
+<rect x="150" y="184" width="60" height="120" rx="16" fill="#e8c8a0"/>
+<rect x="152" y="304" width="22" height="90" fill="#e8c8a0"/>
+<rect x="186" y="304" width="22" height="90" fill="#e8c8a0"/>
+<g stroke="#FF7B93" stroke-width="2.5" fill="none">
+<path d="M222 140 q30 -10 44 -26" marker-end="url(#arw601)"/>
+<path d="M216 200 q34 -4 48 -14"/>
+<path d="M136 200 q-34 -4 -48 -14"/>
+<path d="M170 400 q-14 22 -6 36"/>
+</g>
+<text x="270" y="110" fill="#FF7B93" font-size="11">излучение</text>
+<text x="270" y="182" fill="#FF7B93" font-size="11">конвекция (ветер ×5)</text>
+<text x="30" y="182" fill="#FF7B93" font-size="11">испарение</text>
+<text x="120" y="450" fill="#FF7B93" font-size="11">проводимость (земля!)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Слой 1 — базовый (отвод)" data-note="К телу — то, что ОТВОДИТ пот, а не впитывает: шерсть (лучшее: греет даже мокрая), синтетика со свалки. ХЛОПОК — враг: намок, остыл, не высох = гипотермия. «Cotton kills» — не фигура речи.">
+<path d="M150 184 h60 v120 h-60 Z" fill="none" stroke="#7BC96F" stroke-width="0"/>
+<rect x="146" y="184" width="68" height="120" rx="14" fill="none" stroke="#7BC96F" stroke-width="3" stroke-dasharray="6 4"/>
+<path d="M214 230 q26 0 34 -18" stroke="#7BC96F" stroke-width="2.5" fill="none" marker-end="url(#arw601)"/>
+<text x="270" y="222" fill="#7BC96F" font-size="12">1 базовый: шерсть/синтетика,</text>
+<text x="270" y="238" fill="#7BC96F" font-size="12">пот уходит НАРУЖУ</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Слой 2 — утепляющий (воздух)" data-note="Флис, шерстяной свитер, мех, ватник: задача — задержать воздух в порах. Чем больше сухого воздуха на кг веса — тем теплее. Два тонких слоя теплее одного толстого (между ними ещё прослойка).">
+<rect x="140" y="178" width="80" height="132" rx="18" fill="none" stroke="#E07A5F" stroke-width="3" stroke-dasharray="2 5"/>
+<text x="270" y="270" fill="#E07A5F" font-size="12">2 утепление: флис/шерсть/мех —</text>
+<text x="270" y="286" fill="#E07A5F" font-size="12">держит неподвижный воздух</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Слой 3 — штормовой (ветер/вода)" data-note="Плотная ткань от ветра (брезент, промасленная ткань, плотная шерсть). Ветер 10 м/с при −5 °C ощущается как −15: сдувает тёплый пограничный слой. Полная непромокаемость без мембран = парник: пот не уходит, мокнешь изнутри.">
+<rect x="134" y="172" width="92" height="144" rx="22" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<path d="M60 200 q40 0 66 12 M50 240 q44 0 76 8" stroke="#93B5CF" stroke-width="2.5" fill="none" marker-end="url(#arw601)"/>
+<text x="270" y="316" fill="#93B5CF" font-size="12">3 штормовка: ветер не продувает,</text>
+<text x="270" y="332" fill="#93B5CF" font-size="12">но пар наружу выпускает</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Изоляция снизу" data-note="Земля крадёт тепло в 50–100 раз быстрее воздуха: коврик/лапник 10–15 см, лёжа — подстилка 30–45 см. Спать на голой земле = гарантированная гипотермия даже летом.">
+<rect x="120" y="396" width="140" height="16" rx="4" fill="#7BC96F"/>
+<rect x="120" y="412" width="140" height="10" fill="#5c6a72"/>
+<text x="270" y="400" fill="#7BC96F" font-size="12">коврик+лапник: лёжа 30–45 см,</text>
+<text x="270" y="416" fill="#7BC96F" font-size="12">сидя — хоть на бревне, но не на земле</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Шкала clo: сколько чего держит" data-note="1 clo = комфорт сидя при 21 °C. Ориентиры: рубашка 0,15 · свитер шерсть 0,4–0,8 · флис толстый 0,8–1,2 · куртка пух/ватник 1,5–2,5 · меховая парка 2,5–4. Сумма слоёв ≈ сумма clo. Цель зимой: 2,5–4 clo.">
+<rect x="560" y="420" width="376" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="444" fill="#E07A5F" font-size="13" font-weight="bold">CLO (тепловое сопротивление)</text>
+<rect x="576" y="458" width="30" height="16" fill="#93B5CF"/><text x="614" y="471" fill="#D6E3F0" font-size="12">рубашка — 0,15</text>
+<rect x="576" y="480" width="90" height="16" fill="#93B5CF"/><text x="674" y="493" fill="#D6E3F0" font-size="12">шерстяной свитер — 0,4–0,8</text>
+<rect x="576" y="502" width="130" height="16" fill="#93B5CF"/><text x="714" y="515" fill="#D6E3F0" font-size="12">толстый флис — 0,8–1,2</text>
+<rect x="576" y="524" width="220" height="16" fill="#E07A5F"/><text x="804" y="537" fill="#D6E3F0" font-size="12">пуховик/ватник — 1,5–2,5</text>
+<rect x="576" y="546" width="300" height="16" fill="#7BC96F"/><text x="576" y="582" fill="#D6E3F0" font-size="12">меховая парка — 2,5–4 · зима: цель 2,5–4 clo</text>
+</g>
+
+<g class="dim-layer">
+<text x="560" y="120" fill="#E07A5F" font-size="13" font-weight="bold">ПРАВИЛА СЛОЁВ</text>
+<text x="560" y="146" fill="#D6E3F0" font-size="12">мокрое не греет: вспотел — сними слой ДО пота</text>
+<text x="560" y="166" fill="#D6E3F0" font-size="12">замёрз — двигайся, добавь слой, поешь (еда = топливо печки)</text>
+<text x="560" y="186" fill="#D6E3F0" font-size="12">голова/шея/кисти: до 30% потерь — шапка обязательна</text>
+<text x="560" y="206" fill="#FF7B93" font-size="12">дрожь = последний поезд: до неё не доводить</text>
+<text x="560" y="232" fill="#8fa6bf" font-size="12">ветер −5 °C + 10 м/с ощущается как −15 °C</text>
+<text x="560" y="252" fill="#8fa6bf" font-size="12">влажность та же история: сырой холод злее сухого</text>
+</g>
+
+<rect x="560" y="290" width="376" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="312" fill="#E07A5F" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="576" y="334" fill="#D6E3F0" font-size="12">1 каналы потерь · 2 базовый слой · 3 утепление</text>
+<text x="576" y="352" fill="#D6E3F0" font-size="12">4 штормовка · 5 изоляция снизу · 6 шкала clo</text>
+<text x="576" y="370" fill="#FF7B93" font-size="12">STOP: хлопок в холод, сон на голой земле</text>
+
+<rect x="24" y="560" width="500" height="66" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="40" y="582" fill="#8fa6bf" font-size="12">Rebuild · Модуль 06 Укрытие и одежда · лист 06-01</text>
+<text x="40" y="602" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Clo unit, Layering), Stanford EHS, MedlinePlus</text>
+</svg>

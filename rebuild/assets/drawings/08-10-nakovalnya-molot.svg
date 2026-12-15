@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw810" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid810" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid810)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-10 · НАКОВАЛЬНЯ И МОЛОТ ИЗ ХЛАМА</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">рессора/рельс = готовая пружинная сталь · наковальня без отскока — не наковальня, а подставка</text>
+
+<g class="asm-step" data-n="1" data-name="Доноры металла" data-note="Где взять пружинную/среднеуглеродистую сталь: автомобильные рессоры (лучшее!), рельс, обод колеса трактора, пружины. Проверка: искра на наждаке — сноп с «звёздочками» = углеродистая, годится; тусклые короткие искры = мягкая.">
+<rect x="60" y="110" width="300" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">1 · ДОНОРЫ</text>
+<path d="M80 190 q60 -40 120 -10 q60 30 120 -14" stroke="#93B5CF" stroke-width="9" fill="none"/>
+<rect x="86" y="206" width="120" height="16" fill="#6b6b78" stroke="#D6E3F0" stroke-width="1.5"/>
+<text x="76" y="232" fill="#8fa6bf" font-size="11">рессора · рельс · пружина · обод</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Наковальня из рельса" data-note="Самый быстрый путь: кусок рельса 40–60 см на массивной деревянной колоде. Плоская подошва рельса = лицо наковальни (вверх!), головка = подобие рога. Крепить скобами/цепями к колоде.">
+<path d="M120 320 h220 l-16 30 h-188 Z" fill="#6b6b78" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M120 350 h220 v14 h-220 Z" fill="#4a4a58" stroke="#8fa6bf" stroke-width="2"/>
+<rect x="90" y="364" width="280" height="56" fill="#5c4326" stroke="#D6E3F0" stroke-width="2.5"/>
+<g stroke="#8a6a4a" stroke-width="2">
+<path d="M100 372 v40 M140 372 v40 M180 372 v40 M220 372 v40 M260 372 v40 M300 372 v40 M340 372 v40"/>
+</g>
+<text x="380" y="336" fill="#8fa6bf" font-size="12">лицо (подошва рельса)</text>
+<text x="380" y="356" fill="#8fa6bf" font-size="12">головка = рог</text>
+<text x="380" y="396" fill="#c99b6a" font-size="12">колода: дубовое бревно,</text>
+<text x="380" y="414" fill="#c99b6a" font-size="12">высота по локоть (90–100 см)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Зоны классической наковальни" data-note="Лицо (плоская закалённая зона — основная работа), рог (конус — гибка колец), ступенька (правый край, не закалён — рубка зубилом, НЕ бить по ней молотком), квадратное отверстие (hardy — под инструмент), круглое (pritchel — пробивать дыры).">
+<rect x="60" y="450" width="380" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<path d="M90 530 h240 l50 -26 l10 16 l-56 30 h-244 Z" fill="#6b6b78" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="110" y="552" width="200" height="16" fill="#4a4a58"/>
+<circle cx="290" cy="522" r="7" fill="#0B1B2E" stroke="#4FD1C5" stroke-width="2"/>
+<rect x="150" y="515" width="16" height="16" fill="#0B1B2E" stroke="#4FD1C5" stroke-width="2"/>
+<text x="76" y="474" fill="#4FD1C5" font-size="12">лицо · рог (справа) · hardy □ · pritchel ○</text>
+<text x="76" y="586" fill="#8fa6bf" font-size="11">степенька между лицом и рогом — для зубила</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Тест отскока" data-note="Брось стальной шарик (подшипник) с 30 см на лицо: отскок ≥70% высоты = закалённая живая наковальня. Глухой «чвяк» = сырой металл: будет мяться от каждого удара, а энергию удара съедать.">
+<path d="M480 180 v60" stroke="#4FD1C5" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="480" cy="176" r="8" fill="#93B5CF"/>
+<path d="M480 250 v-36" stroke="#7BC96F" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arw810)"/>
+<rect x="460" y="250" width="40" height="8" fill="#6b6b78"/>
+<text x="500" y="200" fill="#7BC96F" font-size="12">отскок ≥70% ✓</text>
+<text x="500" y="220" fill="#FF7B93" font-size="12">&lt;40% = мнётся ✗</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Молот: голова и посадка" data-note="Кованая голова 0,8–1,5 кг (кузнечный), рукоять из ясеня/граба/гикори: волокна ВДОЛЬ, клинья — металлический поперёк + деревянный вдоль. Люфт головы = молоток-убийца, летающий по кузне.">
+<path d="M640 300 l110 -50" stroke="#8a6a4a" stroke-width="14" stroke-linecap="round"/>
+<rect x="596" y="252" width="80" height="42" rx="6" fill="#6b6b78" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M636 292 l-14 30 M650 292 l6 30" stroke="#4FD1C5" stroke-width="3"/>
+<text x="596" y="356" fill="#8fa6bf" font-size="12">клинья: металл поперёк +</text>
+<text x="596" y="374" fill="#8fa6bf" font-size="12">дерево вдоль волокна</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Второй молоток и клещи" data-note="Лёгкий ручник 300–600 г для точных ударов и осадки, кувалда-«кузнечный бой» 2–4 кг (или второй кузнец) для вытяжки. Клещи — под каждый профиль заготовки: круг, полоса, квадрат; держат заготовку БЕЗ твоих пальцев между ней и горном.">
+<path d="M760 330 l-80 40 M760 350 l-80 30" stroke="#93B5CF" stroke-width="6" stroke-linecap="round"/>
+<circle cx="762" cy="340" r="10" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<rect x="780" y="320" width="70" height="30" rx="4" fill="#6b6b78" stroke="#D6E3F0" stroke-width="2"/>
+<text x="770" y="386" fill="#8fa6bf" font-size="12">клещи: кольцо на рукоятках</text>
+<text x="770" y="404" fill="#8fa6bf" font-size="12">(не вырвет из рук)</text>
+</g>
+
+<g class="dim-layer">
+<text x="480" y="480" fill="#4FD1C5" font-size="12">высота колоды: лицо наковальни на уровне</text>
+<text x="480" y="498" fill="#4FD1C5" font-size="12">костяшек опущенной руки кузнеца</text>
+<text x="480" y="526" fill="#4FD1C5" font-size="12">масса наковальни ≥ 50× массы молота:</text>
+<text x="480" y="544" fill="#4FD1C5" font-size="12">лёгкая наковальня «прыгает» и крадёт удар</text>
+<text x="480" y="576" fill="#FF7B93" font-size="12">STOP: закалённая сталь колется — очки всегда;</text>
+<text x="480" y="594" fill="#FF7B93" font-size="12">не бить молотком по молотку (сталь на сталь)</text>
+</g>
+
+<rect x="600" y="110" width="336" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="132" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="614" y="154" fill="#D6E3F0" font-size="12">1 доноры металла · 2 рельс на колоде</text>
+<text x="614" y="173" fill="#D6E3F0" font-size="12">3 зоны наковальни · 4 тест отскока</text>
+<text x="614" y="192" fill="#D6E3F0" font-size="12">5 молот и посадка · 6 клещи/ручник</text>
+<text x="614" y="214" fill="#FF7B93" font-size="12">STOP: осколки закалки, люфт головы</text>
+
+<rect x="600" y="590" width="336" height="36" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="613" fill="#8fa6bf" font-size="12">08-10 · Источники: Wikipedia (Anvil)</text>
+</svg>

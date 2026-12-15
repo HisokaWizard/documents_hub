@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwD04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8D94F"/></marker>
+<pattern id="gridD04" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#252c12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridD04)"/>
+<text x="24" y="34" fill="#B8D94F" font-size="17" font-weight="bold">03-04 · ЗАСОЛКА: сухая и рассол, точные концентрации</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">соль вытягивает воду из клеток — бактерии гибнут в осмотическом шоке · слабый посол = гниение, крепкий = камень</text>
+
+<g class="asm-step" data-n="1" data-name="Сухая засолка: 20–30 г на кг" data-note="Соли 20–30 г на 1 кг продукта (2–3%): натереть со всех сторон, в тару под гнёт, на холод. Выделившийся сок должен покрыть продукт через сутки (не покрыл — добавить рассол 5%). Мясо/рыба полосами 3–5 см. Срок: рыба 12–24 ч, мясо 24–48 ч (перед копчением/вялением). Пересол лечится вымачиванием 2–4 ч со сменой воды.">
+<g fill="#D6E3F0" opacity="0.9">
+<circle cx="120" cy="140" r="3"/><circle cx="140" cy="126" r="3"/><circle cx="156" cy="146" r="3"/><circle cx="132" cy="160" r="3"/><circle cx="170" cy="130" r="3"/>
+</g>
+<g fill="#8a5a3a" stroke="#c99b6a" stroke-width="2.5">
+<rect x="100" y="170" width="120" height="34" rx="8"/>
+</g>
+<path d="M110 150 h100" stroke="#8fa6bf" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="60" y="240" fill="#8fa6bf" font-size="11">сухая: 20–30 г/кг (2–3%), натереть,</text>
+<text x="60" y="256" fill="#8fa6bf" font-size="11">гнёт, сок покроет за сутки</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Рассол: 80–100 г на литр" data-note="Крепкий рассол (тузлук): 80–100 г соли на 1 л воды (8–10%) — мясо/рыба для долгого хранения. Средний 50–60 г/л — овощи под гнётом. Проверка без весов: сырое яйцо/картофелина всплывает в готовом тузлуке (плотность ~1,08). Воду кипятить и остудить; соль — каменная, НЕ йодированная (йод даёт горечь и мягкость).">
+<path d="M340 120 h130 v110 a20 20 0 0 1 -20 20 h-90 a20 20 0 0 1 -20 -20 Z" fill="#4d9fe8" fill-opacity="0.2" stroke="#93B5CF" stroke-width="3"/>
+<ellipse cx="405" cy="180" rx="18" ry="13" fill="#e8dcb8" stroke="#93B5CF" stroke-width="2"/>
+<g stroke="#D6E3F0" stroke-width="1.5" fill="none" opacity="0.6">
+<path d="M352 210 h8 M352 222 h8"/>
+</g>
+<text x="320" y="276" fill="#8fa6bf" font-size="11">тузлук 80–100 г/л: яйцо всплывает;</text>
+<text x="320" y="292" fill="#8fa6bf" font-size="11">соль каменная; вода кипячёная</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Расчёт на практике" data-note="Пример: 5 кг рыбы = 125 г соли (2,5%) сухой засолкой или 2 л тузлука (180 г соли) с погружением. Тара: дерево (бочка), стекло, эмаль без сколов, пищевой пластик. НЕЛЬЗЯ: оцинковка, алюминий, медь — соль их разъедает, продукт травится металлом. Гнёт — камень/кирпич через чистую доску, гнёт не из известняка (растворяется в рассоле).">
+<rect x="560" y="100" width="376" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="124" fill="#B8D94F" font-size="12" font-weight="bold">3 · ТАРА И ПОДСТАНОВКА</text>
+<text x="576" y="146" fill="#D6E3F0" font-size="11">5 кг рыбы = 125 г соли (сухая) или</text>
+<text x="576" y="164" fill="#D6E3F0" font-size="11">2 л тузлука (180 г) с погружением</text>
+<text x="576" y="188" fill="#D6E3F0" font-size="11">можно: бочка, стекло, эмаль без сколов</text>
+<text x="576" y="210" fill="#FF7B93" font-size="11">нельзя: оцинковка/алюминий/медь —</text>
+<text x="576" y="226" fill="#FF7B93" font-size="11">соль разъедает, продукт травится</text>
+<text x="576" y="250" fill="#8fa6bf" font-size="11">гнёт: камень через доску (не известняк)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Шаги сухой засолки рыбы" data-note="① Потрошить (жабры удалить — там бактерии), НЕ мыть внутри (вытереть). ② Втереть соль в брюшко, под жабры, снаружи; в тару слоями брюшком вверх, каждый слой пересыпать (соль всего 2,5–3% к массе). ③ Гнёт, холод (+2…+8 °C), 12–24 ч для вяления/копчения, 2–3 суток для хранения. ④ Вымочить 1–3 ч до приятной солоноватости → сушка/копчение (03-02/03).">
+<rect x="60" y="320" width="420" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="344" fill="#B8D94F" font-size="12" font-weight="bold">4 · РЫБА ПОШАГОВО</text>
+<text x="76" y="366" fill="#D6E3F0" font-size="11">① потрошить, жабры вон, внутри вытереть</text>
+<text x="76" y="384" fill="#D6E3F0" font-size="11">② соль в брюшко/под жабры, слои брюшком вверх</text>
+<text x="76" y="402" fill="#D6E3F0" font-size="11">③ гнёт, холод, 12–24 ч (копчение) / 2–3 сут</text>
+<text x="76" y="420" fill="#D6E3F0" font-size="11">④ вымочить 1–3 ч → сушка или копчение</text>
+<text x="76" y="444" fill="#FF7B93" font-size="11">рыба не всплыла, запах чистый, мясо упругое —</text>
+<text x="76" y="460" fill="#FF7B93" font-size="11">иначе выбросить без дегустации</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Хранение солонины" data-note="В рассоле при +2…+8 °C: мясо до 6–12 мес, рыба до 3–6 мес. Без рассола (в ящике с солью/опилками): 1–3 мес. Перед едой — вымачивание. Поверхность рассола должна быть чистой: плёнку/пену снимать, гнёт мыть. Мясо потемнело до коричневого — норма; серо-зелёное, слизь, запах — брак без пробования. Крепость рассола со временем падает (сок) — доливать свежий 10%.">
+<g fill="#8a5a3a" stroke="#c99b6a" stroke-width="2.5">
+<rect x="560" y="330" width="90" height="60" rx="8"/><rect x="560" y="400" width="90" height="60" rx="8"/>
+</g>
+<path d="M560 360 h90" stroke="#4d9fe8" stroke-width="14" opacity="0.5"/>
+<rect x="560" y="336" width="90" height="8" fill="#4d9fe8" opacity="0.6"/>
+<path d="M670 360 h40" stroke="#8fa6bf" stroke-width="2.5" marker-end="url(#arwD04)"/>
+<g fill="#5c6a72">
+<rect x="720" y="330" width="80" height="130" rx="6"/>
+</g>
+<g fill="#D6E3F0" opacity="0.5">
+<rect x="730" y="345" width="60" height="20" rx="4"/><rect x="730" y="375" width="60" height="20" rx="4"/><rect x="730" y="405" width="60" height="20" rx="4"/>
+</g>
+<text x="560" y="492" fill="#8fa6bf" font-size="11">в рассоле +2…+8: мясо 6–12 мес, рыба 3–6 мес;</text>
+<text x="560" y="508" fill="#8fa6bf" font-size="11">плёнку снимать, крепость доливать</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="500" width="420" height="126" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="524" fill="#FF7B93" font-size="13" font-weight="bold">STOP! СОЛЬ И ЗДОРОВЬЕ</text>
+<text x="76" y="546" fill="#F3D9DD" font-size="11">солонина — не еда каждый день: избыток соли = почки/давление;</text>
+<text x="76" y="562" fill="#F3D9DD" font-size="11">вымачивать перед готовкой обязательно</text>
+<text x="76" y="584" fill="#F3D9DD" font-size="11">сомнительный продукт (слизь, серый цвет, запах)</text>
+<text x="76" y="600" fill="#F3D9DD" font-size="11">выбрасывать БЕЗ пробы на язык — ботулотоксин</text>
+<text x="76" y="616" fill="#F3D9DD" font-size="11">без вкуса и запаха (03-06)</text>
+</g>
+
+<rect x="560" y="540" width="376" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="564" fill="#B8D94F" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="576" y="586" fill="#D6E3F0" font-size="11">1 сухая 20–30 г/кг · 2 тузлук 80–100 г/л</text>
+<text x="576" y="604" fill="#D6E3F0" font-size="11">3 тара · 4 рыба пошагово · 5 хранение</text>
+<text x="576" y="622" fill="#8fa6bf" font-size="11">03-04 · Wikipedia: Salt-cured meat, Brining</text>
+</svg>

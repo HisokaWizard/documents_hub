@@ -166,6 +166,16 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+.asm{margin:30px 0;padding:16px 16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.asm-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.asm-title{font-family:var(--font-mono);color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.06em}
+.asm-cnt{color:var(--muted);font-family:var(--font-mono);font-size:13px}
+.asm-svg svg{width:100%;height:auto;display:block;border-radius:10px}
+.asm-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.asm-cap{margin:14px 0 0;color:var(--ink);font-size:15.5px;line-height:1.6;min-height:48px}
+.asm-step{transition:opacity .45s ease}
+@media (prefers-reduced-motion: reduce){.asm-step{transition:none}}
 </style>
 </head>
 <body>
@@ -429,6 +439,918 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   </div>
 </section>
 
+<!-- ASM-BLOCK-START -->
+<section id="drawA" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга I: почва и грядки</h2>
+  <p class="lead">Тест почвы банкой, компост 30:1 в двух режимах, грядка-лазанья с целины, календарь сезона с обратным отсчётом и севооборот «три сестры». Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./04-agrikultura-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm01">
+  <div class="asm-head"><span class="asm-title">04-01 · ПОЧВА: тест с банкой, текстура, чем кормить</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwE01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7BC96F"/></marker>
+<pattern id="gridE01" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1a2b12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridE01)"/>
+<text x="24" y="34" fill="#7BC96F" font-size="17" font-weight="bold">04-01 · ПОЧВА: тест с банкой, текстура, чем кормить</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">почва — не грязь, а живой реактор: 45% минералы, 25% вода, 25% воздух, 5% органика · сначала диагноз, потом рецепт</text>
+
+<g class="asm-step" data-n="1" data-name="Баночный тест: 3 слоя за 24 часа" data-note="Банка 0,5–1 л: 1/3 почвы (без мусора), вода почти доверху, ложка соли (флокулянт — слипание глины), трясти 3 мин, отставить. Через 1 мин — песок на дне, через 2 ч — ил, через 24 ч — глина сверху; сверху плавает органика. Толщины слоёв = состав в процентах. Идеал — суглинок: ~40/40/20 (песок/ил/глина).">
+<g stroke="#93B5CF" stroke-width="3" fill="none">
+<path d="M90 110 h110 v150 a14 14 0 0 1 -14 14 h-82 a14 14 0 0 1 -14 -14 Z"/>
+</g>
+<rect x="94" y="240" width="102" height="24" fill="#c99b6a"/>
+<rect x="94" y="216" width="102" height="24" fill="#8a7a5a"/>
+<rect x="94" y="196" width="102" height="20" fill="#5c6a72"/>
+<rect x="94" y="180" width="102" height="16" fill="#3d4a2a"/>
+<g stroke="#8fa6bf" stroke-width="1.5">
+<path d="M210 252 h26 M210 228 h26 M210 206 h26 M210 188 h26"/>
+</g>
+<text x="242" y="256" fill="#8fa6bf" font-size="11">песок (1 мин)</text>
+<text x="242" y="232" fill="#8fa6bf" font-size="11">ил (2 ч)</text>
+<text x="242" y="210" fill="#8fa6bf" font-size="11">глина (24 ч)</text>
+<text x="242" y="192" fill="#8fa6bf" font-size="11">органика (плавает)</text>
+<text x="90" y="304" fill="#8fa6bf" font-size="11">+ ложка соли, трясти 3 мин;</text>
+<text x="90" y="320" fill="#8fa6bf" font-size="11">идеал-суглинок: 40/40/20</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Диагноз по текстуре" data-note="ПЕСЧАНАЯ: вода и питание утекают — лечить органикой (компост 5–10 см/год, мульча всегда). ГЛИНИСТАЯ: плотная, холодная, вода стоит — лечить песком+органикой, НЕ копать сырую (слитает в кирпич), грядки приподнять. Торфяная: кислая — зола/известь (08-12), дренаж. Диагностика в кулаке: песок рассыпается, глина лепится в кольцо, суглинок — колбаска трескается при изгибе.">
+<rect x="430" y="100" width="506" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="446" y="124" fill="#7BC96F" font-size="12" font-weight="bold">2 · ДИАГНОЗ И ЛЕЧЕНИЕ</text>
+<text x="446" y="146" fill="#D6E3F0" font-size="11">песок: утекает всё → компост 5–10 см/год + мульча</text>
+<text x="446" y="164" fill="#D6E3F0" font-size="11">глина: вода стоит → песок+органика, высокие грядки,</text>
+<text x="446" y="180" fill="#D6E3F0" font-size="11">не копать сырой (кирпич)</text>
+<text x="446" y="200" fill="#D6E3F0" font-size="11">торф: кисло → зола/известь (08-12), дренаж</text>
+<text x="446" y="222" fill="#D6E3F0" font-size="11">тест в кулаке: песок сыпется, глина — кольцо,</text>
+<text x="446" y="238" fill="#D6E3F0" font-size="11">суглинок — колбаска с трещинами</text>
+<text x="446" y="262" fill="#8fa6bf" font-size="11">любую почву улучшает органика — вопрос дозы и лет</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Чем кормить: азот, фосфор, калий" data-note="N (рост, лист): навоз, моча разведённая 1:10, компост, бобовые-сидераты (фиксируют азот из воздуха — люпин/клевер/вика). P (корни, плоды): костная мука (жжёные кости, 08), зола, птичий помёт. K (плоды, зимостойкость): зола (главный источник!), компост. Зола: 100–150 г/м² под перекопку, НЕ вместе со свежим навозом (теряет азот) и не на щелочных почвах. Кислотность гасит: известь/мел/зола (08-12).">
+<g fill="#7BC96F">
+<text x="60" y="380" font-size="13" font-weight="bold">N</text>
+<text x="60" y="398" fill="#8fa6bf" font-size="10.5">навоз, моча 1:10,</text>
+<text x="60" y="412" fill="#8fa6bf" font-size="10.5">бобовые-сидераты</text>
+</g>
+<g fill="#E07A5F">
+<text x="200" y="380" font-size="13" font-weight="bold">P</text>
+<text x="200" y="398" fill="#8fa6bf" font-size="10.5">костная мука,</text>
+<text x="200" y="412" fill="#8fa6bf" font-size="10.5">зола, помёт</text>
+</g>
+<g fill="#e8c84a">
+<text x="330" y="380" font-size="13" font-weight="bold">K</text>
+<text x="330" y="398" fill="#8fa6bf" font-size="10.5">зола 100–150 г/м²,</text>
+<text x="330" y="412" fill="#8fa6bf" font-size="10.5">компост</text>
+</g>
+<text x="60" y="446" fill="#FF7B93" font-size="11">золу НЕ с навозом (−азот) и не на щёлочи</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Сидераты: удобрение, которое растёт само" data-note="После уборки — засеять: люпин/вика/клевер (азот), горчица/редька масличная (фитосанитар, быстророст), рожь/овёс (структура, корни рыхлят). Заделывать в фазе бутонизации (стебли ещё мягкие): скосить, порубить, неглубоко заделать или оставить мульчей. Один цикл сидератов ≈ 2–3 кг органики с м². Горчица не перед капустными (родня — общие болезни).">
+<path d="M560 460 v-40 M620 460 v-52 M680 460 v-36 M740 460 v-46" stroke="#7BC96F" stroke-width="3"/>
+<g fill="#7BC96F">
+<circle cx="560" cy="414" r="8"/><circle cx="620" cy="400" r="9"/><circle cx="680" cy="418" r="7"/><circle cx="740" cy="408" r="8"/>
+</g>
+<path d="M540 460 h220" stroke="#8a6a44" stroke-width="6"/>
+<g stroke="#c99b6a" stroke-width="2" fill="none" opacity="0.8">
+<path d="M560 470 q-8 14 -20 16 M620 470 q8 14 20 16 M680 470 q-8 14 -20 16 M740 470 q8 14 20 16"/>
+</g>
+<text x="540" y="512" fill="#8fa6bf" font-size="11">люпин/вика/клевер/горчица/рожь;</text>
+<text x="540" y="528" fill="#8fa6bf" font-size="11">заделка в бутонизации; ≈2–3 кг/м² за цикл</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="470" width="420" height="156" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="494" fill="#7BC96F" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="76" y="516" fill="#D6E3F0" font-size="11">1 баночный тест · 2 диагноз по текстуре</text>
+<text x="76" y="534" fill="#D6E3F0" font-size="11">3 NPK и зола · 4 сидераты</text>
+<text x="76" y="558" fill="#FF7B93" font-size="11">STOP: свежий человеческий фекалий на съедобные</text>
+<text x="76" y="574" fill="#FF7B93" font-size="11">грядки — НЕЛЬЗЯ (гельминты, 05-медицина);</text>
+<text x="76" y="590" fill="#FF7B93" font-size="11">навоз только перепревший/компостированный 6+ мес;</text>
+<text x="76" y="606" fill="#FF7B93" font-size="11">почву у дорог/промплощадок не использовать</text>
+</g>
+
+<rect x="540" y="546" width="396" height="80" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="556" y="570" fill="#7BC96F" font-size="12" font-weight="bold">ФОРМУЛА ЖИЗНИ ПОЧВЫ</text>
+<text x="556" y="592" fill="#D6E3F0" font-size="11">органика → гумус → структура + питание + влага;</text>
+<text x="556" y="610" fill="#8fa6bf" font-size="11">04-01 · Wikipedia: Soil texture, Jar test, Green manure</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm02">
+  <div class="asm-head"><span class="asm-title">04-02 · КОМПОСТ: рецепт 30:1, горячий и холодный</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwE02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7BC96F"/></marker>
+<pattern id="gridE02" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1a2b12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridE02)"/>
+<text x="24" y="34" fill="#7BC96F" font-size="17" font-weight="bold">04-02 · КОМПОСТ: рецепт 30:1, горячий и холодный</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">компост — это управляемое гниение: углерод (коричневое) + азот (зелёное) + воздух + влага = гумус за 2–12 мес</text>
+
+<g class="asm-step" data-n="1" data-name="Соотношение C:N = 30:1" data-note="КОРИЧНЕВОЕ (углерод C): сухие листья, солома, опилки, картон без краски, ветки (измельчить). ЗЕЛЁНОЕ (азот N): трава свежая, очистки овощей, навоз, моча (да, 1:10 поливом — ускоритель). Пропорция по объёму ≈ 3 коричневых : 1 зелёному. Мало азота — не греется; много — вонь аммиака. Правило: воняет — добавь коричневого и переверни.">
+<g fill="#8a6a44">
+<rect x="70" y="130" width="120" height="26" rx="8"/><rect x="70" y="162" width="120" height="26" rx="8"/><rect x="70" y="194" width="120" height="26" rx="8"/>
+</g>
+<g fill="#7BC96F">
+<rect x="200" y="162" width="120" height="26" rx="8"/>
+</g>
+<text x="70" y="118" fill="#c99b6a" font-size="11">коричневое ×3 (C)</text>
+<text x="200" y="150" fill="#7BC96F" font-size="11">зелёное ×1 (N)</text>
+<text x="70" y="252" fill="#8fa6bf" font-size="11">объёмно 3:1; вонь аммиака = перебор N</text>
+<text x="70" y="268" fill="#8fa6bf" font-size="11">не греется = мало N или сухо</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Куча: конструкция и размеры" data-note="Минимум 1×1×1 м (масса держит тепло), максимум ~1,5 м (центр задохнётся). Ограждение: поддоны/жерди/сетка — обязательно снизу доступ воздуха, можно прямо на земле (черви придут). Слои 15–20 см, проливка водой каждого. Внутрь — пучки толстых веток вертикально (дымоходы воздуха). Сверху прикрыть соломой/картоном (не плёнкой наглухо). Две секции удобнее: одна зреет, вторая наполняется.">
+<g stroke="#c99b6a" stroke-width="5" fill="none">
+<path d="M420 280 v-120 M560 280 v-120 M420 160 h140"/>
+</g>
+<g fill="#8a6a44" opacity="0.9">
+<rect x="424" y="240" width="132" height="18" rx="4"/>
+</g>
+<g fill="#7BC96F" opacity="0.9">
+<rect x="424" y="218" width="132" height="18" rx="4"/>
+</g>
+<g fill="#8a6a44" opacity="0.9">
+<rect x="424" y="196" width="132" height="18" rx="4"/>
+</g>
+<g fill="#5c4f3a" opacity="0.9">
+<rect x="424" y="174" width="132" height="18" rx="4"/>
+</g>
+<g stroke="#c99b6a" stroke-width="4">
+<path d="M450 258 v-84 M500 258 v-84 M530 258 v-84"/>
+</g>
+<g stroke="#4d9fe8" stroke-width="2.5" fill="none">
+<path d="M470 160 q4 8 0 12 M490 156 q4 8 0 12"/>
+</g>
+<text x="400" y="312" fill="#8fa6bf" font-size="11">1×1×1 м минимум, слои 15–20 см,</text>
+<text x="400" y="328" fill="#8fa6bf" font-size="11">ветки-«дымоходы» вертикально, проливка водой</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Горячий режим: 55–65 °C за неделю" data-note="При правильном C:N, влаге «отжатой губки» и объёме 1 м³+ центр разогревается до 55–65 °C за 2–5 дней: семена сорняков и патогены гибнут. Проверка без термометра: рука в центре — горячо, терпимо 2–3 с; пар в прохладное утро. Каждые 3–5 дней — ПЕРЕВОРОТ вилами (снаружи внутрь): кислород перезапускает горение. 3–4 переворота — компост готов за 6–8 недель. Температура выше 70 °C — пересох/перебор N: полить, перевернуть.">
+<g stroke="#FF7B93" stroke-width="2.5" fill="none">
+<path d="M640 200 q-8 -14 0 -26 M670 196 q-8 -14 0 -26 M700 200 q-8 -14 0 -26"/>
+</g>
+<circle cx="670" cy="230" r="46" fill="#E07A5F" opacity="0.25" stroke="#FF7B93" stroke-width="2"/>
+<text x="640" y="234" fill="#FF7B93" font-size="13" font-weight="bold">55–65°</text>
+<path d="M740 230 q40 -10 60 -34" stroke="#8fa6bf" stroke-width="2.5" fill="none" marker-end="url(#arwE02)"/>
+<g stroke="#c99b6a" stroke-width="5" fill="none">
+<path d="M820 210 v60 M800 220 l40 40"/>
+</g>
+<text x="620" y="308" fill="#8fa6bf" font-size="11">переворот вилами каждые 3–5 дней:</text>
+<text x="620" y="324" fill="#8fa6bf" font-size="11">6–8 недель до готовности; семена сорняков гибнут</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Холодный режим: ленивый, 8–12 мес" data-note="Просто складировать всё слоями без переворотов — зреет 8–12 мес, сорняки с семенами НЕ гибнут (не класть: осот, пырей с корнями, больную ботву томатов/картофеля). Зимой процесс встает, весной перезапускается. Готовность обоих режимов: тёмная рассыпчатая масса с запахом лесной земли, исходные компоненты не узнаются (кроме щепок). Незрелый компост в грядку не вносить — забирает азот у растений.">
+<rect x="60" y="360" width="420" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="384" fill="#7BC96F" font-size="12" font-weight="bold">4 · ХОЛОДНЫЙ И ГОТОВНОСТЬ</text>
+<text x="76" y="406" fill="#D6E3F0" font-size="11">без переворотов: 8–12 мес; сорняки-корневища</text>
+<text x="76" y="422" fill="#D6E3F0" font-size="11">и больную ботву НЕ класть</text>
+<text x="76" y="444" fill="#D6E3F0" font-size="11">готов: тёмный, рассыпчатый, пахнет лесом,</text>
+<text x="76" y="460" fill="#D6E3F0" font-size="11">компоненты неузнаваемы</text>
+<text x="76" y="482" fill="#FF7B93" font-size="11">незрелый — забирает азот у растений</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Чего не класть и куда применять" data-note="НЕЛЬЗЯ: мясо/рыба/костяные остатки и жир (крысы, вонь, патогены), фекалии хищников и человека (гельминты — только отдельный туалет-компост 2+ года и НЕ на съедобное, 05-медицина), зола много (щелочит), глянцевый пластик/крашеный картон. Применять: под перекопку 3–5 кг/м² осенью, мульчирование 3–5 см по поверхности, в лунки при посадке (горсть), вытяжка «компостный чай» 1:10 для полива рассады.">
+<rect x="540" y="360" width="396" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="556" y="384" fill="#7BC96F" font-size="12" font-weight="bold">5 · ПРИМЕНЕНИЕ</text>
+<text x="556" y="406" fill="#D6E3F0" font-size="11">осень под перекопку: 3–5 кг/м²</text>
+<text x="556" y="424" fill="#D6E3F0" font-size="11">мульча 3–5 см · горсть в лунку</text>
+<text x="556" y="442" fill="#D6E3F0" font-size="11">«чай» 1:10 — полив рассады</text>
+<text x="556" y="464" fill="#FF7B93" font-size="11">нельзя: мясо/жир/фекалии плотоядных —</text>
+<text x="556" y="480" fill="#FF7B93" font-size="11">крысы, вонь, гельминты</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="510" width="876" height="116" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="534" fill="#FF7B93" font-size="13" font-weight="bold">STOP! КОМПОСТ И САНИТАРИЯ</text>
+<text x="76" y="556" fill="#F3D9DD" font-size="11">туалет-компост (человеческое) — ОТДЕЛЬНАЯ куча: перепревание 2+ года с перекладкой соломой/опилками,</text>
+<text x="76" y="572" fill="#F3D9DD" font-size="11">применять ТОЛЬКО под деревья/кустарники и несъедобное; на грядки — никогда (гельминты живут годами);</text>
+<text x="76" y="594" fill="#F3D9DD" font-size="11">куча не у колодца и не у стены жилища (5+ м, грызуны, запах); переворот в перчатках;</text>
+<text x="76" y="614" fill="#8fa6bf" font-size="11">04-02 · ПОЗИЦИИ: 1 C:N 30:1 · 2 конструкция кучи · 3 горячий режим · 4 холодный · 5 применение | Wikipedia: Compost</text>
+</g>
+
+<rect x="600" y="100" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm03">
+  <div class="asm-head"><span class="asm-title">04-03 · ГРЯДКА: от целины до урожая без плуга</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwE03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7BC96F"/></marker>
+<pattern id="gridE03" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1a2b12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridE03)"/>
+<text x="24" y="34" fill="#7BC96F" font-size="17" font-weight="bold">04-03 · ГРЯДКА: от целины до урожая без плуга</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">высокая грядка греется на 2 недели раньше · no-dig (без перекопки) сохраняет структуру · ширина — по руке, не по спине</text>
+
+<g class="asm-step" data-n="1" data-name="Размеры: ширина по руке" data-note="Ширина 90–120 см: дотянуться до центра с любой стороны (прополка без топтания). Длина любая (обычно 3–6 м). Проходы 40–50 см. Высота: на земле 10–20 см, высокая коробчатая 30–50 см (север, глина, дренаж). Ориентация сев-юг — солнце равномерно; на склоне — поперёк склона (террасой, против эрозии).">
+<rect x="60" y="120" width="340" height="120" fill="#3d4a2a" stroke="#7BC96F" stroke-width="3" rx="6"/>
+<rect x="60" y="250" width="340" height="34" fill="#1a2b12" stroke="#5c6a72" stroke-width="2" rx="4"/>
+<g stroke="#8fa6bf" stroke-width="2">
+<path d="M230 106 v-16 M214 96 h32" marker-end="url(#arwE03)"/>
+</g>
+<text x="180" y="80" fill="#D6E3F0" font-size="11">90–120 см</text>
+<g stroke="#8fa6bf" stroke-width="2">
+<path d="M230 300 v14"/>
+</g>
+<text x="180" y="330" fill="#8fa6bf" font-size="11">проход 40–50 см</text>
+<g fill="#7BC96F" opacity="0.8">
+<circle cx="110" cy="150" r="8"/><circle cx="160" cy="150" r="8"/><circle cx="210" cy="150" r="8"/><circle cx="260" cy="150" r="8"/><circle cx="310" cy="150" r="8"/><circle cx="360" cy="150" r="8"/>
+<circle cx="110" cy="200" r="8"/><circle cx="160" cy="200" r="8"/><circle cx="210" cy="200" r="8"/><circle cx="260" cy="200" r="8"/><circle cx="310" cy="200" r="8"/><circle cx="360" cy="200" r="8"/>
+</g>
+<text x="60" y="356" fill="#8fa6bf" font-size="11">длина 3–6 м; север-юг; на склоне — террасой</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Слоёный пирог с целины (лазанья)" data-note="Прямо по дёрну, без перекопки: ① картон/газеты без глянца внахлёст (глушим траву), ② зелёное (трава, навоз) 10 см, ③ коричневое (листья, солома) 10–15 см, ④ компост/земля 10–15 см, проливка каждого слоя водой. Сажать можно сразу (в лунки с землёй) или через месяц. Дёрн снизу перегнивает за сезон в гумус. Общая высота 30–40 см, к осени осядет на треть.">
+<g>
+<rect x="440" y="240" width="220" height="16" fill="#8a8f94" opacity="0.6"/>
+<rect x="440" y="224" width="220" height="16" fill="#7BC96F" opacity="0.8"/>
+<rect x="440" y="200" width="220" height="24" fill="#8a6a44"/>
+<rect x="440" y="176" width="220" height="24" fill="#3d2c1a"/>
+</g>
+<g stroke="#8fa6bf" stroke-width="1.5">
+<path d="M670 248 h24 M670 232 h24 M670 212 h24 M670 188 h24"/>
+</g>
+<text x="700" y="252" fill="#8fa6bf" font-size="10.5">дёрн/картон</text>
+<text x="700" y="236" fill="#8fa6bf" font-size="10.5">зелёное 10 см</text>
+<text x="700" y="216" fill="#8fa6bf" font-size="10.5">коричневое 10–15</text>
+<text x="700" y="192" fill="#8fa6bf" font-size="10.5">компост/земля 10–15</text>
+<text x="440" y="286" fill="#8fa6bf" font-size="11">итог 30–40 см; проливка каждого слоя;</text>
+<text x="440" y="302" fill="#8fa6bf" font-size="11">садка сразу в лунки; за сезон дёрн = гумус</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Короб: когда земля под грядкой плохая" data-note="Доски 4–5 см × 30–50 см высотой, длина 3–6 м; стяжки/колья по углам и через 1,5 м (земля давит!). На дно — ветки/хворост 10–15 см (дренаж+объём), затем слои как в «лазанье». Внутри короба глина/песок/строительный мусор — не страшно. На дно под ветки — картон от кротов? Нет: кроты ходят снизу — сетка металлическая, если кроты проблема. Срок службы досок 5–8 лет (лиственница дольше, не красить химией внутрь).">
+<g stroke="#c99b6a" stroke-width="8">
+<rect x="60" y="400" width="340" height="90" fill="none" rx="4"/>
+</g>
+<g fill="#5c4f3a">
+<rect x="80" y="450" width="300" height="30" rx="4"/>
+</g>
+<g fill="#8a6a44">
+<rect x="80" y="436" width="300" height="14" rx="3"/>
+</g>
+<g fill="#3d2c1a">
+<rect x="80" y="418" width="300" height="18" rx="3"/>
+</g>
+<g fill="#7BC96F" opacity="0.85">
+<circle cx="130" cy="412" r="7"/><circle cx="200" cy="410" r="8"/><circle cx="270" cy="412" r="7"/><circle cx="340" cy="410" r="8"/>
+</g>
+<text x="60" y="522" fill="#8fa6bf" font-size="11">доски 30–50 см, колья через 1,5 м;</text>
+<text x="60" y="538" fill="#8fa6bf" font-size="11">дно: хворост 10–15 см → слои; сетка от кротов</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="No-dig: не копаем, кормим сверху" data-note="После старта грядку НЕ перекапывать: корни и черви строят структуру сами, перекопка разрушает её и поднимает семена сорняков. Каждый год: 3–5 см компоста сверху (осенью или весной), мульча (солома/листья/трава подвяленная) 5–10 см. Посадка — в лунки/борозды. Урожайность no-dig к 3–4 году догоняет и обгоняет копаную при меньших трудозатрах (эксперименты типа Charles Dowding).">
+<rect x="440" y="380" width="496" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="456" y="404" fill="#7BC96F" font-size="12" font-weight="bold">4 · NO-DIG ПРАВИЛА</text>
+<text x="456" y="426" fill="#D6E3F0" font-size="11">не перекапывать после старта — корни+черви делают структуру</text>
+<text x="456" y="444" fill="#D6E3F0" font-size="11">ежегодно: компост 3–5 см сверху + мульча 5–10 см</text>
+<text x="456" y="462" fill="#D6E3F0" font-size="11">посадка в лунки/борозды; сорняков меньше (семена не поднимаются)</text>
+<text x="456" y="484" fill="#8fa6bf" font-size="11">к 3–4 году урожай ≥ копаной грядки при меньшем труде</text>
+<text x="456" y="502" fill="#8fa6bf" font-size="11">исключение: тяжёлую глину один раз разрыхлить вилами при старте</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="550" width="876" height="76" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="574" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ПОЗИЦИИ И ЗДРАВЫЙ СМЫСЛ</text>
+<text x="76" y="596" fill="#F3D9DD" font-size="11">1 размеры · 2 лазанья с целины · 3 короб · 4 no-dig. Грядку не ставить: в тени (&lt;6 ч солнца — не урожай),</text>
+<text x="76" y="612" fill="#F3D9DD" font-size="11">в низине-болоте (вымокнет), вплотную к стенам (сырость/грызуны). Короб не красить изнутри пропиткой — яд в почву. 04-03 · Wikipedia: Raised bed gardening, No-dig gardening</text>
+</g>
+
+<rect x="700" y="120" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm04">
+  <div class="asm-head"><span class="asm-title">04-04 · ГОД СЕМЕНИ: календарь сезона от заморозка до заморозка</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwE04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7BC96F"/></marker>
+<pattern id="gridE04" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1a2b12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridE04)"/>
+<text x="24" y="34" fill="#7BC96F" font-size="17" font-weight="bold">04-04 · ГОД СЕМЕНИ: календарь сезона от заморозка до заморозка</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">главная цифра сезона — безморозный период: между последним весенним и первым осенним заморозком</text>
+
+<g class="asm-step" data-n="1" data-name="Опора сезона: безморозный период" data-note="Наблюдение за своей местностью 2–3 года: дата последнего весеннего заморозка и первого осеннего. Разница = безморозный период (средняя полоса ~120–150 дней, юг 180+, север/горы 70–90). Все посадки отсчитываются от него, а не от календаря. Феномаркеры природы точнее даты: сирень зацвела — можно сеять теплолюбивые; берёза распустила лист «с копеечную монетку» — пора картофеля.">
+<g stroke="#7BC96F" stroke-width="3" fill="none">
+<path d="M80 160 h480"/>
+<path d="M80 146 v28 M560 146 v28"/>
+</g>
+<path d="M96 120 q-10 12 0 20 M110 116 q-10 12 0 20" stroke="#4d9fe8" stroke-width="2.5" fill="none"/>
+<path d="M546 120 q-10 12 0 20 M532 116 q-10 12 0 20" stroke="#4d9fe8" stroke-width="2.5" fill="none"/>
+<text x="60" y="106" fill="#4d9fe8" font-size="11">заморозок</text>
+<text x="520" y="106" fill="#4d9fe8" font-size="11">заморозок</text>
+<text x="220" y="196" fill="#7BC96F" font-size="12" font-weight="bold">120–150 дней (средняя полоса)</text>
+<text x="80" y="228" fill="#8fa6bf" font-size="11">сирень зацвела → теплолюбивые можно;</text>
+<text x="80" y="244" fill="#8fa6bf" font-size="11">лист берёзы «с монетку» → картофель</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Рассада: обратный отсчёт" data-note="Теплолюбивые (томат/перец/тыква) сеют в помещении за 6–8 недель до высадки, высадка — после гарантированного заморозка. Обратный отсчёт: дата последнего заморозка − 7 дней = высадка; − 55 дней = посев на рассаду. Досветка у окна — южное окно + отражатель из фольги/жести; без света рассада вытянется. Закаливание за 7–10 дней: вынос на воздух с увеличением времени.">
+<rect x="620" y="90" width="316" height="160" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="114" fill="#7BC96F" font-size="12" font-weight="bold">2 · ОБРАТНЫЙ ОТСЧЁТ</text>
+<text x="636" y="136" fill="#D6E3F0" font-size="11">заморозок − 7 дн = высадка в грунт</text>
+<text x="636" y="154" fill="#D6E3F0" font-size="11">высадка − 55 дн = посев на рассаду</text>
+<text x="636" y="176" fill="#D6E3F0" font-size="11">южное окно + жесть-отражатель;</text>
+<text x="636" y="194" fill="#D6E3F0" font-size="11">закалка 7–10 дней перед высадкой</text>
+<text x="636" y="218" fill="#8fa6bf" font-size="11">стаканчики: береста/бумага — сажают</text>
+<text x="636" y="234" fill="#8fa6bf" font-size="11">целиком, корень не тревожат</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Весна: холодостойкие первыми" data-note="Как только земля «спела» (ком в руке рассыпается, не липнет): морковь, редис, горох, лук-севок, шпинат, укроп — прорастают при +4…+8 °C, заморозка до −3 °C не боятся (всходы). Картофель — когда берёза с монетку, почва +8 °C. Теплолюбивые — только после заморозков или под укрытие (06-12 плёнка/агроволокно-заменитель: соломенные щиты).">
+<g stroke="#8fa6bf" stroke-width="2" fill="none">
+<path d="M80 300 v50 M140 300 v50 M200 300 v50 M260 300 v50"/>
+</g>
+<g stroke="#7BC96F" stroke-width="3">
+<path d="M80 350 v-22 M140 350 v-30 M200 350 v-16 M260 350 v-26"/>
+</g>
+<g fill="#7BC96F">
+<circle cx="80" cy="324" r="6"/><circle cx="140" cy="316" r="6"/><circle cx="200" cy="330" r="6"/><circle cx="260" cy="320" r="6"/>
+</g>
+<text x="60" y="386" fill="#8fa6bf" font-size="11">+4…+8 °C: морковь/редис/горох/лук/шпинат;</text>
+<text x="60" y="402" fill="#8fa6bf" font-size="11">картофель при +8 °C; земля «спела» = ком рассыпается</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Лето: конвейер и второй оборот" data-note="Подсеивать каждые 2–3 недели (салат, редис, укроп) — конвейер зелени вместо одноразового урожая. После раннего гороха/чеснока (июль) — второй оборот: редька, репа, салат, сидераты. Полив — утро или вечер, под корень (04-07). Пасынкование томатов, прищипка тыкв за месяц до конца сезона (плоды успеют).">
+<rect x="400" y="290" width="536" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="416" y="314" fill="#7BC96F" font-size="12" font-weight="bold">4 · КОНВЕЙЕР</text>
+<text x="416" y="336" fill="#D6E3F0" font-size="11">подсев салата/редиса/укропа каждые 2–3 недели</text>
+<text x="416" y="354" fill="#D6E3F0" font-size="11">июль: после гороха/чеснока — редька, репа, сидераты</text>
+<text x="416" y="372" fill="#D6E3F0" font-size="11">полив утро/вечер под корень; пасынки томатов вон</text>
+<text x="416" y="390" fill="#D6E3F0" font-size="11">прищипка тыкв за 30 дней до холодов</text>
+<text x="416" y="410" fill="#8fa6bf" font-size="11">каждый пустой сантиметр — под сидерат или мульчу</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Осень: урожай, семена, зимние посевы" data-note="Уборка до первого заморозка: корнеплоды в погреб (0–4 °C, песок), тыквы/кабачки дозреть на солнце и в тепло (хранятся до весны), картофель — 2 недели в темноте на обсушку кожуры (потом погреб). Семенники собрать ДО мороза (04-06). Озимый чеснок и рожь — за 2–4 недели до промерзания почвы. Грядки не оставлять голыми: мульча или сидерат на зиму.">
+<g fill="#8a6a44" stroke="#c99b6a" stroke-width="2.5">
+<circle cx="120" cy="470" r="18"/><path d="M120 452 v-14" stroke="#7BC96F" stroke-width="4"/>
+</g>
+<g fill="#E07A5F" opacity="0.9">
+<ellipse cx="200" cy="474" rx="26" ry="20"/>
+<path d="M200 454 v-10" stroke="#7BC96F" stroke-width="4"/>
+</g>
+<g fill="#c99b6a">
+<circle cx="280" cy="480" r="12"/><circle cx="296" cy="468" r="10"/>
+</g>
+<text x="80" y="536" fill="#8fa6bf" font-size="11">корнеплоды: погреб 0–4 °C в песок;</text>
+<text x="80" y="552" fill="#8fa6bf" font-size="11">картофель: 2 нед в темноте на обсушку;</text>
+<text x="80" y="568" fill="#8fa6bf" font-size="11">озимые за 2–4 нед до промерзания;</text>
+<text x="80" y="584" fill="#8fa6bf" font-size="11">грядки на зиму — мульча или сидерат</text>
+</g>
+
+<g class="dim-layer">
+<rect x="400" y="450" width="536" height="176" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="416" y="474" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ЗАМОРОЗКИ И ОШИБКИ СЕЗОНА</text>
+<text x="416" y="496" fill="#F3D9DD" font-size="11">теплолюбивые до гарантированного конца заморозков — не высаживать:</text>
+<text x="416" y="512" fill="#F3D9DD" font-size="11">−1 °C убивает томат/тыкву/фасоль за ночь (вся рассада насмарку);</text>
+<text x="416" y="534" fill="#F3D9DD" font-size="11">прогноз заморозка на готовые грядки: полить вечером (вода отдаёт тепло),</text>
+<text x="416" y="550" fill="#F3D9DD" font-size="11">дымные кучи с подветренной стороны, укрыть соломой/тканью/щитами;</text>
+<text x="416" y="572" fill="#F3D9DD" font-size="11">сеять всё сразу в один день — ошибка: конвейер даёт подсев каждые 2–3 недели;</text>
+<text x="416" y="594" fill="#F3D9DD" font-size="11">голые грядки зимой = эрозия и вымывание питания: мульча или озимые</text>
+<text x="416" y="616" fill="#8fa6bf" font-size="11">04-04 · ПОЗИЦИИ: 1 безморозный период · 2 рассада-отсчёт · 3 весна · 4 конвейер · 5 осень | Wikipedia: Frost-free days, Succession planting</text>
+</g>
+
+<rect x="620" y="270" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm05">
+  <div class="asm-head"><span class="asm-title">04-05 · СЕВООБОРОТ И «ТРИ СЕСТРЫ»: грядки по кругу</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwE05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7BC96F"/></marker>
+<pattern id="gridE05" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1a2b12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridE05)"/>
+<text x="24" y="34" fill="#7BC96F" font-size="17" font-weight="bold">04-05 · СЕВООБОРОТ И «ТРИ СЕСТРЫ»: грядки по кругу</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">одна культура на одном месте вытягивает одно и то же и копит своих вредителей · севооборот — бесплатная защита урожая</text>
+
+<g class="asm-step" data-n="1" data-name="Правило 4 полей" data-note="Минимум 4 группы, сменяющие друг друга по годам на каждой грядке: ① бобовые (горох/фасоль/бобы — копят азот), ② листовые/плодовые «голодные» (капуста, томат, тыква — тратят азот), ③ корнеплоды (морковь, свёкла, лук — любят недокормленную), ④ отдых/сидераты. Возврат той же культуры на место — не раньше 3–4 лет (исключение: многолетники). Одна семья растений = одна группа: паслёновые (томат/картофель/перец) вместе, капустные вместе.">
+<g>
+<rect x="80" y="110" width="170" height="80" rx="6" fill="#3d4a2a" stroke="#7BC96F" stroke-width="2.5"/>
+<text x="96" y="136" fill="#7BC96F" font-size="12" font-weight="bold">① БОБОВЫЕ</text>
+<text x="96" y="156" fill="#8fa6bf" font-size="10.5">горох, фасоль, бобы</text>
+<text x="96" y="172" fill="#8fa6bf" font-size="10.5">копят азот в корнях</text>
+<rect x="270" y="110" width="170" height="80" rx="6" fill="#3d4a2a" stroke="#7BC96F" stroke-width="2.5"/>
+<text x="286" y="136" fill="#7BC96F" font-size="12" font-weight="bold">② ГОЛОДНЫЕ</text>
+<text x="286" y="156" fill="#8fa6bf" font-size="10.5">капуста, томат, тыква</text>
+<text x="286" y="172" fill="#8fa6bf" font-size="10.5">тратят азот после бобовых</text>
+<rect x="80" y="210" width="170" height="80" rx="6" fill="#3d4a2a" stroke="#7BC96F" stroke-width="2.5"/>
+<text x="96" y="236" fill="#7BC96F" font-size="12" font-weight="bold">④ ОТДЫХ</text>
+<text x="96" y="256" fill="#8fa6bf" font-size="10.5">сидераты, компост,</text>
+<text x="96" y="272" fill="#8fa6bf" font-size="10.5">восстановление</text>
+<rect x="270" y="210" width="170" height="80" rx="6" fill="#3d4a2a" stroke="#7BC96F" stroke-width="2.5"/>
+<text x="286" y="236" fill="#7BC96F" font-size="12" font-weight="bold">③ КОРНЕПЛОДЫ</text>
+<text x="286" y="256" fill="#8fa6bf" font-size="10.5">морковь, свёкла, лук —</text>
+<text x="286" y="272" fill="#8fa6bf" font-size="10.5">любят «недокорм»</text>
+</g>
+<g stroke="#B8D94F" stroke-width="3" fill="none">
+<path d="M250 150 h20 M440 190 v0" marker-end="url(#arwE05)"/>
+<path d="M355 190 v20" marker-end="url(#arwE05)"/>
+<path d="M270 250 h-20" marker-end="url(#arwE05)"/>
+<path d="M165 210 v-20" marker-end="url(#arwE05)"/>
+</g>
+<text x="80" y="322" fill="#8fa6bf" font-size="11">оборот по часовой: бобовые → голодные → корнеплоды → отдых;</text>
+<text x="80" y="338" fill="#8fa6bf" font-size="11">возврат культуры — через 3–4 года; семьи растений = группы</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Почему это работает" data-note="Вредители и болезни зимуют в почве «под свою культуру»: фитофтора под паслёновыми, кила под капустными, морковная муха под зонтичными. Смена культуры на 2–3 года выбивает их без единой капли яда. Питание: бобовые обогащают азотом (клубеньковые бактерии), следующая «голодная» культура его съедает, корнеплоды доедают остатки. Структура: глубокие корни одних рыхлят для мелкорослых других.">
+<rect x="500" y="110" width="436" height="200" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="516" y="134" fill="#7BC96F" font-size="12" font-weight="bold">2 · МЕХАНИКА</text>
+<text x="516" y="156" fill="#D6E3F0" font-size="11">вредители зимуют «под свою культуру»:</text>
+<text x="516" y="172" fill="#D6E3F0" font-size="11">фитофтора — паслёновые, кила — капустные,</text>
+<text x="516" y="188" fill="#D6E3F0" font-size="11">морковная муха — зонтичные; смена на 2–3 года</text>
+<text x="516" y="204" fill="#D6E3F0" font-size="11">выбивает их БЕЗ ядов</text>
+<text x="516" y="226" fill="#D6E3F0" font-size="11">азот бобовых → съедается «голодными» →</text>
+<text x="516" y="242" fill="#D6E3F0" font-size="11">доедается корнеплодами</text>
+<text x="516" y="264" fill="#D6E3F0" font-size="11">глубокие корни рыхлят под следующих</text>
+<text x="516" y="288" fill="#8fa6bf" font-size="11">план на бумаге: нарисовать грядки, расписать</text>
+<text x="516" y="304" fill="#8fa6bf" font-size="11">4 года вперёд — 15 минут зимой, урожай весь сезон</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Три сестры: кукуруза, фасоль, тыква" data-note="Ацтекская поликультура на одной лунке: ① кукуруза — опора (сажать, когда почва +12 °C, кучкой 5–7 зёрен); ② фасоль вьющаяся — через 2–3 недели, ползёт по кукурузе и кормит её азотом; ③ тыква — ещё через 2 недели, листьями-«зонтиками» глушит сорняки и держит влагу. Лунка-холмик Ø 60–90 см, между холмиками 1 м. Выход: три урожая с одного места, взаимная защита, минимум прополки.">
+<path d="M560 460 v-110 M556 380 l-14 -20 M560 370 l16 -22 M558 400 l-16 -16 M562 412 l18 -14" stroke="#7BC96F" stroke-width="4" fill="none"/>
+<g stroke="#B8D94F" stroke-width="2.5" fill="none">
+<path d="M560 460 q-30 -30 -20 -70 M560 440 q34 -34 26 -76"/>
+</g>
+<g fill="#E07A5F" opacity="0.85">
+<path d="M620 460 q40 -14 80 0 q-40 14 -80 0"/>
+<path d="M610 466 q30 -10 60 0"/>
+</g>
+<g fill="#7BC96F" opacity="0.7">
+<circle cx="640" cy="452" r="14"/><circle cx="672" cy="460" r="12"/>
+</g>
+<ellipse cx="620" cy="478" rx="90" ry="14" fill="#3d4a2a"/>
+<text x="500" y="516" fill="#8fa6bf" font-size="11">кукуруза — опора; фасоль — азот;</text>
+<text x="500" y="532" fill="#8fa6bf" font-size="11">тыква — тень; холмик Ø60–90 см</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Смешанные посадки-соседи" data-note="Помогают: лук/чеснок рядом с морковью (запахи путают мух друг друга), базилик у томатов, бархатцы по краю грядок (корневые выделения против нематод), укроп у капусты. Мешают: лук/чеснок рядом с бобовыми (угнетают), картофель с томатами (общая фитофтора), фенхель со всеми (аллелопатия). Соседи — не магия, а запаховая маскировка и разные ярусы корней: плотность посадки выше при той же площади.">
+<rect x="80" y="380" width="400" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="404" fill="#7BC96F" font-size="12" font-weight="bold">4 · СОСЕДИ</text>
+<text x="96" y="426" fill="#D6E3F0" font-size="11">ДА: морковь+лук (мухи путаются), базилик+томат,</text>
+<text x="96" y="442" fill="#D6E3F0" font-size="11">бархатцы по краю (нематода), укроп+капуста</text>
+<text x="96" y="464" fill="#FF7B93" font-size="11">НЕТ: лук/чеснок с бобовыми; картофель с томатами</text>
+<text x="96" y="480" fill="#FF7B93" font-size="11">(фитофтора); фенхель рядом с чем угодно</text>
+<text x="96" y="504" fill="#8fa6bf" font-size="11">принцип: запах маскирует + ярусы корней разные</text>
+<text x="96" y="522" fill="#8fa6bf" font-size="11">плотность выше при той же площади</text>
+<text x="96" y="544" fill="#8fa6bf" font-size="11">04-05 · Wikipedia: Crop rotation, Three Sisters, Companion planting</text>
+</g>
+
+<g class="dim-layer">
+<rect x="720" y="380" width="216" height="180" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="736" y="404" fill="#FF7B93" font-size="13" font-weight="bold">STOP!</text>
+<text x="736" y="424" fill="#F3D9DD" font-size="11">картофель на одном</text>
+<text x="736" y="440" fill="#F3D9DD" font-size="11">месте год за годом =</text>
+<text x="736" y="456" fill="#F3D9DD" font-size="11">нематода и фитофтора</text>
+<text x="736" y="472" fill="#F3D9DD" font-size="11">съедят урожай на 3-й год;</text>
+<text x="736" y="492" fill="#F3D9DD" font-size="11">нет 4 грядок — минимум</text>
+<text x="736" y="508" fill="#F3D9DD" font-size="11">не повторять семью</text>
+<text x="736" y="524" fill="#F3D9DD" font-size="11">растений 2 года подряд;</text>
+<text x="736" y="540" fill="#F3D9DD" font-size="11">больную ботву не в</text>
+<text x="736" y="554" fill="#F3D9DD" font-size="11">компост — сжечь (04-02)</text>
+</g>
+
+<rect x="720" y="380" width="216" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawB" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга II: семена, вода, тягло, живность</h2>
+  <p class="lead">Семенной фонд с проверкой всхожести, полив и мульча с капельным из бутылок, мотыга-соха-плуг с упряжью и минимальная живность с кормовым балансом. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./04-agrikultura-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm06">
+  <div class="asm-head"><span class="asm-title">04-06 · СЕМЕННОЙ ФОНД: свои семена = независимость от магазина</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwE06" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7BC96F"/></marker>
+<pattern id="gridE06" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1a2b12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridE06)"/>
+<text x="24" y="34" fill="#7BC96F" font-size="17" font-weight="bold">04-06 · СЕМЕННОЙ ФОНД: свои семена = независимость от магазина</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">запас семян на 2–3 сезона вперёд · отбор с лучших растений · сухое прохладное хранение · проверка всхожести каждый год</text>
+
+<g class="asm-step" data-n="1" data-name="Что брать на семена: отбор" data-note="Семенники — с ЛУЧШИХ растений (не «что жалко съесть», а наоборот: ранние, здоровые, урожайные — иначе сорт вырождается за 3–5 лет). По 3–5 растений-маточников на культуру. Гибриды F1 (маркировка на пакетиках) на семена НЕ идут: расщепление в потомстве — нужны сорта/местные популяции («family heirloom»). Перекрёстноопыляемые (кукуруза, тыква, капуста) — сажать изолированно по сортам или по времени цветения, иначе переопыление.">
+<g fill="#7BC96F">
+<path d="M90 200 v-70 M86 150 l-12 -16 M90 142 l14 -18 M94 166 l12 -12"/>
+</g>
+<g fill="#E07A5F">
+<circle cx="70" cy="122" r="9"/><circle cx="108" cy="116" r="8"/><circle cx="90" cy="104" r="7"/>
+</g>
+<circle cx="90" cy="140" r="46" fill="none" stroke="#B8D94F" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="150" y="120" fill="#8fa6bf" font-size="11">лучшее растение, не «остатки»:</text>
+<text x="150" y="136" fill="#8fa6bf" font-size="11">3–5 маточников на культуру</text>
+<text x="150" y="158" fill="#FF7B93" font-size="11">гибриды F1 — НЕ на семена;</text>
+<text x="150" y="174" fill="#FF7B93" font-size="11">переопыляемые — изоляция сортов</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Сбор: сухие и мокрые семена" data-note="СУХИЕ (бобовые, злаки, салат, лук): стручки/зонтики побурели и сохнут на корню — срезать целиком, досушить вверх ногами в мешке/на простыне в тени, 1–2 недели. МОКРЫЕ (томат, огурец, тыква): из полностью спелых (томат — даже перезревших) плодов; семена томата/огурца — СБРАЖИВАНИЕ в своей мякоти 1–3 дня (смывать слизь: гибель ингибиторов, обеззараживание), потом промывка; тыква/кабачок — просто промыть. Сушка всех: на бумаге/ткани, в тени, 1–2 недели, НЕ на печке (температура убивает зародыш выше +40 °C).">
+<g fill="#3d4a2a" stroke="#7BC96F" stroke-width="2.5">
+<rect x="60" y="260" width="90" height="30" rx="15"/>
+</g>
+<g fill="#B8D94F" opacity="0.9">
+<circle cx="80" cy="275" r="5"/><circle cx="100" cy="275" r="5"/><circle cx="120" cy="275" r="5"/>
+</g>
+<g fill="#E07A5F">
+<circle cx="220" cy="275" r="22"/>
+</g>
+<g stroke="#D6E3F0" stroke-width="2" fill="none">
+<path d="M180 330 q40 -20 80 0 v26 q-40 20 -80 0 Z"/>
+</g>
+<g fill="#e8dcb8">
+<circle cx="200" cy="344" r="4"/><circle cx="220" cy="348" r="4"/><circle cx="240" cy="342" r="4"/>
+</g>
+<text x="60" y="392" fill="#8fa6bf" font-size="11">сухие: побурели на корню → срезать → досушить в тени;</text>
+<text x="60" y="408" fill="#8fa6bf" font-size="11">мокрые: томат/огурец — сбраживание 1–3 дня + промывка;</text>
+<text x="60" y="424" fill="#FF7B93" font-size="11">сушка только в тени: выше +40 °C зародыш гибнет</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Хранение: сухо, прохладно, темно" data-note="Тара: бумажные пакеты (дышат) внутри банки/коробки, или стеклянные банки с плотной крышкой для полностью просушенных. Место: прохладное (+4…+15 °C), тёмное, сухое — погреб, неотапливаемая кладовая. Правило «10+10»: сумма влажности семян % и температуры °F ≤ ~10+10 — хранятся годами (зерно/бобовые — 3–5 лет, томат 4–6, лук/пастернак 1–2 года). Подпись ОБЯЗАТЕЛЬНА: культура, сорт, год, с какого растения. Немытая зола/мел на дно банки — влагопоглотитель.">
+<rect x="520" y="110" width="416" height="230" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="134" fill="#7BC96F" font-size="12" font-weight="bold">3 · ХРАНЕНИЕ</text>
+<g fill="#8a8f94" stroke="#D6E3F0" stroke-width="2">
+<rect x="536" y="150" width="46" height="56" rx="6"/>
+</g>
+<g fill="#e8dcb8">
+<rect x="544" y="164" width="30" height="34" rx="3"/>
+</g>
+<text x="600" y="164" fill="#D6E3F0" font-size="11">бумажный пакет в банке;</text>
+<text x="600" y="180" fill="#D6E3F0" font-size="11">зола/мел на дно — влагопоглотитель</text>
+<text x="600" y="202" fill="#D6E3F0" font-size="11">+4…+15 °C, темно, сухо</text>
+<text x="536" y="234" fill="#D6E3F0" font-size="11">подпись: культура · сорт · год · растение-донор</text>
+<text x="536" y="256" fill="#8fa6bf" font-size="11">срок: бобовые/зерно 3–5 лет, томат 4–6,</text>
+<text x="536" y="272" fill="#8fa6bf" font-size="11">лук/пастернак 1–2; морковь 2–3</text>
+<text x="536" y="296" fill="#8fa6bf" font-size="11">ротация: новые семена подмешивать к старым</text>
+<text x="536" y="312" fill="#8fa6bf" font-size="11">или сеять старые «проверочной» полосой</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Проверка всхожести: 10 семян на тряпке" data-note="Каждую весну до посева: 10 семян на влажную тряпку/бумагу, в тёплое (+20…+25 °C), держать влажными 5–10 дней (по культуре). Проклюнулось 7+ из 10 — сеять нормально; 4–6 — сеять гуще вдвое; ≤3 — не сеять, обновить фонд. Тот же метод — проращивание для еды: ростки пшеницы/гороха/люцерны = витамины зимой за 5–7 дней (05-медицина, цинга).">
+<g stroke="#D6E3F0" stroke-width="2.5" fill="none">
+<path d="M100 470 h260 v50 h-260 Z"/>
+</g>
+<g fill="#e8dcb8">
+<circle cx="130" cy="496" r="5"/><circle cx="180" cy="492" r="5"/><circle cx="230" cy="498" r="5"/><circle cx="280" cy="494" r="5"/><circle cx="330" cy="497" r="5"/>
+</g>
+<g stroke="#7BC96F" stroke-width="2.5" fill="none">
+<path d="M130 490 v-10 M180 486 v-12 M230 492 v-8"/>
+<path d="M128 480 l-4 -6 M132 478 l4 -6"/>
+</g>
+<text x="100" y="556" fill="#8fa6bf" font-size="11">10 семян, влажная тряпка, +20…+25 °C, 5–10 дней:</text>
+<text x="100" y="572" fill="#8fa6bf" font-size="11">7+ — сеять; 4–6 — вдвое гуще; ≤3 — фонд обновить</text>
+</g>
+
+<g class="dim-layer">
+<rect x="420" y="370" width="516" height="256" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="436" y="394" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ПОТЕРЯ ФОНДА — ПОТЕРЯ ГОДА</text>
+<text x="436" y="418" fill="#F3D9DD" font-size="11">один мышиный набег на бумажные пакеты = минус сезон: тара — жесть/стекло,</text>
+<text x="436" y="434" fill="#F3D9DD" font-size="11">полка недосягаема для грызунов (03-07 ловушки у хранилища);</text>
+<text x="436" y="456" fill="#F3D9DD" font-size="11">запас минимум на 2 сезона: семенной + продовольственный (зерно хранится</text>
+<text x="436" y="472" fill="#F3D9DD" font-size="11">лучше семян — при неурожае семян есть что съесть, и наоборот);</text>
+<text x="436" y="494" fill="#F3D9DD" font-size="11">не брать семена с больных растений — болезнь переходит в семя (томат,</text>
+<text x="436" y="510" fill="#F3D9DD" font-size="11">фасоль); маточники маркировать ЛЕНТОЙ ещё зелёными;</text>
+<text x="436" y="532" fill="#F3D9DD" font-size="11">картофель — не семенами (расщепление), а клубнями с лучших кустов:</text>
+<text x="436" y="548" fill="#F3D9DD" font-size="11">отбор при копке, озеленение на свету 2 недели (соланин — мыши не едят),</text>
+<text x="436" y="564" fill="#F3D9DD" font-size="11">хранение +2…+4 °C в темноте;</text>
+<text x="436" y="590" fill="#8fa6bf" font-size="11">04-06 · ПОЗИЦИИ: 1 отбор · 2 сбор и сушка · 3 хранение · 4 всхожесть</text>
+<text x="436" y="610" fill="#8fa6bf" font-size="11">Wikipedia: Seed saving, Germination, Heirloom plant</text>
+</g>
+
+<rect x="60" y="600" width="300" height="26" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="618" fill="#D6E3F0" font-size="11">ростки на еду: пшеница/горох 5–7 дней</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm07">
+  <div class="asm-head"><span class="asm-title">04-07 · ПОЛИВ И МУЛЬЧА: вода к корню, не в воздух</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwE07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7BC96F"/></marker>
+<pattern id="gridE07" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1a2b12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridE07)"/>
+<text x="24" y="34" fill="#7BC96F" font-size="17" font-weight="bold">04-07 · ПОЛИВ И МУЛЬЧА: вода к корню, не в воздух</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">норма ~20–25 л/м² в неделю · редкий обильный полив лучше частого мелкого · мульча экономит до половины воды</text>
+
+<g class="asm-step" data-n="1" data-name="Сколько и когда поливать" data-note="Норма: 20–25 л на м² в неделю (≈2 ведра), в жару до 35. Редко и обильно (1–2 раза в неделю) — корни идут вглубь; часто и по чуть-чуть — корни у поверхности, растение «подсаживается» на полив. Время: утро (до жары) или вечер; НЕ в полдень (испарение + ожоги капель-линз). Проверка влаги: палец на 5–7 см вглубь — сухо на фалангу = поливать.">
+<g stroke="#4d9fe8" stroke-width="3" fill="none">
+<path d="M90 120 q0 12 -8 12 q-8 0 -8 -8 q0 -10 16 -22 q16 12 16 22 q0 8 -8 8 q-8 0 -8 -12 Z" fill="#4d9fe8" fill-opacity="0.5"/>
+<path d="M140 110 v34 M134 138 l6 8 l6 -8"/>
+</g>
+<rect x="80" y="160" width="180" height="60" fill="#3d4a2a" stroke="#7BC96F" stroke-width="2"/>
+<g stroke="#8a6a44" stroke-width="3">
+<path d="M120 160 v-20 M170 160 v-34 M220 160 v-26"/>
+</g>
+<path d="M300 190 q20 -20 20 -50" stroke="#4d9fe8" stroke-width="2.5" fill="none" marker-end="url(#arwE07)"/>
+<text x="80" y="250" fill="#8fa6bf" font-size="11">20–25 л/м² в неделю, 1–2 полива;</text>
+<text x="80" y="266" fill="#8fa6bf" font-size="11">утро/вечер; палец на фалангу сухо = полив</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Мульча: одеяло для грядки" data-note="Слой 5–10 см органики по влажной земле: солома, подвяленная трава (без семян!), листья, компост, картон под соломой. Что даёт: испарение −30–50%, сорняки не пробиваются, температура почвы ровнее, дождевые черви работают. Правила: не мульчировать по сухой земле (запечатает сухость), отступ 3–5 см от стеблей (подпревание), свежую траву подвяливать день (слипается в корку).">
+<rect x="400" y="110" width="220" height="90" fill="#3d4a2a" stroke="#7BC96F" stroke-width="2"/>
+<g fill="#c99b6a">
+<rect x="400" y="96" width="220" height="18" rx="4" opacity="0.85"/>
+<path d="M400 96 l220 0 l-14 -10 l-192 0 Z" opacity="0.6"/>
+</g>
+<g stroke="#8a6a44" stroke-width="3">
+<path d="M450 96 v-26 M510 96 v-36 M570 96 v-24"/>
+</g>
+<g fill="#7BC96F">
+<circle cx="450" cy="66" r="6"/><circle cx="510" cy="56" r="7"/><circle cx="570" cy="68" r="6"/>
+</g>
+<text x="400" y="230" fill="#8fa6bf" font-size="11">солома/трава/листья 5–10 см по ВЛАЖНОЙ земле;</text>
+<text x="400" y="246" fill="#8fa6bf" font-size="11">отступ от стеблей 3–5 см; испарение −30–50%</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Капельный полив из хлама" data-note="ПЭТ-бутылки 1,5–2 л у куста: вкопать горлышком вниз под 45° к корням, в дне 1–3 прокола иглой — вода сочится сутки-двое, корни получают к корню. Или: бутыль подвесить на 0,5–1 м выше грядки, шланг-фитиль (тряпичный жгут) в зону корней. Расход: 1 бутыль 2 л = куст томата на 2–3 дня. Плюс: вода не испаряется с поверхности, листва сухая (фитофтора меньше).">
+<g fill="#4d9fe8" fill-opacity="0.4" stroke="#93B5CF" stroke-width="2.5">
+<path d="M700 120 l-30 90 q-6 20 14 22 h40 q20 -2 14 -22 l-30 -90 Z" transform="rotate(135 720 170)"/>
+</g>
+<g stroke="#8a6a44" stroke-width="3">
+<path d="M780 210 v-30 M800 210 v-40"/>
+</g>
+<g fill="#7BC96F">
+<circle cx="780" cy="176" r="7"/><circle cx="800" cy="166" r="8"/>
+</g>
+<path d="M690 200 q10 24 30 30" stroke="#4d9fe8" stroke-width="2.5" fill="none" stroke-dasharray="3 4" marker-end="url(#arwE07)"/>
+<path d="M660 240 h280" stroke="#8a6a44" stroke-width="6"/>
+<text x="660" y="272" fill="#8fa6bf" font-size="11">бутылка горлышком к корням, 1–3 прокола:</text>
+<text x="660" y="288" fill="#8fa6bf" font-size="11">2 л = куст томата на 2–3 дня; листва сухая</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Дождевая вода и её сбор" data-note="Крыша 50 м² + 500 мм осадков/год × коэф. 0,8 = ~20 м³ воды в год — хватит на 200–400 м² огорода в засуху (формула V=S×P×k из 01-07). Бочка под водостоком, тёмная (не цветёт), с крышкой от комаров и мусора, на подставке 0,5–1 м (самотёком в шланг). Первый смыв после сухих дней — мимо бочки (пыль с крыши). Зимой бочку опорожнять (разорвёт).">
+<rect x="60" y="320" width="420" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="344" fill="#7BC96F" font-size="12" font-weight="bold">4 · ДОЖДЕВАЯ ВОДА</text>
+<text x="76" y="366" fill="#D6E3F0" font-size="11">V = S × P × k: крыша 50 м² × 0,5 м × 0,8 ≈ 20 м³/год</text>
+<text x="76" y="384" fill="#D6E3F0" font-size="11">бочка тёмная, крышка, подставка 0,5–1 м (самотёк)</text>
+<text x="76" y="402" fill="#D6E3F0" font-size="11">первый смыв — мимо; зимой опорожнять</text>
+<text x="76" y="424" fill="#8fa6bf" font-size="11">дождевая мягче колодезной — растения её любят;</text>
+<text x="76" y="440" fill="#8fa6bf" font-size="11">деталь сбора — в карточке 01-07 (книга 01)</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Борозды, лунки, воронки" data-note="Полив не «дождиком из ведра» (сбивает почву, испаряется), а в борозды/лунки: вдоль рядов нарезать борозду 5–8 см, пускать воду из ковша — впитается к корням. Под каждое дерево/куст — поливная чаша (валик земли Ø 1 м), вода не растекается. На склоне — лунки-воронки выше растения по склону. Рыхление после полива на 2 день = «сухой полив» (закрыть влагу коркой).">
+<g stroke="#8a6a44" stroke-width="4" fill="none">
+<path d="M540 420 q60 -20 120 0 q60 20 120 0"/>
+</g>
+<g stroke="#4d9fe8" stroke-width="2.5" fill="none">
+<path d="M560 428 q40 10 80 2 M700 430 q40 10 80 0"/>
+</g>
+<g stroke="#7BC96F" stroke-width="3">
+<path d="M600 414 v-20 M680 420 v-24 M760 414 v-18"/>
+</g>
+<g fill="#7BC96F">
+<circle cx="600" cy="388" r="7"/><circle cx="680" cy="390" r="8"/><circle cx="760" cy="390" r="7"/>
+</g>
+<text x="540" y="474" fill="#8fa6bf" font-size="11">борозда 5–8 см вдоль ряда; ковшом в борозду,</text>
+<text x="540" y="490" fill="#8fa6bf" font-size="11">не «дождиком»; рыхление на 2-й день = сухой полив</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="500" width="876" height="126" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="524" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ОШИБКИ ПОЛИВА</text>
+<text x="76" y="546" fill="#F3D9DD" font-size="11">холодная вода из колодца на теплолюбивые (томат/огурец) — шок и болезни: бочка на солнце греет воду;</text>
+<text x="76" y="562" fill="#F3D9DD" font-size="11">полив по листьям вечером — фитофтора/мучнистая роса: только под корень или утром;</text>
+<text x="76" y="578" fill="#F3D9DD" font-size="11">перелив хуже недолива: корни задыхаются без воздуха (жёлтые листья при мокрой земле);</text>
+<text x="76" y="594" fill="#F3D9DD" font-size="11">открытая бочка — рассадник комаров: крышка/сетка обязательны (05-медицина, малярия/лихорадки)</text>
+<text x="76" y="616" fill="#8fa6bf" font-size="11">04-07 · ПОЗИЦИИ: 1 нормы и время · 2 мульча · 3 капельный из бутылок · 4 дождевая вода · 5 борозды | Wikipedia: Mulch, Drip irrigation</text>
+</g>
+
+<rect x="660" y="330" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm08">
+  <div class="asm-head"><span class="asm-title">04-08 · ТЯГЛОВАЯ СИЛА: мотыга, соха, плуг, упряжь</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwE08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7BC96F"/></marker>
+<pattern id="gridE08" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1a2b12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridE08)"/>
+<text x="24" y="34" fill="#7BC96F" font-size="17" font-weight="bold">04-08 · ТЯГЛОВАЯ СИЛА: мотыга, соха, плуг, упряжь</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">ступени: мотыга (человек) → соха (человек+тягло) → плуг с отвалом (оборот пласта) · каждое тягло ×10 к производительности</text>
+
+<g class="asm-step" data-n="1" data-name="Мотыга и тяпка: базовый инструмент" data-note="Полотно 12–20 см под углом 70–85° к черенку (острее — рубит, тупее — скребёт). Черенок в рост (поясница прямая). Виды: плоскорез (скоблит на 2–3 см — подрезает сорняки без оборота почвы), мотыга-сердечко (лунки, окучивание), кирка-мотыга (целина, каменистое). Производительность: 1 сотка прополки за 2–4 часа. Инструмент №1 любого огорода — плуг без него всё равно не обойтись.">
+<path d="M80 240 L200 120" stroke="#c99b6a" stroke-width="8" stroke-linecap="round"/>
+<path d="M200 120 l56 14 l-14 34 Z" fill="#5c6a72" stroke="#93B5CF" stroke-width="2.5"/>
+<g stroke="#8fa6bf" stroke-width="1.5">
+<path d="M96 226 l-14 14"/>
+</g>
+<text x="60" y="284" fill="#8fa6bf" font-size="11">полотно 12–20 см, угол 70–85°;</text>
+<text x="60" y="300" fill="#8fa6bf" font-size="11">плоскорез/сердечко/кирка;</text>
+<text x="60" y="316" fill="#8fa6bf" font-size="11">сотка прополки = 2–4 ч</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Соха/ралло: рыхление полосой" data-note="Раздвоенное или V-образное деревянное тело (дуб/берёза) с железным наконечником (сошником) — тянет борозду 8–15 см глубиной, НЕ оборачивая пласт. Тягло: человек (лямка на плечо), лошадь/бык/осёл. Одна лошадь с сохой = 0,3–0,5 га в день против 0,02 га мотыгой. Глубину задаёт угол атаки и груз сверху (камень на тело). Соха дешевле и проще плуга, не выворачивает подсолонцы, но не делает гребня.">
+<g stroke="#8a6a44" stroke-width="10" fill="none" stroke-linecap="round">
+<path d="M300 230 L420 150 M420 150 L470 190 M420 150 L470 130"/>
+</g>
+<path d="M462 186 l18 10 -14 8 Z" fill="#5c6a72" stroke="#93B5CF" stroke-width="2"/>
+<path d="M466 132 l18 -8 l-6 14 Z" fill="#5c6a72" stroke="#93B5CF" stroke-width="2"/>
+<path d="M300 234 q-40 6 -70 -6" stroke="#8a6a44" stroke-width="4" fill="none"/>
+<g fill="#5c4f3a">
+<rect x="220" y="238" width="24" height="10" rx="3"/>
+</g>
+<text x="280" y="284" fill="#8fa6bf" font-size="11">борозда 8–15 см без оборота;</text>
+<text x="280" y="300" fill="#8fa6bf" font-size="11">лошадь: 0,3–0,5 га/день (×20 к мотыге);</text>
+<text x="280" y="316" fill="#8fa6bf" font-size="11">глубина — углом атаки и камнем-грузом</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Плуг с отвалом: оборот пласта" data-note="Сошник подрезает, лемех поднимает, ОТВАЛ (изогнутый щит) переворачивает пласт: дернина вниз — перегнивает, семена сорняков закапываются. Ширина пласта 20–35 см, глубина 15–25 см. Тягло: пара быков/лошадей через хомут (не ярмо на шею лошади — душит!). Одна заправка плуга в борозду решает всё: криво — гребни/огрехи. Пахать по «спелой» земле: мокрая = слитается, пересохшая = глыбы.">
+<g fill="#5c6a72" stroke="#93B5CF" stroke-width="2.5">
+<path d="M620 200 q60 -30 110 10 l-16 34 q-50 -30 -100 -12 Z"/>
+</g>
+<path d="M620 210 q-30 10 -50 4" stroke="#8a6a44" stroke-width="8" fill="none" stroke-linecap="round"/>
+<g stroke="#8a6a44" stroke-width="7" stroke-linecap="round">
+<path d="M640 176 L700 120"/>
+</g>
+<path d="M694 126 q16 -8 26 2" stroke="#8a6a44" stroke-width="6" fill="none"/>
+<g fill="#3d2c1a">
+<path d="M600 244 q80 30 160 0 l0 14 q-80 30 -160 0 Z"/>
+</g>
+<text x="580" y="300" fill="#8fa6bf" font-size="11">сошник+лемех+отвал: пласт 20–35 см × 15–25 см;</text>
+<text x="580" y="316" fill="#8fa6bf" font-size="11">дернина вниз; пахать по «спелой» земле;</text>
+<text x="580" y="332" fill="#8fa6bf" font-size="11">лошадь — хомут, НЕ шейное ярмо</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Упряжь: почему хомут изменил историю" data-note="Шейная упряжь древности душила лошадь при тяге (>300 кг не дать); жёсткий хомут на плечи+грудь и постромки — тяга ×4–5, та же пашня за дни вместо недель (революция VIII–X вв). Бык — в ЯРМО на холку (рога/шея держат). Одиночная оглобля+дуга (русская схема) или парная постромочная. Подгонка: хомут не трёт холку (потник, проверка ладонью после работы). Без тягла — человек в лямке борозды: реально, но 0,05 га/день.">
+<rect x="60" y="360" width="420" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="384" fill="#7BC96F" font-size="12" font-weight="bold">4 · УПРЯЖЬ</text>
+<text x="76" y="406" fill="#D6E3F0" font-size="11">лошадь: хомут на плечи — тяга ×4–5 против шейной</text>
+<text x="76" y="424" fill="#D6E3F0" font-size="11">бык: ярмо на холку; ослик: хомут полегче</text>
+<text x="76" y="442" fill="#D6E3F0" font-size="11">потник под хомут, проверка потёртостей ладонью</text>
+<text x="76" y="464" fill="#8fa6bf" font-size="11">человек в лямке (шлейка): реально, но 0,05 га/день;</text>
+<text x="76" y="480" fill="#8fa6bf" font-size="11">парная запряжка быков — главный вариант без кузнеца</text>
+<text x="76" y="500" fill="#8fa6bf" font-size="11">04-08 · Wikipedia: Plough, Horse collar, Yoke</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Борона: после пахоты" data-note="Пахота даёт гребни; борона разбивает глыбы и выравнивает перед севом. Простейшая: суковатка (еловый лаптник-волокуша с грузом), плетёная из прутьев рама, «зубовая» из жердей с деревянными/железными зубьями 10–15 см. Один проход бороны поперёк пахоты, второй — вдоль. Зубья наклонены назад 15–20° (не выворачивает корни, скользит). Тягло — то же; вес бороны = камень сверху.">
+<g stroke="#c99b6a" stroke-width="6">
+<path d="M540 420 h300 M540 448 h300 M600 400 v68 M680 400 v68 M760 400 v68"/>
+</g>
+<g stroke="#93B5CF" stroke-width="4">
+<path d="M570 468 v22 M640 468 v22 M720 468 v22 M800 468 v22"/>
+</g>
+<g fill="#5c4f3a">
+<rect x="620" y="382" width="80" height="16" rx="4"/>
+</g>
+<text x="540" y="524" fill="#8fa6bf" font-size="11">суковатка/плетёнка/зубовая; зубья назад 15–20°;</text>
+<text x="540" y="540" fill="#8fa6bf" font-size="11">два прохода: поперёк пахоты, затем вдоль</text>
+</g>
+
+<g class="dim-layer">
+<rect x="520" y="556" width="416" height="70" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="536" y="580" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ЛЮДИ И ЖИВОТНЫЕ ЗА ТЯГЛОМ</text>
+<text x="536" y="602" fill="#F3D9DD" font-size="11">за плугом не ходить босиком и не стоять в борозде впереди тягла;</text>
+<text x="536" y="618" fill="#F3D9DD" font-size="11">животное в жаре — пауза, вода, потёртости; погонщик сбоку, не сзади</text>
+</g>
+
+<rect x="60" y="540" width="420" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="569" fill="#D6E3F0" font-size="11">ПОЗИЦИИ: 1 мотыга · 2 соха · 3 плуг · 4 упряжь · 5 борона</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm09">
+  <div class="asm-head"><span class="asm-title">04-09 · МИНИМАЛЬНАЯ ЖИВНОСТЬ: куры, кролики, коза — белок и удобрения</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwE09" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7BC96F"/></marker>
+<pattern id="gridE09" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1a2b12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridE09)"/>
+<text x="24" y="34" fill="#7BC96F" font-size="17" font-weight="bold">04-09 · МИНИМАЛЬНАЯ ЖИВНОСТЬ: куры, кролики, коза — белок и удобрения</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">живность = белок + навоз + утилизация отходов · считаем баланс: корм против выхода, иначе «питомцы дороже мяса»</text>
+
+<g class="asm-step" data-n="1" data-name="Куры: яичный конвейер" data-note="Старт: 5–8 несушек на семью. Выход: 200–280 яиц/год с курицы (леггорны/русская белая — яичные; мясо-яичные 150–200). Корм: 110–130 г зерна/сут на голову + зелень/отходы со стола (−20% зерна). Курятник: 0,3–0,5 м² на птицу + выгул 2–4 м²; насесты на 40–60 см от пола, гнёзда тёмные, подстилка (солома/опилки) сухая. Свет 14 ч = пик яйцекладки (зимой темнеет — кладка падает, это норма). Петух не нужен для ЯИЦ (только для цыплят и порядка).">
+<g fill="#e8dcb8" stroke="#c99b6a" stroke-width="2.5">
+<path d="M100 180 q-4 -30 20 -30 q10 -16 24 -6 q16 4 8 20 q10 16 -6 24 l0 16 h-40 Z"/>
+</g>
+<circle cx="146" cy="152" r="2.5" fill="#0B1B2E"/>
+<path d="M152 148 l8 -4 l-8 -4" fill="#FF7B93"/>
+<g stroke="#c99b6a" stroke-width="2.5">
+<path d="M120 204 v12 M132 204 v12"/>
+</g>
+<ellipse cx="126" cy="222" rx="44" ry="8" fill="#3d4a2a"/>
+<g fill="#e8dcb8" stroke="#c99b6a" stroke-width="2">
+<ellipse cx="196" cy="200" rx="14" ry="18" transform="rotate(20 196 200)"/>
+</g>
+<text x="60" y="256" fill="#8fa6bf" font-size="11">5–8 несушек: 200–280 яиц/год каждая;</text>
+<text x="60" y="272" fill="#8fa6bf" font-size="11">110–130 г зерна/сут; курятник 0,3–0,5 м²/птица;</text>
+<text x="60" y="288" fill="#8fa6bf" font-size="11">свет 14 ч — пик кладки; петух для яиц не нужен</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Кролики: самый быстрый белок" data-note="Самка окроляется 5–8 раз в год по 6–9 крольчат; к 3–4 месяцам — убойный вес 1,8–2,5 кг. От одной самки + потомство: 100–150 кг мяса в год. Корм: трава/сено (основа), зерно 50–100 г/сут, ветки, овощные отходы; вода всегда. Клетки 0,5–0,7 м² на самку с маточником, сетчатый пол с наклоном (навоз падает — гигиена), навес от дождя и солнца. Минусы: болезни (мор кроликов, кокцидиоз — сухость и чистота профилактируют), хищники (защита сеткой), самцы дерутся — рассадить.">
+<g fill="#D6E3F0" stroke="#8fa6bf" stroke-width="2.5">
+<path d="M420 190 q0 -26 26 -26 q20 0 26 18 q16 4 14 20 q-2 14 -18 16 h-34 q-14 -2 -14 -28 Z"/>
+</g>
+<path d="M436 166 q-6 -22 4 -26 q8 8 6 26 M456 164 q-4 -22 6 -24 q6 10 2 26" fill="#D6E3F0" stroke="#8fa6bf" stroke-width="2"/>
+<g fill="#D6E3F0" stroke="#8fa6bf" stroke-width="2">
+<circle cx="510" cy="196" r="10"/><circle cx="534" cy="200" r="8"/><circle cx="492" cy="206" r="7"/>
+</g>
+<text x="400" y="248" fill="#8fa6bf" font-size="11">самка: 5–8 окролов × 6–9 крольчат;</text>
+<text x="400" y="264" fill="#8fa6bf" font-size="11">3–4 мес = 1,8–2,5 кг; 100–150 кг мяса/год от самки;</text>
+<text x="400" y="280" fill="#8fa6bf" font-size="11">сено основа; сетчатый пол с наклоном</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Коза: молоко без коровы" data-note="2 козы дают 2–4 л молока в день в лактацию (300 дней) — для семьи достаточно. Корм: сено 1,5–2 кг/сут + выпас + ветки (коза ест то, что корова не станет); зерно только дойным 200–300 г. Сарай сухой 2–3 м² на голову, без сквозняков. Минусы: прыгает/ломает изгороди (ограда 1,5 м+), характер, молоко пахнет при плохой гигиене (доить чисто, охлаждать за 30 мин). Молоко → сыр/кефир (хранение без холодильника — 03-02/03-04 соль).">
+<g fill="#e8dcb8" stroke="#c99b6a" stroke-width="2.5">
+<path d="M680 200 q-2 -30 24 -34 q14 -14 26 -4 q18 2 12 20 q8 18 -8 26 v24 h-40 l-14 -10 Z"/>
+</g>
+<path d="M712 160 q6 -12 16 -12 q-8 6 -6 14" fill="#e8dcb8" stroke="#c99b6a" stroke-width="2"/>
+<g stroke="#c99b6a" stroke-width="2.5">
+<path d="M700 236 v14 M724 236 v14"/>
+</g>
+<ellipse cx="712" cy="256" rx="44" ry="8" fill="#3d4a2a"/>
+<text x="640" y="292" fill="#8fa6bf" font-size="11">2 козы: 2–4 л/день, 300 дней лактации;</text>
+<text x="640" y="308" fill="#8fa6bf" font-size="11">сено 1,5–2 кг/сут + выпас + ветки;</text>
+<text x="640" y="324" fill="#8fa6bf" font-size="11">ограда 1,5 м+; доить чисто, охладить за 30 мин</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Баланс корма: считаем перед покупкой" data-note="Формула решения: (выход ккал/год) ÷ (корм ккал/год) > 2 — брать. Куры на свободном выгуле+отходы: ~3–5×; кролики на траве: ~5–8×; козы на выпасе: ~3–4×; свиньи на зерне без выпаса: ~1,5–2× (корм конкурент человеку — только на отходах/желудях); корова без луга — разорение. Правило: сначала кормовая база (луг/выпас/поля отходов), потом животные, не наоборот. Зимний корм заготавливать летом: сено на голову ×1,5–2 кг/сут ×180 дней.">
+<rect x="60" y="350" width="500" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="374" fill="#7BC96F" font-size="12" font-weight="bold">4 · КОЭФФИЦИЕНТ КОРМ→ЕДА</text>
+<text x="76" y="396" fill="#D6E3F0" font-size="11">кролики на траве: ×5–8 · куры выгул+отходы: ×3–5</text>
+<text x="76" y="414" fill="#D6E3F0" font-size="11">козы на выпасе: ×3–4 · свиньи на зерне: ×1,5–2</text>
+<text x="76" y="432" fill="#D6E3F0" font-size="11">правило: &gt;2 — брать; корова без луга — разорение</text>
+<text x="76" y="454" fill="#8fa6bf" font-size="11">зима: сено 1,5–2 кг/сут × 180 дн на голову —</text>
+<text x="76" y="470" fill="#8fa6bf" font-size="11">≈ 300–360 кг; заготавливать ДО покупки живности</text>
+<text x="76" y="490" fill="#8fa6bf" font-size="11">сначала кормовая база, потом животные</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Гигиена и ветеринария минимума" data-note="Три кита: сухость (мокрая подстилка = кокцидиоз/мастит), чистота (кормушки/поилки мыть, навоз убирать в компост ОТДЕЛЬНУЮ кучу — 04-02, навоз травоядных через 6+ мес компоста на грядки), карантин (новая птица/кролик — 2 недели отдельно). Болезни проще не пускать: зольные ванны курам (пухопероед), полынь в гнездо (клещ), кроликам — чистая сухая клетка. Падёж: туш закапывать на 1 м с известью/золой, подальше от воды и огорода. Аптечка: йод, марганцовка, дёготь (копытце/кожа), противоглистное (полынь/пижма — слабый аналог).">
+<rect x="600" y="350" width="336" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="616" y="374" fill="#7BC96F" font-size="12" font-weight="bold">5 · ЗДОРОВЬЕ СТАДА</text>
+<text x="616" y="396" fill="#D6E3F0" font-size="11">сухость · чистота · карантин 2 недели</text>
+<text x="616" y="414" fill="#D6E3F0" font-size="11">навоз — отдельная куча, 6+ мес до грядок</text>
+<text x="616" y="432" fill="#D6E3F0" font-size="11">куры: зола в ванну, полынь в гнездо</text>
+<text x="616" y="454" fill="#FF7B93" font-size="11">падёж: закопать на 1 м + зола/известь,</text>
+<text x="616" y="470" fill="#FF7B93" font-size="11">от воды и огорода подальше; не есть!</text>
+<text x="616" y="490" fill="#8fa6bf" font-size="11">подробно — 05-медицина (ветраздел)</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="520" width="876" height="106" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="544" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ЖИВНОСТЬ — ОТВЕТСТВЕННОСТЬ</text>
+<text x="76" y="566" fill="#F3D9DD" font-size="11">завёл — корми и пои каждый день, включая «уехали»: кур нельзя бросить на неделю; коза недоенная = мастит;</text>
+<text x="76" y="582" fill="#F3D9DD" font-size="11">сырое молоко от незнакомой козы/коровы без кипячения — бруцеллёз/туберкулёз/клещевой энцефалит (05);</text>
+<text x="76" y="600" fill="#F3D9DD" font-size="11">забой — быстро и гуманно (прокол/оглушение, обескровливание), не мучить; детям процесс не показывать</text>
+<text x="76" y="618" fill="#8fa6bf" font-size="11">04-09 · ПОЗИЦИИ: 1 куры · 2 кролики · 3 коза · 4 кормовой баланс · 5 гигиена | Wikipedia: Backyard chickens, Rabbit farming</text>
+</g>
+
+<rect x="880" y="120" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<script>
+(() => {
+  document.querySelectorAll('.asm').forEach(box => {
+    const svg = box.querySelector('svg');
+    if (!svg) return;
+    const steps = Array.from(svg.querySelectorAll('.asm-step'));
+    const dim = svg.querySelector('.dim-layer');
+    const cap = box.querySelector('.asm-cap');
+    const cnt = box.querySelector('.asm-cnt');
+    if (!steps.length) return;
+    let i = 0;
+    const show = k => {
+      i = Math.max(0, Math.min(steps.length - 1, k));
+      steps.forEach((s, j) => { s.style.opacity = j === i ? '1' : (j < i ? '0.35' : '0'); });
+      const st = steps[i];
+      cap.textContent = (i + 1) + '. ' + (st.dataset.name || '') + ' — ' + (st.dataset.note || '');
+      cnt.textContent = 'деталь ' + (i + 1) + ' из ' + steps.length;
+    };
+    box.querySelector('.asm-prev').addEventListener('click', () => show(i - 1));
+    box.querySelector('.asm-next').addEventListener('click', () => show(i + 1));
+    const db = box.querySelector('.asm-dim');
+    if (db && dim) db.addEventListener('click', () => {
+      dim.style.display = dim.style.display === 'none' ? '' : 'none';
+    });
+    show(0);
+  });
+})();
+</script>
+<!-- ASM-BLOCK-END -->
 <section id="quiz" class="reveal">
   <div class="kicker">Проверка</div>
   <h2>Мини-квиз</h2>

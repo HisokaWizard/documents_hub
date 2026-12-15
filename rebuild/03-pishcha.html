@@ -155,6 +155,16 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+.asm{margin:30px 0;padding:16px 16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.asm-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.asm-title{font-family:var(--font-mono);color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.06em}
+.asm-cnt{color:var(--muted);font-family:var(--font-mono);font-size:13px}
+.asm-svg svg{width:100%;height:auto;display:block;border-radius:10px}
+.asm-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.asm-cap{margin:14px 0 0;color:var(--ink);font-size:15.5px;line-height:1.6;min-height:48px}
+.asm-step{transition:opacity .45s ease}
+@media (prefers-reduced-motion: reduce){.asm-step{transition:none}}
 </style>
 </head>
 <body>
@@ -393,6 +403,885 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   <div class="note"><b>Что хранится дольше всего без хлопот:</b> мёд (веками, буквально), соль, сахар, сушёные бобовые и крупы в сухом месте, сухари, топлёное масло/смалец в закрытой таре, крепкий алкоголь (и как консервант, и как валюта). Составляй запас из того, что ешь обычно — и регулярно обновляй.</div>
 </section>
 
+<!-- ASM-BLOCK-START -->
+<section id="drawA" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга I: съедобность и консервация</h2>
+  <p class="lead">Тест съедобности по шагам, коптильня холодного и горячего режима, сушилка, точные концентрации соли, квашение 2% и красный список ботулизма. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./03-pishcha-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm01">
+  <div class="asm-head"><span class="asm-title">03-01 · УНИВЕРСАЛЬНЫЙ ТЕСТ СЪЕДОБНОСТИ: 8 шагов, сутки времени</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwD01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8D94F"/></marker>
+<pattern id="gridD01" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#252c12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridD01)"/>
+<text x="24" y="34" fill="#B8D94F" font-size="17" font-weight="bold">03-01 · УНИВЕРСАЛЬНЫЙ ТЕСТ СЪЕДОБНОСТИ: 8 шагов, сутки времени</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">только для НЕИЗВЕСТНЫХ растений и только когда нет выбора · тест НЕ защищает от грибов и бактерий!</text>
+
+<g class="asm-step" data-n="1" data-name="Шаги 1–2: разбор и контакт с кожей" data-note="① Разделить растение на части (лист/стебель/корень/плод — каждое отдельно!). ② Мятый кусок прижать к внутренней стороне запястья/локтя на 15 мин: жжение, зуд, сыпь, онемение — ВЫБРОСИТЬ. Млечный сок, миндальный/химический запах — сразу брак. Тест занимает ДО 24 часов: начинать заранее, а не когда прижало.">
+<path d="M80 130 l60 -20 M140 110 q30 -10 40 16 M80 150 q40 20 100 0" fill="none" stroke="#7BC96F" stroke-width="5"/>
+<circle cx="210" cy="150" r="30" fill="#e8c8a0" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M190 142 q20 -8 40 0" stroke="#B8D94F" stroke-width="4" fill="none"/>
+<text x="60" y="212" fill="#8fa6bf" font-size="11">① разобрать на части · ② 15 мин на коже:</text>
+<text x="60" y="228" fill="#FF7B93" font-size="11">жжение/зуд/сыпь/млечный сок = выбросить</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Шаги 3–4: губы и язык" data-note="③ Кусочек у губы 3 мин: жжение/онемение — стоп. ④ На язык кончиком на 15 мин: горечь, мыльность, жжение — выплюнуть, прополоскать. Между шагами — чистая вода и пауза. Каждый шаг — новая порция, не та же самая (накопление контакта).">
+<circle cx="420" cy="150" r="26" fill="#e8c8a0" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M408 162 q12 10 24 0" stroke="#FF7B93" stroke-width="3" fill="none"/>
+<circle cx="420" cy="150" r="5" fill="#B8D94F" transform="translate(34 8)"/>
+<path d="M454 158 h40" stroke="#B8D94F" stroke-width="2.5" marker-end="url(#arwD01)"/>
+<text x="510" y="140" fill="#8fa6bf" font-size="11">③ губы 3 мин →</text>
+<text x="510" y="158" fill="#8fa6bf" font-size="11">④ язык кончиком 15 мин:</text>
+<text x="510" y="176" fill="#FF7B93" font-size="11">горечь/мыло/жжение = выплюнуть</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Шаги 5–6: глоток и ожидание" data-note="⑤ Проглотить 1 чайную ложку приготовленной порции (варёная лучше сырой). ⑥ НИЧЕГО не есть и не пить 8 часов, кроме чистой воды: отслеживать тошноту, боли, потливость, расширение зрачков, головокружение. Любой симптом — рвота (пальцы на корень языка), вода, уголь (08-07), покой.">
+<g fill="#B8D94F" opacity="0.8">
+<path d="M100 320 q20 -30 40 0 l-6 26 h-28 Z"/>
+</g>
+<path d="M160 336 h50" stroke="#8fa6bf" stroke-width="2.5" marker-end="url(#arwD01)"/>
+<g stroke="#8fa6bf" stroke-width="2" fill="none">
+<circle cx="240" cy="330" r="24"/>
+<path d="M240 312 v18 l12 8"/>
+</g>
+<text x="280" y="324" fill="#8fa6bf" font-size="11">⑤ 1 ч.л. → ⑥ 8 часов наблюдения,</text>
+<text x="280" y="340" fill="#8fa6bf" font-size="11">только вода; симптом — рвота и уголь</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Шаги 7–8: порция и сутки" data-note="⑦ Нет симптомов за 8 ч — съесть 30–50 г (горсть) той же части растения. ⑧ Ещё 8–16 часов ожидания. Итого ~24 часа на ЧАСТЬ растения: корень прошёл — листья тестируются заново. Растение, прошедшее тест, не делает съедобными похожие виды!">
+<rect x="60" y="380" width="420" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="404" fill="#B8D94F" font-size="12" font-weight="bold">5 · ФИНАЛ</text>
+<text x="76" y="426" fill="#D6E3F0" font-size="11">⑦ горсть 30–50 г → ⑧ ещё 8–16 ч без другой еды</text>
+<text x="76" y="444" fill="#D6E3F0" font-size="11">итог: ~24 ч на каждую ЧАСТЬ растения отдельно</text>
+<text x="76" y="462" fill="#8fa6bf" font-size="11">прошло одно растение ≠ прошли все похожие</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Что тест НЕ покрывает" data-note="ГРИБЫ: тест неприменим ВООБЩЕ (аматоксины не дают ни вкуса, ни быстрого симптома — убивают через 2–3 суток, когда поздно). Рыба/мясо с душком, моллюски в тёплой воде, растения у дорог/стоков (тяжёлые металлы, пестициды — ни вкус, ни тест не покажут). Зонтичные (борщевик, цикута) — семейство смертельно опасное: незнакомый зонтик не есть НИКАК.">
+<rect x="540" y="230" width="396" height="240" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="556" y="254" fill="#FF7B93" font-size="13" font-weight="bold">6 · СМЕРТЕЛЬНЫЕ ИСКЛЮЧЕНИЯ</text>
+<text x="556" y="278" fill="#F3D9DD" font-size="11.5">ГРИБЫ: тест ЗАПРЕЩЁН — аматоксины без вкуса,</text>
+<text x="556" y="294" fill="#F3D9DD" font-size="11.5">симптомы через 2–3 суток, печень не восстанавливается;</text>
+<text x="556" y="310" fill="#F3D9DD" font-size="11.5">есть только 100% известные виды</text>
+<text x="556" y="334" fill="#F3D9DD" font-size="11.5">ЗОНТИЧНЫЕ незнакомые: цикута/болиголов —</text>
+<text x="556" y="350" fill="#F3D9DD" font-size="11.5">смертельны малой дозой, тест не спасает</text>
+<text x="556" y="374" fill="#F3D9DD" font-size="11.5">ЯГОДЫ белые/жёлтые незнакомые — 90% ядовиты</text>
+<text x="556" y="398" fill="#F3D9DD" font-size="11.5">Моллюски в тёплой воде, рыба с душком —</text>
+<text x="556" y="414" fill="#F3D9DD" font-size="11.5">токсины бактерий тестом не ловятся</text>
+<text x="556" y="438" fill="#F3D9DD" font-size="11.5">Растения у дорог/полей/стоков — тяжёлые металлы</text>
+<text x="556" y="456" fill="#8fa6bf" font-size="11">правило: сомневаешься — не ешь. Голод терпим 3 недели,</text>
+<text x="556" y="468" fill="#8fa6bf" font-size="11">яд — нет</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="490" width="420" height="136" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="514" fill="#B8D94F" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="76" y="536" fill="#D6E3F0" font-size="11">1 разбор+кожа 15 мин · 2 губы 3 мин</text>
+<text x="76" y="554" fill="#D6E3F0" font-size="11">3 язык 15 мин · 4 ч.л. + 8 ч наблюдения</text>
+<text x="76" y="572" fill="#D6E3F0" font-size="11">5 горсть + 16 ч · 6 исключения (грибы!)</text>
+<text x="76" y="594" fill="#8fa6bf" font-size="11">03-01 · Wikipedia: Foraging, Edible plant;</text>
+<text x="76" y="610" fill="#8fa6bf" font-size="11">SAS Survival Handbook (оригинал протокола)</text>
+</g>
+
+<rect x="540" y="100" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm02">
+  <div class="asm-head"><span class="asm-title">03-02 · КОПТИЛЬНЯ: холодное и горячее копчение</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwD02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8D94F"/></marker>
+<pattern id="gridD02" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#252c12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridD02)"/>
+<text x="24" y="34" fill="#B8D94F" font-size="17" font-weight="bold">03-02 · КОПТИЛЬНЯ: холодное и горячее копчение</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">холодное 20–30 °C × 12–48 ч = консервация на месяцы · горячее 65–85 °C × 1–4 ч = готовое блюдо на сегодня</text>
+
+<g class="asm-step" data-n="1" data-name="Два режима — две задачи" data-note="ГОРЯЧЕЕ (65–85 °C, 1–4 ч): продукт СРАЗУ готовится — вкусно, но хранится 3–7 дней в прохладе. ХОЛОДНОЕ (20–30 °C, 12–48 ч): дым консервирует + подсушивает, продукт не готов к немедленной еде для толстых кусков, но живёт недели и месяцы. Ошибка новичка: «коптил холодным 2 часа» — ни консервации, ни готовки.">
+<rect x="60" y="100" width="420" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="124" fill="#B8D94F" font-size="12" font-weight="bold">1 · РЕЖИМЫ</text>
+<text x="76" y="146" fill="#D6E3F0" font-size="11">горячее: 65–85 °C, 1–4 ч → еда на сегодня</text>
+<text x="76" y="164" fill="#D6E3F0" font-size="11">холодное: 20–30 °C, 12–48 ч → запас на месяцы</text>
+<text x="76" y="186" fill="#FF7B93" font-size="11">температура выше 30 °C при холодном = рост бактерий</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Схема: топка — дымоход — камера" data-note="Классика холодного копчения: топка ВЫНЕСЕНА, дым идёт по трубе/траншее 1,5–3 м и остывает до 20–30 °C перед камерой. Траншея в земле + дёрн/доски сверху = идеальный теплообменник. Камера: бочка без дна/сруб/тканевый мешок на каркасе, тяга вверх через щели/отверстие сверху. Расстояние короче — холодным не выйдет.">
+<rect x="60" y="260" width="90" height="60" rx="6" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5"/>
+<g stroke="#FF7B93" stroke-width="2.5" fill="none">
+<path d="M90 250 q-6 -12 4 -18 M110 250 q-6 -12 4 -18"/>
+</g>
+<path d="M150 300 h230" stroke="#5c4f3a" stroke-width="16"/>
+<path d="M150 300 h230" stroke="#8fa6bf" stroke-width="2" stroke-dasharray="8 8"/>
+<path d="M380 300 v-60 h120 v120 h-120 v-60" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<rect x="380" y="240" width="120" height="120" rx="8" fill="none" stroke="#B8D94F" stroke-width="4"/>
+<g fill="#8a5a3a">
+<rect x="400" y="270" width="14" height="44" rx="4"/><rect x="430" y="270" width="14" height="44" rx="4"/><rect x="460" y="270" width="14" height="44" rx="4"/>
+</g>
+<g stroke="#8fa6bf" stroke-width="2" fill="none">
+<path d="M420 240 q-8 -16 4 -24 M450 240 q-8 -16 4 -24"/>
+</g>
+<text x="60" y="360" fill="#8fa6bf" font-size="11">топка вынесена → траншея 1,5–3 м (дым остывает) → камера</text>
+<text x="60" y="378" fill="#8fa6bf" font-size="11">траншея в земле с дёрном — лучший охладитель дыма</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Дрова: только лиственные" data-note="Ольха (классика, мягкий цвет), яблоня/вишня (аромат), дуб, бук, клён. ХВОЙНЫЕ — никогда: смола даёт горечь и копоть-канцероген. Берёза — без коры (дёготь горчит). Щепа/стружка тлеют, поленья горят — нужен режим ТЛЕНИЯ с малым дымком, пламя = сажа и испорченный продукт. Мокрая щепа — больше дыма, но следить за температурой.">
+<g fill="#8a6a44" stroke="#c99b6a" stroke-width="2">
+<rect x="560" y="120" width="80" height="24" rx="6"/><rect x="600" y="150" width="80" height="24" rx="6"/><rect x="560" y="180" width="80" height="24" rx="6"/>
+</g>
+<g fill="#FF7B93" opacity="0.25">
+<rect x="660" y="120" width="80" height="24" rx="6"/><rect x="660" y="150" width="80" height="24" rx="6"/>
+</g>
+<text x="560" y="234" fill="#8fa6bf" font-size="11">ольха/яблоня/дуб — ДА</text>
+<text x="560" y="250" fill="#FF7B93" font-size="11">хвоя/берёза с корой — НЕТ</text>
+<text x="560" y="268" fill="#8fa6bf" font-size="11">режим: тление, не пламя</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Подготовка продукта: посол обязателен" data-note="Коптят ПОСЛЕ засола (03-04): сухая засолка 12–48 ч или рассол, затем промывка, обсушка на воздухе до плёнки (пеликулы) 2–6 ч. На влажный продукт дым ложится пятнами и даёт кислоту. Куски: рыба целиком/пластом, мясо полосами 3–5 см (толще — не прокоптится и не просолится внутри). Решётки/шпагаты — не проволока оцинкованная (цинк ядовит при нагреве!).">
+<rect x="540" y="300" width="396" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="556" y="324" fill="#B8D94F" font-size="12" font-weight="bold">4 · ПОДГОТОВКА</text>
+<text x="556" y="346" fill="#D6E3F0" font-size="11">① засол 12–48 ч (03-04) ② промывка</text>
+<text x="556" y="364" fill="#D6E3F0" font-size="11">③ обсушка до плёнки 2–6 ч ④ копчение</text>
+<text x="556" y="386" fill="#D6E3F0" font-size="11">полосы мяса ≤3–5 см; рыба — пластом/целиком</text>
+<text x="556" y="408" fill="#FF7B93" font-size="11">оцинкованная проволока/жесть при нагреве = яд;</text>
+<text x="556" y="424" fill="#FF7B93" font-size="11">только нержавеющая/деревянные шпагаты</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Контроль температуры без термометра" data-note="Рука на решётке камеры: держишь 5+ секунд — холодно (&lt;45 °C); 2–3 секунды — горячее копчение; не держишь — перегрев. Для холодного: рука на выходе из трубы — чуть тёплый воздух. Капля воды на решётке: шипит и скачет — уже за 85 °C (горячее переходит в запекание). Тлеющая щепа в закрытой топке с малой подачей воздуха — стабильные 65–80 °C.">
+<path d="M140 430 q24 -20 40 8" fill="none" stroke="#e8c8a0" stroke-width="6" stroke-linecap="round"/>
+<rect x="100" y="450" width="200" height="12" rx="4" fill="#5c6a72"/>
+<g stroke="#8fa6bf" stroke-width="2" fill="none">
+<path d="M150 470 q0 14 8 20 M200 470 q0 14 -8 20"/>
+</g>
+<text x="60" y="516" fill="#8fa6bf" font-size="11">тест рукой: 5 с = холодно, 2–3 с = горячее,</text>
+<text x="60" y="532" fill="#8fa6bf" font-size="11">капля скачет = перегрев &gt;85 °C</text>
+</g>
+
+<g class="dim-layer">
+<rect x="540" y="470" width="396" height="156" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="556" y="494" fill="#FF7B93" font-size="13" font-weight="bold">STOP! КОПЧЕНИЕ И БЕЗОПАСНОСТЬ</text>
+<text x="556" y="518" fill="#F3D9DD" font-size="11">холодное копчение НЕ готовит продукт: без предварительного</text>
+<text x="556" y="534" fill="#F3D9DD" font-size="11">засола и при 30–60 °C «тёплом» режиме мясо = инкубатор бактерий;</text>
+<text x="556" y="556" fill="#F3D9DD" font-size="11">толстые куски холодного копчения + хранение в тепле = риск</text>
+<text x="556" y="572" fill="#F3D9DD" font-size="11">ботулизма (03-06): солить полноценно, хранить в холоде;</text>
+<text x="556" y="594" fill="#F3D9DD" font-size="11">коптильня не под навесом/деревом (искра), ночь холодного</text>
+<text x="556" y="610" fill="#F3D9DD" font-size="11">копчения — с дежурным; рукавицы, дым не вдыхать лицом</text>
+</g>
+
+<rect x="60" y="230" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm03">
+  <div class="asm-head"><span class="asm-title">03-03 · СУШИЛКА: солнце, воздух, дым — самый дешёвый консервант</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwD03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8D94F"/></marker>
+<pattern id="gridD03" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#252c12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridD03)"/>
+<text x="24" y="34" fill="#B8D94F" font-size="17" font-weight="bold">03-03 · СУШИЛКА: солнце, воздух, дым — самый дешёвый консервант</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">влажность &lt;15% — ничего не растёт · солнце 2–5 дней · воздух в тени 5–14 дней · тоньше = быстрее = безопаснее</text>
+
+<g class="asm-step" data-n="1" data-name="Физика: почему сушка консервирует" data-note="Бактериям нужна вода (активность воды aw &gt; 0,85): высушенный до 10–15% продукт для них «пустыня» — не размножаются. Плесень терпит меньше (aw 0,7) — поэтому сушим ДО ломкости, а не «почти». Сушка НЕ убивает патогены (они засыпают): грязное сырьё останется грязным — мыть и сортировать до сушки. Мясо перед сушкой солить (03-04) — двойная защита.">
+<g fill="#B8D94F" opacity="0.8">
+<circle cx="120" cy="150" r="16"/><circle cx="160" cy="130" r="12"/><circle cx="170" cy="170" r="10"/>
+</g>
+<path d="M200 150 h60" stroke="#FF7B93" stroke-width="3" marker-end="url(#arwD03)"/>
+<path d="M270 150 h60" stroke="#8fa6bf" stroke-width="3" marker-end="url(#arwD03)"/>
+<g fill="#5c6a72">
+<rect x="336" y="136" width="28" height="28" rx="4"/>
+</g>
+<text x="80" y="210" fill="#8fa6bf" font-size="11">сырое (микробы живут) → сушка до ломкости → хранение</text>
+<text x="80" y="228" fill="#FF7B93" font-size="11">сушка не убивает микробов — моет и сортируй ДО</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Солнечная сушилка: рама с сеткой" data-note="Рама 1×0,6 м (жерди/рейки), дно — сетка (москитная/марля/решето), ножки 40–60 см, НАКЛОН к солнцу 15–30°, сверху марля от мух (мухи = личинки за часы!). Продукт в один слой, не касаясь: ломтики 3–5 мм, ягоды целиком проколоть, зелень пучками. На ночь заносить (роса возвращает влагу). 2–5 ясных дней. Чёрная ткань/камень под рамой добавят +10–15 °C.">
+<path d="M420 260 L700 180 v40 L420 300 Z" fill="none" stroke="#c99b6a" stroke-width="4"/>
+<path d="M420 260 L700 180" stroke="#93B5CF" stroke-width="2" stroke-dasharray="4 5"/>
+<g stroke="#8fa6bf" stroke-width="1.5">
+<path d="M440 268 L440 296 M480 256 L480 286 M520 245 L520 274 M560 233 L560 262 M600 222 L600 250 M640 210 L640 238 M680 199 L680 226"/>
+</g>
+<g fill="#E07A5F" opacity="0.85">
+<circle cx="460" cy="252" r="5"/><circle cx="540" cy="230" r="5"/><circle cx="620" cy="206" r="5"/>
+</g>
+<g stroke="#8a6a44" stroke-width="6">
+<path d="M450 300 v40 M660 226 v40"/>
+</g>
+<path d="M410 254 L690 174" stroke="#D6E3F0" stroke-width="1.5" stroke-dasharray="3 4"/>
+<g stroke="#e8c84a" stroke-width="2.5">
+<path d="M500 140 l-16 -22 M560 124 v-28 M620 140 l16 -22"/>
+</g>
+<circle cx="560" cy="86" r="12" fill="#e8c84a"/>
+<text x="420" y="368" fill="#8fa6bf" font-size="11">наклон 15–30° к солнцу, сетка, марля от мух,</text>
+<text x="420" y="384" fill="#8fa6bf" font-size="11">один слой, на ночь в дом; 2–5 ясных дней</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Теневая/воздушная сушка" data-note="Под навесом на сквозняке (не на солнце!): зелень, грибы, ягоды сохраняют больше витаминов, но 5–14 дней и риск плесени в сырость. Пучки зелени подвесить вниз головой; грибы нанизать на нитку гирляндой; ягоды/ломтики на сетке. Правило: воздух ДВИЖЕТСЯ (сквозняк важнее тепла). В сырость — переносить к печи/в дымоход-сушилку (не коптильню! отдельный ярус над печью 40–50 °C).">
+<path d="M80 430 q40 -30 80 0 M160 430 q40 -30 80 0" fill="none" stroke="#8fa6bf" stroke-width="2" stroke-dasharray="6 5"/>
+<g stroke="#7BC96F" stroke-width="3">
+<path d="M100 460 v60 M140 452 v68 M180 460 v60 M220 452 v68"/>
+</g>
+<path d="M60 440 h220" stroke="#8a6a44" stroke-width="5"/>
+<text x="60" y="556" fill="#8fa6bf" font-size="11">навес+сквозняк: пучки вниз головой,</text>
+<text x="60" y="572" fill="#8fa6bf" font-size="11">грибы гирляндой; 5–14 дней;</text>
+<text x="60" y="600" fill="#8fa6bf" font-size="11">в сырость — досушивать у печи (40–50 °C)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Мясо и рыба: вяление" data-note="Только ПОСЛЕ посола (03-04): полосы 1–2 см толщиной вдоль волокон, подвес на сквозняке в тени 5–10 дней (jerky/бастурма). Готово: ломается, а не гнётся; внутри нет тёмных влажных полос. Рыба: пластом (бабочка) с распоркой, жабры удалить, посол + 3–7 дней на сквозняке, от мух — марля обязательно (опарыш за сутки). Дымок холодной коптильни первые часы — антисептик и отпугиватель мух.">
+<rect x="340" y="430" width="240" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="356" y="454" fill="#B8D94F" font-size="12" font-weight="bold">4 · ВЯЛЕНИЕ</text>
+<text x="356" y="476" fill="#D6E3F0" font-size="11">сначала посол → полосы 1–2 см</text>
+<text x="356" y="494" fill="#D6E3F0" font-size="11">тень+сквозняк: мясо 5–10 дн,</text>
+<text x="356" y="510" fill="#D6E3F0" font-size="11">рыба — 3–7 дн</text>
+<text x="356" y="528" fill="#D6E3F0" font-size="11">готово: ломается, внутри сухое</text>
+<text x="356" y="546" fill="#FF7B93" font-size="11">мухи: опарыш за сутки — марля!</text>
+<text x="356" y="562" fill="#FF7B93" font-size="11">жир прогоркает — срезать</text>
+<text x="356" y="578" fill="#8fa6bf" font-size="11">дымок первых часов: антисептик</text>
+</g>
+
+<g class="dim-layer">
+<rect x="620" y="430" width="316" height="196" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="454" fill="#B8D94F" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="636" y="476" fill="#D6E3F0" font-size="11">1 физика aw · 2 солнечная рама</text>
+<text x="636" y="494" fill="#D6E3F0" font-size="11">3 теневая/воздушная · 4 мясо и рыба</text>
+<text x="636" y="518" fill="#FF7B93" font-size="11">STOP: «почти сухое» не хранить —</text>
+<text x="636" y="534" fill="#FF7B93" font-size="11">плесень изнутри; недосушенное мясо</text>
+<text x="636" y="550" fill="#FF7B93" font-size="11">в герметичной таре = ботулизм-риск;</text>
+<text x="636" y="566" fill="#FF7B93" font-size="11">роса ночью сводит сушку на нет</text>
+<text x="636" y="590" fill="#8fa6bf" font-size="11">хранение: плотно, темно, сухо;</text>
+<text x="636" y="606" fill="#8fa6bf" font-size="11">03-03 · Wikipedia: Drying (food), Jerky</text>
+</g>
+
+<rect x="80" y="260" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm04">
+  <div class="asm-head"><span class="asm-title">03-04 · ЗАСОЛКА: сухая и рассол, точные концентрации</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwD04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8D94F"/></marker>
+<pattern id="gridD04" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#252c12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridD04)"/>
+<text x="24" y="34" fill="#B8D94F" font-size="17" font-weight="bold">03-04 · ЗАСОЛКА: сухая и рассол, точные концентрации</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">соль вытягивает воду из клеток — бактерии гибнут в осмотическом шоке · слабый посол = гниение, крепкий = камень</text>
+
+<g class="asm-step" data-n="1" data-name="Сухая засолка: 20–30 г на кг" data-note="Соли 20–30 г на 1 кг продукта (2–3%): натереть со всех сторон, в тару под гнёт, на холод. Выделившийся сок должен покрыть продукт через сутки (не покрыл — добавить рассол 5%). Мясо/рыба полосами 3–5 см. Срок: рыба 12–24 ч, мясо 24–48 ч (перед копчением/вялением). Пересол лечится вымачиванием 2–4 ч со сменой воды.">
+<g fill="#D6E3F0" opacity="0.9">
+<circle cx="120" cy="140" r="3"/><circle cx="140" cy="126" r="3"/><circle cx="156" cy="146" r="3"/><circle cx="132" cy="160" r="3"/><circle cx="170" cy="130" r="3"/>
+</g>
+<g fill="#8a5a3a" stroke="#c99b6a" stroke-width="2.5">
+<rect x="100" y="170" width="120" height="34" rx="8"/>
+</g>
+<path d="M110 150 h100" stroke="#8fa6bf" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="60" y="240" fill="#8fa6bf" font-size="11">сухая: 20–30 г/кг (2–3%), натереть,</text>
+<text x="60" y="256" fill="#8fa6bf" font-size="11">гнёт, сок покроет за сутки</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Рассол: 80–100 г на литр" data-note="Крепкий рассол (тузлук): 80–100 г соли на 1 л воды (8–10%) — мясо/рыба для долгого хранения. Средний 50–60 г/л — овощи под гнётом. Проверка без весов: сырое яйцо/картофелина всплывает в готовом тузлуке (плотность ~1,08). Воду кипятить и остудить; соль — каменная, НЕ йодированная (йод даёт горечь и мягкость).">
+<path d="M340 120 h130 v110 a20 20 0 0 1 -20 20 h-90 a20 20 0 0 1 -20 -20 Z" fill="#4d9fe8" fill-opacity="0.2" stroke="#93B5CF" stroke-width="3"/>
+<ellipse cx="405" cy="180" rx="18" ry="13" fill="#e8dcb8" stroke="#93B5CF" stroke-width="2"/>
+<g stroke="#D6E3F0" stroke-width="1.5" fill="none" opacity="0.6">
+<path d="M352 210 h8 M352 222 h8"/>
+</g>
+<text x="320" y="276" fill="#8fa6bf" font-size="11">тузлук 80–100 г/л: яйцо всплывает;</text>
+<text x="320" y="292" fill="#8fa6bf" font-size="11">соль каменная; вода кипячёная</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Расчёт на практике" data-note="Пример: 5 кг рыбы = 125 г соли (2,5%) сухой засолкой или 2 л тузлука (180 г соли) с погружением. Тара: дерево (бочка), стекло, эмаль без сколов, пищевой пластик. НЕЛЬЗЯ: оцинковка, алюминий, медь — соль их разъедает, продукт травится металлом. Гнёт — камень/кирпич через чистую доску, гнёт не из известняка (растворяется в рассоле).">
+<rect x="560" y="100" width="376" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="124" fill="#B8D94F" font-size="12" font-weight="bold">3 · ТАРА И ПОДСТАНОВКА</text>
+<text x="576" y="146" fill="#D6E3F0" font-size="11">5 кг рыбы = 125 г соли (сухая) или</text>
+<text x="576" y="164" fill="#D6E3F0" font-size="11">2 л тузлука (180 г) с погружением</text>
+<text x="576" y="188" fill="#D6E3F0" font-size="11">можно: бочка, стекло, эмаль без сколов</text>
+<text x="576" y="210" fill="#FF7B93" font-size="11">нельзя: оцинковка/алюминий/медь —</text>
+<text x="576" y="226" fill="#FF7B93" font-size="11">соль разъедает, продукт травится</text>
+<text x="576" y="250" fill="#8fa6bf" font-size="11">гнёт: камень через доску (не известняк)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Шаги сухой засолки рыбы" data-note="① Потрошить (жабры удалить — там бактерии), НЕ мыть внутри (вытереть). ② Втереть соль в брюшко, под жабры, снаружи; в тару слоями брюшком вверх, каждый слой пересыпать (соль всего 2,5–3% к массе). ③ Гнёт, холод (+2…+8 °C), 12–24 ч для вяления/копчения, 2–3 суток для хранения. ④ Вымочить 1–3 ч до приятной солоноватости → сушка/копчение (03-02/03).">
+<rect x="60" y="320" width="420" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="344" fill="#B8D94F" font-size="12" font-weight="bold">4 · РЫБА ПОШАГОВО</text>
+<text x="76" y="366" fill="#D6E3F0" font-size="11">① потрошить, жабры вон, внутри вытереть</text>
+<text x="76" y="384" fill="#D6E3F0" font-size="11">② соль в брюшко/под жабры, слои брюшком вверх</text>
+<text x="76" y="402" fill="#D6E3F0" font-size="11">③ гнёт, холод, 12–24 ч (копчение) / 2–3 сут</text>
+<text x="76" y="420" fill="#D6E3F0" font-size="11">④ вымочить 1–3 ч → сушка или копчение</text>
+<text x="76" y="444" fill="#FF7B93" font-size="11">рыба не всплыла, запах чистый, мясо упругое —</text>
+<text x="76" y="460" fill="#FF7B93" font-size="11">иначе выбросить без дегустации</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Хранение солонины" data-note="В рассоле при +2…+8 °C: мясо до 6–12 мес, рыба до 3–6 мес. Без рассола (в ящике с солью/опилками): 1–3 мес. Перед едой — вымачивание. Поверхность рассола должна быть чистой: плёнку/пену снимать, гнёт мыть. Мясо потемнело до коричневого — норма; серо-зелёное, слизь, запах — брак без пробования. Крепость рассола со временем падает (сок) — доливать свежий 10%.">
+<g fill="#8a5a3a" stroke="#c99b6a" stroke-width="2.5">
+<rect x="560" y="330" width="90" height="60" rx="8"/><rect x="560" y="400" width="90" height="60" rx="8"/>
+</g>
+<path d="M560 360 h90" stroke="#4d9fe8" stroke-width="14" opacity="0.5"/>
+<rect x="560" y="336" width="90" height="8" fill="#4d9fe8" opacity="0.6"/>
+<path d="M670 360 h40" stroke="#8fa6bf" stroke-width="2.5" marker-end="url(#arwD04)"/>
+<g fill="#5c6a72">
+<rect x="720" y="330" width="80" height="130" rx="6"/>
+</g>
+<g fill="#D6E3F0" opacity="0.5">
+<rect x="730" y="345" width="60" height="20" rx="4"/><rect x="730" y="375" width="60" height="20" rx="4"/><rect x="730" y="405" width="60" height="20" rx="4"/>
+</g>
+<text x="560" y="492" fill="#8fa6bf" font-size="11">в рассоле +2…+8: мясо 6–12 мес, рыба 3–6 мес;</text>
+<text x="560" y="508" fill="#8fa6bf" font-size="11">плёнку снимать, крепость доливать</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="500" width="420" height="126" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="524" fill="#FF7B93" font-size="13" font-weight="bold">STOP! СОЛЬ И ЗДОРОВЬЕ</text>
+<text x="76" y="546" fill="#F3D9DD" font-size="11">солонина — не еда каждый день: избыток соли = почки/давление;</text>
+<text x="76" y="562" fill="#F3D9DD" font-size="11">вымачивать перед готовкой обязательно</text>
+<text x="76" y="584" fill="#F3D9DD" font-size="11">сомнительный продукт (слизь, серый цвет, запах)</text>
+<text x="76" y="600" fill="#F3D9DD" font-size="11">выбрасывать БЕЗ пробы на язык — ботулотоксин</text>
+<text x="76" y="616" fill="#F3D9DD" font-size="11">без вкуса и запаха (03-06)</text>
+</g>
+
+<rect x="560" y="540" width="376" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="564" fill="#B8D94F" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="576" y="586" fill="#D6E3F0" font-size="11">1 сухая 20–30 г/кг · 2 тузлук 80–100 г/л</text>
+<text x="576" y="604" fill="#D6E3F0" font-size="11">3 тара · 4 рыба пошагово · 5 хранение</text>
+<text x="576" y="622" fill="#8fa6bf" font-size="11">03-04 · Wikipedia: Salt-cured meat, Brining</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm05">
+  <div class="asm-head"><span class="asm-title">03-05 · КВАШЕНИЕ: капуста, рассол 2%, температура и сроки</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwD05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8D94F"/></marker>
+<pattern id="gridD05" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#252c12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridD05)"/>
+<text x="24" y="34" fill="#B8D94F" font-size="17" font-weight="bold">03-05 · КВАШЕНИЕ: капуста, рассол 2%, температура и сроки</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">молочнокислые бактерии живут на капусте сами · задача — дать им условия: соль, бескислородная среда под рассолом, прохлада</text>
+
+<g class="asm-step" data-n="1" data-name="Рецепт-эталон: 20 г соли на кг капусты" data-note="Капуста поздних сортов (сентябрь–ноябрь, белая плотная) — 10 кг; соль каменная БЕЗ йода — 200 г (2%); морковь 300–500 г (сахар+цвет); можно: яблоки, клюква, тмин, лавр. Ранняя зелёная капуста квасится плохо (мало сахара, мягкая). Сахар кормит бактерии → молочная кислота → консервант.">
+<g fill="#7BC96F" stroke="#4a7a3a" stroke-width="2">
+<circle cx="120" cy="150" r="40"/>
+</g>
+<path d="M90 130 q30 -14 60 0 M86 150 q34 -14 68 0 M90 170 q30 -14 60 0" fill="none" stroke="#4a7a3a" stroke-width="2.5"/>
+<g fill="#D6E3F0" opacity="0.9">
+<circle cx="200" cy="140" r="3"/><circle cx="216" cy="158" r="3"/><circle cx="196" cy="168" r="3"/>
+</g>
+<g fill="#FF9E42">
+<circle cx="236" cy="150" r="7"/><circle cx="230" cy="172" r="7"/>
+</g>
+<text x="60" y="222" fill="#8fa6bf" font-size="11">10 кг капусты + 200 г соли (2%) + морковь;</text>
+<text x="60" y="238" fill="#8fa6bf" font-size="11">соль каменная, йодированная НЕ годится</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Нарезка и жамканье" data-note="Шинковка 2–3 мм (тоньше = больше сока, мягче результат). Сложить слоями в тару, каждый пересыпать солью и ЖАТЬ руками/толкушкой до обильного сока. Сок должен покрыть капусту на 2–3 см — не покрыл: гнёт тяжелее или долить рассол 2% (20 г/л кипячёной воды). Тара: стеклянная/деревянная/эмаль, не металл.">
+<g stroke="#93B5CF" stroke-width="3" fill="none">
+<path d="M340 130 h160 v90 a16 16 0 0 1 -16 16 h-128 a16 16 0 0 1 -16 -16 Z"/>
+</g>
+<g stroke="#B8D94F" stroke-width="2.5">
+<path d="M356 150 h128 M356 164 h128 M356 178 h128 M356 192 h128"/>
+</g>
+<path d="M420 100 v34" stroke="#e8c8a0" stroke-width="10" stroke-linecap="round"/>
+<g fill="#4d9fe8" opacity="0.5">
+<rect x="352" y="200" width="136" height="24" rx="6"/>
+</g>
+<text x="330" y="264" fill="#8fa6bf" font-size="11">шинковка 2–3 мм, жать до сока;</text>
+<text x="330" y="280" fill="#8fa6bf" font-size="11">сок покрывает на 2–3 см или долить 2%</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Гнёт и первые 2–3 дня: +18…+22 °C" data-note="Гнёт: тарелка/доска + камень (3–5 кг на 10 кг капусты). Температура старта +18…+22 °C: брожение видно через сутки — пена, пузырьки, кисловатый запах. Ежедневно 1–2 раза ПРОТЫКАТЬ до дна деревянной палкой: выпускать CO₂ (не выпускать — горечь). Пена — снимать. 2–3 дня при комнатной → убрать в холод.">
+<g stroke="#8fa6bf" stroke-width="2.5" fill="none">
+<circle cx="620" cy="180" r="5"/><circle cx="640" cy="150" r="8"/><circle cx="660" cy="190" r="6"/>
+<circle cx="680" cy="140" r="10"/><circle cx="610" cy="130" r="6"/>
+</g>
+<path d="M580 210 h140" stroke="#93B5CF" stroke-width="4"/>
+<path d="M600 210 v-70" stroke="#e8c8a0" stroke-width="8" stroke-linecap="round"/>
+<text x="520" y="248" fill="#8fa6bf" font-size="11">пузырьки CO₂ = брожение идёт;</text>
+<text x="520" y="264" fill="#8fa6bf" font-size="11">протыкать 1–2 р/день, пену снимать</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Дозревание в холоде: +2…+8 °C, 2–4 недели" data-note="После активной фазы — в погреб/холодильник (+2…+8 °C): вкус набирается 2–4 недели (кислота растёт медленно, сахар уходит). Готово: хрустящая, кисло-солёная, рассол прозрачно-мутноватый. Хранение: под рассолом в холоде 6–8 месяцев. Рассол слит/капуста оголилась — плесень за сутки: всегда придавлена и покрыта.">
+<rect x="760" y="100" width="176" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="776" y="124" fill="#B8D94F" font-size="12" font-weight="bold">4 · ХОЛОД</text>
+<text x="776" y="146" fill="#D6E3F0" font-size="11">+2…+8 °C</text>
+<text x="776" y="164" fill="#D6E3F0" font-size="11">2–4 недели</text>
+<text x="776" y="182" fill="#D6E3F0" font-size="11">до зрелости</text>
+<text x="776" y="204" fill="#D6E3F0" font-size="11">хранение</text>
+<text x="776" y="222" fill="#D6E3F0" font-size="11">6–8 мес</text>
+<text x="776" y="244" fill="#8fa6bf" font-size="11">всегда под</text>
+<text x="776" y="260" fill="#8fa6bf" font-size="11">рассолом!</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Другие квашения" data-note="Огурцы: рассол 5% (50 г/л), пряности (укроп, хрен, чеснок, дубовый лист), 3–5 дней при +20 → в холод. Яблоки мочёные: 1–1,5% соль + 2–3% сахар/мёд, солод или ржаная мука. Помидоры: 6–7%. Универсально: 2% для «своего сока» (капуста), 5–6% рассол для плотных овощей. Свёкольный квас: 3% рассол, хлебная корка, 3–5 дней.">
+<rect x="60" y="330" width="420" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="354" fill="#B8D94F" font-size="12" font-weight="bold">5 · ТАБЛИЦА РАССОЛОВ</text>
+<text x="76" y="376" fill="#D6E3F0" font-size="11">капуста в соку: 2% · огурцы: 5% · помидоры: 6–7%</text>
+<text x="76" y="394" fill="#D6E3F0" font-size="11">яблоки мочёные: 1–1,5% соль + 2–3% сахар</text>
+<text x="76" y="412" fill="#D6E3F0" font-size="11">свёкла/квас: 3% + корка ржаного хлеба</text>
+<text x="76" y="434" fill="#8fa6bf" font-size="11">всё: старт 2–5 дней при +20 °C, потом в холод;</text>
+<text x="76" y="450" fill="#8fa6bf" font-size="11">всё: под рассолом, гнёт, чистая посуда</text>
+</g>
+
+<g class="dim-layer">
+<rect x="540" y="330" width="396" height="140" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="556" y="354" fill="#FF7B93" font-size="13" font-weight="bold">STOP! КОГДА КВАШЕНИЕ СТАЛО ЯДОМ</text>
+<text x="556" y="378" fill="#F3D9DD" font-size="11">слизь, тянущийся рассол, гнилостный запах, чёрные/розовые</text>
+<text x="556" y="394" fill="#F3D9DD" font-size="11">пятна, мягкая как тряпка капуста — ВЫБРОСИТЬ без пробы;</text>
+<text x="556" y="416" fill="#F3D9DD" font-size="11">белая плёнка (дрожжи каам) на поверхности — снять, продукт</text>
+<text x="556" y="432" fill="#F3D9DD" font-size="11">под ней жив; плесень ПУШИСТАЯ цветная — брак целиком;</text>
+<text x="556" y="454" fill="#F3D9DD" font-size="11">бомбажная банка (вздутая крышка) у квашеного — не есть</text>
+</g>
+
+<rect x="60" y="490" width="876" height="136" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="514" fill="#B8D94F" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="76" y="536" fill="#D6E3F0" font-size="11">1 рецепт 2% · 2 нарезка и жамканье · 3 старт +18…+22 °C, протыкать · 4 холод 2–4 недели · 5 другие рассолы</text>
+<text x="76" y="560" fill="#8fa6bf" font-size="11">Формула: капуста квасится «сама» — бактерии с листьев; соль дозирует: мало — гниль, много (4%+) — бактерии не запустятся.</text>
+<text x="76" y="578" fill="#8fa6bf" font-size="11">Витамин C в квашеной капусте сохраняется месяцами — главный антицинготный продукт зимы (05-медицина, 04-агро).</text>
+<text x="76" y="600" fill="#8fa6bf" font-size="11">03-05 · Wikipedia: Sauerkraut, Lacto-fermentation, Pickling</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm06">
+  <div class="asm-head"><span class="asm-title">03-06 · БОТУЛИЗМ И ГЕРМЕТИЗАЦИЯ: где домашняя консервация убивает</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwD06" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8D94F"/></marker>
+<pattern id="gridD06" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#252c12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridD06)"/>
+<text x="24" y="34" fill="#FF7B93" font-size="17" font-weight="bold">03-06 · БОТУЛИЗМ И ГЕРМЕТИЗАЦИЯ: где домашняя консервация убивает</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">Clostridium botulinum: споры выживают в кипятке (100 °C), растут БЕЗ кислорода, токсин без вкуса и запаха</text>
+
+<g class="asm-step" data-n="1" data-name="Треугольник ботулизма" data-note="Опасность = три условия сразу: ① низкая кислотность (pH &gt; 4,6: мясо, рыба, грибы, большинство овощей НЕ кислые), ② нет кислорода (герметичная банка, вакуум, колбаса в оболочке, масло с травами), ③ тёплое хранение (&gt;+4 °C). Убери любое — безопасно. Кислые продукты (pH &lt; 4,6: капуста/квашение, маринады с уксусом, ягоды) — ботулизм не растёт.">
+<g fill="#0d2038" stroke="#31506f" stroke-width="2">
+<circle cx="130" cy="150" r="46"/><circle cx="230" cy="150" r="46"/><circle cx="180" cy="240" r="46"/>
+</g>
+<text x="106" y="146" fill="#D6E3F0" font-size="11">pH &gt; 4,6</text><text x="98" y="162" fill="#8fa6bf" font-size="10">не кислое</text>
+<text x="204" y="146" fill="#D6E3F0" font-size="11">нет O₂</text><text x="196" y="162" fill="#8fa6bf" font-size="10">герметично</text>
+<text x="158" y="236" fill="#D6E3F0" font-size="11">тепло</text><text x="148" y="252" fill="#8fa6bf" font-size="10">&gt; +4 °C</text>
+<g fill="#FF7B93" opacity="0.35">
+<circle cx="180" cy="176" r="16"/>
+</g>
+<text x="60" y="322" fill="#FF7B93" font-size="11">три условия СРАЗУ = токсин;</text>
+<text x="60" y="338" fill="#8fa6bf" font-size="11">убери одно — безопасно</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Почему кипячения мало: споры vs токсин" data-note="Споры Clostridium выдерживают кипячение ЧАСАМИ — убиваются только при 121 °C (автоклав) или... никак в домашних условиях. НО сам токсин разрушается кипячением 10 минут. Поэтому: домашние консервы низкокислотные ПЕРЕД ЕДОЙ кипятить 10 мин — последняя линия защиты. Автоклав без манометра и контроля — иллюзия безопасности.">
+<g fill="#93B5CF" opacity="0.8">
+<circle cx="400" cy="150" r="14"/><circle cx="440" cy="170" r="14"/><circle cx="416" cy="200" r="14"/>
+</g>
+<g fill="#FF7B93">
+<circle cx="400" cy="150" r="5"/><circle cx="440" cy="170" r="5"/><circle cx="416" cy="200" r="5"/>
+</g>
+<rect x="480" y="130" width="140" height="100" rx="10" fill="none" stroke="#e8c84a" stroke-width="3"/>
+<g stroke="#e8c84a" stroke-width="2" fill="none">
+<path d="M490 160 q14 -10 28 0 q14 10 28 0 q14 -10 28 0 M490 190 q14 -10 28 0 q14 10 28 0 q14 -10 28 0"/>
+</g>
+<text x="480" y="252" fill="#8fa6bf" font-size="11">100 °C (кипяток) споры НЕ берёт;</text>
+<text x="480" y="268" fill="#8fa6bf" font-size="11">121 °C автоклав — берёт;</text>
+<text x="480" y="284" fill="#8fa6bf" font-size="11">токсин гибнет: 10 мин кипения</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Красный список: что НЕ консервировать дома герметично" data-note="БЕЗ промышленного автоклава: мясо, рыба, грибы, зелёный горошек/фасоль/кукуруза, кабачковая икра, свёкла, морковь, тыква — всё низкокислотное в масле/собственном соку. Домашняя колбаса/окорок в жиру (confit) — только холодное хранение и быстро. Масло с чесноком/травами — холодильник, 1–2 недели. Грибы в масле под крышкой — классика отравлений.">
+<rect x="700" y="100" width="236" height="220" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="716" y="124" fill="#FF7B93" font-size="12" font-weight="bold">3 · НЕ ДЕЛАТЬ ДОМА</text>
+<text x="716" y="146" fill="#F3D9DD" font-size="11">мясо/рыба в банки «под крышку»</text>
+<text x="716" y="164" fill="#F3D9DD" font-size="11">грибы в масле под крышкой</text>
+<text x="716" y="182" fill="#F3D9DD" font-size="11">горошек/фасоль/кукуруза</text>
+<text x="716" y="200" fill="#F3D9DD" font-size="11">икра кабачковая, свёкла, тыква</text>
+<text x="716" y="218" fill="#F3D9DD" font-size="11">домашняя колбаса в жиру</text>
+<text x="716" y="236" fill="#F3D9DD" font-size="11">масло с чесноком/травами &gt;2 нед</text>
+<text x="716" y="260" fill="#8fa6bf" font-size="11">МОЖНО: квашение (кислоту дают</text>
+<text x="716" y="276" fill="#8fa6bf" font-size="11">бактерии), маринады с уксусом,</text>
+<text x="716" y="292" fill="#8fa6bf" font-size="11">ягоды/фрукты (кислые), сушка,</text>
+<text x="716" y="308" fill="#8fa6bf" font-size="11">засолка крепкая, копчение+холод</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Безопасные альтернативы хранения" data-note="Мясо/рыба: засолка крепкая + холод (03-04), копчение холодное + проветривание (03-02), сушка/вяление до ломкости (03-03), заморозка (если есть лёд/погреб-ледник). Овощи: квашение, маринад с уксусом 4–6% конечной кислотности, сушка, погреб в песке (корнеплоды 04-агро). Грибы: ТОЛЬКО сушка или засолка горячая с 6%+ соли и кислотой, хранение открытое/под гнётом в холоде — никогда «грибы в банке под крышкой».">
+<rect x="60" y="380" width="560" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="404" fill="#B8D94F" font-size="12" font-weight="bold">4 · ЧЕМ ЗАМЕНИТЬ БАНКУ</text>
+<text x="76" y="426" fill="#D6E3F0" font-size="11">мясо/рыба: крепкий посол+холод · копчение+воздух · вяление</text>
+<text x="76" y="444" fill="#D6E3F0" font-size="11">овощи: квашение · маринад (уксус) · сушка · погреб в песке</text>
+<text x="76" y="462" fill="#D6E3F0" font-size="11">грибы: сушка или горячий посол 6%+ под гнётом, в холоде</text>
+<text x="76" y="484" fill="#8fa6bf" font-size="11">общее: кислотность, соль, сухость или холод — вместо герметичности</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Признаки отравления и первая помощь" data-note="Симптомы через 12–36 ч (иногда до 8 суток): туман в глазах/двоение, сухость во рту, речь и глотание нарушены, слабость сверху вниз (лицо→шея→руки→дыхание). БЕЗ температуры обычно. Это НЕ «обычное отравление» — срочно врач/антидот, искусственное дыхание при параличе. До врача: рвота если съел недавно, вода, покой. Смертность без лечения высокая; банка вздутая/мутная/пузырьки/запах странный — утилизировать кипячением 30 мин (токсин в сток), не пробуя.">
+<rect x="660" y="380" width="276" height="246" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="676" y="404" fill="#FF7B93" font-size="13" font-weight="bold">5 · СИМПТОМЫ 12–36 Ч</text>
+<text x="676" y="428" fill="#F3D9DD" font-size="11">двоение/туман в глазах, сухость рта</text>
+<text x="676" y="446" fill="#F3D9DD" font-size="11">речь/глотание нарушены</text>
+<text x="676" y="464" fill="#F3D9DD" font-size="11">слабость СВЕРХУ ВНИЗ: лицо →</text>
+<text x="676" y="480" fill="#F3D9DD" font-size="11">шея → руки → дыхание</text>
+<text x="676" y="498" fill="#F3D9DD" font-size="11">температуры обычно НЕТ</text>
+<text x="676" y="520" fill="#FF7B93" font-size="11">немедленно врач/антидот,</text>
+<text x="676" y="536" fill="#FF7B93" font-size="11">дыхание поддерживать</text>
+<text x="676" y="558" fill="#F3D9DD" font-size="11">подозрительную банку: не пробуя,</text>
+<text x="676" y="574" fill="#F3D9DD" font-size="11">кипятить 30 мин и слить (токсин</text>
+<text x="676" y="590" fill="#F3D9DD" font-size="11">разрушается), тару прокипятить</text>
+<text x="676" y="612" fill="#8fa6bf" font-size="11">03-06 · CDC Botulism; Wikipedia: Botulism</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="520" width="560" height="106" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="544" fill="#B8D94F" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="76" y="566" fill="#D6E3F0" font-size="11">1 треугольник условий · 2 споры vs токсин · 3 красный список</text>
+<text x="76" y="584" fill="#D6E3F0" font-size="11">4 безопасные альтернативы · 5 симптомы и помощь</text>
+<text x="76" y="606" fill="#8fa6bf" font-size="11">главное правило поселения: сомнительная банка дешевле похорон</text>
+</g>
+
+<rect x="640" y="330" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawB" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга II: добыча</h2>
+  <p class="lead">Ловушки figure-4 и канава, рыболовные снасти от крючка до сети, зерно от цепа до жерновов. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./03-pishcha-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm07">
+  <div class="asm-head"><span class="asm-title">03-07 · ЛОВУШКИ: figure-4, петля, самоловы — работают без тебя</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwD07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8D94F"/></marker>
+<pattern id="gridD07" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#252c12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridD07)"/>
+<text x="24" y="34" fill="#B8D94F" font-size="17" font-weight="bold">03-07 · ЛОВУШКИ: figure-4, петля, самоловы — работают без тебя</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">ловушка дешевле охоты: калорий тратит ноль, работает ночью · 10 ловушек на тропе &gt; одного ружья · проверяй каждые 6–12 ч</text>
+
+<g class="asm-step" data-n="1" data-name="Где ставить: чтение следов" data-note="Ставить не «где красиво», а на звериной инфраструктуре: тропа (утоптанная линия в траве), лаз под кустом/между камнями, водопой, кормушка (обглоданные орехи, погрызы, помёт), лежка. Правило: сужение ландшафта — лучшее место (зверь идёт через лаз, а не вокруг). Приманка: желудь/орех/зерно для грызунов, ягода; мясо — для хищников (ставь дальше от лагеря).">
+<path d="M60 150 q80 -30 160 0 q80 30 160 0" fill="none" stroke="#8a6a44" stroke-width="6" opacity="0.7"/>
+<g fill="#B8D94F" opacity="0.7">
+<ellipse cx="120" cy="140" rx="5" ry="7"/><ellipse cx="150" cy="152" rx="5" ry="7"/><ellipse cx="186" cy="140" rx="5" ry="7"/><ellipse cx="220" cy="155" rx="5" ry="7"/><ellipse cx="256" cy="142" rx="5" ry="7"/>
+</g>
+<circle cx="330" cy="150" r="10" fill="none" stroke="#FF7B93" stroke-width="3"/>
+<path d="M330 132 v-14 M330 168 v14 M312 150 h-14 M348 150 h14" stroke="#FF7B93" stroke-width="2"/>
+<text x="60" y="200" fill="#8fa6bf" font-size="11">тропа + помет + погрызы; целься в сужение (лаз),</text>
+<text x="60" y="216" fill="#8fa6bf" font-size="11">не в открытое поле; приманка рядом, не на ловушке</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Figure-4 deadfall: классика" data-note="Четыре палочки-заточки складываются «четвёркой»: вертикальный кол с затесом, Г-образный рычаг, наклонная подпорка с приманкой, и тяжёлая плита/бревно 15–40 кг на рычаге. Зверь тянет приманку → конструкция складывается → плита падает. Чувствительность регулируется глубиной затесов. Размер плиты под добычу: мышь — 5 кг, заяц — 15–25 кг. Все палочки — сухие твёрдые, затесы острые.">
+<g stroke="#c99b6a" stroke-width="5" stroke-linecap="round">
+<path d="M520 240 v-44"/>
+<path d="M520 200 h44"/>
+<path d="M548 172 l24 56"/>
+<path d="M520 222 h-40"/>
+</g>
+<g fill="#5c4f3a" stroke="#8a6a44" stroke-width="2.5">
+<rect x="470" y="140" width="150" height="26" rx="4"/>
+</g>
+<g fill="#B8D94F">
+<circle cx="586" cy="188" r="6"/>
+</g>
+<path d="M596 176 q20 -6 30 -18" stroke="#8fa6bf" stroke-width="2" fill="none" marker-end="url(#arwD07)"/>
+<text x="440" y="278" fill="#8fa6bf" font-size="11">кол+рычаг+подпорка+плита 15–40 кг;</text>
+<text x="440" y="294" fill="#8fa6bf" font-size="11">приманка на подпорке; затесы острые, сухие</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Петля-удавка на тропе" data-note="Шнур/проволока/конский волос, петля Ø 10–12 см (заяц) на высоте 4–5 пальцев от земли, фиксируется упругой жердью-прутом или грузом. Стенки-воронки из веток сужают тропу до ширины петли (зверь не обходит). Распорка-палочка снизу не даёт петле закрыться пустой. Проверка: петля держит форму, но срывается при рывке 2–3 кг. Материал: шнур из жил (06-03), проволока если есть — держит лучше.">
+<path d="M700 240 q40 -60 80 0" fill="none" stroke="#8a6a44" stroke-width="5"/>
+<path d="M680 250 v-80 M800 250 v-80" stroke="#8a6a44" stroke-width="4"/>
+<g fill="none" stroke="#D6E3F0" stroke-width="2.5">
+<circle cx="740" cy="200" r="26"/>
+</g>
+<path d="M740 226 v24" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M726 250 q14 -10 28 0" fill="none" stroke="#7BC96F" stroke-width="5"/>
+<text x="660" y="286" fill="#8fa6bf" font-size="11">петля Ø10–12 см, центр 4–5 пальцев</text>
+<text x="660" y="302" fill="#8fa6bf" font-size="11">от земли; стенки-воронка сужают тропу</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Ловчая канава и другие самоловы" data-note="Канава 40–60 см глубиной, 30–40 шириной поперёк тропы грызунов, стены отвесные (оббить корой/глиной): мыши/полёвки падают и не вылезают; сверху — лёгкий навес от листьев (видимость) и приманка в канаве. Работает массово: за ночь 5–15 штук. Верша/морда на мыше-тропе (плетёный конус), бочка с мостками и качающейся дощечкой — «колесо» для крыс у зерна.">
+<rect x="60" y="330" width="420" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="354" fill="#B8D94F" font-size="12" font-weight="bold">4 · КАНАВА</text>
+<text x="76" y="376" fill="#D6E3F0" font-size="11">40–60 см глубина, отвесные стены, поперёк тропы;</text>
+<text x="76" y="394" fill="#D6E3F0" font-size="11">навес-маскировка, приманка на дне;</text>
+<text x="76" y="412" fill="#D6E3F0" font-size="11">за ночь: 5–15 грызунов; обход каждые 6–12 ч</text>
+<text x="76" y="434" fill="#8fa6bf" font-size="11">+ верша-конус, качель у амбара</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Правила охоты ловушками" data-note="Проверка каждые 6–12 ч: добыча портится (мухи, хищники), живая мучается. Метки на карте/в голове: 10+ ловушек обойти по кругу утром и вечером. Следы человека маскировать: работать в перчатках/через ткань, не топтаться, посторонних запахов меньше. Ставить ДО того как проголодался: ловушки — фоновая инфраструктура, а не паника. Учёт: 10 поставленных = 1–3 добычи в сутки в хороших угодьях.">
+<rect x="540" y="330" width="396" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="556" y="354" fill="#B8D94F" font-size="12" font-weight="bold">5 · ДИСЦИПЛИНА</text>
+<text x="556" y="376" fill="#D6E3F0" font-size="11">обход 2 раза в сутки; 10+ ловушек на «линию»;</text>
+<text x="556" y="394" fill="#D6E3F0" font-size="11">запах рук — в перчатках/о тряпку; не топтать лаз;</text>
+<text x="556" y="412" fill="#D6E3F0" font-size="11">выход реалистичный: 10 ловушек ≈ 1–3 зверька/сутки</text>
+<text x="556" y="434" fill="#8fa6bf" font-size="11">переставлять пустые места каждые 2–3 дня</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="470" width="876" height="156" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="494" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ЭТИКА И БЕЗОПАСНОСТЬ ЛОВУШЕК</text>
+<text x="76" y="518" fill="#F3D9DD" font-size="11">плита figure-4 бьёт с силой 15–40 кг: ставить на земле, руки не подводить под груз при взводе;</text>
+<text x="76" y="536" fill="#F3D9DD" font-size="11">не ставить у детских троп и стоянок — пометить вехами; петли на крупной тропе могут брать</text>
+<text x="76" y="554" fill="#F3D9DD" font-size="11">домашних животных — на поселениях только deadfall;</text>
+<text x="76" y="576" fill="#F3D9DD" font-size="11">добычу не бросать: проверка 2 раза в сутки — минимум гуманности и гигиены (тушка в жару</text>
+<text x="76" y="594" fill="#F3D9DD" font-size="11">портится за 2–3 часа, опарыш); разделывать сразу, внутренности — подальше от лагеря;</text>
+<text x="76" y="612" fill="#8fa6bf" font-size="11">03-07 · Wikipedia: Deadfall (Figure-4), Snare, Tracking — следы читаются (полевые школы выживания)</text>
+</g>
+
+<rect x="440" y="60" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm08">
+  <div class="asm-head"><span class="asm-title">03-08 · РЫБОЛОВНЫЕ СНАСТИ: крючки, морда, сеть, перемёт</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwD08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8D94F"/></marker>
+<pattern id="gridD08" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#252c12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridD08)"/>
+<text x="24" y="34" fill="#B8D94F" font-size="17" font-weight="bold">03-08 · РЫБОЛОВНЫЕ СНАСТИ: крючки, морда, сеть, перемёт</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">рыба — самый надёжный животный белок у воды · снасти работают сами: поставил утром — забрал вечером</text>
+
+<g class="asm-step" data-n="1" data-name="Крючок из чего угодно" data-note="Гвоздь/булавка/скрепка (загнуть на нагреве), кость птицы (насечка под леску), раковина (стачивание), колючка акации/гледичии, щепка «двойная игла» (заострённая с двух сторон палочка 1–2 см на поводке: рыба глотает — палочка встаёт поперёк). Леска: жилы (06-03), конский волос (8–12 волосков скрутить), шнур крапивный. Поводок на щуку — только проволока/толстая жила.">
+<g stroke="#93B5CF" stroke-width="3" fill="none">
+<path d="M90 130 v30 a14 14 0 1 0 28 0 M118 160 l-8 -10"/>
+<path d="M170 130 v26 a10 10 0 1 0 20 0 M190 156 l-6 -8"/>
+</g>
+<path d="M240 120 l60 30 -60 30 Z" fill="#5c6a72" stroke="#93B5CF" stroke-width="2"/>
+<g stroke="#c99b6a" stroke-width="4" stroke-linecap="round">
+<path d="M350 128 l8 24 M342 152 l16 0"/>
+</g>
+<path d="M358 152 v26" stroke="#D6E3F0" stroke-width="1.5"/>
+<text x="60" y="204" fill="#8fa6bf" font-size="11">гвоздь/булавка · кость · раковина ·</text>
+<text x="60" y="220" fill="#8fa6bf" font-size="11">«двойная игла» — щепка поперёк глотки;</text>
+<text x="60" y="236" fill="#8fa6bf" font-size="11">леска: жилы, конский волос 8–12 нитей</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Морда/верша: плетёный конус" data-note="Конус из прутьев (ива — лучший материал) или сетки на обручах: горло-воронка внутрь, рыба заходит на приманку, выйти не может. Размер 50–80 см, горло Ø 6–10 см. Ставить вдоль берега/в протоке горлом ВНИЗ по течению или к зарослям, пришпилить ко дну, верх — над водой или с поплавком-меткой. Приманка: жмых, хлеб, черви в мешочке. Проверка каждые 6–12 ч (рыба в тесноте задыхается и портится).">
+<g fill="none" stroke="#c99b6a" stroke-width="4">
+<path d="M420 130 L560 100 M420 130 L560 160 M420 130 v0"/>
+<path d="M560 100 v60 M420 118 a30 30 0 0 0 0 24"/>
+</g>
+<g stroke="#c99b6a" stroke-width="1.5" opacity="0.7">
+<path d="M450 116 L450 144 M480 110 L480 150 M510 106 L510 154 M540 102 L540 158"/>
+</g>
+<g fill="#4d9fe8" opacity="0.7">
+<path d="M600 120 q14 -8 22 0 q-8 12 -22 4 Z M610 150 q14 -8 22 0 q-8 12 -22 4 Z"/>
+</g>
+<path d="M596 128 L572 132" stroke="#4d9fe8" stroke-width="2.5" marker-end="url(#arwD08)"/>
+<text x="400" y="204" fill="#8fa6bf" font-size="11">ивовый конус, горло внутрь;</text>
+<text x="400" y="220" fill="#8fa6bf" font-size="11">вдоль берега/протоки, пришить ко дну,</text>
+<text x="400" y="236" fill="#8fa6bf" font-size="11">приманка в мешочке; обход 2 раза в сутки</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Перемёт (долгая удочка)" data-note="Основная верёвка 30–100 м между двумя береговыми кольями/якорями, поводки 30–50 см каждые 1–2 м с крючками (10–50 шт). Насадка: червь, малёк, кишки, хлеб. Ставить поперёк или вдоль бровки на глубине 1,5–3 м; метка-поплавок на середине. Обход 1–2 раза в сутки. Мелкие крючки — на всякую рыбу: плотва, окунь; крупный малёк — судак/щука.">
+<path d="M660 150 h260" stroke="#D6E3F0" stroke-width="2.5"/>
+<g stroke="#D6E3F0" stroke-width="1.5">
+<path d="M690 150 v30 M730 150 v30 M770 150 v30 M810 150 v30 M850 150 v30 M890 150 v30"/>
+</g>
+<g stroke="#93B5CF" stroke-width="2.5" fill="none">
+<path d="M690 180 v8 a8 8 0 1 0 16 0 M730 180 v8 a8 8 0 1 0 16 0 M770 180 v8 a8 8 0 1 0 16 0 M810 180 v8 a8 8 0 1 0 16 0 M850 180 v8 a8 8 0 1 0 16 0 M890 180 v8 a8 8 0 1 0 16 0"/>
+</g>
+<path d="M650 120 v60 M930 120 v60" stroke="#8a6a44" stroke-width="5"/>
+<circle cx="790" cy="120" r="7" fill="#FF7B93"/>
+<text x="650" y="224" fill="#8fa6bf" font-size="11">30–100 м, поводки 30–50 см каждые 1–2 м,</text>
+<text x="650" y="240" fill="#8fa6bf" font-size="11">10–50 крючков; бровка 1,5–3 м; метка-поплавок</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Сеть: плетение и постановка" data-note="Плетётся из крапивного/липкового шнура, жил, волоса (06-03) на шаблоне-планке (ячея 3–6 см под рыбу 200+ г; мелкая 1,5–2 см — сорога). Полотно 1,5–2 м высотой, 10–30 м длиной; верх — шнур с поплавками (сухая ольха/кора), низ — грузила (камни в оплётке/глина обожжённая). Посадка 2:3 (шнур короче полотна — сеть стоит «гармошкой»). Ставить вдоль берега/поперёк протоки, концы — колья. Сетью перекрывать ВСЮ реку нельзя: оставляй проход рыбе.">
+<g stroke="#8fa6bf" stroke-width="1.5" fill="none" opacity="0.8">
+<path d="M60 300 L100 330 L140 300 L180 330 L220 300 L260 330 L300 300 M60 330 L100 360 L140 330 L180 360 L220 330 L260 360 L300 330 M60 360 L100 390 L140 360 L180 390 L220 360 L260 390 L300 360"/>
+<path d="M100 330 L100 300 M140 330 v60 M180 330 v60 M220 330 v60 M260 330 v60"/>
+</g>
+<path d="M50 296 h260" stroke="#D6E3F0" stroke-width="3"/>
+<g fill="#c99b6a">
+<circle cx="80" cy="290" r="5"/><circle cx="140" cy="290" r="5"/><circle cx="200" cy="290" r="5"/><circle cx="260" cy="290" r="5"/>
+</g>
+<path d="M50 396 h260" stroke="#5c6a72" stroke-width="3"/>
+<g fill="#5c6a72">
+<rect x="100" y="400" width="10" height="8" rx="2"/><rect x="180" y="400" width="10" height="8" rx="2"/><rect x="260" y="400" width="10" height="8" rx="2"/>
+</g>
+<text x="60" y="436" fill="#8fa6bf" font-size="11">ячея 3–6 см; посадка 2:3 (гармошка);</text>
+<text x="60" y="452" fill="#8fa6bf" font-size="11">поплавки сверху, груз снизу; вдоль берега</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Простые способы без снастей" data-note="Запрудить ручей камнями+ветками, оставить окно с мордой/вершей. Бродень-ловушка «стакан» из бересты/ПЭТ с приманкой у берега на малька. Ночью: свет факела над водой — рыба подплывает, брать острогой (рогатина 3–5 зубцов). Глушение — варварство и муть (рыба уходит) — только в крайнем случае. Рачница: кусок мяса на сетке в яме. Черви/личинки из трухлявого пня — насадка бесплатная.">
+<rect x="380" y="300" width="556" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="396" y="324" fill="#B8D94F" font-size="12" font-weight="bold">5 · БЕЗ СЕТЕЙ</text>
+<text x="396" y="346" fill="#D6E3F0" font-size="11">запруда с окном под морду · берестяной стакан на малька</text>
+<text x="396" y="364" fill="#D6E3F0" font-size="11">ночь+факел+острога · рачница (мясо на сетке)</text>
+<text x="396" y="382" fill="#D6E3F0" font-size="11">насадка: черви из пня, малёк, кишки, хлеб</text>
+<text x="396" y="404" fill="#FF7B93" font-size="11">глушение — только крайность: муть выгоняет рыбу;</text>
+<text x="396" y="420" fill="#FF7B93" font-size="11">реку сетью не перекрывать целиком — проход рыбе</text>
+<text x="396" y="440" fill="#8fa6bf" font-size="11">удочка-донка с колокольчиком из гильзы — ночная вахта</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="470" width="876" height="156" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="494" fill="#FF7B93" font-size="13" font-weight="bold">STOP! РЫБА И ОТРАВЛЕНИЯ</text>
+<text x="76" y="518" fill="#F3D9DD" font-size="11">рыба портится быстрее мяса: жабры красные, глаза ясные, мясо упругое — свежая;</text>
+<text x="76" y="536" fill="#F3D9DD" font-size="11">мутные глаза, слизь, запах тины/аммиака, ямка не расправляется — выбросить;</text>
+<text x="76" y="558" fill="#F3D9DD" font-size="11">сырую рыбу не есть (глисты, дифиллоботриоз): прожарка/варка/засол крепкий 2+ недели;</text>
+<text x="76" y="576" fill="#F3D9DD" font-size="11">икру/молоки проваривать; хищную рыбу из стоячей воды с цветением — не есть (токсины);</text>
+<text x="76" y="598" fill="#F3D9DD" font-size="11">у воды: крючки в подсумке закрыты, острогой не махать у людей, сеть ставить с берега —</text>
+<text x="76" y="614" fill="#F3D9DD" font-size="11">не заходить глубоко в холодной воде без страховки (судорога)
+03-08 · Wikipedia: Fishing weir, Gill net, Fish trap</text>
+</g>
+
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm09">
+  <div class="asm-head"><span class="asm-title">03-09 · ЗЕРНО: зернотёрка, жернова, крупорушка — от колоса до каши</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwD09" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8D94F"/></marker>
+<pattern id="gridD09" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#252c12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridD09)"/>
+<text x="24" y="34" fill="#B8D94F" font-size="17" font-weight="bold">03-09 · ЗЕРНО: зернотёрка, жернова, крупорушка — от колоса до каши</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">зерно — калории, которые хранятся годами · три операции: обмолот → обрушивание → помол · всё из камня и дерева</text>
+
+<g class="asm-step" data-n="1" data-name="Обмолот: зерно из колоса" data-note="Сухие снопы бьют цепом (две палки 80 и 50 см, связанные кожей) по току — утоптанной площадке; или трут колосья в ладонях/о корзину. Крупно: снопы волочат по зубатой доске (молотильная доска). Веяние: подбрасывать лопатой на ветру — мякина улетает, зерно падает столбом. Сито из прутьев/кожи с дырами — отсекает солому. Выход: из 1 снопа пшеницы ~0,4–0,6 кг зерна.">
+<g stroke="#c99b6a" stroke-width="5" stroke-linecap="round">
+<path d="M120 180 L180 120"/>
+<path d="M180 120 L230 150"/>
+</g>
+<g stroke="#e8c84a" stroke-width="3" fill="none">
+<path d="M100 200 l16 -8 M112 216 l20 -12"/>
+</g>
+<path d="M260 160 q30 -20 50 -8" stroke="#8fa6bf" stroke-width="2" fill="none" marker-end="url(#arwD09)"/>
+<g stroke="#8fa6bf" stroke-width="1.5" fill="none" opacity="0.8">
+<path d="M330 140 q20 -6 34 -18 M340 156 q24 -4 40 -12 M336 172 q26 0 44 -6"/>
+</g>
+<g fill="#B8D94F">
+<circle cx="326" cy="196" r="3"/><circle cx="338" cy="204" r="3"/><circle cx="322" cy="208" r="3"/>
+</g>
+<text x="60" y="250" fill="#8fa6bf" font-size="11">цеп 80+50 см; ток утоптанный; веяние на ветру:</text>
+<text x="60" y="266" fill="#8fa6bf" font-size="11">мякина летит, зерно столбом; 1 сноп ≈ 0,4–0,6 кг</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Зернотёрка: самый простой помол" data-note="Плоский камень-плита (зернотёрка) 40×30 см + камень-кулачок (пест) длиной под ладонь. Зерно слоем 1 зерно, круговые/возвратные движения с нажимом корпусом. Производительность: 0,5–1 кг муки грубого помола за час работы — тяжело, но работает с неолита. Плиту слегка наклонить/положить на колени, подсыпать по горсти. Мука грубая (крупка) — на кашу и лепёшки годится без отсева.">
+<g fill="#5c6a72" stroke="#93B5CF" stroke-width="2.5">
+<path d="M400 220 L620 170 v30 L400 254 Z"/>
+</g>
+<g fill="#8a8f94" stroke="#D6E3F0" stroke-width="2.5">
+<ellipse cx="470" cy="192" rx="34" ry="16" transform="rotate(-12 470 192)"/>
+</g>
+<g fill="#B8D94F">
+<circle cx="530" cy="200" r="3"/><circle cx="548" cy="194" r="3"/><circle cx="540" cy="206" r="3"/><circle cx="560" cy="200" r="3"/>
+</g>
+<path d="M436 176 q24 -12 48 -6" stroke="#D6E3F0" stroke-width="2.5" fill="none" marker-end="url(#arwD09)"/>
+<text x="400" y="292" fill="#8fa6bf" font-size="11">плита 40×30 + кулачок; слой в одно зерно;</text>
+<text x="400" y="308" fill="#8fa6bf" font-size="11">0,5–1 кг муки/час; крупка — сразу в кашу</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Ручные жернова: два круга" data-note="Два круглых камня Ø 30–45 см: нижний (лежень) неподвижен, верхний (бегун) вращается за рукоять; в центре бегуна — глазок под засыпку. Зазор регулируется подкладками/осевым клином: крупно → мельче. Камень выбирать плотный (базальт/гранит/песчаник), НЕ мягкий известняк (каменная пыль в муке стачивает зубы — археологи видят это на черепах!). Ручка на расстоянии R от центра: чем дальше, тем легче крутить. Выход: 2–4 кг/час при работе вдвоём.">
+<g fill="#5c6a72" stroke="#93B5CF" stroke-width="2.5">
+<ellipse cx="790" cy="220" rx="120" ry="34"/>
+<path d="M670 220 v-30 a120 34 0 0 1 240 0 v30" fill="#6b7885"/>
+</g>
+<g fill="#5c6a72" stroke="#D6E3F0" stroke-width="2.5">
+<ellipse cx="790" cy="188" rx="100" ry="28"/>
+</g>
+<ellipse cx="790" cy="188" rx="22" ry="7" fill="#0B1B2E"/>
+<path d="M860 178 h70" stroke="#c99b6a" stroke-width="7" stroke-linecap="round"/>
+<g fill="#B8D94F">
+<circle cx="784" cy="170" r="3"/><circle cx="796" cy="166" r="3"/><circle cx="790" cy="160" r="3"/>
+</g>
+<path d="M700 200 q-14 24 0 44" stroke="#D6E3F0" stroke-width="2" fill="none" stroke-dasharray="4 3" marker-end="url(#arwD09)"/>
+<text x="660" y="300" fill="#8fa6bf" font-size="11">Ø30–45 см; глазок под засыпку; зазор клином;</text>
+<text x="660" y="316" fill="#8fa6bf" font-size="11">камень плотный (не известняк!); 2–4 кг/час вдвоём</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Крупорушка: обрушить плёнку" data-note="Овёс/просо/полба в плёнке — голыми жерновами не берутся: сначала обрушить. Ступа из колоды (дуб/берёза, выжжена и выдолблена): пест бьёт зерно о стенки, плёнка слетает; затем веяние. Или: жернова с большим зазором (не мелят, а сдирают плёнку). Просо после обрушения — пшено; овёс пропарить 30 мин и подсушить — не прогоркнет (овёс жирный, портится за недели). Гречиха: прожарить 10 мин в печи → обрушить в ступе.">
+<rect x="60" y="340" width="420" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="364" fill="#B8D94F" font-size="12" font-weight="bold">4 · ОБРУШИВАНИЕ</text>
+<text x="76" y="386" fill="#D6E3F0" font-size="11">ступа из колоды + пест: бить, плёнка слетает → веять</text>
+<text x="76" y="404" fill="#D6E3F0" font-size="11">просо → пшено; овёс: пропарить 30 мин + сушка</text>
+<text x="76" y="422" fill="#D6E3F0" font-size="11">гречиха: прожарка 10 мин → ступа; полба: жернова</text>
+<text x="76" y="440" fill="#D6E3F0" font-size="11">с большим зазором — сдирают плёнку</text>
+<text x="76" y="462" fill="#8fa6bf" font-size="11">овёс жирный: без пропарки прогоркнет за 2–3 недели</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Хранение зерна и нормы" data-note="Зерно хранится ГОДАМИ при влажности &lt;14% (зубами: кусок колется, а не жуётся) и защите от мышей/жучка. Тара: глиняные корчаги (08-03) с крышками, ларя на ножках-грибках, мешки прожаренные (зерно прогреть 60 °C 30 мин против жучка). Норма потребления: 300–400 г зерна = ~1100–1400 ккал — половина дневной нормы взрослого; семья 4 чел. на год = ~600 кг зерна = ~0,2 га пшеницы (04-агро).">
+<g fill="#8a6a44" stroke="#c99b6a" stroke-width="2.5">
+<path d="M560 400 h120 v70 a14 14 0 0 1 -14 14 h-92 a14 14 0 0 1 -14 -14 Z"/>
+<path d="M552 386 h136 v16 h-136 Z"/>
+</g>
+<g fill="#B8D94F" opacity="0.85">
+<circle cx="590" cy="430" r="3"/><circle cx="610" cy="444" r="3"/><circle cx="632" cy="428" r="3"/><circle cx="650" cy="446" r="3"/><circle cx="600" cy="458" r="3"/><circle cx="640" cy="462" r="3"/>
+</g>
+<rect x="700" y="400" width="236" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="716" y="424" fill="#B8D94F" font-size="12" font-weight="bold">НОРМЫ</text>
+<text x="716" y="446" fill="#D6E3F0" font-size="11">300–400 г зерна ≈ 1100–1400 ккал/сут</text>
+<text x="716" y="464" fill="#D6E3F0" font-size="11">семья 4 чел. на год ≈ 600 кг ≈ 0,2 га</text>
+<text x="716" y="482" fill="#8fa6bf" font-size="11">влажность &lt;14%: зерно колется на зуб</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="500" width="580" height="126" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="524" fill="#B8D94F" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="76" y="546" fill="#D6E3F0" font-size="11">1 обмолот и веяние · 2 зернотёрка · 3 жернова</text>
+<text x="76" y="564" fill="#D6E3F0" font-size="11">4 обрушивание круп · 5 хранение и нормы</text>
+<text x="76" y="588" fill="#FF7B93" font-size="11">STOP: не молоть на известняке/мягком камне — пыль</text>
+<text x="76" y="604" fill="#FF7B93" font-size="11">стачивает зубы; спорынья в колосьях (чёрные «рожки») —</text>
+<text x="76" y="620" fill="#FF7B93" font-size="11">выбраковывать, яд не разрушается варкой</text>
+</g>
+
+<rect x="660" y="500" width="276" height="126" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="676" y="524" fill="#B8D94F" font-size="12" font-weight="bold">ЦЕПОЧКА</text>
+<text x="676" y="546" fill="#D6E3F0" font-size="11">колос → обмолот (цеп) → веяние</text>
+<text x="676" y="564" fill="#D6E3F0" font-size="11">→ обрушивание (ступа) → помол</text>
+<text x="676" y="582" fill="#D6E3F0" font-size="11">(зернотёрка/жернова) → отсев</text>
+<text x="676" y="600" fill="#D6E3F0" font-size="11">→ каша/лепёшка (08-13 хлеб)</text>
+<text x="676" y="620" fill="#8fa6bf" font-size="11">03-09 · Wikipedia: Quern-stone, Threshing, Winnowing</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<script>
+(() => {
+  document.querySelectorAll('.asm').forEach(box => {
+    const svg = box.querySelector('svg');
+    if (!svg) return;
+    const steps = Array.from(svg.querySelectorAll('.asm-step'));
+    const dim = svg.querySelector('.dim-layer');
+    const cap = box.querySelector('.asm-cap');
+    const cnt = box.querySelector('.asm-cnt');
+    if (!steps.length) return;
+    let i = 0;
+    const show = k => {
+      i = Math.max(0, Math.min(steps.length - 1, k));
+      steps.forEach((s, j) => { s.style.opacity = j === i ? '1' : (j < i ? '0.35' : '0'); });
+      const st = steps[i];
+      cap.textContent = (i + 1) + '. ' + (st.dataset.name || '') + ' — ' + (st.dataset.note || '');
+      cnt.textContent = 'деталь ' + (i + 1) + ' из ' + steps.length;
+    };
+    box.querySelector('.asm-prev').addEventListener('click', () => show(i - 1));
+    box.querySelector('.asm-next').addEventListener('click', () => show(i + 1));
+    const db = box.querySelector('.asm-dim');
+    if (db && dim) db.addEventListener('click', () => {
+      dim.style.display = dim.style.display === 'none' ? '' : 'none';
+    });
+    show(0);
+  });
+})();
+</script>
+<!-- ASM-BLOCK-END -->
 <section id="quiz" class="reveal">
   <div class="kicker">Проверка</div>
   <h2>Мини-квиз</h2>

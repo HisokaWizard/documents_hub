@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw609" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid609" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid609)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-09 · ОБУВЬ: мокасины, поршни и стелька из травы</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">обувь шьётся по слепку стопы + 1–1,5 см · кожа: brain tan (мягкая) или сыромять (подошва)</text>
+
+<g class="asm-step" data-n="1" data-name="Выкройка по стопе" data-note="Обвести стопу на картоне/бересте стоя (под весом стопа распластывается — это правильная мерка). Припуск 1–1,5 см. Подошва мокасина = обводка; поршень = обводка + 3 см со всех сторон.">
+<path d="M90 160 q10 -50 40 -60 q40 -14 70 10 q24 20 20 60 q-2 40 -10 70 q-6 24 -40 26 q-40 2 -56 -20 q-18 -24 -24 -86" fill="none" stroke="#E07A5F" stroke-width="3"/>
+<path d="M78 148 q12 -54 44 -64 q44 -16 76 10 q26 22 22 66 q-2 44 -12 76 q-6 26 -42 28 q-44 2 -62 -22 q-20 -26 -26 -94" fill="none" stroke="#8fa6bf" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="70" y="300" fill="#8fa6bf" font-size="12">стоя, под весом: +1–1,5 см мокасин,</text>
+<text x="70" y="316" fill="#8fa6bf" font-size="12">+3 см поршень</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Мокасин: детали" data-note="Подошва (1 шт) + союзка/вампа (Т-образная деталь на подъём) + задник (полоса вокруг пятки). Кожа brain tan или дублёная 2–3 мм. Шьётся наизнанку, потом выворачивается.">
+<path d="M330 130 q20 -30 60 -30 q40 0 60 30 q16 26 10 60 q-6 34 -20 60 q-10 18 -50 18 q-40 0 -50 -18 q-14 -26 -20 -60 q-6 -34 10 -60" fill="none" stroke="#c99b6a" stroke-width="3"/>
+<path d="M360 110 q40 -14 80 0 v100 q-40 14 -80 0 Z" fill="#8a5a3a" opacity="0.6" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M480 160 q40 -10 80 10 l-20 70 q-40 -14 -70 -6" fill="none" stroke="#c99b6a" stroke-width="3"/>
+<text x="330" y="252" fill="#8fa6bf" font-size="12">подошва</text>
+<text x="380" y="100" fill="#8fa6bf" font-size="12">союзка</text>
+<text x="500" y="150" fill="#8fa6bf" font-size="12">задник</text>
+<text x="330" y="272" fill="#8fa6bf" font-size="12">шить наизнанку → вывернуть</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Сборка: седельный шов" data-note="Проколы шилом по разметке 4–5 мм от края, шаг 5 мм. Две иглы с вощёной нитью навстречу (седельный шов): даже если нить перетрётся — шов не распустится. Нитку натягивать равномерно, не прорезая кожу.">
+<g stroke="#E07A5F" stroke-width="3" fill="none">
+<path d="M620 120 q30 20 0 40 q-30 20 0 40 q30 20 0 40"/>
+<path d="M660 120 q-30 20 0 40 q30 20 0 40 q-30 20 0 40"/>
+</g>
+<g stroke="#93B5CF" stroke-width="2.5">
+<path d="M596 130 h14 M596 170 h14 M596 210 h14 M676 130 h14 M676 170 h14 M676 210 h14"/>
+</g>
+<text x="600" y="272" fill="#8fa6bf" font-size="12">две иглы навстречу, вощёная нить,</text>
+<text x="600" y="288" fill="#8fa6bf" font-size="12">5 мм от края, шаг 5 мм</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Поршни (постолы): обувь за час" data-note="Прямоугольник сыромяти/бересты/шины вокруг стопы, края собрать на шнурок, шнурок вокруг щиколотки. Нулевой крой, чинится в поле. Под низ — сено/трава/ткань (тепло + комфорт). Историческая обувь половины Евразии.">
+<rect x="740" y="120" width="180" height="110" rx="12" fill="#c99b6a" opacity="0.8" stroke="#8a6a44" stroke-width="2.5"/>
+<path d="M750 130 q80 -16 160 0 M750 220 q80 16 160 0" fill="none" stroke="#E07A5F" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M830 175 q-40 20 -80 10 M830 175 q40 20 80 10" fill="none" stroke="#B8D94F" stroke-width="3.5"/>
+<text x="700" y="272" fill="#8fa6bf" font-size="12">стяжка по краю шнуром,</text>
+<text x="700" y="288" fill="#8fa6bf" font-size="12">обмотка вокруг щиколотки</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Стелька и утепление" data-note="Сухая трава/сено 1–2 см в обувь = изоляция от земли (вспомни 06-01: земля крадёт тепло). Менять ежедневно. Войлок из шерсти (свалять мокрую шерсть с мылом 08-12) — стельки многоразовые. Мех внутрь — зимний вариант.">
+<path d="M90 400 q80 -24 180 0 q30 10 24 26 q-6 16 -36 10 q-90 -16 -140 4 q-24 8 -30 -12" fill="#8a5a3a" opacity="0.75" stroke="#c99b6a" stroke-width="2.5"/>
+<g stroke="#B8D94F" stroke-width="2.5">
+<path d="M120 404 q10 -14 24 -8 M160 398 q10 -14 24 -8 M200 398 q10 -14 24 -8 M240 402 q10 -14 24 -8"/>
+</g>
+<text x="90" y="470" fill="#8fa6bf" font-size="12">трава 1–2 см, менять ежедневно;</text>
+<text x="90" y="486" fill="#8fa6bf" font-size="12">войлок/мех — многоразовые стельки</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Уход и подошва" data-note="Кожаная подошва скользит и стирается: нашивай заплатки из сыромяти/шины, или ходи по росе аккуратно. Сушить обувь ТОЛЬКО вдали от огня (сыромять от жара каменеет и трескается), набив травой/бумагой. Прожировать раз в сезон.">
+<rect x="380" y="380" width="260" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="396" y="404" fill="#E07A5F" font-size="12" font-weight="bold">6 · УХОД</text>
+<text x="396" y="428" fill="#D6E3F0" font-size="12">сушка вдали от огня, набивка</text>
+<text x="396" y="446" fill="#D6E3F0" font-size="12">подошва: сыромять/шина заплатками</text>
+<text x="396" y="464" fill="#D6E3F0" font-size="12">жировка раз в сезон</text>
+<text x="396" y="486" fill="#FF7B93" font-size="12">мокрую сыромять не тянуть —</text>
+<text x="396" y="502" fill="#FF7B93" font-size="12">сядет на полразмера</text>
+<rect x="660" y="380" width="276" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="676" y="404" fill="#E07A5F" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="676" y="426" fill="#D6E3F0" font-size="11">1 слепок стопы (+1,5/3 см)</text>
+<text x="676" y="444" fill="#D6E3F0" font-size="11">2 детали мокасина</text>
+<text x="676" y="462" fill="#D6E3F0" font-size="11">3 седельный шов · 4 поршни</text>
+<text x="676" y="480" fill="#D6E3F0" font-size="11">5 стелька · 6 уход/подошва</text>
+</g>
+
+<g class="dim-layer">
+<rect x="90" y="520" width="846" height="94" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="106" y="544" fill="#E07A5F" font-size="13" font-weight="bold">ПРОВЕРКИ</text>
+<text x="106" y="566" fill="#D6E3F0" font-size="12">✅ мокасин сел по ноге, пальцы не упираются на спуске · ✅ шов гладкий, не натирает · ✅ в поршнях нога не «гуляет»</text>
+<text x="106" y="586" fill="#FF7B93" font-size="12">⚠️ натирает = не те припуски: распороть и перешить СРАЗУ (мозоль в лесу = инфекция-риск, модуль 05)</text>
+<text x="106" y="606" fill="#8fa6bf" font-size="12">первая пара — тренировочная из тряпья/старых джинсов: мокасин шьётся за 4–8 ч, поршни за 1 ч</text>
+</g>
+
+<rect x="24" y="330" width="0" height="0" fill="none"/>
+<text x="700" y="330" fill="#8fa6bf" font-size="11">06-09 · Источники: Wikipedia (Moccasin), выкройки поршней</text>
+</svg>

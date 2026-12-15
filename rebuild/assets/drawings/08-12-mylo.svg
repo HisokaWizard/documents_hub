@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw812" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid812" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid812)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-12 · МЫЛО ХОЛОДНЫМ СПОСОБОМ: точная навеска решает</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">жир + KOH/NaOH → мыло + глицерин · ошибка в щёлочи = либо сопля, либо щелочной ожог</text>
+
+<g class="asm-step" data-n="1" data-name="Жиры и их числа омыления" data-note="У каждого жира СВОЁ число омыления (сколько NaOH на грамм). Смешал жиры — считай средневзвешенно. Неизвестный жир — считай по свиному и заложи пережир побольше.">
+<rect x="60" y="110" width="420" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#4FD1C5" font-size="13" font-weight="bold">NaOH на 1 кг жира (SAP, NaOH)</text>
+<text x="76" y="158" fill="#D6E3F0" font-size="12">говяжий жир (tallow)      0,141 кг</text>
+<text x="76" y="178" fill="#D6E3F0" font-size="12">свиной (lard)             0,138 кг</text>
+<text x="76" y="198" fill="#D6E3F0" font-size="12">оливковое масло           0,134 кг</text>
+<text x="76" y="218" fill="#D6E3F0" font-size="12">подсолнечное              0,135 кг</text>
+<text x="76" y="242" fill="#8fa6bf" font-size="11">KOH = ×1,4 от цифры NaOH (мягкое/жидкое мыло)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Пережир (superfat) 5%" data-note="Умысленный НЕДОБОР щёлочи на 5%: часть жира останется свободной — мыло мягче для кожи и гарантированно без свободной щёлочи. Формула: щёлочь = (масса жира × SAP) × 0,95.">
+<rect x="520" y="110" width="416" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="134" fill="#4FD1C5" font-size="13" font-weight="bold">2 · ПЕРЕЖИР 5%</text>
+<text x="536" y="162" fill="#D6E3F0" font-size="14">m(NaOH) = m(жира) × SAP × 0,95</text>
+<text x="536" y="188" fill="#8fa6bf" font-size="12">пример: 1 кг свиного жира →</text>
+<text x="536" y="206" fill="#8fa6bf" font-size="12">1 × 0,138 × 0,95 = 0,131 кг NaOH = 131 г</text>
+<text x="536" y="232" fill="#FF7B93" font-size="12">весы обязательны: «на глазок» = брак/ожог</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Щелочной раствор: щёлочь В ВОДУ" data-note="Воду 33–38% от массы жиров отмерить, и ВСЫПАТЬ щёлочь в воду (не наоборот!), помешивая деревянной/стеклянной палкой. Раствор вскипит до 80–90 °C с едким паром — на воздухе или под тягой. Остудить до 35–45 °C. Посуда: стекло/нержавейка/эмаль без сколов, НЕ алюминий (реагирует с водородом!).">
+<rect x="60" y="290" width="420" height="160" fill="#2b0f18" stroke="#FF7B93" stroke-width="2" rx="6"/>
+<text x="76" y="314" fill="#FF7B93" font-size="13" font-weight="bold">3 · РАСТВОР — STOP!</text>
+<path d="M120 350 h80 l-14 70 h-52 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M128 396 h64" stroke="#4d9fe8" stroke-width="2"/>
+<g fill="#D6E3F0"><circle cx="150" cy="336" r="3"/><circle cx="162" cy="330" r="3"/><circle cx="174" cy="336" r="3"/></g>
+<path d="M162 322 v-18" stroke="#FF7B93" stroke-width="2.5" stroke-dasharray="4 3"/>
+<g fill="none" stroke="#FF7B93" stroke-width="2">
+<path d="M130 380 q6 -8 12 0 M150 372 q6 -8 12 0 M170 380 q6 -8 12 0"/>
+</g>
+<text x="230" y="350" fill="#D6E3F0" font-size="12">щёлочь ВСЫПАТЬ в воду,</text>
+<text x="230" y="368" fill="#D6E3F0" font-size="12">тонкой струйкой, помешивая</text>
+<text x="230" y="392" fill="#FF7B93" font-size="12">пар едкий: очки, перчатки, улица</text>
+<text x="230" y="410" fill="#FF7B93" font-size="12">уксус/вода для смыва рядом</text>
+<text x="230" y="428" fill="#FF7B93" font-size="12">НЕ алюминий · НЕ лить воду в щёлочь</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Жиры: вытопить и процедить" data-note="Сало/жир вытопить на медленном огне с водой, процедить через ткань, остудить. Обе смеси (жир и щелочной раствор) привести к 35–45 °C: горячее = расслоение, холодное = не смешается.">
+<rect x="520" y="290" width="180" height="160" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="314" fill="#4FD1C5" font-size="12" font-weight="bold">4 · ЖИР</text>
+<path d="M550 340 h100 l-12 70 h-76 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="552" y="366" width="96" height="42" fill="#e8d8a0" opacity="0.8"/>
+<path d="M570 428 q10 -14 20 0 M600 428 q10 -14 20 0" fill="none" stroke="#FF9E42" stroke-width="3"/>
+<text x="536" y="442" fill="#8fa6bf" font-size="10">вытопить, процедить, 35–45 °C</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Смешивание до «следа» (trace)" data-note="Влить щелочной раствор в жир, мешать (ложкой/мешалкой) до СЛЕДА: масса густеет как жидкая сметана, струйка с ложки держится на поверхности секунду. Недомешал — расслоится в форме; перемешал до пудинга — не разольёшь.">
+<rect x="730" y="290" width="206" height="160" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="746" y="314" fill="#4FD1C5" font-size="12" font-weight="bold">5 · TRACE (СЛЕД)</text>
+<path d="M770 340 h110 l-14 76 h-82 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="774" y="360" width="102" height="54" fill="#d8c890"/>
+<path d="M824 330 q8 14 -4 26" fill="none" stroke="#d8c890" stroke-width="5"/>
+<text x="746" y="436" fill="#8fa6bf" font-size="10">струйка держится на поверхности</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Форма, тепло, сутки" data-note="Разлить в форму (дерешко, выстланное тканью), укрыть одеялом/сеном (реакция сама греется, 24 ч). Не тревожить, не морозить. Через сутки — твёрдый брусок.">
+<rect x="60" y="480" width="420" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="504" fill="#4FD1C5" font-size="12" font-weight="bold">6 · ФОРМА + ТЕПЛО</text>
+<rect x="90" y="516" width="180" height="50" rx="4" fill="#5c4326" stroke="#D6E3F0" stroke-width="2"/>
+<rect x="98" y="522" width="164" height="38" fill="#d8c890"/>
+<path d="M300 516 q30 -20 60 0 q30 -20 60 0" fill="none" stroke="#c99b6a" stroke-width="6"/>
+<text x="310" y="556" fill="#8fa6bf" font-size="11">одеяло/солома, 24 ч покоя</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Нарезка и curing 4–6 недель" data-note="Нарезать бруски, сушить в тени с проветриванием 4–6 недель: омыление завершается, вода уходит, мыло становится твёрдым и мягким для кожи. Свежее мыло «злое» и быстро размокает. Готовность: брусок твёрдый, pH 7–9 (бумажка), «щиплет язык» — НЕ должен.">
+<rect x="520" y="480" width="416" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="504" fill="#4FD1C5" font-size="12" font-weight="bold">7 · CURING 4–6 НЕДЕЛЬ</text>
+<g fill="#d8c890" stroke="#c99b6a" stroke-width="2">
+<rect x="546" y="520" width="60" height="34" rx="3"/><rect x="616" y="520" width="60" height="34" rx="3"/><rect x="686" y="520" width="60" height="34" rx="3"/><rect x="756" y="520" width="60" height="34" rx="3"/>
+</g>
+<path d="M840 536 q20 -10 40 0 M840 548 q20 10 40 0" stroke="#8fa6bf" stroke-width="2" fill="none"/>
+<text x="536" y="576" fill="#8fa6bf" font-size="11">тень, проветривание, переворот раз в неделю · pH 7–9 готов</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="618" fill="#4FD1C5" font-size="12">проверка на свободную щёлочь: капля фенолфталеина/сок красной капусты — малиновый = щёлочь есть,</text>
+<text x="60" y="636" fill="#4FD1C5" font-size="12">переделывать (переварить с добавкой жира) — на кожу такое нельзя</text>
+</g>
+
+<rect x="660" y="60" width="276" height="40" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="674" y="86" fill="#8fa6bf" font-size="11">08-12 · Источники: Wikipedia (Soap, Saponification)</text>
+</svg>

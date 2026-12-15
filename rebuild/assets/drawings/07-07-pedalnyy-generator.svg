@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw707" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid707" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid707)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-07 · ПЕДАЛЬНАЯ ЭЛЕКТРОСТАНЦИЯ: 100–150 Вт из велосипеда</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">самая доступная «ТЭС» одного человека · человек устойчиво 75–100 Вт, всплески 300+ Вт</text>
+
+<g class="asm-step" data-n="1" data-name="Велосипед на станке" data-note="Заднее колесо вывешено на станке (рогатины из бруса). Рама привязана, руль зафиксирован. Седло по высоте: нога на нижней педали почти прямая.">
+<circle cx="170" cy="400" r="80" fill="none" stroke="#D6E3F0" stroke-width="4"/>
+<circle cx="170" cy="400" r="6" fill="#93B5CF"/>
+<g stroke="#D6E3F0" stroke-width="8" fill="none"><path d="M170 400 L120 300 L260 300 L170 400 M260 300 L300 400 M120 300 L100 260 M260 300 L280 250"/></g>
+<circle cx="300" cy="400" r="26" fill="none" stroke="#8fa6bf" stroke-width="5"/>
+<path d="M100 480 L140 400 M340 480 L300 400" stroke="#9a6b3f" stroke-width="8"/>
+<path d="M80 480 H360" stroke="#8fa6bf" stroke-width="3"/>
+<text x="80" y="510" fill="#8fa6bf" font-size="12">станок: заднее колесо вывешено</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Привод: ролик или цепь" data-note="Ролик прижат к шине заднего колеса (или звёздочка на спицах). Каденс 60–80 об/мин × передача 2,5–3 = колесо ~200 об/мин.">
+<circle cx="262" cy="452" r="16" fill="#3d4f63" stroke="#F5D547" stroke-width="2.5"/>
+<path d="M262 468 V500" stroke="#F5D547" stroke-width="3"/>
+<text x="200" y="540" fill="#F5D547" font-size="12">ролик прижимной</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Автогенератор" data-note="Генератор со свалки (12 В). Его шкив Ø60 мм против колеса Ø680 мм: передаточное ≈11 → при колесе 200 об/мин генератор ~2200 об/мин — рабочий режим.">
+<rect x="420" y="420" width="120" height="70" rx="10" fill="#2a3b52" stroke="#F5D547" stroke-width="2.5"/>
+<circle cx="420" cy="455" r="18" fill="#3d4f63" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M278 452 H402" stroke="#c99b6a" stroke-width="6"/>
+<text x="430" y="450" fill="#F5D547" font-size="12">генератор</text>
+<text x="430" y="468" fill="#F5D547" font-size="11">12 В, шкив Ø60</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Диод / контроллер заряда" data-note="Генератор даёт переменку: мост из 4 диодов (или готовый регулятор генератора). Без диода батарея ночью разрядится обратно в обмотки.">
+<rect x="600" y="430" width="90" height="50" rx="6" fill="#0d2038" stroke="#93B5CF" stroke-width="2.5"/>
+<path d="M622 455 l14 -10 v20 Z M652 455 l14 -10 v20 Z" fill="#93B5CF"/>
+<path d="M540 455 H600" stroke="#F5D547" stroke-width="3"/>
+<text x="596" y="502" fill="#93B5CF" font-size="12">диодный мост</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Аккумулятор 12 В" data-note="Буфер: педали отдыхают, свет горит. Свинцовый авто-АКБ (07-11). Не разряжать ниже 10,5 В.">
+<rect x="730" y="425" width="80" height="60" rx="6" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M745 425 v-10 M795 425 v-10" stroke="#D6E3F0" stroke-width="4"/>
+<text x="742" y="462" fill="#D6E3F0" font-size="13">АКБ 12В</text>
+<path d="M690 455 H730" stroke="#F5D547" stroke-width="3"/>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Предохранитель" data-note="Между батареей и нагрузкой — всегда. Коротыш педали не почувствуют, а провод раскалится.">
+<rect x="840" y="440" width="40" height="14" rx="4" fill="#0d2038" stroke="#FF7B93" stroke-width="2"/>
+<path d="M846 447 h28" stroke="#FF7B93" stroke-width="2"/>
+<path d="M810 455 H840 M880 447 H910" stroke="#F5D547" stroke-width="3"/>
+<text x="826" y="430" fill="#FF7B93" font-size="12">предохранитель</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Нагрузки 12 В" data-note="LED-лампы, зарядка телефона, радио — весь автопарк 12 В со свалок. LED: 5 Вт = свет как 40-ваттная лампа накаливания.">
+<circle cx="920" cy="447" r="14" fill="#F5D547" opacity="0.9"/>
+<path d="M920 433 l-6 -12 M920 433 l6 -12 M920 433 v-16" stroke="#F5D547" stroke-width="2"/>
+<text x="880" y="500" fill="#F5D547" font-size="12">LED и пр.</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="120" fill="#F5D547" font-size="13" font-weight="bold">РАСЧЁТ ОБОРОТОВ</text>
+<text x="60" y="144" fill="#F5D547" font-size="12">каденс 70 об/мин × передача 2,8 ≈ 200 об/мин колеса</text>
+<text x="60" y="164" fill="#F5D547" font-size="12">× (Ø колеса 680 / Ø шкива 60 ≈ 11) ≈ 2200 об/мин ген.</text>
+<text x="60" y="184" fill="#F5D547" font-size="12">мощность на педалях 100–150 Вт → в АКБ ~80–120 Вт</text>
+<text x="60" y="204" fill="#F5D547" font-size="12">час педалей ≈ 0,1 кВт·ч ≈ 20 ч света на LED 5 Вт</text>
+</g>
+
+<rect x="600" y="80" width="336" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="102" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="614" y="124" fill="#D6E3F0" font-size="12">1 велосипед на станке</text>
+<text x="614" y="143" fill="#D6E3F0" font-size="12">2 прижимной ролик привода</text>
+<text x="614" y="162" fill="#D6E3F0" font-size="12">3 автогенератор (шкив Ø60)</text>
+<text x="614" y="181" fill="#D6E3F0" font-size="12">4 диодный мост / регулятор</text>
+<text x="614" y="200" fill="#D6E3F0" font-size="12">5 АКБ 12 В · 6 предохранитель · 7 нагрузки</text>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-07</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Alternator, Pedal power→Bicycle lighting)</text>
+</svg>

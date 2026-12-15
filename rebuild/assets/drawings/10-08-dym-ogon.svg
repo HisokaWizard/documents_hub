@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA08" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA08)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-08 · ДЫМ И ОГОНЬ: сигналы, которые видно за километры</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">белый дым на тёмном фоне, чёрный — на снегу/небе · три столба = «сбор/тревога» почти у всех народов · заслонка делает ритм</text>
+
+<g class="asm-step" data-n="1" data-name="Костёр-сигнал: заготовка заранее" data-note="Сигнальный костёр складывается ЗАРАНЕЕ (пирамида из сухого + сверху сырые ветки/трава/мох для дыма) и держится под навесом сухим. Разжечь по сигналу — 2–3 минуты (факел из бересты 02-огонь). Три костра треугольником на 50–100 м = международный знак бедствия.">
+<path d="M100 220 l60 -80 l60 80 Z" fill="none" stroke="#8a6a44" stroke-width="6"/>
+<g stroke="#7BC96F" stroke-width="4">
+<path d="M120 220 l30 -40 M200 220 l-30 -40 M140 220 v-46"/>
+</g>
+<g stroke="#FF7B93" stroke-width="3" fill="none">
+<path d="M150 140 q-10 -24 6 -36 q14 16 6 28 q18 -10 10 -34 q20 18 8 42 Z"/>
+</g>
+<g fill="#5c6a72" opacity="0.55">
+<circle cx="170" cy="86" r="16"/><circle cx="190" cy="64" r="20"/><circle cx="214" cy="46" r="24"/>
+</g>
+<text x="250" y="150" fill="#8fa6bf" font-size="11">пирамида: сухое внутри,</text>
+<text x="250" y="166" fill="#8fa6bf" font-size="11">сырое/трава сверху = дым</text>
+<text x="250" y="188" fill="#E07A5F" font-size="11">три костра треугольником =</text>
+<text x="250" y="204" fill="#E07A5F" font-size="11">бедствие (50–100 м между)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Белый или чёрный: контраст к фону" data-note="Белый дым (сырая трава/листва/мох поверх огня): виден на тёмном лесе/земле. Чёрный (резина, пластик со свалки, промасленные тряпки, смола): виден на снегу и ярком небе. Правило одно: дым должен КОНТРАСТИРОВАТЬ с фоном, иначе «невидимка». Резину жечь только для сигналов (ядовито — не дышать).">
+<g fill="#D6E3F0" opacity="0.6">
+<circle cx="480" cy="180" r="14"/><circle cx="498" cy="156" r="18"/><circle cx="520" cy="130" r="22"/>
+</g>
+<g fill="#241a10" stroke="#5c6a72" stroke-width="1.5">
+<circle cx="640" cy="180" r="14"/><circle cx="658" cy="156" r="18"/><circle cx="680" cy="130" r="22"/>
+</g>
+<rect x="440" y="210" width="280" height="40" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="452" y="228" fill="#8fa6bf" font-size="11">белый на тёмном фоне · чёрный на снегу/небе</text>
+<text x="452" y="244" fill="#FF7B93" font-size="11">резина/пластик: только сигнал, дым не вдыхать</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Заслонка: ритм из дыма" data-note="Плотная заслонка (одеяло/шалаш из веток/щит) накрывает костёр — дым копится; сброс — клуб уходит вверх. Так получаются «точки» и «тире» или счёт клубов (1, 2, 3 = коды 10-07). Один сигнальщик держит заслонку на шесте, второй следит за приёмом. Клубы видны 5–15 км по ветру.">
+<path d="M80 380 h120 v14 h-120 Z" fill="#8a6a44" transform="rotate(-14 140 387)"/>
+<path d="M200 380 v70" stroke="#8a6a44" stroke-width="6"/>
+<g fill="#5c6a72" opacity="0.6">
+<circle cx="150" cy="330" r="12"/><circle cx="168" cy="304" r="15"/><circle cx="120" cy="340" r="10"/>
+</g>
+<g stroke="#FF7B93" stroke-width="3" fill="none">
+<path d="M150 440 q-10 -20 6 -30 q12 14 4 24 q16 -8 8 -28 q18 16 6 34 Z"/>
+</g>
+<text x="260" y="330" fill="#8fa6bf" font-size="11">заслонка на шесте: накопил — сбросил;</text>
+<text x="260" y="348" fill="#8fa6bf" font-size="11">счёт клубов = код; ветер несёт 5–15 км</text>
+<text x="260" y="372" fill="#E07A5F" font-size="11">заслонка сухая и на длинном шесте (не руками!)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Ночные сигналы: огонь и факелы" data-note="Ночью дым не виден — работает огонь: закрытый фонарь (открыл/закрыл = Морзе, 10-05), круговое вращение факела = «иди сюда», вертикальные взмахи = «стой/опасно». Костры-маяки на возвышенностях: постоянный огонь на известной точке = ориентир и «я жив» (по гашению маяка видно ЧП).">
+<circle cx="560" cy="380" r="20" fill="#e8c84a" opacity="0.9"/>
+<g stroke="#e8c84a" stroke-width="3" fill="none" opacity="0.7">
+<path d="M520 340 a60 60 0 0 1 80 0 M510 328 a76 76 0 0 1 100 0"/>
+</g>
+<path d="M700 380 v-40" stroke="#8a6a44" stroke-width="6"/>
+<g stroke="#FF7B93" stroke-width="4" fill="none">
+<path d="M700 330 q-12 -20 4 -30 q12 16 4 24 q16 -8 8 -26 q18 16 6 32 Z"/>
+</g>
+<path d="M660 300 q40 -30 80 10" stroke="#E07A5F" stroke-width="2.5" fill="none" marker-end="url(#arwA08)"/>
+<text x="500" y="430" fill="#8fa6bf" font-size="11">фонарь: открыл/закрыл = Морзе</text>
+<text x="500" y="448" fill="#8fa6bf" font-size="11">круг факелом = «ко мне», вертикаль = «стой»</text>
+<text x="760" y="430" fill="#8fa6bf" font-size="11">маяк-костёр: горит = всё ок</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="480" width="856" height="146" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="96" y="504" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ОГОНЬ И ДЫМ</text>
+<text x="96" y="526" fill="#F3D9DD" font-size="11">сигнальный костёр — только на подготовленной площадке (камень/минералка, 2 м вокруг чисто), вода/ветка рядом;</text>
+<text x="96" y="544" fill="#F3D9DD" font-size="11">заслонка — на шесте, никогда руками и не тканью над открытым пламенем; ветер сильный = дым стелется, сигнал не виден,</text>
+<text x="96" y="562" fill="#F3D9DD" font-size="11">но искры летят дальше: в засуху/хвойном лесу дымовые сигналы ЗАПРЕЩЕНЫ — только огонь-фонарь под присмотром;</text>
+<text x="96" y="580" fill="#F3D9DD" font-size="11">резина/пластик: стоять с наветренной стороны, не вдыхать (фосген/диоксины), после сигнала костёр залить;</text>
+<text x="96" y="598" fill="#F3D9DD" font-size="11">ложный сигнал бедствия (3 костра) дезорганизует всех вокруг: только по решению старшего или реальной угрозе;</text>
+<text x="96" y="616" fill="#F3D9DD" font-size="11">уходя — тушить полностью: залить, перемешать, пощупать рукой угли (холодные = можно уйти)</text>
+</g>
+
+<rect x="560" y="80" width="376" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="102" fill="#B39DDB" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="576" y="126" fill="#D6E3F0" font-size="11">1 заготовка костра · 2 белый/чёрный дым</text>
+<text x="576" y="144" fill="#D6E3F0" font-size="11">3 заслонка-ритм · 4 ночной огонь/маяки</text>
+<text x="576" y="166" fill="#8fa6bf" font-size="11">классика: 3 столба дыма/3 костра = бедствие;</text>
+<text x="576" y="184" fill="#8fa6bf" font-size="11">1 клуб = «внимание», ритм по кодам 10-07</text>
+<text x="576" y="208" fill="#8fa6bf" font-size="11">10-08 · Wikipedia: Smoke signal</text>
+</svg>

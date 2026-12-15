@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw712" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid712" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid712)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-12 · ПРОВОД: сечение, падение напряжения, контакты</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">тонкий провод на длинной линии = потери и пожар · считай ДО того, как натянул</text>
+
+<g class="asm-step" data-n="1" data-name="Сечения и токи" data-note="Медь. Токи — консервативно, для коротких линий в постройках: 1,5 мм² → ~15 А, 2,5 → ~21 А, 4 → ~27 А, 6 → ~34 А. Алюминий со свалки — ток ×0,75 и контакты окисляются быстрее.">
+<circle cx="110" cy="220" r="14" fill="#b06a3a" stroke="#D6E3F0" stroke-width="2"/>
+<circle cx="170" cy="220" r="18" fill="#b06a3a" stroke="#D6E3F0" stroke-width="2"/>
+<circle cx="240" cy="220" r="23" fill="#b06a3a" stroke="#D6E3F0" stroke-width="2"/>
+<circle cx="320" cy="220" r="28" fill="#b06a3a" stroke="#D6E3F0" stroke-width="2"/>
+<text x="92" y="262" fill="#D6E3F0" font-size="11">1,5/15А</text>
+<text x="150" y="262" fill="#D6E3F0" font-size="11">2,5/21А</text>
+<text x="222" y="262" fill="#D6E3F0" font-size="11">4/27А</text>
+<text x="300" y="262" fill="#D6E3F0" font-size="11">6/34А</text>
+<text x="90" y="180" fill="#8fa6bf" font-size="12">медь, мм² / допустимый ток</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Изоляция" data-note="Эмаль (обмоточный), резина со свалки, ткань+воск/смола. Голая медь — только на изоляторах воздушных линий (07-13). Проверяй изоляцию на сгибах: трещины = будущий коротыш.">
+<circle cx="110" cy="340" r="20" fill="#b06a3a" stroke="#7BC96F" stroke-width="6"/>
+<text x="150" y="336" fill="#7BC96F" font-size="12">изоляция: эмаль / резина /</text>
+<text x="150" y="354" fill="#7BC96F" font-size="12">ткань+воск · трещин быть не должно</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Линия: источник → нагрузка" data-note="Любая линия = два провода (туда и обратно): длина в формуле УДВОЕНА. Это ошибка №1 самодельщиков: считают 20 м, а ток идёт 40 м.">
+<rect x="60" y="430" width="70" height="50" rx="6" fill="#2a3b52" stroke="#F5D547" stroke-width="2"/>
+<text x="70" y="460" fill="#F5D547" font-size="11">источник</text>
+<path d="M130 442 H400 M130 468 H400" stroke="#b06a3a" stroke-width="5"/>
+<rect x="400" y="430" width="70" height="50" rx="6" fill="#2a3b52" stroke="#F5D547" stroke-width="2"/>
+<text x="410" y="460" fill="#F5D547" font-size="11">нагрузка</text>
+<text x="200" y="420" fill="#8fa6bf" font-size="12">L = 20 м (туда) → в формуле 2·L = 40 м</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Формула падения напряжения" data-note="ΔV = 2·I·ρ·L/S. ρ меди = 0,0175 Ом·мм²/м. Пример: I=10 А, L=20 м, S=1,5 мм²: R=0,0175·40/1,5=0,47 Ом → ΔV=4,7 В из 12! Лампа тусклая, провод тёплый. Возьми S=6 мм²: ΔV=1,2 В — норма (≤5–10% U).">
+<rect x="520" y="120" width="416" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="540" y="150" fill="#F5D547" font-size="16" font-weight="bold">ΔV = 2 · I · ρ · L / S</text>
+<text x="540" y="176" fill="#D6E3F0" font-size="12">I — ток нагрузки, А · L — длина линии, м</text>
+<text x="540" y="194" fill="#D6E3F0" font-size="12">S — сечение, мм² · ρ(Cu) = 0,0175 Ом·мм²/м</text>
+<text x="540" y="218" fill="#FF7B93" font-size="12">10 А · 20 м · 1,5 мм² → ΔV = 4,7 В (39%!)</text>
+<text x="540" y="238" fill="#7BC96F" font-size="12">10 А · 20 м · 6 мм² → ΔV = 1,2 В (норма)</text>
+<text x="540" y="258" fill="#8fa6bf" font-size="11">цель: ΔV ≤ 5–10% напряжения системы</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Хороший контакт" data-note="Скрутка плотно + пайка ИЛИ болт с шайбами-гроверами. Сухо, сверху жир/вазелин от окисления. Плохой контакт греется по I²·R — причина №1 самодельных пожаров.">
+<circle cx="600" cy="360" r="26" fill="none" stroke="#7BC96F" stroke-width="3"/>
+<path d="M586 360 q14 -10 28 0 M586 366 q14 -10 28 0 M586 354 q14 -10 28 0" stroke="#7BC96F" stroke-width="2.5" fill="none"/>
+<text x="640" y="352" fill="#7BC96F" font-size="12">плотно + пайка/болт,</text>
+<text x="640" y="370" fill="#7BC96F" font-size="12">сухо, смазано</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Плохой контакт" data-note="Слабая скрутка, окисел, влага: сопротивление растёт, точка греется, греет изоляцию, искрит. Нашёл тёплый контакт — переделывай немедленно, это тлеющий пожар.">
+<circle cx="600" cy="460" r="26" fill="none" stroke="#FF7B93" stroke-width="3"/>
+<path d="M586 460 q10 -14 14 0 q4 14 14 0" stroke="#FF7B93" stroke-width="2.5" fill="none"/>
+<path d="M600 428 l-6 -12 M612 430 l6 -12" stroke="#FF7B93" stroke-width="2"/>
+<text x="640" y="452" fill="#FF7B93" font-size="12">слабо/окислено =</text>
+<text x="640" y="470" fill="#FF7B93" font-size="12">нагрев I²·R = пожар</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Предохранитель" data-note="Слабое звено НАМЕРЕННО: тонкая проволока в керамике/стекле сгорает раньше проводки. Подбор: плавится при ~1,3–1,5× тока линии; проверь на стенде ДО установки. Без предохранителя защита = твой сарай.">
+<rect x="790" y="340" width="90" height="26" rx="6" fill="#0d2038" stroke="#FF7B93" stroke-width="2.5"/>
+<path d="M800 353 h70" stroke="#FF7B93" stroke-width="2"/>
+<circle cx="800" cy="353" r="4" fill="#FF7B93"/>
+<circle cx="870" cy="353" r="4" fill="#FF7B93"/>
+<text x="780" y="392" fill="#FF7B93" font-size="12">плавкая вставка в держателе</text>
+<text x="780" y="410" fill="#8fa6bf" font-size="11">I плавления ≈ 1,3–1,5 × I линии</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="560" fill="#F5D547" font-size="12">мощность потерь в линии: P = I²·R = I²·2ρL/S — удвой сечение = урежь потери вдвое</text>
+<text x="60" y="580" fill="#F5D547" font-size="12">12 В система чувствительнее 220 В в 18 раз: при тех же ваттах ток ×18, потери ×324</text>
+<text x="60" y="600" fill="#F5D547" font-size="12">поэтому в 12 В: короткие толстые линии, нагрузки ближе к батарее</text>
+</g>
+
+<rect x="60" y="60" width="300" height="100" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="74" y="82" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="74" y="104" fill="#D6E3F0" font-size="12">1 сечения/токи · 2 изоляция</text>
+<text x="74" y="123" fill="#D6E3F0" font-size="12">3 линия 2·L · 4 формула ΔV</text>
+<text x="74" y="142" fill="#D6E3F0" font-size="12">5 хороший контакт · 6 плохой · 7 предохранитель</text>
+
+<rect x="600" y="560" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="579" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-12</text>
+<text x="614" y="597" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Voltage drop, AWG, Fuse)</text>
+</svg>

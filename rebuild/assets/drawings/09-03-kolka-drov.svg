@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw903" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#93B5CF"/></marker>
+<pattern id="grid903" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#122a41" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid903)"/>
+<text x="24" y="34" fill="#93B5CF" font-size="17" font-weight="bold">09-03 · КОЛКА ДРОВ: чурбак, колун, клинья</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">колет не лезвие, а КЛИН: чем тупее угол колуна — тем легче колёт (в отличие от ножа) · чурбак 40–50 см</text>
+
+<g class="asm-step" data-n="1" data-name="Чурбак-подставка: пенёк 40–50 см" data-note="Колоть НА высоком пне (спина прямая) из сухого дерева (не раскалывается от промаха). Чурбаны 35–45 см: длиннее — волокна держат, короче — разлетаются. Промах по чурбаку уходит в пенёк, а не в голень.">
+<rect x="100" y="240" width="90" height="70" fill="#8a6a44" stroke="#c99b6a" stroke-width="3"/>
+<rect x="70" y="310" width="150" height="90" rx="8" fill="#5c4f3a" stroke="#8a6a44" stroke-width="3"/>
+<g stroke="#3d3428" stroke-width="2">
+<circle cx="145" cy="275" r="8" fill="none"/><circle cx="145" cy="275" r="18" fill="none"/><circle cx="145" cy="275" r="28" fill="none"/>
+</g>
+<text x="240" y="270" fill="#8fa6bf" font-size="11">чурбак 35–45 см</text>
+<text x="240" y="288" fill="#8fa6bf" font-size="11">пенёк 40–50 см, сухой</text>
+<text x="240" y="306" fill="#8fa6bf" font-size="11">торец: видны годичные кольца</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Читать торец: трещины и сучки" data-note="Колоть ВДОЛЬ существующей трещины — она сама подскажет линию разлома. Сучок в чурбаке = замок: колоть не через сучок, а по касательной к нему, или развернуть чурбак. Радиальные трещины от центра — лучшая мишень для первого удара.">
+<circle cx="420" cy="200" r="66" fill="#8a6a44" stroke="#c99b6a" stroke-width="3"/>
+<g fill="none" stroke="#3d3428" stroke-width="2">
+<circle cx="420" cy="200" r="14"/><circle cx="420" cy="200" r="28"/><circle cx="420" cy="200" r="42"/><circle cx="420" cy="200" r="56"/>
+</g>
+<path d="M420 200 L420 134" stroke="#E07A5F" stroke-width="2.5"/>
+<circle cx="452" cy="216" r="10" fill="#3d3428" stroke="#FF7B93" stroke-width="2"/>
+<path d="M380 240 L362 262" stroke="#E07A5F" stroke-width="2.5"/>
+<text x="500" y="170" fill="#E07A5F" font-size="11">по трещине — легко</text>
+<text x="500" y="188" fill="#FF7B93" font-size="11">сучок: НЕ через него,</text>
+<text x="500" y="204" fill="#FF7B93" font-size="11">а мимо, по касательной</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Удар колуном: вес, не мышцы" data-note="Колун 2,5–4 кг с тупым углом 25–35°: работает ВЕС, падающий с высоты. Хват у конца топорища, замах от плеча, удар строго вертикально в середину торца. Ноги на ширине плеч, чурбак между ступнями НЕ стоит. Первый удар — не расколоть, а ВХОДИТЬ: если застрял — не дёргать (см. шаг 4).">
+<path d="M640 250 L720 120" stroke="#c99b6a" stroke-width="12" stroke-linecap="round"/>
+<path d="M700 150 l50 -30 30 40 -44 28 Z" fill="#93B5CF" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M740 176 L716 250" stroke="#E07A5F" stroke-width="3" fill="none" marker-end="url(#arw903)"/>
+<text x="620" y="290" fill="#8fa6bf" font-size="11">вес 2,5–4 кг падает сам:</text>
+<text x="620" y="306" fill="#8fa6bf" font-size="11">спина прямая, хват у конца</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Застрял клин/колун: не дёргать!" data-note="Колун застрял в чурбаке — НЕ выдёргивать вверх (вылетит обратно в тебя). Варианты: поднять вместе с чурбаком и ударить им о пенёк (инерция дорубает), или забить второй клин рядом (поперёк), или перевернуть конструкцию чурбаком вверх и бить по нему кувалдой.">
+<rect x="820" y="330" width="116" height="70" fill="#0d2038" stroke="#FF7B93" stroke-width="2" rx="6"/>
+<text x="832" y="354" fill="#FF7B93" font-size="11" font-weight="bold">НЕ ДЁРГАТЬ</text>
+<text x="832" y="372" fill="#F3D9DD" font-size="10">чурбаком о пенёк /</text>
+<text x="832" y="386" fill="#F3D9DD" font-size="10">второй клин / кувалда</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Клинья: сучковатое и большое" data-note="Алюминиевый/стальной клин + кувалда — для чурбаков &gt;40 см и сучковатых: надрезать топором линию, забить клин, второй клин рядом — дерево «расстёгивается» без маховых ударов. Безопаснее топора: руки на кувалде, не на линии разлёта. Пластиковые клинья не искрят и не мнут волокно.">
+<path d="M100 460 L260 460 L180 390 Z" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5" opacity="0.9"/>
+<path d="M176 360 l8 -24 M184 360 l10 -22" stroke="#E07A5F" stroke-width="5" stroke-linecap="round"/>
+<text x="280" y="420" fill="#8fa6bf" font-size="11">два клина рядом:</text>
+<text x="280" y="436" fill="#8fa6bf" font-size="11">расстёгивает сучковатое,</text>
+<text x="280" y="452" fill="#8fa6bf" font-size="11">где колун вязнет</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Укладка и хранение поленьев" data-note="Колоть партиями: наколоть стопку, а не по одному на весу. Поленница: проветриваемая, на подкладках (не на земле), с навесом/корой сверху. Сырые дрова не горят (07/08): год сушки под навесом = −50% дыма и +80% жара.">
+<rect x="480" y="440" width="360" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<g stroke="#c99b6a" stroke-width="10" stroke-linecap="round">
+<path d="M500 470 h60 M570 470 h60 M640 470 h60 M535 492 h60 M605 492 h60 M500 514 h60 M570 514 h60 M640 514 h60"/>
+</g>
+<text x="710" y="490" fill="#8fa6bf" font-size="11">поленница:</text>
+<text x="710" y="506" fill="#8fa6bf" font-size="11">на подкладках,</text>
+<text x="710" y="522" fill="#8fa6bf" font-size="11">проветривается</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="560" width="876" height="66" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="584" fill="#93B5CF" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="76" y="606" fill="#D6E3F0" font-size="12">1 чурбак/пенёк · 2 читать торец · 3 удар весом · 4 застрял — не дёргать · 5 клинья · 6 поленница</text>
+<text x="640" y="584" fill="#FF7B93" font-size="12">STOP: чурбак между ступней, колка на весу,</text>
+<text x="640" y="602" fill="#FF7B93" font-size="12">дети в зоне замаха, колка в сумерках</text>
+</g>
+
+<rect x="480" y="80" width="360" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="496" y="102" fill="#93B5CF" font-size="12" font-weight="bold">ПОЧЕМУ КОЛУН ТУПОЙ</text>
+<text x="496" y="124" fill="#D6E3F0" font-size="11">Нож режет: острый угол рассекает волокна. Колун РАЗДВИГАЕТ:</text>
+<text x="496" y="140" fill="#D6E3F0" font-size="11">тупой клин превращает удар вниз в распор в стороны —</text>
+<text x="496" y="156" fill="#D6E3F0" font-size="11">волокна рвутся вдоль. Острый колун застревает.</text>
+</svg>

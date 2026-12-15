@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw612" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid612" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid612)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-12 · УКРЫТИЕ LEAN-TO / DEBRIS HUT: размеры, которые греют</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">правило: чем МЕНЬШЕ объём внутри, тем теплее от тела · покрытие 60–90 см · подстилка 30–45 см</text>
+
+<g class="asm-step" data-n="1" data-name="Выбор места" data-note="Сухо (не в яме/русло — вода и холодный воздух стекают вниз), не под сухостоем («вдовьи деревья» падают без предупреждения!), спиной к господствующему ветру, рядом топливо и вода, но выше линии паводка. Проверь небо: нет ли сухих сучьев над головой.">
+<circle cx="150" cy="140" r="60" fill="none" stroke="#7BC96F" stroke-width="2.5" stroke-dasharray="7 6"/>
+<text x="98" y="144" fill="#7BC96F" font-size="11">выше</text>
+<text x="98" y="158" fill="#7BC96F" font-size="11">паводка</text>
+<path d="M240 180 q30 -40 10 -80" stroke="#FF7B93" stroke-width="3" fill="none"/>
+<path d="M246 96 l8 -14 M256 100 l14 -6" stroke="#FF7B93" stroke-width="3"/>
+<text x="270" y="120" fill="#FF7B93" font-size="11">сухостой — НЕ здесь</text>
+<path d="M90 200 h130" stroke="#8fa6bf" stroke-width="3" marker-end="url(#arw612)"/>
+<text x="60" y="234" fill="#8fa6bf" font-size="12">ветер в спину укрытию</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Конёк и каркас lean-to" data-note="Конёк: жердь 3–4 м между двух деревьев (или на рогульках), высота спереди ~1,2 м (сел — не задел головой). Уклон 45°: вода стекает, снег сползает, тепло от огня отражается вниз. Слишком круто — задувает, полого — течёт.">
+<g stroke="#c99b6a" stroke-width="8" stroke-linecap="round">
+<path d="M330 250 V110 M560 250 V110 M330 120 H560"/>
+<path d="M330 130 L440 250 M390 130 L500 250 M450 130 L560 250"/>
+</g>
+<path d="M336 126 L446 246" stroke="#E07A5F" stroke-width="2" marker-end="url(#arw612)"/>
+<text x="470" y="180" fill="#E07A5F" font-size="13">45°</text>
+<text x="330" y="278" fill="#8fa6bf" font-size="12">конёк ~1,2 м, рёбра шагом 30 см</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Покрытие: снизу вверх, 60–90 см" data-note="Лапник/листва/кора/трава укладываются СНИЗУ ВВЕРХ (как черепица — вода стекает наружу). Толщина 60–90 см рыхлого слоя (сядет до 40–50). Проверка: сквозь покрытие не видно неба. Задняя стенка глухая, боковины — от ветра.">
+<g stroke="#7BC96F" stroke-width="3" fill="none">
+<path d="M340 240 q10 -12 22 0 M352 226 q10 -12 22 0 M364 212 q10 -12 22 0 M376 198 q10 -12 22 0 M388 184 q10 -12 22 0 M400 170 q10 -12 22 0"/>
+<path d="M356 240 q10 -12 22 0 M368 226 q10 -12 22 0 M380 212 q10 -12 22 0 M392 198 q10 -12 22 0 M404 184 q10 -12 22 0 M416 170 q10 -12 22 0"/>
+</g>
+<text x="330" y="310" fill="#7BC96F" font-size="12">черепицей снизу вверх,</text>
+<text x="330" y="326" fill="#7BC96F" font-size="12">60–90 см, неба не видно</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Подстилка: 30–45 см (не жалеть!)" data-note="Земля вытягивает тепло в 50–100 раз быстрее воздуха: подстилка — ГЛАВНЫЙ элемент, важнее крыши. Лапник/листва/трава/камыш 30–45 см рыхлого (просядет — добавить). Проверка: лёг — не чувствуешь ни одного бугра.">
+<rect x="600" y="230" width="330" height="20" fill="#7BC96F" opacity="0.85"/>
+<g stroke="#B8D94F" stroke-width="2">
+<path d="M610 232 q20 -10 40 0 M660 232 q20 -10 40 0 M710 232 q20 -10 40 0 M760 232 q20 -10 40 0 M810 232 q20 -10 40 0 M860 232 q20 -10 40 0"/>
+</g>
+<rect x="600" y="250" width="330" height="10" fill="#5c4f3a"/>
+<path d="M940 226 v34" stroke="#E07A5F" stroke-width="2.5" marker-start="url(#arw612)" marker-end="url(#arw612)"/>
+<text x="600" y="290" fill="#8fa6bf" font-size="12">30–45 см рыхлого · бугров не чувствуешь = норма</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Огонь-отражатель" data-note="Костёр в 1–2 м от входа (не ближе: искры на покрытие), за ним отражатель — бревно/стенка из жердей: жар идёт в укрытие, а не в небо. Ночью — нодья (три бревна, тлеют 6–8 ч). У входа порог из бревна: тепло не выдувает.">
+<g fill="#FF7B93">
+<path d="M470 400 q-12 -22 0 -34 q12 14 8 22 q16 -10 12 -30 q18 16 10 42 Z"/>
+</g>
+<rect x="440" y="400" width="80" height="12" rx="4" fill="#5c4f3a"/>
+<path d="M400 420 h220" stroke="#8a6a44" stroke-width="8" stroke-linecap="round"/>
+<path d="M520 350 q40 -30 90 -20" stroke="#E07A5F" stroke-width="2.5" fill="none" marker-end="url(#arw612)"/>
+<path d="M560 340 q30 -34 70 -30" stroke="#E07A5F" stroke-width="2.5" fill="none" marker-end="url(#arw612)"/>
+<text x="60" y="456" fill="#8fa6bf" font-size="12">отражатель за костром: жар — в укрытие;</text>
+<text x="60" y="472" fill="#8fa6bf" font-size="12">1–2 м от входа, нодья на ночь</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Водоотвод и вход" data-note="По периметру — канавка 15–20 см с отводом вниз по склону (дождь не зальёт). Вход: занавес из ткани/лапника/шкуры, перекрывающий проём с запасом. Дежурный «ремонт» покрытия после каждого дождя/ветра.">
+<path d="M100 520 q30 16 70 10 q40 -6 70 8" stroke="#4d9fe8" stroke-width="4" fill="none" stroke-dasharray="8 6"/>
+<path d="M240 538 q20 6 40 24" stroke="#4d9fe8" stroke-width="4" fill="none" marker-end="url(#arw612)"/>
+<rect x="90" y="480" width="160" height="34" rx="6" fill="#0d2038" stroke="#31506f" stroke-width="1.5"/>
+<text x="100" y="502" fill="#D6E3F0" font-size="11">канавка → отвод вниз</text>
+<text x="280" y="502" fill="#8fa6bf" font-size="12">вход-занавес с перекрытием,</text>
+<text x="280" y="518" fill="#8fa6bf" font-size="12">ремонт покрытия после непогоды</text>
+</g>
+
+<g class="dim-layer">
+<rect x="600" y="330" width="336" height="200" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="616" y="354" fill="#E07A5F" font-size="13" font-weight="bold">ПРОВЕРКИ И ЧИСЛА</text>
+<text x="616" y="376" fill="#D6E3F0" font-size="12">✅ сквозь крышу не видно неба</text>
+<text x="616" y="394" fill="#D6E3F0" font-size="12">✅ лёжа нет бугров и тяги снизу</text>
+<text x="616" y="412" fill="#D6E3F0" font-size="12">✅ объём минимальный: только лечь+сесть</text>
+<text x="616" y="434" fill="#FF7B93" font-size="12">⚠️ яма/русло = вода+морозный карман</text>
+<text x="616" y="452" fill="#FF7B93" font-size="12">⚠️ костёр ближе 1 м — искры на крышу</text>
+<text x="616" y="470" fill="#FF7B93" font-size="12">⚠️ герметично закрылся с углями = CO!</text>
+<text x="616" y="492" fill="#8fa6bf" font-size="12">debris hut (конус) — тот же принцип,</text>
+<text x="616" y="508" fill="#8fa6bf" font-size="12">но для одного: объём тела греет купол</text>
+</g>
+
+<rect x="600" y="546" width="336" height="84" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="616" y="568" fill="#E07A5F" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="616" y="590" fill="#D6E3F0" font-size="12">1 место · 2 конёк 45° · 3 покрытие 60–90 см</text>
+<text x="616" y="608" fill="#D6E3F0" font-size="12">4 подстилка 30–45 см · 5 огонь-отражатель</text>
+<text x="616" y="626" fill="#D6E3F0" font-size="12">6 водоотвод и вход</text>
+</svg>

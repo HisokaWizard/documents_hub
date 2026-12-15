@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw806" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid806" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid806)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-06 · РАСТВОРЫ И БЕТОН: пропорции, вода, уход</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">главное правило: вода СВЕРХ нормы = прочность ВНИЗ · каждый +0,05 к В/Ц = минус ~10% прочности</text>
+
+<g class="asm-step" data-n="1" data-name="Таблица смесей (по объёму)" data-note="Кладочный раствор: 1 известь(тесто) : 3 песок. Штукатурка: 1 : 2–3. Бетон: 1 вяжущее : 2 песок : 4 щебень. Цементный (если нашёл/сделал): 1 : 3 для кладки. Пропорции меряются ОДНОЙ тарой (ведро=ведро).">
+<rect x="60" y="110" width="420" height="160" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#4FD1C5" font-size="13" font-weight="bold">СМЕСИ (1 : N по объёму)</text>
+<text x="76" y="158" fill="#D6E3F0" font-size="12">кладка (известь)      1 : 3      песок</text>
+<text x="76" y="178" fill="#D6E3F0" font-size="12">штукатурка            1 : 2–3    песок мелкий</text>
+<text x="76" y="198" fill="#D6E3F0" font-size="12">бетон                 1 : 2 : 4  песок+щебень</text>
+<text x="76" y="218" fill="#D6E3F0" font-size="12">цементная кладка      1 : 3      песок</text>
+<text x="76" y="242" fill="#8fa6bf" font-size="11">песок: речной, мытый, РАЗНЫЙ калибр (0,1–3 мм)</text>
+<text x="76" y="258" fill="#8fa6bf" font-size="11">вода: чистая, без глины и органики</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Водоцементное отношение" data-note="В/Ц ≈ 0,5: на 10 л вяжущего ~5 л воды, и ни каплей больше «чтоб легче мешалось». Жидкий раствор легко льётся и легко трескается: лишняя вода испаряется и оставляет дырки-поры. Консистенция: держит форму на кельме, сползает лениво.">
+<rect x="520" y="110" width="416" height="160" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="134" fill="#4FD1C5" font-size="13" font-weight="bold">В/Ц ≈ 0,45–0,6</text>
+<path d="M550 230 l40 0 l-8 -70 h-24 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="544" y="190" width="36" height="38" fill="#8fa6bf" opacity="0.8"/>
+<path d="M640 230 l40 0 l-8 -70 h-24 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="634" y="172" width="36" height="56" fill="#8fa6bf" opacity="0.45"/>
+<path d="M730 230 l40 0 l-8 -70 h-24 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="724" y="160" width="36" height="68" fill="#8fa6bf" opacity="0.25"/>
+<text x="536" y="250" fill="#7BC96F" font-size="11">норма ✓</text>
+<text x="628" y="250" fill="#FF9E42" font-size="11">жидковат</text>
+<text x="716" y="250" fill="#FF7B93" font-size="11">суп = трещины</text>
+<text x="800" y="170" fill="#8fa6bf" font-size="11">тест кельмой:</text>
+<text x="800" y="186" fill="#8fa6bf" font-size="11">держит форму,</text>
+<text x="800" y="202" fill="#8fa6bf" font-size="11">сползает лениво</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Замес: сухое потом вода" data-note="Сначала сухое (вяжущее+песок) до ОДНОРОДНОГО цвета — без серых и рыжих разводов. Потом вода порциями. Нарушил порядок = комки вяжущего, которые рванут позже или останутся сухим ядром.">
+<rect x="60" y="300" width="420" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="324" fill="#4FD1C5" font-size="12" font-weight="bold">ПОРЯДОК ЗАМЕСА</text>
+<path d="M90 370 q30 -24 60 0 q30 24 60 0" fill="none" stroke="#8fa6bf" stroke-width="4"/>
+<text x="86" y="398" fill="#8fa6bf" font-size="11">1 сухое до</text>
+<text x="86" y="412" fill="#8fa6bf" font-size="11">однородности</text>
+<path d="M250 370 h60" stroke="#4FD1C5" stroke-width="2.5" marker-end="url(#arw806)"/>
+<path d="M340 350 q14 20 0 40" fill="none" stroke="#4d9fe8" stroke-width="3"/>
+<path d="M330 340 q24 -8 34 6" fill="none" stroke="#4d9fe8" stroke-width="3"/>
+<text x="322" y="398" fill="#4d9fe8" font-size="11">2 вода порциями,</text>
+<text x="322" y="412" fill="#4d9fe8" font-size="11">перемешивая</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Кладка: шов 10–15 мм" data-note="Полный шов без пустот (раствор выдавливается со всех сторон камня/кирпича). Каждый ряд проверяй уровнем и шнуркой-причалкой. Пустота в шве = точка, откуда пойдёт вода и мороз.">
+<g stroke="#D6E3F0" stroke-width="2">
+<rect x="540" y="330" width="100" height="34" fill="#6b4f2e"/><rect x="648" y="330" width="100" height="34" fill="#6b4f2e"/><rect x="756" y="330" width="100" height="34" fill="#6b4f2e"/>
+<rect x="594" y="374" width="100" height="34" fill="#6b4f2e"/><rect x="702" y="374" width="100" height="34" fill="#6b4f2e"/><rect x="810" y="374" width="100" height="34" fill="#6b4f2e"/>
+</g>
+<path d="M520 347 H910" stroke="#4FD1C5" stroke-width="1" stroke-dasharray="8 5"/>
+<text x="524" y="322" fill="#8fa6bf" font-size="11">шнурка-причалка</text>
+<path d="M924 364 v20" stroke="#4FD1C5" stroke-width="1.2" marker-start="url(#arw806)" marker-end="url(#arw806)"/>
+<text x="880" y="404" fill="#4FD1C5" font-size="11">шов 10–15</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Бетонирование: слои и штыкование" data-note="Лить слоями ≤30 см, каждый штыковать (ломом/палкой) — выгнать пузыри. Пузырь = дырка = минус прочность и мостик для воды. Перерыв между слоями не больше часа, иначе холодный шов.">
+<rect x="60" y="440" width="420" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<rect x="90" y="470" width="120" height="60" fill="#5c6a72"/>
+<rect x="90" y="500" width="120" height="30" fill="#3d4f63"/>
+<path d="M150 460 V540" stroke="#4FD1C5" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="90" y="546" fill="#8fa6bf" font-size="11">слой ≤30 см + штыкование</text>
+<path d="M260 500 q20 -30 40 0" fill="none" stroke="#8fa6bf" stroke-width="3"/>
+<circle cx="330" cy="490" r="6" fill="none" stroke="#FF7B93" stroke-width="2"/>
+<circle cx="352" cy="506" r="4" fill="none" stroke="#FF7B93" stroke-width="2"/>
+<text x="316" y="536" fill="#FF7B93" font-size="11">пузыри — зло</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Уход: влага 7 дней" data-note="Свежий бетон/раствор НЕ сохнет, а твердеет (гидратация нужна вода!). Первые 7 суток: укрыть мокрой тканью/соломой, поливать 1–2 раза в день, не морозить. Пересох в первую неделю — прочность минус 30–50% навсегда.">
+<rect x="520" y="440" width="416" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="464" fill="#4FD1C5" font-size="12" font-weight="bold">УХОД 7 СУТОК</text>
+<path d="M540 500 q40 -20 80 0 q40 20 80 0 q40 -20 80 0" fill="none" stroke="#4d9fe8" stroke-width="2.5" stroke-dasharray="2 6"/>
+<path d="M560 484 v-14 M620 480 v-14 M680 484 v-14 M740 480 v-14 M800 484 v-14" stroke="#4d9fe8" stroke-width="2"/>
+<text x="536" y="526" fill="#8fa6bf" font-size="11">мокрая ткань/солома + полив 1–2 раза в день</text>
+<text x="536" y="544" fill="#8fa6bf" font-size="11">полная прочность — 28 суток (известь — месяцы!)</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="590" fill="#4FD1C5" font-size="12">известковый раствор твердеет ОТ ВОЗДУХА (карбонизация, см. 08-05): в сырой земле/под водой —</text>
+<text x="60" y="610" fill="#4FD1C5" font-size="12">не схватится никогда; цементный — наоборот, гидравлический (под водой работает). Не путать!</text>
+</g>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 08 · лист 08-06</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Mortar, Portland cement, Concrete)</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwC02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF9E42"/></marker>
+<pattern id="gridC02" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#3a2a12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridC02)"/>
+<text x="24" y="34" fill="#FF9E42" font-size="17" font-weight="bold">02-02 · РУЧНОЙ ДРИЛЛ И ОГНЕННОЕ ПЛУГ: трение без лука</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">запасной способ, когда шнур порван/намок · требует сухих ладоней и очень сухой древесины · тренировать ДО нужды</text>
+
+<g class="asm-step" data-n="1" data-name="Ручной дрилл (hand drill): размеры" data-note="Сверло длиннее и тоньше лучкового: Ø1–1,5 см × 40–60 см, прямой как стрела, сухой (полынь/лопух/бамбук-тростник у южных, липа у нас). Доска та же, что для лука (02-01). Техника: ладони трут сверло вниз с прокруткой, у dna перехват вверх («плавание по шесту»), давление весом сверху. Натирать ладони до мозолей НЕ надо: зола/песок увеличивают сцепление.">
+<path d="M140 90 v230" stroke="#c99b6a" stroke-width="10" stroke-linecap="round"/>
+<path d="M110 160 q30 16 60 0 M110 200 q30 16 60 0" fill="none" stroke="#e8c8a0" stroke-width="6" stroke-linecap="round"/>
+<path d="M90 320 h120 v30 h-120 Z" fill="#8a6a44" stroke="#c99b6a" stroke-width="3"/>
+<path d="M180 320 l-18 30" stroke="#0B1B2E" stroke-width="12"/>
+<g stroke="#FF7B93" stroke-width="2" fill="none">
+<path d="M170 300 q14 -14 6 -30"/>
+</g>
+<text x="240" y="120" fill="#8fa6bf" font-size="11">Ø1–1,5 см × 40–60 см, идеально прямой</text>
+<text x="240" y="138" fill="#8fa6bf" font-size="11">ладони вниз-прокрутка, перехват вверх</text>
+<text x="240" y="160" fill="#8fa6bf" font-size="11">зола/песок на ладони = сцепление</text>
+<text x="240" y="182" fill="#E07A5F" font-size="11">давление весом корпуса, не кистей</text>
+<text x="240" y="330" fill="#8fa6bf" font-size="11">доска и нотч — как в 02-01</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Огненный плуг (fire plow)" data-note="Тропический/полинезийский способ: твёрдая палочка-«плуг» трётся вдоль канавки в МЯГКОЙ доске, пыль копится в конце канавки. Проще в освоении, но требует больше сил и ОЧЕНЬ сухого дерева. Канавка 15–25 см, наклон доски 30–40° (упереть в камень/колено), пыль ссыпается в нижний конец на трут-подстилку.">
+<path d="M480 200 L760 300" stroke="#8a6a44" stroke-width="26" stroke-linecap="round"/>
+<path d="M500 196 L740 282" stroke="#0B1B2E" stroke-width="6"/>
+<path d="M600 200 l60 22" stroke="#c99b6a" stroke-width="8" stroke-linecap="round"/>
+<circle cx="748" cy="296" r="9" fill="#5c4f3a"/>
+<g stroke="#FF7B93" stroke-width="2.5" fill="none">
+<path d="M660 240 q10 -12 4 -24"/>
+</g>
+<text x="480" y="350" fill="#8fa6bf" font-size="11">канавка 15–25 см, доска под 30–40°,</text>
+<text x="480" y="366" fill="#8fa6bf" font-size="11">пыль копится внизу — там трут</text>
+<text x="480" y="388" fill="#E07A5F" font-size="11">движения длинные, давление среднее,</text>
+<text x="480" y="404" fill="#E07A5F" font-size="11">темп ускоряется с первым дымом</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Огненная пила (бамбук/тростник)" data-note="Кусок расщеплённого бамбука/тростника пилящими движениями трётся о доску из того же материала: кремнезём в кожуре бамбука сам себя поджигает (трут-пыль — там же). Трут из волокна бамбуковой кожуры — классика Юго-Восточной Азии. В средней полосе замена: сухая тростниковая циновка + твёрдая палка.">
+<path d="M560 460 q100 -30 200 0 v24 q-100 30 -200 0 Z" fill="#B8D94F" opacity="0.6" stroke="#7BC96F" stroke-width="2.5"/>
+<path d="M620 430 l80 -16 v18 l-80 16 Z" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<path d="M640 424 l40 -8" stroke="#FF9E42" stroke-width="3" marker-end="url(#arwC02)"/>
+<text x="540" y="524" fill="#8fa6bf" font-size="11">бамбук о бамбук: кремнезём кожуры + свой трут-пыль;</text>
+<text x="540" y="540" fill="#8fa6bf" font-size="11">пилящие движения, пыль в прорезь под трут</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Выбор способа по погоде и силам" data-note="Сухая погода, есть шнур → лучковая (02-01, самая надёжная). Порвался шнур/нет времени плести → ручной дрилл (физически тяжелее ×3). Влажно → все трения работают хуже: искать сухостой под навесом, строгать сердцевину. Силы на нуле → плуг/пила дольше и тяжелее лука: приоритет всё равно лучковая.">
+<rect x="800" y="100" width="136" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="812" y="124" fill="#FF9E42" font-size="11" font-weight="bold">ВЫБОР</text>
+<g font-size="10.5" fill="#D6E3F0">
+<text x="812" y="148">шнур есть →</text>
+<text x="812" y="162">лучковая 02-01</text>
+<text x="812" y="184">нет шнура →</text>
+<text x="812" y="198">ручной дрилл</text>
+<text x="812" y="220">бамбук/тростник →</text>
+<text x="812" y="234">пила</text>
+<text x="812" y="256">влажно → сушить</text>
+<text x="812" y="270">сердцевину сухостоя</text>
+</g>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="560" width="856" height="66" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="96" y="584" fill="#FF7B93" font-size="13" font-weight="bold">STOP! МОЗОЛИ И ОТКАЗ</text>
+<text x="96" y="606" fill="#F3D9DD" font-size="11">ручной дрилл стирает ладони до крови за 3–4 минуты: зола/песок на руки, темп рывками с паузами; кровавые мозоли в лесу = инфекция (05).</text>
+<text x="96" y="622" fill="#F3D9DD" font-size="11">трение не работает по влажному дереву и в дождь: сначала навес/сушка заготовки у тела, потом добыча — иначе только силы потеряешь.</text>
+</g>
+
+<rect x="800" y="320" width="136" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="812" y="344" fill="#FF9E42" font-size="11" font-weight="bold">ПОЗИЦИИ</text>
+<g font-size="10.5" fill="#D6E3F0">
+<text x="812" y="366">1 ручной дрилл</text>
+<text x="812" y="384">2 огненный плуг</text>
+<text x="812" y="402">3 огненная пила</text>
+<text x="812" y="420">4 выбор способа</text>
+<text x="812" y="444" fill="#8fa6bf">02-02 · Wikipedia:</text>
+<text x="812" y="458" fill="#8fa6bf">Hand drill, Fire plough</text>
+</g>
+</svg>

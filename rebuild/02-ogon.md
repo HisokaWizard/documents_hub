@@ -15,6 +15,10 @@ created: 2026-12-06
 
 Огонь — это отопление, кухня, свет, защита от зверей, кипячёная вода ([[01-voda|модуль 01]]), обожжённая керамика и металлургия ([[08-materialy-himiya|модуль 08]]) в одном флаконе. Первая технология, которую освоило человечество, — и та, без которой все остальные не случились бы.
 
+> Постройки и процессы с инженерными чертежами, пошаговыми инструкциями,
+> чекпоинтами и STOP-блоками — в приложении
+> [[02-ogon-drawings|Чертёжная книга 02 · Огонь]].
+
 ## Содержание
 
 1. [Треугольник огня](#треугольник-огня)
@@ -73,6 +77,8 @@ created: 2026-12-06
 
 ## Способы добычи без спичек
 
+> 📐 Полные чертежи с размерами: лучковая дрель (02-01), ручной дрилл и огненный плуг (02-02), огниво кремень+сталь с char cloth (02-03), линза и отражение (02-04) — в [[02-ogon-drawings|чертёжной книге]].
+
 ### 1. Луковое сверло (bow drill) — трение
 
 Комплект:
@@ -110,6 +116,8 @@ created: 2026-12-06
 
 ## Сборка костра: от тонкого к толстому
 
+> 📐 Гнездо трута и три калибра растопки с объёмами — карточка 02-05; конструкции (типи, колодец, таёжный, нодья, канадский) с выбором под задачу — 02-06 в [[02-ogon-drawings|чертёжной книге]].
+
 Классический «шалаш» для старта:
 
 ```text
@@ -140,6 +148,8 @@ created: 2026-12-06
 
 ## Хранение и перенос огня
 
+> 📐 Три конструкции угленоски, укладка «зола-угли-зола» (2–6 ч тления), очаг поселения и страховая яма — карточка 02-07 в [[02-ogon-drawings|чертёжной книге]].
+
 Огонь дороже спичек — в традиционных обществах его НЕ гасили:
 
 - **Перенос:** угли в глиняном горшке/берестяном туесе/металлической банке, пересыпанные ЗОЛОЙ (зола — теплоизолятор, угли тлеют часами). Крышка с вентиляцией, нести не прижимая к телу.
@@ -162,6 +172,8 @@ created: 2026-12-06
 - Forest Fundamentals — Bow drill bushcraft guide: <https://forestfundamentals.com/blogs/forestfundamentalsfieldnotes/bow-drill-friction-fire-hearth-spindle-tinder-part-1>
 - PSR Expert — Bow drill: steps & materials: <https://psr.expert/guide/fire/bow-drill/>
 - wikiHow — Start a Fire With a Bow Drill: <https://www.wikihow.com/Start-a-Fire-With-a-Bow-Drill>
+- Wikipedia — Bow drill, Fire striker, Char cloth, Tinder: <https://en.wikipedia.org/wiki/Bow_drill> · <https://en.wikipedia.org/wiki/Fire_striker> · <https://en.wikipedia.org/wiki/Char_cloth> · <https://en.wikipedia.org/wiki/Tinder>
+- Wikipedia — Campfire, Ember, Hearth, Burning glass: <https://en.wikipedia.org/wiki/Campfire> · <https://en.wikipedia.org/wiki/Ember> · <https://en.wikipedia.org/wiki/Hearth> · <https://en.wikipedia.org/wiki/Burning_glass>
 - Льюис Дартнелл, «Цивилизация с нуля» — глава об огне и энергии (см. [[README|хаб]])
 
 ## Словарик сокращений

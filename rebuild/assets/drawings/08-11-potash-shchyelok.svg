@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw811" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid811" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid811)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-11 · ПОТАШ И ЩЁЛОК: химия из золы и извести</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">зола → щёлок (K₂CO₃) → поташ → каустизация известью → KOH · путь к мылу (08-12) и стеклу (08-15)</text>
+
+<g class="asm-step" data-n="1" data-name="Зола: какая и сколько" data-note="Твёрдые породы (дуб/бук/берёза) дают золы 1–3% массы дров и больше щёлочи, чем хвоя/трава. Зола чистая, БЕЗ углей и мусора (белая/серая). На 1 кг поташа нужно ~50–100 кг дров: жги постоянно, копи в сухом месте (дождь вымывает всю щёлочь за сутки).">
+<rect x="60" y="110" width="300" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">1 · ЗОЛА</text>
+<path d="M80 210 q40 -50 80 -8 q40 -40 80 -6 q40 -30 80 14" fill="#8fa6bf" opacity="0.5" stroke="#D6E3F0" stroke-width="2"/>
+<text x="76" y="222" fill="#8fa6bf" font-size="11">дуб/берёза ✓ · хранить СУХО</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Выщелачивающая бочка" data-note="Бочка с отверстиями в дне, ложный дно из соломы/тряпок (фильтр). Золю заливаешь горячей водой 1:2, настаиваешь сутки, сливаешь; свежую воду на ту же золу — вторая, более слабая порция (её — на следующую золу вместо свежей воды).">
+<rect x="420" y="110" width="200" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<path d="M450 140 l56 0 l-10 90 h-36 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="452" y="176" width="52" height="50" fill="#8fa6bf" opacity="0.7"/>
+<path d="M452 172 h52" stroke="#c99b6a" stroke-width="4" stroke-dasharray="5 3"/>
+<path d="M478 230 v22" stroke="#4FD1C5" stroke-width="3" marker-end="url(#arw811)"/>
+<text x="440" y="250" fill="#8fa6bf" font-size="10">солома-фильтр · слив = щёлок</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Тест крепости: яйцо" data-note="Сырое яйцо/картошка в щёлоке: тонет — слабо (на мыло не годится); всплыло так, что видно пятно с 20-копеечную монету (~Ø2 см) — рабочая плотность ~1,1–1,15 г/см³. Перо, опущенное в ГОРЯЧИЙ крепкий щёлок с известью, растворяется за час = едкая щёлочь получилась.">
+<rect x="660" y="110" width="276" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="676" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">3 · ТЕСТ ЯЙЦОМ</text>
+<path d="M690 180 l50 0 l-8 50 h-34 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<ellipse cx="715" cy="222" rx="10" ry="8" fill="#c99b6a"/>
+<path d="M790 180 l50 0 l-8 50 h-34 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<ellipse cx="815" cy="196" rx="10" ry="8" fill="#c99b6a"/>
+<circle cx="815" cy="194" r="4" fill="#7BC96F"/>
+<text x="676" y="248" fill="#8fa6bf" font-size="10">тонет = слабо · пятно Ø2 см = норма</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Выпарка до поташа" data-note="Щёлок выпарить в ЖЕЛЕЗНОМ котле (не алюминиевом! щёлочь его съест) — остаётся серый порошок: поташ K₂CO₃. Хранить сухим в закрытом. Поташ = флюс стекла (08-15), стирка, основа для каустизации.">
+<path d="M420 320 h120 v-10 M420 320 q60 50 120 0" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<g fill="none" stroke="#FF9E42" stroke-width="3">
+<path d="M450 350 q8 -14 16 0 M480 350 q8 -14 16 0 M510 350 q8 -14 16 0"/>
+</g>
+<path d="M560 320 h40" stroke="#4FD1C5" stroke-width="2.5" marker-end="url(#arw811)"/>
+<circle cx="640" cy="320" r="26" fill="#8fa6bf" opacity="0.7" stroke="#D6E3F0" stroke-width="2"/>
+<text x="600" y="366" fill="#8fa6bf" font-size="12">поташ (серый порошок)</text>
+<text x="420" y="392" fill="#FF7B93" font-size="12">STOP: щелочные пары — на воздухе, не вдыхать</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Каустизация: поташ + известь = KOH" data-note="Горячий раствор поташа + гашёная известь Ca(OH)₂ (08-05), кипятить 20–30 мин помешивая: Ca(OH)₂ забирает углекислоту, выпадает мел CaCO₃, в растворе остаётся ЕДКОЕ КАЛИ (KOH). Отстоять/процедить — прозрачный раствор щёлочи.">
+<rect x="60" y="420" width="540" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="444" fill="#4FD1C5" font-size="12" font-weight="bold">5 · КАУСТИЗАЦИЯ</text>
+<text x="76" y="472" fill="#D6E3F0" font-size="13">K₂CO₃ + Ca(OH)₂ → 2KOH + CaCO₃↓</text>
+<text x="76" y="498" fill="#8fa6bf" font-size="11">поташ + известковое молоко, кипячение 20–30 мин,</text>
+<text x="76" y="514" fill="#8fa6bf" font-size="11">мел оседает — раствор KOH слить; для NaOH — сода вместо поташа</text>
+<text x="76" y="534" fill="#FF7B93" font-size="11">STOP: KOH выжигает кожу/глаза — очки, перчатки, уксус рядом</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Что с этим делать" data-note="KOH/NaOH → мыло (08-12). Поташ → стекло (08-15), стирка шерсти (осторожно: шерсть растворяется в крепкой щёлочи!). Слабый щёлок → мытьё посуды, отбелка холста на солнце.">
+<rect x="640" y="420" width="296" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="444" fill="#4FD1C5" font-size="12" font-weight="bold">6 · ПРИМЕНЕНИЯ</text>
+<text x="656" y="468" fill="#D6E3F0" font-size="12">KOH → мыло 08-12</text>
+<text x="656" y="488" fill="#D6E3F0" font-size="12">K₂CO₃ → стекло 08-15, стирка</text>
+<text x="656" y="508" fill="#D6E3F0" font-size="12">слабый щёлок → посуда, холст</text>
+<text x="656" y="528" fill="#FF7B93" font-size="12">шерсть в крепком щёлоке растворяется</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="580" fill="#4FD1C5" font-size="12">выход: ~1 кг поташа из 100 кг хороших дров · щёлок хранится плохо (тянет CO₂ из воздуха) —</text>
+<text x="60" y="600" fill="#4FD1C5" font-size="12">выщелачил → сразу использовал или выпарил в поташ</text>
+<text x="60" y="626" fill="#FF7B93" font-size="12">ВСЕ ёмкости подписать «ЩЁЛОК — ЯД»: выглядит как вода</text>
+</g>
+
+<rect x="640" y="290" width="296" height="100" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="312" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="656" y="334" fill="#D6E3F0" font-size="12">1 зола · 2 бочка выщелачивания</text>
+<text x="656" y="352" fill="#D6E3F0" font-size="12">3 тест яйцом · 4 выпарка поташа</text>
+<text x="656" y="370" fill="#D6E3F0" font-size="12">5 каустизация · 6 применения</text>
+</svg>

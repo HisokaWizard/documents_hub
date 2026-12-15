@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw901" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#93B5CF"/></marker>
+<pattern id="grid901" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#122a41" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid901)"/>
+<text x="24" y="34" fill="#93B5CF" font-size="17" font-weight="bold">09-01 · ЗАТОЧКА: угол, камень, заусенец</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">тупой инструмент опаснее острого: соскальзывает · острота = ровный угол по всей кромке</text>
+
+<g class="asm-step" data-n="1" data-name="Углы заточки" data-note="Чем острее угол — тем лучше режет и быстрее тупится. Бритва/нож для шкур: 15–18°. Долото/стамеска: 25°. Нож рабочий: 25–30°. Топор: 28–35° (двойной: грубо 35°, финишно 28°). Коса: 20–25°. Угол держи постоянным — на глаз или по самодельному шаблону из жести.">
+<path d="M80 110 L200 190 L80 190 Z" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5"/>
+<text x="100" y="176" fill="#E07A5F" font-size="13">18°</text>
+<path d="M240 110 L380 190 L240 190 Z" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5"/>
+<text x="266" y="176" fill="#E07A5F" font-size="13">25°</text>
+<path d="M430 110 L590 190 L430 190 Z" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5"/>
+<text x="462" y="176" fill="#E07A5F" font-size="13">35°</text>
+<text x="80" y="216" fill="#8fa6bf" font-size="11">бритва/шкурный нож</text>
+<text x="240" y="216" fill="#8fa6bf" font-size="11">стамеска/рабочий нож</text>
+<text x="430" y="216" fill="#8fa6bf" font-size="11">топор (черновой)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Камни: грубый → средний → тонкий" data-note="Три прохода: грубый (восстановить кромку, снять забоины), средний (~1000 зерно: вывести угол), тонкий/кожаный ремень с пастой (доводка до зеркала). Замены: ровный песчаник у реки (грубый), обломок керамической чашки шершавой стороной (тонкий), кожа с пастой из оксида железа (ржавчина+масло) или просто чистая кожа. Камень ВСЕГДА с водой/маслом — всухую засаливается.">
+<g fill="#5c6a72" stroke="#93B5CF" stroke-width="2">
+<rect x="660" y="120" width="240" height="18" rx="3"/>
+<rect x="660" y="146" width="240" height="18" rx="3"/>
+<rect x="660" y="172" width="240" height="18" rx="3"/>
+</g>
+<text x="668" y="134" fill="#D6E3F0" font-size="11">грубый: забоины, форма</text>
+<text x="668" y="160" fill="#D6E3F0" font-size="11">средний ~1000: угол</text>
+<text x="668" y="186" fill="#D6E3F0" font-size="11">кожа/тонкий: доводка</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Движение: от себя, с постоянным углом" data-note="Клинок лежит фаской на камне, движение ОТ себя по дуге, вторая рука держит давление равномерным. Топор/тесло: по кривой кромки повторяя её изгиб. Считай проходы: 20 на сторону на среднем камне, проверяй подушечкой (острое «цепляет» папиллярные линии, тупое — скользит).">
+<path d="M100 320 h220" stroke="#3d4a5a" stroke-width="14" stroke-linecap="round"/>
+<path d="M150 250 L260 306" stroke="#93B5CF" stroke-width="8" stroke-linecap="round"/>
+<path d="M260 306 l-30 -6" stroke="#D6E3F0" stroke-width="4"/>
+<path d="M200 240 q60 -14 110 20" stroke="#E07A5F" stroke-width="2.5" fill="none" marker-end="url(#arw901)"/>
+<text x="100" y="368" fill="#8fa6bf" font-size="11">фаска прижата полностью, движение от себя</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Заусенец: почувствовать и снять" data-note="При заточке на обратной стороне кромки вырастает заусенец — тонкий язычок металла. Он ощущается пальцем (ПЕРПЕНДИКУЛЯРНО кромке, осторожно!) как шероховатость. Заточил одну сторону — заусенец отогнулся на другую: переходи на другую сторону, пока заусенец не станет равномерным по всей длине. Снять: 2–3 лёгких прохода по тонкому камню/коже попеременно сторонами.">
+<path d="M420 260 L540 320 L420 320 Z" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5"/>
+<path d="M540 320 q10 6 16 2" stroke="#FF7B93" stroke-width="2.5" fill="none"/>
+<text x="566" y="326" fill="#FF7B93" font-size="11">заусенец</text>
+<text x="420" y="368" fill="#8fa6bf" font-size="11">снять попеременными проходами — иначе кромка</text>
+<text x="420" y="384" fill="#8fa6bf" font-size="11">«рвёт» вместо реза и быстро тупится</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Проверка остроты" data-note="Три теста по возрастанию строгости: бумага (режет без нажима), стружка (строгает сосну вдоль без сколов), томат/мягкий продукт (кожура прорезается без давления). Для топора: под углом 45° входит в сухое бревно от руки на 2–3 мм и не отскакивает. Для косы: срезает траву на взмахе без «жёвывания».">
+<rect x="660" y="250" width="276" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="676" y="274" fill="#93B5CF" font-size="12" font-weight="bold">5 · ТЕСТЫ</text>
+<text x="676" y="296" fill="#D6E3F0" font-size="12">бумага — без нажима</text>
+<text x="676" y="314" fill="#D6E3F0" font-size="12">стружка сосны — тонкая, без сколов</text>
+<text x="676" y="332" fill="#D6E3F0" font-size="12">топор: входит сам, не отскакивает</text>
+<text x="676" y="354" fill="#8fa6bf" font-size="11">пальцем — ПОПЕРЁК кромки осторожно,</text>
+<text x="676" y="370" fill="#8fa6bf" font-size="11">никогда не вдоль</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Правка в поле и хранение" data-note="В поле: алмазный брусочек/оселок в кармане, 5 проходов на сторону каждые 2 часа работы косой/ножом. Хранение: масло/воск на кромку против ржавчины, чехлы на топоры и стамески, не сваливать острыми в ящик (кромки бьются друг о друга). Ржавую кромку — сначала грубый камень.">
+<rect x="60" y="420" width="500" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="444" fill="#93B5CF" font-size="12" font-weight="bold">6 · ПОЛЕ И ХРАНЕНИЕ</text>
+<text x="76" y="466" fill="#D6E3F0" font-size="12">оселок в кармане: 5 проходов/сторона каждые ~2 ч</text>
+<text x="76" y="484" fill="#D6E3F0" font-size="12">масло/воск на кромку · чехлы · не сваливать в кучу</text>
+<text x="76" y="506" fill="#8fa6bf" font-size="11">5 минут правки каждый день &lt; 2 часов переточки раз в месяц</text>
+</g>
+
+<g class="dim-layer">
+<rect x="600" y="420" width="336" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="616" y="444" fill="#93B5CF" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="616" y="466" fill="#D6E3F0" font-size="11">1 углы · 2 три камня · 3 движение/угол</text>
+<text x="616" y="484" fill="#D6E3F0" font-size="11">4 заусенец · 5 тесты · 6 поле/хранение</text>
+<text x="616" y="506" fill="#FF7B93" font-size="11">STOP: палец вдоль кромки, заточка на колене,</text>
+<text x="616" y="522" fill="#FF7B93" font-size="11">тупой инструмент «с усилием»</text>
+</g>
+
+<rect x="60" y="556" width="876" height="66" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="580" fill="#8fa6bf" font-size="12">Почему заусенец надо снимать: он держится на кромке «на честном слове» и обламывается в первый же рез —</text>
+<text x="76" y="598" fill="#8fa6bf" font-size="12">кромка с микрозазубриной тупится втрое быстрее. Правка на коже выглаживает микрорельеф: рез становится зеркальным.</text>
+<text x="76" y="616" fill="#8fa6bf" font-size="12">09-01 · Источники: Wikipedia (Sharpening, Whetstone)</text>
+</svg>

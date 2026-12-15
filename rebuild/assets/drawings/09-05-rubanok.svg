@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw905" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#93B5CF"/></marker>
+<pattern id="grid905" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#122a41" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid905)"/>
+<text x="24" y="34" fill="#93B5CF" font-size="17" font-weight="bold">09-05 · РУБАНОК И СТРУГ: гладкая доска без наждачки</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">нож выступает на 0,3–1 мм · стружколом прижимает стружку в 1 мм от кромки · тянуть ИЛИ толкать — по конструкции</text>
+
+<g class="asm-step" data-n="1" data-name="Анатомия: колодка, нож, клин, стружколом" data-note="Колодка (твёрдое дерево: бук/клён/граб) с летком (щелью) под нож. Нож с фаской ВНИЗ (фуганок) или вверх (японский). Деревянный клин фиксирует нож. Стружколом (горбатик) прижимается к ножу винтом и ломает стружку — без него щели и вибрация. Замены: нож из полотна пилы/рессоры (08-09), колодка из расколотого чурбака.">
+<rect x="80" y="120" width="380" height="60" rx="8" fill="#8a6a44" stroke="#c99b6a" stroke-width="3"/>
+<path d="M230 116 L252 186 L272 186 L250 116 Z" fill="#93B5CF" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M262 130 L280 180 L292 176 L276 126 Z" fill="#5c6a72" stroke="#8fa6bf" stroke-width="1.5"/>
+<path d="M240 108 l14 -26 10 6 -12 24 Z" fill="#c99b6a" stroke="#8a6a44" stroke-width="2"/>
+<text x="480" y="110" fill="#8fa6bf" font-size="11">клин · нож · стружколом</text>
+<text x="480" y="128" fill="#8fa6bf" font-size="11">леток (щель) — узкий, 2–3 мм:</text>
+<text x="480" y="144" fill="#8fa6bf" font-size="11">широкий леток = сколы на выходе</text>
+<text x="480" y="164" fill="#8fa6bf" font-size="11">подошва: ровная, без винта —</text>
+<text x="480" y="180" fill="#8fa6bf" font-size="11">проверить по металлической линейке</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Вылет ножа: бумага не проходит" data-note="Ослабить клин, выставить нож: при взгляде вдоль подошвы кромка видна как тонкая тёмная линия. Проверка: лист бумаги под весом рубанка не режется. Грубая обработка: вылет до 1 мм (стружка-лапша). Финиш: 0,2–0,3 мм (стружка-пыль/вуаль). Перекос ножа = строгает только один угол.">
+<rect x="80" y="230" width="300" height="30" rx="6" fill="#8a6a44" stroke="#c99b6a" stroke-width="2.5"/>
+<path d="M220 228 l14 34" stroke="#93B5CF" stroke-width="6"/>
+<path d="M196 264 h90" stroke="#E07A5F" stroke-width="2"/>
+<text x="196" y="286" fill="#E07A5F" font-size="11">0,3 мм финиш · 1 мм черновой</text>
+<text x="420" y="244" fill="#8fa6bf" font-size="11">вылет = линия кромки</text>
+<text x="420" y="260" fill="#8fa6bf" font-size="11">при взгляде вдоль подошвы;</text>
+<text x="420" y="276" fill="#8fa6bf" font-size="11">клин затянут до упора, но</text>
+<text x="420" y="292" fill="#8fa6bf" font-size="11">без фанатизма (колодка треснет)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Волокна: по шерсти, не против" data-note="Строгать ПО направлению волокон: против — вырывает щепки-сколы. На свилеватой доске направление меняется — строгать под 45° или стружколомом с минимальным вылетом. Торец (end grain): острейший нож, малый вылет, подкладка под выход, движение поперёк.">
+<path d="M80 340 h320" stroke="#c99b6a" stroke-width="16" stroke-linecap="round"/>
+<g stroke="#8a6a44" stroke-width="2">
+<path d="M100 334 q40 6 80 0 q40 -6 80 0 q40 6 80 0"/>
+<path d="M100 346 q40 -6 80 0 q40 6 80 0 q40 -6 80 0"/>
+</g>
+<path d="M420 340 h60" stroke="#93B5CF" stroke-width="4" marker-end="url(#arw905)"/>
+<text x="490" y="336" fill="#7BC96F" font-size="11">по волокнам: стружка вьётся,</text>
+<text x="490" y="352" fill="#7BC96F" font-size="11">поверхность зеркало</text>
+<text x="490" y="372" fill="#FF7B93" font-size="11">против: сколы-щепки, брак</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Стойка и движение: от бедра" data-note="Давление: вход — больше на переднюю ручку, середина — ровно, выход — на заднюю (иначе «клюёт» на выходе — волна на конце доски). Движение от корпуса и бедра, руки — направляющие. Доска закреплена (упор/верстак 09-09), а не держится рукой. Проход во всю длину без остановок.">
+<g stroke="#E07A5F" stroke-width="2.5" fill="none">
+<path d="M80 460 q80 -18 160 0 q80 18 160 0"/>
+</g>
+<text x="80" y="490" fill="#8fa6bf" font-size="11">давление: перед → ровно → зад (выход)</text>
+<text x="80" y="506" fill="#8fa6bf" font-size="11">«клюёт» на выходе = слишком давил спереди в конце</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Шерхебель, фальцгобель, цикля" data-note="Семейство: шерхебель (овальный нож, грубо снимать много), фальцгобель (нож до края колодки — выбирать четверть/фальц), зензубель (чистить фальц), цикля (калёная пластинка с заусенцем — финиш вместо наждачки: заусенец на цикле наводится твёрдым стержнем). Одна колодка + ножи = половина столярной мастерской.">
+<g fill="#8a6a44" stroke="#c99b6a" stroke-width="2.5">
+<rect x="520" y="440" width="120" height="44" rx="6"/>
+<rect x="660" y="452" width="120" height="32" rx="6"/>
+</g>
+<path d="M566 438 l12 48" stroke="#93B5CF" stroke-width="5"/>
+<path d="M666 450 l-2 36" stroke="#93B5CF" stroke-width="5"/>
+<text x="520" y="510" fill="#8fa6bf" font-size="11">шерхебель: овальный нож</text>
+<text x="660" y="510" fill="#8fa6bf" font-size="11">фальцгобель: нож у края</text>
+<text x="800" y="460" fill="#8fa6bf" font-size="11">цикля = финиш</text>
+<text x="800" y="476" fill="#8fa6bf" font-size="11">без наждачки</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="540" width="876" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="564" fill="#93B5CF" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="76" y="586" fill="#D6E3F0" font-size="11">1 анатомия · 2 вылет ножа · 3 волокна/торец · 4 стойка и давление · 5 семейство стругов</text>
+<text x="76" y="606" fill="#FF7B93" font-size="11">STOP: рука на пути ножа (держать только за рукояти), строгание незакреплённой доски на колене,</text>
+<text x="76" y="620" fill="#FF7B93" font-size="11">выставление ножа ударами молотка по лезвию (бить по обуху колодки)</text>
+</g>
+
+<rect x="620" y="80" width="316" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="102" fill="#93B5CF" font-size="12" font-weight="bold">ДИАГНОЗ СТРУЖКИ</text>
+<text x="636" y="124" fill="#D6E3F0" font-size="11">пыль — тупой нож или вылет 0</text>
+<text x="636" y="142" fill="#D6E3F0" font-size="11">вьющаяся лента — идеал (финишный вылет)</text>
+<text x="636" y="160" fill="#D6E3F0" font-size="11">лапша-ломтики — большой вылет (черновой)</text>
+<text x="636" y="178" fill="#D6E3F0" font-size="11">рвётся кусками — против волокон/тупо</text>
+<text x="636" y="196" fill="#8fa6bf" font-size="11">стружка расскажет всё до того, как увидишь доску</text>
+</svg>

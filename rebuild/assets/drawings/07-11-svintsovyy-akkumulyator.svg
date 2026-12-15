@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw711" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid711" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+<pattern id="acid711" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 h10" stroke="#3a6b4f" stroke-width="1.2"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid711)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-11 · СВИНЦОВО-КИСЛОТНЫЙ АККУМУЛЯТОР: 2,1 В на банку</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">разрез банки + схема заряда · 6 банок = 12,6 В · главный накопитель поселения</text>
+
+<g class="asm-step" data-n="1" data-name="Банка" data-note="Стекло, керамика или пластик (ПВХ/ПП). Металл и дерево — нет: кислота съест/замкнёт. Банка с крышкой, но с вентиляцией.">
+<rect x="220" y="180" width="300" height="340" fill="none" stroke="#D6E3F0" stroke-width="4"/>
+<text x="220" y="548" fill="#8fa6bf" font-size="12">банка: стекло/керамика/ПВХ</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Отрицательные пластины" data-note="Губчатый свинец (серый). Их на одну больше, чем положительных: крайние — всегда отрицательные (иначе коробит пакет).">
+<g fill="#8fa6bf" stroke="#D6E3F0" stroke-width="1.5">
+<rect x="250" y="230" width="22" height="260" rx="3"/>
+<rect x="330" y="230" width="22" height="260" rx="3"/>
+<rect x="410" y="230" width="22" height="260" rx="3"/>
+<rect x="470" y="230" width="22" height="260" rx="3"/>
+</g>
+<text x="240" y="220" fill="#8fa6bf" font-size="12">− губчатый Pb</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Положительные пластины" data-note="Диоксид свинца PbO₂ (тёмно-коричневый). Хрупкие: не гнуть, не ронять пакет.">
+<g fill="#7a4a3a" stroke="#D6E3F0" stroke-width="1.5">
+<rect x="290" y="230" width="22" height="260" rx="3"/>
+<rect x="370" y="230" width="22" height="260" rx="3"/>
+<rect x="440" y="230" width="22" height="260" rx="3"/>
+</g>
+<text x="360" y="220" fill="#c98a6a" font-size="12">+ PbO₂</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Сепараторы" data-note="Прокладки между + и −: дерево (кислостойкое), стекловолокно, войлок. Без них пластины соприкоснутся = банка мертва (коротыш внутри).">
+<g stroke="#c99b6a" stroke-width="2" stroke-dasharray="5 4">
+<path d="M280 235 V485 M320 235 V485 M360 235 V485 M400 235 V485 M432 235 V485 M462 235 V485"/>
+</g>
+<text x="440" y="510" fill="#c99b6a" font-size="11">сепараторы</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Электролит H₂SO₄" data-note="Серная кислота 1,26–1,28 г/см³ (полный заряд). ГОТОВИШЬ: КИСЛОТУ В ВОДУ тонкой струйкой, NEVER наоборот (вскипает и брызжет в лицо). Уровень на 10–15 мм выше пластин.">
+<rect x="226" y="250" width="288" height="264" fill="url(#acid711)" opacity="0.55"/>
+<path d="M226 250 H514" stroke="#7BC96F" stroke-width="2"/>
+<text x="232" y="244" fill="#7BC96F" font-size="12">уровень +10–15 мм над пластинами</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Баретки и выводы" data-note="Пластины одной полярности сварены/скручены бареткой, вывод через стенку/крышку. Клеммы мажь салом/вазелином от окислов.">
+<path d="M250 230 h-14 v-40 M481 230 h14 v-40" stroke="#93B5CF" stroke-width="6" fill="none"/>
+<rect x="228" y="176" width="16" height="16" fill="#93B5CF"/>
+<rect x="487" y="176" width="16" height="16" fill="#b06a3a"/>
+<text x="200" y="166" fill="#93B5CF" font-size="14">−</text>
+<text x="500" y="166" fill="#b06a3a" font-size="14">+</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Пробка-вентиляция" data-note="При заряде идёт ВОДОРОД: пробка с отверстием/клапаном обязательна, искра рядом = хлопок банки. Проветривание помещения заряда.">
+<rect x="350" y="168" width="40" height="14" rx="4" fill="#5c4326" stroke="#D6E3F0" stroke-width="1.5"/>
+<path d="M370 168 v-14" stroke="#F5D547" stroke-width="2" marker-end="url(#arw711)"/>
+<text x="386" y="152" fill="#F5D547" font-size="11">H₂ наружу!</text>
+</g>
+
+<g class="asm-step" data-n="8" data-name="Схема заряда и ареометр" data-note="Генератор → диод/контроллер → АКБ, вольтметр на клеммах: заряд ≤14,4 В, хранение 12,6–12,8. Ареометр (поплавок в трубке): 1,28 = 100%, 1,20 = ~50%, 1,10 = разряжен, заряжай.">
+<rect x="600" y="180" width="336" height="200" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="616" y="204" fill="#F5D547" font-size="13" font-weight="bold">ЗАРЯД + КОНТРОЛЬ</text>
+<g stroke="#F5D547" stroke-width="2.5" fill="none">
+<path d="M630 260 h40 M710 260 h40 M790 260 h40 M870 260 h30 v60 h-270 v-60"/>
+<path d="M680 248 l14 -10 v20 Z"/>
+</g>
+<rect x="630" y="244" width="40" height="32" rx="4" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2"/>
+<text x="634" y="264" fill="#D6E3F0" font-size="10">генер.</text>
+<rect x="750" y="244" width="40" height="32" rx="4" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2"/>
+<text x="756" y="264" fill="#D6E3F0" font-size="10">АКБ</text>
+<circle cx="850" cy="260" r="14" fill="none" stroke="#93B5CF" stroke-width="2"/>
+<text x="844" y="265" fill="#93B5CF" font-size="11">V</text>
+<rect x="630" y="300" width="26" height="60" rx="6" fill="none" stroke="#7BC96F" stroke-width="2"/>
+<ellipse cx="643" cy="330" rx="8" ry="14" fill="#7BC96F"/>
+<text x="666" y="322" fill="#7BC96F" font-size="11">ареометр:</text>
+<text x="666" y="338" fill="#7BC96F" font-size="11">1,28=100% · 1,20=50%</text>
+<text x="666" y="354" fill="#7BC96F" font-size="11">1,10=разряжен</text>
+</g>
+
+<g class="dim-layer">
+<text x="600" y="420" fill="#F5D547" font-size="13" font-weight="bold">ЦИФРЫ ЖИЗНИ</text>
+<text x="600" y="444" fill="#F5D547" font-size="12">банка = 2,1 В · 6 банок = 12,6 В</text>
+<text x="600" y="464" fill="#F5D547" font-size="12">заряд ≤14,4 В · хранение 12,6–12,8 В</text>
+<text x="600" y="484" fill="#FF7B93" font-size="12">ниже 10,5 В = сульфатация = смерть</text>
+<text x="600" y="504" fill="#FF7B93" font-size="12">STOP: кислота в ВОДУ, не наоборот</text>
+<text x="600" y="524" fill="#FF7B93" font-size="12">STOP: H₂ + искра = взрыв банки</text>
+<text x="600" y="544" fill="#FF7B93" font-size="12">STOP: свинец токсичен, не в почву</text>
+<text x="600" y="564" fill="#8fa6bf" font-size="12">доливай ТОЛЬКО дистиллят (не кислоту!)</text>
+</g>
+
+<rect x="40" y="80" width="300" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="54" y="102" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="54" y="124" fill="#D6E3F0" font-size="12">1 банка · 2 − пластины Pb</text>
+<text x="54" y="143" fill="#D6E3F0" font-size="12">3 + пластины PbO₂ · 4 сепараторы</text>
+<text x="54" y="162" fill="#D6E3F0" font-size="12">5 электролит 1,26–1,28</text>
+<text x="54" y="181" fill="#D6E3F0" font-size="12">6 выводы · 7 пробка · 8 заряд</text>
+
+<rect x="40" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="54" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-11</text>
+<text x="54" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Lead–acid battery)</text>
+</svg>

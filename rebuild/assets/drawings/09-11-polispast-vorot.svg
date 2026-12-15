@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw911" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#93B5CF"/></marker>
+<pattern id="grid911" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#122a41" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid911)"/>
+<text x="24" y="34" fill="#93B5CF" font-size="17" font-weight="bold">09-11 · ПОДЪЁМ: полиспаст, ворот, кабестан и якоря</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">выигрыш в силе = проигрыш в расстоянии: 4:1 тянет вдвое дальше · каждый риг — со стопором</text>
+
+<g class="asm-step" data-n="1" data-name="Точка крепления: якорь" data-note="Любой подъём начинается с якоря: дерево (обвязка через тряпку — не режет кору и канат), рама сруба (только насквозь или вокруг двух брёвен), забитый кол + второй кол страховкой. Якорь держит ВЕС × 2: при срыве груза рывок удваивается. Проверить рывком всем телом ДО подвешивания груза.">
+<rect x="100" y="100" width="36" height="200" rx="8" fill="#8a6a44" stroke="#c99b6a" stroke-width="2.5"/>
+<path d="M80 150 q50 -20 100 0 M80 168 q50 20 100 0" fill="none" stroke="#E07A5F" stroke-width="4"/>
+<rect x="88" y="140" width="60" height="40" rx="6" fill="#5c6a72" opacity="0.7"/>
+<text x="160" y="150" fill="#8fa6bf" font-size="11">обвязка через тряпку:</text>
+<text x="160" y="168" fill="#8fa6bf" font-size="11">кора и канат целы</text>
+<text x="160" y="196" fill="#E07A5F" font-size="11">якорь = вес × 2 минимум</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Блоки: одиночный и подвижный" data-note="Неподвижный блок меняет НАПРАВЛЕНИЕ (тянуть вниз удобнее), подвижный — даёт 2:1 (вес висит на двух ветвях). Блок: колесо с жёлобом на оси в щеках; жёлоб шире каната на 2–3 мм. Замены: карабин (трение +30%), гладкий камень-окатыш в петле, бревно-рогатка.">
+<rect x="380" y="96" width="90" height="14" rx="4" fill="#5c6a72"/>
+<circle cx="425" cy="130" r="20" fill="none" stroke="#93B5CF" stroke-width="6"/>
+<path d="M405 130 v90 M445 130 v90" stroke="#B8D94F" stroke-width="4"/>
+<rect x="385" y="220" width="80" height="30" rx="6" fill="#3d4a5a" stroke="#8fa6bf" stroke-width="2"/>
+<path d="M445 130 v-24 q0 -10 -10 -10 h-60" fill="none" stroke="#B8D94F" stroke-width="4" marker-end="url(#arw911)"/>
+<text x="500" y="120" fill="#8fa6bf" font-size="11">подвижный блок: 2:1,</text>
+<text x="500" y="138" fill="#8fa6bf" font-size="11">тянуть вверх неудобно —</text>
+<text x="500" y="156" fill="#8fa6bf" font-size="11">добавь неподвижный (смена направления)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Полиспаст 3:1 и 4:1 (Z-риг)" data-note="Z-риг 3:1: канат от якоря → подвижный блок на грузе → неподвижный у якоря → тяга. Добавить ещё один блок к грузу = 4:1. Трение каждого блока съедает 10–20%: реальный выигрыш 3:1 ≈ 2,4. ПРАВИЛО: тянущая ветвь параллельна несущим — иначе канат пилит сам себя.">
+<path d="M640 100 q140 -30 260 0" fill="none" stroke="#5c6a72" stroke-width="12"/>
+<g stroke="#B8D94F" stroke-width="4" fill="none">
+<path d="M700 100 v60 M760 160 v-60 M760 160 h60 M820 160 v-60"/>
+</g>
+<circle cx="760" cy="172" r="14" fill="none" stroke="#93B5CF" stroke-width="5"/>
+<rect x="735" y="186" width="50" height="26" rx="5" fill="#3d4a5a" stroke="#8fa6bf" stroke-width="2"/>
+<path d="M820 100 v-0" stroke="none"/>
+<circle cx="820" cy="112" r="12" fill="none" stroke="#93B5CF" stroke-width="5"/>
+<path d="M820 124 v36" stroke="#B8D94F" stroke-width="4" marker-end="url(#arw911)"/>
+<text x="640" y="238" fill="#8fa6bf" font-size="11">3:1 Z-риг: 90 кг тянут как 30</text>
+<text x="640" y="256" fill="#8fa6bf" font-size="11">+блок к грузу = 4:1</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Стопор: прусик между рывками" data-note="Отпустил тягу без стопора — груз упал. Прусик (06-11) на несущей ветви между рывками держит груз, пока перехватываешься. Альтернативы: защёлка-кулачок, обмотка вокруг дерева витком (трение держит), палец-рычаг в блоке (деревянная распорка в жёлоб).">
+<path d="M100 400 v100" stroke="#B8D94F" stroke-width="4"/>
+<path d="M88 430 q24 -12 24 0 q0 12 -24 0 q24 -12 24 12 q0 12 -24 0" fill="none" stroke="#E07A5F" stroke-width="4"/>
+<rect x="76" y="500" width="50" height="30" rx="6" fill="#3d4a5a" stroke="#8fa6bf" stroke-width="2"/>
+<text x="160" y="440" fill="#8fa6bf" font-size="11">прусик-стопор: держит между</text>
+<text x="160" y="458" fill="#8fa6bf" font-size="11">рывками, двигается вверх свободно</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Ворот и кабестан: горизонталь и непрерывность" data-note="Ворот: бревно на двух опорах, рычаг-колесо или крестовина рукоятей — наматывает канат, поднимает/тянет (бревно на сруб 06-13, вода из колодца 01). Собачка-храповик (зуб в прорези) не даёт откатиться назад. Кабестан — вертикальный ворот: ходят по кругу с рычагами, тяга неограниченной длины, усилие ×5–10.">
+<g fill="#c99b6a" stroke="#8a6a44" stroke-width="2">
+<rect x="300" y="380" width="200" height="30" rx="15"/>
+</g>
+<path d="M296 395 h-40 M504 395 h40" stroke="#93B5CF" stroke-width="8"/>
+<circle cx="252" cy="395" r="8" fill="#5c6a72"/>
+<circle cx="548" cy="395" r="8" fill="#5c6a72"/>
+<path d="M400 380 v-60 M400 320 l-30 10 M400 320 l30 10" stroke="#8fa6bf" stroke-width="5" fill="none"/>
+<path d="M330 410 q20 26 40 0 q20 -26 40 0 q20 26 40 0" fill="none" stroke="#B8D94F" stroke-width="3.5"/>
+<path d="M520 380 l16 -16 l6 20 Z" fill="#FF7B93"/>
+<text x="300" y="450" fill="#8fa6bf" font-size="11">ворот: рычаги-крестовина, храповая собачка (красная)</text>
+<text x="300" y="468" fill="#8fa6bf" font-size="11">не даёт откатиться; канат укладывается виток к витку</text>
+<text x="300" y="488" fill="#8fa6bf" font-size="11">кабестан = вертикальный ворот: ходят по кругу, тяга ×5–10</text>
+</g>
+
+<g class="dim-layer">
+<rect x="600" y="330" width="336" height="296" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="616" y="354" fill="#93B5CF" font-size="12" font-weight="bold">ЧИСЛА И ПРАВИЛА</text>
+<text x="616" y="376" fill="#D6E3F0" font-size="11">2:1 — вдвое легче, вдвое длиннее тянуть</text>
+<text x="616" y="394" fill="#D6E3F0" font-size="11">трение блока: −10–20% за штуку</text>
+<text x="616" y="412" fill="#D6E3F0" font-size="11">канат вокруг дерева/бревна 1 виток =</text>
+<text x="616" y="428" fill="#D6E3F0" font-size="11">удержание ×3 (каперстан-эффект)</text>
+<text x="616" y="450" fill="#FF7B93" font-size="11">STOP: под грузом не стоят и не ходят;</text>
+<text x="616" y="466" fill="#FF7B93" font-size="11">зона «выстрела» каната пуста;</text>
+<text x="616" y="482" fill="#FF7B93" font-size="11">руки на тяге — НЕ на несущей ветви;</text>
+<text x="616" y="498" fill="#FF7B93" font-size="11">команда «стоп» = заморозка всеми</text>
+<text x="616" y="522" fill="#8fa6bf" font-size="11">цепочка подъёма 300 кг камня: рычаг</text>
+<text x="616" y="538" fill="#8fa6bf" font-size="11">→ полозья → ворот (09-12): подъём</text>
+<text x="616" y="554" fill="#8fa6bf" font-size="11">по 10 см, подкладки, снова рычаг</text>
+<text x="616" y="578" fill="#D6E3F0" font-size="11">ПОЗИЦИИ: 1 якорь ×2 · 2 блоки · 3 Z-риг 3:1/4:1</text>
+<text x="616" y="596" fill="#D6E3F0" font-size="11">4 стопор-прусик · 5 ворот/кабестан</text>
+<text x="616" y="618" fill="#8fa6bf" font-size="11">09-11 · Wikipedia: Pulley, Block and tackle, Winch, Capstan</text>
+</g>
+
+<rect x="600" y="80" width="0" height="0" fill="none"/>
+</svg>

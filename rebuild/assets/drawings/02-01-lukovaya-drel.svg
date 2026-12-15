@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwC01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF9E42"/></marker>
+<pattern id="gridC01" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#3a2a12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridC01)"/>
+<text x="24" y="34" fill="#FF9E42" font-size="17" font-weight="bold">02-01 · ЛУЧКОВАЯ ДРЕЛЬ: полный чертёж с размерами</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">самый надёжный способ трения · 4 детали + шнур · уголь за 20–40 секунд правильного ритма</text>
+
+<g class="asm-step" data-n="1" data-name="Доска (основание)" data-note="МЯГКАЯ сухая древесина толщиной 1,5–2,5 см, ширина 5–8 см, длина 25–35 см: липа, ива, тополь, кедр, можжевельник. Проверка ногтём: продавливается. Нотч (вырез) V-образный ~45°, глубиной до середины толщины; лунка сверла в 5–7 мм от вершины нотча — угольная пыль должна СЫПАТЬСЯ в нотч наружу.">
+<path d="M60 220 h300 v40 h-300 Z" fill="#8a6a44" stroke="#c99b6a" stroke-width="3"/>
+<path d="M290 220 l-24 40" stroke="#0B1B2E" stroke-width="14"/>
+<circle cx="282" cy="228" r="7" fill="#0B1B2E"/>
+<text x="60" y="200" fill="#8fa6bf" font-size="11">мягкая порода 1,5–2,5 см, продавлена ногтём</text>
+<text x="60" y="286" fill="#E07A5F" font-size="11">V-нотч 45° · лунка в 5–7 мм от его вершины</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Сверло (шпиндель)" data-note="Твёрдая сухая палочка Ø1,5–2,5 см (дуб, берёза, лещина), длина 25–35 см — по предплечью. Оба конца заточить: нижний — тупым конусом (рабочий, трение), верхний — потоньше и глаже (в подшипник, меньше трения). Кора снята. Трещин и сучков в зоне вращения нет. Один комплект «доска+сверло» = пара одной породы: мягкое-твёрдое.">
+<path d="M420 120 L620 100" stroke="#c99b6a" stroke-width="12" stroke-linecap="round"/>
+<path d="M620 100 l26 -2" stroke="#e8dcb8" stroke-width="7" stroke-linecap="round"/>
+<path d="M420 120 l-22 2" stroke="#e8dcb8" stroke-width="9" stroke-linecap="round"/>
+<text x="420" y="160" fill="#8fa6bf" font-size="11">Ø1,5–2,5 см × 25–35 см; твёрдая порода,</text>
+<text x="420" y="176" fill="#8fa6bf" font-size="11">низ — тупой конус (трение), верх — тоньше (подшипник)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Подшипник и лук" data-note="Подшипник: камень с ямкой/деревянная плашка/кость — с жиром, воском или соком трав (СНИЖАЕТ трение наверху, где оно не нужно). Лук: жердь 50–70 см толщиной с палец, слегка изогнутая; тетива — шнур 06-03 (сыромять, верёвка, шнурки), 2 витка вокруг сверла, НЕ узлом. Тетива в верхней трети сверла.">
+<path d="M700 110 q90 -30 180 0" fill="none" stroke="#8a6a44" stroke-width="8" stroke-linecap="round"/>
+<path d="M700 110 q90 34 180 0" fill="none" stroke="#B8D94F" stroke-width="4"/>
+<circle cx="790" cy="150" r="14" fill="#5c6a72" stroke="#93B5CF" stroke-width="2.5"/>
+<text x="690" y="192" fill="#8fa6bf" font-size="11">лук 50–70 см, тетива 2 витка (не узлом)</text>
+<text x="690" y="208" fill="#8fa6bf" font-size="11">подшипник с жиром: трение сверху — враг</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Стойка тела: геометрия давления" data-note="Правша: левая ступня ПРИЖИМАЕТ доску у нотча, правое колено на земле; сверло вертикально (проверить с двух сторон!); ладонь с подшипником упирается в голень или бедро — давление ВЕСОМ руки, не мышцами. Тетива параллельна доске. Локоть рабочей руки прижат — ход лука длинный и ровный, как пила.">
+<g stroke="#E07A5F" stroke-width="3" fill="none">
+<path d="M120 400 v-90 M120 310 l-40 -50 M120 310 l46 -46"/>
+</g>
+<path d="M80 400 h100" stroke="#8fa6bf" stroke-width="4"/>
+<circle cx="166" cy="264" r="16" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<path d="M166 280 v120" stroke="#93B5CF" stroke-width="3" stroke-dasharray="6 5"/>
+<rect x="140" y="400" width="80" height="14" rx="3" fill="#8a6a44"/>
+<path d="M180 300 l70 20" stroke="#c99b6a" stroke-width="6"/>
+<text x="260" y="300" fill="#8fa6bf" font-size="11">сверло СТРОГО вертикально,</text>
+<text x="260" y="316" fill="#8fa6bf" font-size="11">давление весом руки на подшипник,</text>
+<text x="260" y="332" fill="#8fa6bf" font-size="11">доска прижата ступнёй</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Ритм и рождение угля" data-note="Старт: 10–15 медленных полных ходов (прогреть). Затем быстрее, давление выше: дым ПОШЁЛ — не останавливаться ещё 15–25 секунд. Появился дым, который идёт САМ после остановки — уголь готов. Вся пыль из нотча высыпана на лист/лопух. Стук сверла «вхолостую» = проскальзывание тетивы: подтянуть виток, добавить канифоли/золы.">
+<g fill="#FF7B93" opacity="0.85">
+<path d="M480 360 q-14 -26 4 -40 q14 18 6 28 q18 -10 10 -30 q20 18 8 42 Z"/>
+<path d="M520 356 q-12 -22 3 -34 q12 15 5 24 q15 -9 9 -26 q17 15 7 36 Z"/>
+</g>
+<g fill="#5c4f3a">
+<circle cx="496" cy="372" r="5"/><circle cx="508" cy="376" r="4"/><circle cx="484" cy="378" r="4"/>
+</g>
+<path d="M560 372 h40" stroke="#B8D94F" stroke-width="2.5" marker-end="url(#arwC01)"/>
+<text x="430" y="420" fill="#8fa6bf" font-size="11">дым идёт САМ = уголь живой;</text>
+<text x="430" y="436" fill="#8fa6bf" font-size="11">пыль-уголь в нотче высыпать в трут</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Перенос в гнездо трута" data-note="Уголь (тлеющая пылинка) вытряхнуть из нотча в гнездо трута (02-05: береста-серёжки, волокна рогоза, сухой мох — рыхлый шар размером с кулак). Дать раздуться 20–30 с БЕЗ дыхания (уголь крепок), затем раздувать длинными ровными выдохами, поднимая над лицом (тепло вверх). Первый язык пламени — немедленно в растопку tipi (02-06).">
+<circle cx="720" cy="380" r="40" fill="#8a6a44" opacity="0.5" stroke="#c99b6a" stroke-width="3"/>
+<g stroke="#B8D94F" stroke-width="2" fill="none">
+<path d="M694 372 q10 -14 24 -6 M704 392 q14 -10 26 0 M716 360 q10 -12 22 -4"/>
+</g>
+<circle cx="720" cy="380" r="7" fill="#FF7B93"/>
+<text x="770" y="368" fill="#8fa6bf" font-size="11">уголь в гнездо,</text>
+<text x="770" y="384" fill="#8fa6bf" font-size="11">20–30 с без дыхания,</text>
+<text x="770" y="400" fill="#8fa6bf" font-size="11">потом ровные выдохи</text>
+</g>
+
+<g class="dim-layer">
+<rect x="480" y="460" width="456" height="166" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="496" y="484" fill="#FF9E42" font-size="12" font-weight="bold">РАЗМЕРЫ (сводка)</text>
+<g font-size="11.5" fill="#D6E3F0">
+<text x="496" y="506">доска: мягкая, 1,5–2,5 см × 5–8 × 25–35 см</text>
+<text x="496" y="524">сверло: твёрдое, Ø1,5–2,5 см × 25–35 см</text>
+<text x="496" y="542">нотч: V 45°, лунка в 5–7 мм от вершины</text>
+<text x="496" y="560">лук: 50–70 см, тетива 2 витка без узла</text>
+<text x="496" y="578">подшипник: камень/кость + жир или воск</text>
+<text x="496" y="600" fill="#FF7B93">STOP: влажное дерево/хвойные смолистые доски;</text>
+<text x="496" y="616" fill="#FF7B93">сверло с сучком; ладонь под подшипником без опоры</text>
+</g>
+</g>
+
+<rect x="60" y="460" width="380" height="166" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="484" fill="#FF9E42" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="76" y="506" fill="#D6E3F0" font-size="11">1 доска+нотч · 2 сверло · 3 подшипник и лук</text>
+<text x="76" y="524" fill="#D6E3F0" font-size="11">4 стойка и давление · 5 ритм и уголь</text>
+<text x="76" y="542" fill="#D6E3F0" font-size="11">6 перенос в гнездо</text>
+<text x="76" y="566" fill="#8fa6bf" font-size="11">породы-пары: липа+дуб, ива+можжевельник,</text>
+<text x="76" y="582" fill="#8fa6bf" font-size="11">тополь+берёза (мягкая доска + твёрдое сверло)</text>
+<text x="76" y="604" fill="#8fa6bf" font-size="11">02-01 · Wikipedia: Bow drill, Friction fire</text>
+</svg>

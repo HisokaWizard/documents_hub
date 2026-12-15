@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA04" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA04)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-04 · АНТЕННЫ И РАДИОВОЛНА: высота, длина, ночь и день</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">длинные волны огибают землю · короткие отражаются от ионосферы ночью · антенна выше = слышно дальше</text>
+
+<g class="asm-step" data-n="1" data-name="Длина волны и размер антенны" data-note="λ = 300/f (МГц) метров. Идеальная антенна = λ/4 или λ/2; для СВ/ДВ станций (0,5–1,6 МГц) λ = 200–600 м — четверть волны 50–150 м нереальна, поэтому работает «электрическая длина»: длинный провод + хорошая земля компенсируют недостающие метры.">
+<path d="M80 180 q30 -60 60 0 q30 60 60 0 q30 -60 60 0 q30 60 60 0" fill="none" stroke="#B39DDB" stroke-width="3"/>
+<text x="80" y="230" fill="#8fa6bf" font-size="11">λ = 300/f · СВ 1 МГц → λ 300 м → антенна-четверть 75 м</text>
+<text x="80" y="248" fill="#8fa6bf" font-size="11">нет 75 м провода — не страшно: 20–40 м + земля тоже слышат</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Г-образная и наклонная: форма имеет значение" data-note="Горизонтальная часть ловит волну, вертикальный спуск — работает на землю: Г-образная (провод к дереву и вниз к приёмнику) — лучший компромисс. Наклонный луч (одна опора высоко, провод к земле под углом) — почти так же хорош. Луч между двух деревьев на 8–10 м — классика.">
+<path d="M100 300 h200 v80" fill="none" stroke="#B8D94F" stroke-width="3"/>
+<circle cx="100" cy="300" r="4" fill="#93B5CF"/><circle cx="300" cy="300" r="4" fill="#93B5CF"/>
+<path d="M300 380 l12 8 l-12 8 l12 8 l-12 8" stroke="#B8D94F" stroke-width="3" fill="none"/>
+<text x="80" y="430" fill="#8fa6bf" font-size="11">Г-образная: горизонталь высоко,</text>
+<text x="80" y="446" fill="#8fa6bf" font-size="11">спуск к приёмнику, конец в землю</text>
+<path d="M430 400 L540 300" stroke="#B8D94F" stroke-width="3"/>
+<path d="M540 300 v-20" stroke="#8a6a44" stroke-width="6"/>
+<text x="420" y="430" fill="#8fa6bf" font-size="11">наклонный луч: одна опора,</text>
+<text x="420" y="446" fill="#8fa6bf" font-size="11">проще ставить в одиночку</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Противовес (counterpoise) вместо земли" data-note="Земли нет (сухой грунт, камень, чердак): противовес — провод 5–20 м, изолированно разложенный/подвешенный рядом с приёмником. Заменяет заземление почти полностью. Два провода (антенна + противовес) = конденсатор с эфиром: детекторный работает даже на балконе.">
+<rect x="620" y="290" width="120" height="70" rx="8" fill="#3d4a5a" stroke="#B39DDB" stroke-width="3"/>
+<path d="M680 290 v-60 h160" fill="none" stroke="#B8D94F" stroke-width="3"/>
+<path d="M680 360 v40 q80 20 160 0" fill="none" stroke="#93B5CF" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="850" y="230" fill="#8fa6bf" font-size="11">антенна</text>
+<text x="850" y="404" fill="#8fa6bf" font-size="11">противовес 5–20 м</text>
+<text x="620" y="440" fill="#8fa6bf" font-size="11">изолированный, горизонтально;</text>
+<text x="620" y="456" fill="#8fa6bf" font-size="11">заменяет штырь в грунт</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="День и ночь: ионосфера" data-note="Днём слой D ионосферы поглощает средние/короткие волны — слышно только ближние станции (земная волна, 10–100 км). Ночью слой D исчезает, волны отражаются от слоя F — дальность ×5–10: ночью ловятся станции за сотни/тысячи км. Вывод: дальний приём планировать на ночь, дальняя связь — по ночному расписанию.">
+<path d="M80 560 q200 -220 400 0" fill="none" stroke="#B39DDB" stroke-width="2.5" stroke-dasharray="6 5"/>
+<path d="M80 560 q120 -60 240 0 q120 60 240 0" fill="none" stroke="#93B5CF" stroke-width="2.5"/>
+<path d="M80 420 q400 -80 800 0" fill="none" stroke="#5c6a72" stroke-width="14" opacity="0.35"/>
+<text x="500" y="410" fill="#8fa6bf" font-size="11">ионосфера: ночью слой D исчезает — отражение от F, дальность ×5–10</text>
+<text x="80" y="590" fill="#8fa6bf" font-size="11">земная волна (день, 10–100 км)</text>
+<text x="320" y="470" fill="#B39DDB" font-size="11">небесная волна (ночь)</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Помехи и как их обойти" data-note="Главные враги детекторного: грозовые разряды (треск по всему диапазону — летом приём хуже), линии электропередачи (жужжание 50 Гц), искрящие моторы. Уйти можно: антенна подальше от ЛЭП (50+ м), ориентация антенны перпендикулярно источнику помехи, приём ночью после грозового фронта.">
+<rect x="560" y="480" width="376" height="146" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="504" fill="#B39DDB" font-size="12" font-weight="bold">5 · ПОМЕХИ</text>
+<text x="576" y="526" fill="#D6E3F0" font-size="11">гроза: треск — переждать, антенну заземлить</text>
+<text x="576" y="544" fill="#D6E3F0" font-size="11">ЛЭП 50 Гц: антенна 50+ м в стороне</text>
+<text x="576" y="562" fill="#D6E3F0" font-size="11">моторы/искрение: время приёма сдвинуть</text>
+<text x="576" y="584" fill="#8fa6bf" font-size="11">антенна перпендикулярно помехе — слабее ловит</text>
+<text x="576" y="606" fill="#8fa6bf" font-size="11">лучший фильтр — высота антенны и ночь</text>
+</g>
+
+<g class="dim-layer">
+<rect x="560" y="100" width="376" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="124" fill="#B39DDB" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="576" y="146" fill="#D6E3F0" font-size="11">1 λ=300/f · 2 Г-образная/наклонный луч</text>
+<text x="576" y="164" fill="#D6E3F0" font-size="11">3 противовес без земли · 4 день/ночь</text>
+<text x="576" y="182" fill="#D6E3F0" font-size="11">5 помехи</text>
+<text x="576" y="204" fill="#FF7B93" font-size="11">STOP: гроза = антенна отключена и заземлена;</text>
+<text x="576" y="220" fill="#FF7B93" font-size="11">не вешать над/вблизи ЛЭП; наведение убивает</text>
+<text x="576" y="240" fill="#8fa6bf" font-size="11">10-04 · Wikipedia: Dipole antenna, Counterpoise</text>
+</g>
+
+<rect x="80" y="100" width="0" height="0" fill="none"/>
+</svg>

@@ -158,6 +158,16 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+.asm{margin:30px 0;padding:16px 16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.asm-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.asm-title{font-family:var(--font-mono);color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.06em}
+.asm-cnt{color:var(--muted);font-family:var(--font-mono);font-size:13px}
+.asm-svg svg{width:100%;height:auto;display:block;border-radius:10px}
+.asm-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.asm-cap{margin:14px 0 0;color:var(--ink);font-size:15.5px;line-height:1.6;min-height:48px}
+.asm-step{transition:opacity .45s ease}
+@media (prefers-reduced-motion: reduce){.asm-step{transition:none}}
 </style>
 </head>
 <body>
@@ -346,6 +356,701 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   <div class="note warn"><b>Тушение — часть мастерства:</b> залей водой, перемешай палкой (жар прячется ВНУТРИ), потрогай золу тыльной стороной руки — холодная. Не холодная — лей ещё. «Почти потушенный» костёр — причина большинства лесных пожаров от человека. Уголь в золе способен тлеть сутками и оживать от ветра.</div>
 </section>
 
+<!-- ASM-BLOCK-START -->
+<section id="drawA" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга I: добыча</h2>
+  <p class="lead">Лучковая дрель с размерами, запасные способы трения, огниво с char cloth и солнечная линза. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./02-ogon-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm01">
+  <div class="asm-head"><span class="asm-title">02-01 · ЛУЧКОВАЯ ДРЕЛЬ: полный чертёж с размерами</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwC01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF9E42"/></marker>
+<pattern id="gridC01" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#3a2a12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridC01)"/>
+<text x="24" y="34" fill="#FF9E42" font-size="17" font-weight="bold">02-01 · ЛУЧКОВАЯ ДРЕЛЬ: полный чертёж с размерами</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">самый надёжный способ трения · 4 детали + шнур · уголь за 20–40 секунд правильного ритма</text>
+
+<g class="asm-step" data-n="1" data-name="Доска (основание)" data-note="МЯГКАЯ сухая древесина толщиной 1,5–2,5 см, ширина 5–8 см, длина 25–35 см: липа, ива, тополь, кедр, можжевельник. Проверка ногтём: продавливается. Нотч (вырез) V-образный ~45°, глубиной до середины толщины; лунка сверла в 5–7 мм от вершины нотча — угольная пыль должна СЫПАТЬСЯ в нотч наружу.">
+<path d="M60 220 h300 v40 h-300 Z" fill="#8a6a44" stroke="#c99b6a" stroke-width="3"/>
+<path d="M290 220 l-24 40" stroke="#0B1B2E" stroke-width="14"/>
+<circle cx="282" cy="228" r="7" fill="#0B1B2E"/>
+<text x="60" y="200" fill="#8fa6bf" font-size="11">мягкая порода 1,5–2,5 см, продавлена ногтём</text>
+<text x="60" y="286" fill="#E07A5F" font-size="11">V-нотч 45° · лунка в 5–7 мм от его вершины</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Сверло (шпиндель)" data-note="Твёрдая сухая палочка Ø1,5–2,5 см (дуб, берёза, лещина), длина 25–35 см — по предплечью. Оба конца заточить: нижний — тупым конусом (рабочий, трение), верхний — потоньше и глаже (в подшипник, меньше трения). Кора снята. Трещин и сучков в зоне вращения нет. Один комплект «доска+сверло» = пара одной породы: мягкое-твёрдое.">
+<path d="M420 120 L620 100" stroke="#c99b6a" stroke-width="12" stroke-linecap="round"/>
+<path d="M620 100 l26 -2" stroke="#e8dcb8" stroke-width="7" stroke-linecap="round"/>
+<path d="M420 120 l-22 2" stroke="#e8dcb8" stroke-width="9" stroke-linecap="round"/>
+<text x="420" y="160" fill="#8fa6bf" font-size="11">Ø1,5–2,5 см × 25–35 см; твёрдая порода,</text>
+<text x="420" y="176" fill="#8fa6bf" font-size="11">низ — тупой конус (трение), верх — тоньше (подшипник)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Подшипник и лук" data-note="Подшипник: камень с ямкой/деревянная плашка/кость — с жиром, воском или соком трав (СНИЖАЕТ трение наверху, где оно не нужно). Лук: жердь 50–70 см толщиной с палец, слегка изогнутая; тетива — шнур 06-03 (сыромять, верёвка, шнурки), 2 витка вокруг сверла, НЕ узлом. Тетива в верхней трети сверла.">
+<path d="M700 110 q90 -30 180 0" fill="none" stroke="#8a6a44" stroke-width="8" stroke-linecap="round"/>
+<path d="M700 110 q90 34 180 0" fill="none" stroke="#B8D94F" stroke-width="4"/>
+<circle cx="790" cy="150" r="14" fill="#5c6a72" stroke="#93B5CF" stroke-width="2.5"/>
+<text x="690" y="192" fill="#8fa6bf" font-size="11">лук 50–70 см, тетива 2 витка (не узлом)</text>
+<text x="690" y="208" fill="#8fa6bf" font-size="11">подшипник с жиром: трение сверху — враг</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Стойка тела: геометрия давления" data-note="Правша: левая ступня ПРИЖИМАЕТ доску у нотча, правое колено на земле; сверло вертикально (проверить с двух сторон!); ладонь с подшипником упирается в голень или бедро — давление ВЕСОМ руки, не мышцами. Тетива параллельна доске. Локоть рабочей руки прижат — ход лука длинный и ровный, как пила.">
+<g stroke="#E07A5F" stroke-width="3" fill="none">
+<path d="M120 400 v-90 M120 310 l-40 -50 M120 310 l46 -46"/>
+</g>
+<path d="M80 400 h100" stroke="#8fa6bf" stroke-width="4"/>
+<circle cx="166" cy="264" r="16" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<path d="M166 280 v120" stroke="#93B5CF" stroke-width="3" stroke-dasharray="6 5"/>
+<rect x="140" y="400" width="80" height="14" rx="3" fill="#8a6a44"/>
+<path d="M180 300 l70 20" stroke="#c99b6a" stroke-width="6"/>
+<text x="260" y="300" fill="#8fa6bf" font-size="11">сверло СТРОГО вертикально,</text>
+<text x="260" y="316" fill="#8fa6bf" font-size="11">давление весом руки на подшипник,</text>
+<text x="260" y="332" fill="#8fa6bf" font-size="11">доска прижата ступнёй</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Ритм и рождение угля" data-note="Старт: 10–15 медленных полных ходов (прогреть). Затем быстрее, давление выше: дым ПОШЁЛ — не останавливаться ещё 15–25 секунд. Появился дым, который идёт САМ после остановки — уголь готов. Вся пыль из нотча высыпана на лист/лопух. Стук сверла «вхолостую» = проскальзывание тетивы: подтянуть виток, добавить канифоли/золы.">
+<g fill="#FF7B93" opacity="0.85">
+<path d="M480 360 q-14 -26 4 -40 q14 18 6 28 q18 -10 10 -30 q20 18 8 42 Z"/>
+<path d="M520 356 q-12 -22 3 -34 q12 15 5 24 q15 -9 9 -26 q17 15 7 36 Z"/>
+</g>
+<g fill="#5c4f3a">
+<circle cx="496" cy="372" r="5"/><circle cx="508" cy="376" r="4"/><circle cx="484" cy="378" r="4"/>
+</g>
+<path d="M560 372 h40" stroke="#B8D94F" stroke-width="2.5" marker-end="url(#arwC01)"/>
+<text x="430" y="420" fill="#8fa6bf" font-size="11">дым идёт САМ = уголь живой;</text>
+<text x="430" y="436" fill="#8fa6bf" font-size="11">пыль-уголь в нотче высыпать в трут</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Перенос в гнездо трута" data-note="Уголь (тлеющая пылинка) вытряхнуть из нотча в гнездо трута (02-05: береста-серёжки, волокна рогоза, сухой мох — рыхлый шар размером с кулак). Дать раздуться 20–30 с БЕЗ дыхания (уголь крепок), затем раздувать длинными ровными выдохами, поднимая над лицом (тепло вверх). Первый язык пламени — немедленно в растопку tipi (02-06).">
+<circle cx="720" cy="380" r="40" fill="#8a6a44" opacity="0.5" stroke="#c99b6a" stroke-width="3"/>
+<g stroke="#B8D94F" stroke-width="2" fill="none">
+<path d="M694 372 q10 -14 24 -6 M704 392 q14 -10 26 0 M716 360 q10 -12 22 -4"/>
+</g>
+<circle cx="720" cy="380" r="7" fill="#FF7B93"/>
+<text x="770" y="368" fill="#8fa6bf" font-size="11">уголь в гнездо,</text>
+<text x="770" y="384" fill="#8fa6bf" font-size="11">20–30 с без дыхания,</text>
+<text x="770" y="400" fill="#8fa6bf" font-size="11">потом ровные выдохи</text>
+</g>
+
+<g class="dim-layer">
+<rect x="480" y="460" width="456" height="166" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="496" y="484" fill="#FF9E42" font-size="12" font-weight="bold">РАЗМЕРЫ (сводка)</text>
+<g font-size="11.5" fill="#D6E3F0">
+<text x="496" y="506">доска: мягкая, 1,5–2,5 см × 5–8 × 25–35 см</text>
+<text x="496" y="524">сверло: твёрдое, Ø1,5–2,5 см × 25–35 см</text>
+<text x="496" y="542">нотч: V 45°, лунка в 5–7 мм от вершины</text>
+<text x="496" y="560">лук: 50–70 см, тетива 2 витка без узла</text>
+<text x="496" y="578">подшипник: камень/кость + жир или воск</text>
+<text x="496" y="600" fill="#FF7B93">STOP: влажное дерево/хвойные смолистые доски;</text>
+<text x="496" y="616" fill="#FF7B93">сверло с сучком; ладонь под подшипником без опоры</text>
+</g>
+</g>
+
+<rect x="60" y="460" width="380" height="166" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="484" fill="#FF9E42" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="76" y="506" fill="#D6E3F0" font-size="11">1 доска+нотч · 2 сверло · 3 подшипник и лук</text>
+<text x="76" y="524" fill="#D6E3F0" font-size="11">4 стойка и давление · 5 ритм и уголь</text>
+<text x="76" y="542" fill="#D6E3F0" font-size="11">6 перенос в гнездо</text>
+<text x="76" y="566" fill="#8fa6bf" font-size="11">породы-пары: липа+дуб, ива+можжевельник,</text>
+<text x="76" y="582" fill="#8fa6bf" font-size="11">тополь+берёза (мягкая доска + твёрдое сверло)</text>
+<text x="76" y="604" fill="#8fa6bf" font-size="11">02-01 · Wikipedia: Bow drill, Friction fire</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm02">
+  <div class="asm-head"><span class="asm-title">02-02 · РУЧНОЙ ДРИЛЛ И ОГНЕННОЕ ПЛУГ: трение без лука</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwC02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF9E42"/></marker>
+<pattern id="gridC02" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#3a2a12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridC02)"/>
+<text x="24" y="34" fill="#FF9E42" font-size="17" font-weight="bold">02-02 · РУЧНОЙ ДРИЛЛ И ОГНЕННОЕ ПЛУГ: трение без лука</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">запасной способ, когда шнур порван/намок · требует сухих ладоней и очень сухой древесины · тренировать ДО нужды</text>
+
+<g class="asm-step" data-n="1" data-name="Ручной дрилл (hand drill): размеры" data-note="Сверло длиннее и тоньше лучкового: Ø1–1,5 см × 40–60 см, прямой как стрела, сухой (полынь/лопух/бамбук-тростник у южных, липа у нас). Доска та же, что для лука (02-01). Техника: ладони трут сверло вниз с прокруткой, у dna перехват вверх («плавание по шесту»), давление весом сверху. Натирать ладони до мозолей НЕ надо: зола/песок увеличивают сцепление.">
+<path d="M140 90 v230" stroke="#c99b6a" stroke-width="10" stroke-linecap="round"/>
+<path d="M110 160 q30 16 60 0 M110 200 q30 16 60 0" fill="none" stroke="#e8c8a0" stroke-width="6" stroke-linecap="round"/>
+<path d="M90 320 h120 v30 h-120 Z" fill="#8a6a44" stroke="#c99b6a" stroke-width="3"/>
+<path d="M180 320 l-18 30" stroke="#0B1B2E" stroke-width="12"/>
+<g stroke="#FF7B93" stroke-width="2" fill="none">
+<path d="M170 300 q14 -14 6 -30"/>
+</g>
+<text x="240" y="120" fill="#8fa6bf" font-size="11">Ø1–1,5 см × 40–60 см, идеально прямой</text>
+<text x="240" y="138" fill="#8fa6bf" font-size="11">ладони вниз-прокрутка, перехват вверх</text>
+<text x="240" y="160" fill="#8fa6bf" font-size="11">зола/песок на ладони = сцепление</text>
+<text x="240" y="182" fill="#E07A5F" font-size="11">давление весом корпуса, не кистей</text>
+<text x="240" y="330" fill="#8fa6bf" font-size="11">доска и нотч — как в 02-01</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Огненный плуг (fire plow)" data-note="Тропический/полинезийский способ: твёрдая палочка-«плуг» трётся вдоль канавки в МЯГКОЙ доске, пыль копится в конце канавки. Проще в освоении, но требует больше сил и ОЧЕНЬ сухого дерева. Канавка 15–25 см, наклон доски 30–40° (упереть в камень/колено), пыль ссыпается в нижний конец на трут-подстилку.">
+<path d="M480 200 L760 300" stroke="#8a6a44" stroke-width="26" stroke-linecap="round"/>
+<path d="M500 196 L740 282" stroke="#0B1B2E" stroke-width="6"/>
+<path d="M600 200 l60 22" stroke="#c99b6a" stroke-width="8" stroke-linecap="round"/>
+<circle cx="748" cy="296" r="9" fill="#5c4f3a"/>
+<g stroke="#FF7B93" stroke-width="2.5" fill="none">
+<path d="M660 240 q10 -12 4 -24"/>
+</g>
+<text x="480" y="350" fill="#8fa6bf" font-size="11">канавка 15–25 см, доска под 30–40°,</text>
+<text x="480" y="366" fill="#8fa6bf" font-size="11">пыль копится внизу — там трут</text>
+<text x="480" y="388" fill="#E07A5F" font-size="11">движения длинные, давление среднее,</text>
+<text x="480" y="404" fill="#E07A5F" font-size="11">темп ускоряется с первым дымом</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Огненная пила (бамбук/тростник)" data-note="Кусок расщеплённого бамбука/тростника пилящими движениями трётся о доску из того же материала: кремнезём в кожуре бамбука сам себя поджигает (трут-пыль — там же). Трут из волокна бамбуковой кожуры — классика Юго-Восточной Азии. В средней полосе замена: сухая тростниковая циновка + твёрдая палка.">
+<path d="M560 460 q100 -30 200 0 v24 q-100 30 -200 0 Z" fill="#B8D94F" opacity="0.6" stroke="#7BC96F" stroke-width="2.5"/>
+<path d="M620 430 l80 -16 v18 l-80 16 Z" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<path d="M640 424 l40 -8" stroke="#FF9E42" stroke-width="3" marker-end="url(#arwC02)"/>
+<text x="540" y="524" fill="#8fa6bf" font-size="11">бамбук о бамбук: кремнезём кожуры + свой трут-пыль;</text>
+<text x="540" y="540" fill="#8fa6bf" font-size="11">пилящие движения, пыль в прорезь под трут</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Выбор способа по погоде и силам" data-note="Сухая погода, есть шнур → лучковая (02-01, самая надёжная). Порвался шнур/нет времени плести → ручной дрилл (физически тяжелее ×3). Влажно → все трения работают хуже: искать сухостой под навесом, строгать сердцевину. Силы на нуле → плуг/пила дольше и тяжелее лука: приоритет всё равно лучковая.">
+<rect x="800" y="100" width="136" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="812" y="124" fill="#FF9E42" font-size="11" font-weight="bold">ВЫБОР</text>
+<g font-size="10.5" fill="#D6E3F0">
+<text x="812" y="148">шнур есть →</text>
+<text x="812" y="162">лучковая 02-01</text>
+<text x="812" y="184">нет шнура →</text>
+<text x="812" y="198">ручной дрилл</text>
+<text x="812" y="220">бамбук/тростник →</text>
+<text x="812" y="234">пила</text>
+<text x="812" y="256">влажно → сушить</text>
+<text x="812" y="270">сердцевину сухостоя</text>
+</g>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="560" width="856" height="66" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="96" y="584" fill="#FF7B93" font-size="13" font-weight="bold">STOP! МОЗОЛИ И ОТКАЗ</text>
+<text x="96" y="606" fill="#F3D9DD" font-size="11">ручной дрилл стирает ладони до крови за 3–4 минуты: зола/песок на руки, темп рывками с паузами; кровавые мозоли в лесу = инфекция (05).</text>
+<text x="96" y="622" fill="#F3D9DD" font-size="11">трение не работает по влажному дереву и в дождь: сначала навес/сушка заготовки у тела, потом добыча — иначе только силы потеряешь.</text>
+</g>
+
+<rect x="800" y="320" width="136" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="812" y="344" fill="#FF9E42" font-size="11" font-weight="bold">ПОЗИЦИИ</text>
+<g font-size="10.5" fill="#D6E3F0">
+<text x="812" y="366">1 ручной дрилл</text>
+<text x="812" y="384">2 огненный плуг</text>
+<text x="812" y="402">3 огненная пила</text>
+<text x="812" y="420">4 выбор способа</text>
+<text x="812" y="444" fill="#8fa6bf">02-02 · Wikipedia:</text>
+<text x="812" y="458" fill="#8fa6bf">Hand drill, Fire plough</text>
+</g>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm03">
+  <div class="asm-head"><span class="asm-title">02-03 · ОГНИВО: кремень + углеродистая сталь + трут</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwC03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF9E42"/></marker>
+<pattern id="gridC03" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#3a2a12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridC03)"/>
+<text x="24" y="34" fill="#FF9E42" font-size="17" font-weight="bold">02-03 · ОГНИВО: кремень + углеродистая сталь + трут</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">искра = частица стали 1200+ °C, живёт доли секунды · ловить её может ТОЛЬКО подготовленный трут</text>
+
+<g class="asm-step" data-n="1" data-name="Пара: кремень и кресало" data-note="Кремень (flint/чёрт/кварцит) — острый скол твёрдого камня; кресало — полоса ВЫСОКОУГЛЕРОДИСТОЙ стали (обломок напильника, рессора, ножовочное полотно), закалённая. Нержавейка и мягкое железо искру НЕ дают. Кремень бьётся о камень — искать раковистый скол с острой кромкой. Размер кресала: 6–10 см, чтобы не бить по пальцам.">
+<path d="M100 160 l60 -40 l50 30 l-40 60 l-70 -10 Z" fill="#5c6a72" stroke="#93B5CF" stroke-width="2.5"/>
+<path d="M240 110 l130 24" stroke="#93B5CF" stroke-width="12" stroke-linecap="round"/>
+<text x="80" y="260" fill="#8fa6bf" font-size="11">кремень: острый раковистый скол</text>
+<text x="80" y="276" fill="#8fa6bf" font-size="11">кресало: углеродистая закалённая сталь</text>
+<text x="80" y="298" fill="#FF7B93" font-size="11">нержавейка/мягкое железо = НОЛЬ искр</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Удар: кремень НЕ двигается, скользит сталь" data-note="Классический удар: кресало скользит ВНИЗ по острой кромке кремня (или кремень бьёт по стали — школа разная, суть одна: кромка срезает микрочастицу стали, трение раскаляет её до 1200–1600 °C). Пальцы за линией удара. Искра летит снопом — подставить трут ПОД траекторию. Сила: средняя, резкая; тупая кромка = нет искр → перескол камня.">
+<path d="M470 110 l100 60" stroke="#93B5CF" stroke-width="10" stroke-linecap="round"/>
+<path d="M540 140 l60 46" stroke="#5c6a72" stroke-width="2"/>
+<g fill="#e8c84a">
+<circle cx="600" cy="196" r="3"/><circle cx="618" cy="212" r="2.5"/><circle cx="632" cy="226" r="2"/><circle cx="640" cy="242" r="2"/>
+</g>
+<path d="M600 196 q50 40 70 80" fill="none" stroke="#e8c84a" stroke-width="1.5" stroke-dasharray="3 4"/>
+<rect x="620" y="276" width="110" height="30" rx="8" fill="#8a5a3a" opacity="0.8"/>
+<text x="460" y="250" fill="#8fa6bf" font-size="11">скользящий удар вниз,</text>
+<text x="460" y="266" fill="#8fa6bf" font-size="11">трут ПОД снопом искр,</text>
+<text x="460" y="282" fill="#8fa6bf" font-size="11">пальцы вне линии удара</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Уголёная ткань (char cloth): ловец искр" data-note="Хлопок/лён в закрытой банке (с отверстием 3 мм) на углях 15–30 мин: ткань углежается, не сгорая. Результат — чёрная ткань, которая ловит искру с первого попадания и тлеет 30–60 с ровным углём. Без char cloth искра кремень+сталь почти всегда гаснет впустую. Альтернатива: трут-гриб (02-05), вата обугленная.">
+<rect x="780" y="100" width="110" height="80" rx="8" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5"/>
+<path d="M800 120 q30 -12 60 0 q-30 40 -60 0" fill="#241a10" stroke="#5c6a72" stroke-width="2"/>
+<path d="M830 100 v-14" stroke="#8fa6bf" stroke-width="3"/>
+<g stroke="#FF7B93" stroke-width="2" fill="none">
+<path d="M842 92 q6 -10 0 -18"/>
+</g>
+<text x="760" y="210" fill="#8fa6bf" font-size="11">банка с дыркой на углях 15–30 мин:</text>
+<text x="760" y="226" fill="#8fa6bf" font-size="11">ткань чернеет, ловит искру мгновенно,</text>
+<text x="760" y="242" fill="#8fa6bf" font-size="11">тлеет 30–60 с — успеваешь перенести в гнездо</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Цепочка: искра → уголёк → гнездо → пламя" data-note="Искра попала на char cloth → красный уголёк растёт → ткань в гнездо трута (02-05) → обернуть, раздувать ровными выдохами → дым густеет → ПШ! пламя → в растопку tipi. Каждое звено готово ДО первого удара: гнездо собрано, растопка сложена, ветер за спиной.">
+<g fill="#241a10" stroke="#FF7B93" stroke-width="2">
+<rect x="80" y="360" width="70" height="40" rx="6"/>
+</g>
+<circle cx="115" cy="380" r="6" fill="#FF7B93"/>
+<path d="M170 380 h60" stroke="#FF9E42" stroke-width="3" marker-end="url(#arwC03)"/>
+<circle cx="270" cy="380" r="34" fill="#8a6a44" opacity="0.55" stroke="#c99b6a" stroke-width="2.5"/>
+<circle cx="270" cy="380" r="8" fill="#FF7B93"/>
+<path d="M330 380 h60" stroke="#FF9E42" stroke-width="3" marker-end="url(#arwC03)"/>
+<g stroke="#FF7B93" stroke-width="3" fill="none">
+<path d="M430 380 q-14 -30 6 -44 q16 20 6 30 q20 -12 10 -34 q22 20 8 48 Z"/>
+</g>
+<text x="60" y="440" fill="#8fa6bf" font-size="11">уголёк на ткани → в гнездо → раздувание → пламя → tipi-растопка</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Запасной кремень и носимый набор" data-note="Огниво — карманный комплект: кремень+кресало+3–5 кусочков char cloth в водонепроницаемой коробке (банка с крышкой, береста+смола 08-16). Кресало на шнурке на шее (потерял всё — осталось огниво). Трут герметично: мокрый char cloth не ловит искру. Проверка набора — раз в месяц.">
+<rect x="520" y="460" width="416" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="484" fill="#FF9E42" font-size="12" font-weight="bold">5 · НОСИМЫЙ НАБОР</text>
+<text x="536" y="506" fill="#D6E3F0" font-size="11">кремень+кресало+char cloth в герметичной банке</text>
+<text x="536" y="524" fill="#D6E3F0" font-size="11">кресало на шнурке на шее; проверка ежемесячно</text>
+<text x="536" y="546" fill="#8fa6bf" font-size="11">дубль дома, дубль в рюкзаке, дубль в лагере</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="470" width="400" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="494" fill="#FF9E42" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="96" y="516" fill="#D6E3F0" font-size="11">1 пара кремень+сталь · 2 техника удара</text>
+<text x="96" y="534" fill="#D6E3F0" font-size="11">3 char cloth · 4 цепочка до пламени</text>
+<text x="96" y="552" fill="#D6E3F0" font-size="11">5 носимый набор и дубли</text>
+<text x="96" y="576" fill="#FF7B93" font-size="11">STOP: пальцы под кромкой удара; искры</text>
+<text x="96" y="592" fill="#FF7B93" font-size="11">в сухую траву без гнезда наготове;</text>
+<text x="96" y="608" fill="#FF7B93" font-size="11">обугливание ткани — только на воздухе, не в доме</text>
+</g>
+
+<rect x="760" y="280" width="176" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="776" y="304" fill="#FF9E42" font-size="12" font-weight="bold">ФИЗИКА ИСКРЫ</text>
+<text x="776" y="326" fill="#D6E3F0" font-size="10.5">кромка кремня срезает</text>
+<text x="776" y="342" fill="#D6E3F0" font-size="10.5">частицу стали, трение</text>
+<text x="776" y="358" fill="#D6E3F0" font-size="10.5">греет её до 1200–1600 °C;</text>
+<text x="776" y="378" fill="#D6E3F0" font-size="10.5">углерод стали горит в полёте —</text>
+<text x="776" y="394" fill="#D6E3F0" font-size="10.5">поэтому нужна именно УГЛЕРОДИСТАЯ</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm04">
+  <div class="asm-head"><span class="asm-title">02-04 · ЛИНЗА И ОТРАЖЕНИЕ: огонь от солнца за секунды</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwC04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF9E42"/></marker>
+<pattern id="gridC04" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#3a2a12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridC04)"/>
+<text x="24" y="34" fill="#FF9E42" font-size="17" font-weight="bold">02-04 · ЛИНЗА И ОТРАЖЕНИЕ: огонь от солнца за секунды</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">работает только с ярким солнцем · тёмный трут греется быстрее белого · фокус — размером с булавочную головку</text>
+
+<g class="asm-step" data-n="1" data-name="Что может быть линзой" data-note="Лупа, очки (ТОЛЬКО дальнозоркие «плюс»), объектив фотоаппарата/бинокля/подзорной трубы, стеклянная бутылка/шар с водой, ПЭТ-бутылка с водой (сжатая в «линзу»), отполированная капля смолы на плёнке, ЛЁД (отполированная руками линза из прозрачного льда — реально работает). Чем больше диаметр — тем быстрее.">
+<g stroke="#93B5CF" stroke-width="3" fill="#4d9fe8" fill-opacity="0.25">
+<circle cx="110" cy="150" r="34"/>
+</g>
+<path d="M160 130 h40 v40 h-40" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<circle cx="250" cy="150" r="26" fill="#4d9fe8" fill-opacity="0.25" stroke="#93B5CF" stroke-width="3"/>
+<path d="M310 130 q16 20 0 40 M340 126 q20 24 0 48" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<text x="70" y="216" fill="#8fa6bf" font-size="11">лупа · очки «плюс» · объектив ·</text>
+<text x="70" y="232" fill="#8fa6bf" font-size="11">бутылка с водой · лёд-линза</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Фокус: ловля точки" data-note="Держать линзу на расстоянии ~фокусного (для лупы 10–20 см до трута), наклонять до минимального размера пятна. Пятно размером с булавочную головку = максимум плотности энергии (500+ °C в точке). Держать точку на труте НЕПРЕРЫВНО 5–30 секунд: дым → тлеющее пятно → раздувание. Вести точку медленно по сухой части трута.">
+<g stroke="#e8c84a" stroke-width="2.5" fill="none">
+<path d="M420 110 L560 170 M420 190 L560 170 M440 90 L560 170 M440 210 L560 170"/>
+</g>
+<circle cx="420" cy="150" r="40" fill="#4d9fe8" fill-opacity="0.2" stroke="#93B5CF" stroke-width="3"/>
+<circle cx="562" cy="170" r="4" fill="#FF7B93"/>
+<rect x="540" y="176" width="90" height="16" rx="4" fill="#8a5a3a"/>
+<text x="420" y="250" fill="#8fa6bf" font-size="11">пятно = булавочная головка,</text>
+<text x="420" y="266" fill="#8fa6bf" font-size="11">держать 5–30 с до дыма и угля,</text>
+<text x="420" y="282" fill="#8fa6bf" font-size="11">тёмный трут (char cloth!) идеален</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Отражение и вогнутые поверхности" data-note="Вогнутое зеркало (фары, полированный котелок/миска) фокусирует солнце так же: трут в фокусе зеркала. Параболическая миска + солнце = огонь за секунды, но фокус надо ловить. Солнечные часы наоборот: тень подсказывает направление. Полировка: зола + жир + кожа до зеркала.">
+<path d="M680 120 a60 60 0 0 0 0 120" fill="none" stroke="#93B5CF" stroke-width="6"/>
+<g stroke="#e8c84a" stroke-width="2" fill="none">
+<path d="M760 140 L712 176 M760 180 L710 180 M760 220 L712 184"/>
+</g>
+<circle cx="710" cy="180" r="5" fill="#FF7B93"/>
+<path d="M710 180 h-40" stroke="#FF7B93" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arwC04)"/>
+<text x="640" y="270" fill="#8fa6bf" font-size="11">вогнутое зеркало: фокус перед центром;</text>
+<text x="640" y="286" fill="#8fa6bf" font-size="11">трут на точке схождения лучей</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Когда не работает" data-note="Тонкая облачность, низкое солнце (утро/вечер), тень — энергии недостаточно, не мучиться: переходить на огниво/трение. Мокрый трут не загорится даже от линзы — сушить у тела. Линза из бутыли с мутной водой рассеивает луч — только прозрачная. Не оставлять линзы/бутылки на солнце в сухом лесу (лесной пожар от бутылки — реальность).">
+<rect x="80" y="320" width="440" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="344" fill="#FF9E42" font-size="12" font-weight="bold">4 · ОГРАНИЧЕНИЯ</text>
+<text x="96" y="366" fill="#D6E3F0" font-size="11">облака/низкое солнце → огниво или трение</text>
+<text x="96" y="384" fill="#D6E3F0" font-size="11">мокрый трут → сушка у тела, запас сухого</text>
+<text x="96" y="402" fill="#D6E3F0" font-size="11">мутная вода в бутыли → луч рассеивается</text>
+<text x="96" y="424" fill="#FF7B93" font-size="11">бутылки/стекло не бросать в лесу: пожар</text>
+</g>
+
+<g class="dim-layer">
+<rect x="560" y="320" width="376" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="344" fill="#FF9E42" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="576" y="366" fill="#D6E3F0" font-size="11">1 что может быть линзой · 2 фокус-точка</text>
+<text x="576" y="384" fill="#D6E3F0" font-size="11">3 вогнутое зеркало · 4 ограничения</text>
+<text x="576" y="406" fill="#FF7B93" font-size="11">STOP: не смотреть на солнце через оптику —</text>
+<text x="576" y="422" fill="#FF7B93" font-size="11">ожог сетчатки мгновенный (как гелиограф 10-05);</text>
+<text x="576" y="438" fill="#FF7B93" font-size="11">линзу хранить в чехле — случайный фокус = пожар</text>
+</g>
+
+<rect x="80" y="480" width="856" height="146" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="504" fill="#FF9E42" font-size="12" font-weight="bold">ФИЗИКА: ПЛОТНОСТЬ ЭНЕРГИИ</text>
+<text x="96" y="528" fill="#D6E3F0" font-size="11">Солнце даёт ~1000 Вт/м². Линза Ø6 см собирает ~3 Вт и сжимает их в пятно 1 мм² = плотность ×36 000.</text>
+<text x="96" y="548" fill="#D6E3F0" font-size="11">Отсюда 500+ °C в точке — температура воспламенения дерева (250–300 °C) превышается вдвое: уголь рождается за секунды.</text>
+<text x="96" y="572" fill="#8fa6bf" font-size="11">Чёрное поглощает, белое отражает: тёмный трут (char cloth, трут-гриб, обугленная вата) загорается в разы быстрее белого.</text>
+<text x="96" y="596" fill="#8fa6bf" font-size="11">Практика: сначала подготовить ГНЕЗДО (02-05) и только потом ловить точку — уголь живёт секунды, а не минуты.</text>
+<text x="96" y="618" fill="#8fa6bf" font-size="11">02-04 · Wikipedia: Burning glass, Solar furnace</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawB" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга II: жизнь огня</h2>
+  <p class="lead">Трут и гнездо, пять конструкций костра под задачу, угленоска и вечный очаг поселения. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./02-ogon-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm05">
+  <div class="asm-head"><span class="asm-title">02-05 · ТРУТ: заготовка, хранение, гнездо</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwC05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF9E42"/></marker>
+<pattern id="gridC05" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#3a2a12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridC05)"/>
+<text x="24" y="34" fill="#FF9E42" font-size="17" font-weight="bold">02-05 · ТРУТ: заготовка, хранение, гнездо</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">огонь добывают не «из искры», а из ГНЕЗДА трута · сухой трут в герметичной таре — половина успеха добычи</text>
+
+<g class="asm-step" data-n="1" data-name="Лучшие природные труты" data-note="Береста (внешний слой, снимается с сухостоя без вреда живым; настричь ножом в «лапшу») — горит даже сыроватая (смола). Серёжки и пух ивы/тополя/рогоза — мгновенная вспышка. Сухой мох (сфагнум) и лишайник — объём гнезда. Трутовик-трут- (Fomes fomentarius): внутренний коричневый слой отбить до войлока — ловит искру. Хвойная смола-«серка» — усилитель, не основа.">
+<g fill="#e8dcb8" opacity="0.9">
+<path d="M80 130 q30 -14 60 0 l-6 26 q-24 -10 -48 0 Z"/>
+</g>
+<path d="M180 110 q20 24 4 50 q16 -26 34 -4" fill="none" stroke="#B8D94F" stroke-width="3"/>
+<circle cx="300" cy="140" r="26" fill="#5c4f3a" stroke="#8a6a44" stroke-width="2.5"/>
+<path d="M280 140 q20 -16 40 0" fill="none" stroke="#8a5a3a" stroke-width="4"/>
+<text x="60" y="196" fill="#8fa6bf" font-size="11">береста-«лапша» · пух ивы/рогоза ·</text>
+<text x="60" y="212" fill="#8fa6bf" font-size="11">трутовик (войлок) · сухой мох/лишайник</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Искусственные труты" data-note="Char cloth (02-03) — ловец искр №1. Вата (медицинская/из куртки) распушённая — ловит искру и солнце. Обугленная верёвка/шнур. «Нитка+смола»: льняная нить в смоле — горит 3–5 мин как свеча (огарок-дублёр). Стальная вата + батарейка — искра без усилий (если мир ещё электрифицирован): вата вспыхивает от касания клемм.">
+<g fill="#D6E3F0" opacity="0.85">
+<ellipse cx="440" cy="140" rx="36" ry="24"/>
+</g>
+<g stroke="#8fa6bf" stroke-width="1.5" fill="none">
+<path d="M412 134 q28 -10 56 0 M412 146 q28 10 56 0"/>
+</g>
+<rect x="520" y="118" width="70" height="44" rx="6" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5"/>
+<g stroke="#FF7B93" stroke-width="2.5">
+<path d="M520 130 h-14 M520 150 h-14 M604 130 h14 M604 150 h14"/>
+</g>
+<path d="M620 140 h30" stroke="#e8c84a" stroke-width="3" marker-end="url(#arwC05)"/>
+<text x="400" y="196" fill="#8fa6bf" font-size="11">вата распушённая · char cloth · нить в смоле ·</text>
+<text x="400" y="212" fill="#8fa6bf" font-size="11">стальная вата + батарея = мгновенное пламя</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Хранение: сухо и герметично" data-note="Трутбокс: берестяной туес/жестяная банка/ПЭТ с плотной крышкой + восковая промазка стыков. Внутри — слои: char cloth отдельно (хрупкий), пух отдельно (летучий), береста-лапша основой. В каждый рюкзак/карман — мини-тубус. Мокрый трут: сушить у тела, НЕ у открытого огня (вспыхнет). Раз в месяц — переборка и сушка.">
+<rect x="700" y="100" width="220" height="120" rx="12" fill="#3d4a5a" stroke="#93B5CF" stroke-width="3"/>
+<path d="M700 100 q110 -26 220 0 v14 q-110 -22 -220 0 Z" fill="#8a6a44"/>
+<g fill="#e8dcb8" opacity="0.8">
+<rect x="720" y="140" width="80" height="20" rx="4"/><rect x="720" y="168" width="80" height="20" rx="4"/>
+</g>
+<g fill="#241a10" stroke="#5c6a72">
+<rect x="820" y="140" width="80" height="20" rx="4"/>
+</g>
+<text x="700" y="250" fill="#8fa6bf" font-size="11">трутбокс: герметично, воском по стыкам,</text>
+<text x="700" y="266" fill="#8fa6bf" font-size="11">слои отдельно; мини-версия в каждом кармане</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Гнездо: архитектура раздувания" data-note="Шар/чаша рыхлого трута размером с 2 кулака: в центре углубление под уголь/искру. Слоистость: тончайший пух в центр (ловит), береста-лапша вокруг (подхватывает), щепа снаружи (переход к растопке). Гнездо собрано ДО добычи искры. Раздувание: длинные ровные выдохи (не пыхтеть!), поворачивая гнездо к потоку, дым густеет → пламя изнутри → класть в tipi.">
+<circle cx="200" cy="380" r="70" fill="#8a6a44" opacity="0.6" stroke="#c99b6a" stroke-width="3"/>
+<circle cx="200" cy="380" r="40" fill="#e8dcb8" opacity="0.5"/>
+<circle cx="200" cy="380" r="12" fill="#FF7B93"/>
+<path d="M300 350 q40 14 60 -6" fill="none" stroke="#8fa6bf" stroke-width="2.5" marker-end="url(#arwC05)"/>
+<g stroke="#8fa6bf" stroke-width="2" fill="none">
+<path d="M290 400 q24 8 44 2 M292 416 q24 8 44 2"/>
+</g>
+<text x="300" y="330" fill="#8fa6bf" font-size="11">пух в центре, береста вокруг,</text>
+<text x="300" y="346" fill="#8fa6bf" font-size="11">ровные выдохи, поворот к потоку</text>
+<text x="300" y="440" fill="#E07A5F" font-size="11">гнездо готово ДО первой искры</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Растопка: три калибра" data-note="От гнезда пламя передаётся растопке трёх калибров: ① спичечная толщина (щепа 3–5 мм, сухая, смолистая), ② карандашная (1–2 см), ③ палец (2–4 см). Каждый калибр — пучок, сложенный заранее, в объёме по 2–3 горсти. Типи из калибра ① ставится ВОКРУГ горящего гнезда, калибры ②③ подаются по мере роста. Сырая щепа сушится у растущего костра, не в нём.">
+<g stroke="#c99b6a" stroke-width="4">
+<path d="M560 520 l40 -80 l40 80 M580 520 l40 -60 l40 60 M600 520 l20 -40 l20 40"/>
+</g>
+<g stroke="#8a6a44" stroke-width="8" stroke-linecap="round">
+<path d="M720 520 v-50 M750 520 v-64 M780 520 v-44"/>
+</g>
+<g fill="#FF7B93">
+<path d="M610 480 q-8 -16 4 -24 q8 12 4 18 q12 -6 6 -18 q14 12 4 26 Z"/>
+</g>
+<text x="540" y="556" fill="#8fa6bf" font-size="11">① спичка → ② карандаш → ③ палец:</text>
+<text x="540" y="572" fill="#8fa6bf" font-size="11">по 2–3 горсти каждого калибра заранее</text>
+<text x="760" y="556" fill="#8fa6bf" font-size="11">tipi вокруг гнезда</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="470" width="400" height="156" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="494" fill="#FF9E42" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="96" y="516" fill="#D6E3F0" font-size="11">1 природные труты · 2 искусственные</text>
+<text x="96" y="534" fill="#D6E3F0" font-size="11">3 трутбокс · 4 гнездо и раздувание</text>
+<text x="96" y="552" fill="#D6E3F0" font-size="11">5 растопка трёх калибров</text>
+<text x="96" y="576" fill="#FF7B93" font-size="11">STOP: трут сушится у тела, не у огня;</text>
+<text x="96" y="592" fill="#FF7B93" font-size="11">пух тополя/ивы вспыхивает мгновенно —</text>
+<text x="96" y="608" fill="#FF7B93" font-size="11">не собирать у костра и не носить открытым</text>
+</g>
+
+<rect x="540" y="60" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm06">
+  <div class="asm-head"><span class="asm-title">02-06 · КОНСТРУКЦИИ КОСТРА: типи, колодец, таёжный, нодья</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwC06" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF9E42"/></marker>
+<pattern id="gridC06" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#3a2a12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridC06)"/>
+<text x="24" y="34" fill="#FF9E42" font-size="17" font-weight="bold">02-06 · КОНСТРУКЦИИ КОСТРА: типи, колодец, таёжный, нодья</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">костёр — печь с тягой: воздух снизу, топливо сверху, калибры по возрастанию · каждая форма под свою задачу</text>
+
+<g class="asm-step" data-n="1" data-name="Типи (пирамида): быстрый жар" data-note="Щепа конусом вокруг горящего гнезда, калибры добавляются снаружи внутрь. Тяга в конусе отличная: разгорается за минуты, жар концентрированный — для кипячения и готовки на вертеле. Минус: прогорает быстро, дров жрёт много. Угол жердей 45–60°, вход (поджиг) с подветренной стороны.">
+<g stroke="#c99b6a" stroke-width="5">
+<path d="M110 260 L170 130 L230 260 M130 260 L170 160 M210 260 L170 160"/>
+</g>
+<g fill="#FF7B93">
+<path d="M170 220 q-12 -22 4 -34 q12 16 4 24 q16 -8 8 -26 q18 16 6 36 Z"/>
+</g>
+<path d="M90 250 q40 20 80 0" stroke="#8fa6bf" stroke-width="2.5" fill="none" marker-end="url(#arwC06)"/>
+<text x="60" y="296" fill="#8fa6bf" font-size="11">тяги: воздух входит снизу-сбоку,</text>
+<text x="60" y="312" fill="#8fa6bf" font-size="11">поджиг с подветренной стороны</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Колодец (log cabin): устойчивый уголь" data-note="Клетка из поленьев калибра ②–③, внутри типи из щепы. Даёт ровный жар и МНОГО углей — идеален для готовки на решётке/в котелке и для угленоски (02-07). Стенки клетки подпирать: обрушение гасит. Разновидность «звезда»: поленья сходятся концами в центр, сдвигаются по мере сгорания — экономный дежурный.">
+<g stroke="#c99b6a" stroke-width="8">
+<path d="M300 260 h140 M300 230 h140 M316 260 v-60 M424 260 v-60 M300 200 h140"/>
+</g>
+<g stroke="#c99b6a" stroke-width="4">
+<path d="M340 200 L370 140 L400 200"/>
+</g>
+<g fill="#FF7B93">
+<path d="M370 180 q-10 -18 3 -28 q10 14 3 20 q14 -7 6 -22 q16 14 4 30 Z"/>
+</g>
+<text x="290" y="296" fill="#8fa6bf" font-size="11">клетка+внутреннее типи:</text>
+<text x="290" y="312" fill="#8fa6bf" font-size="11">много углей, ровный жар, для котелка</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Таёжный: ночёвка без палатки" data-note="Два-три бревна 1,5–3 м под углом 30–60°, упираются друг в друга/на подпорку, горят по длине с обоих концов, сдвигаются к центру по мере съедания. Жар идёт вдоль человека (лежанка сбоку), горит 4–8 часов от одной закладки. Ограничитель: камни/кольям по бокам, чтобы брёвна не раскатились во сне.">
+<path d="M500 240 L640 150" stroke="#8a6a44" stroke-width="16" stroke-linecap="round"/>
+<path d="M500 150 L640 240" stroke="#c99b6a" stroke-width="16" stroke-linecap="round"/>
+<g fill="#FF7B93">
+<path d="M570 176 q-12 -20 4 -30 q10 14 3 22 q14 -7 7 -24 q16 14 5 32 Z"/>
+</g>
+<g fill="#5c6a72">
+<rect x="490" y="244" width="20" height="12" rx="3"/><rect x="630" y="244" width="20" height="12" rx="3"/>
+</g>
+<text x="480" y="290" fill="#8fa6bf" font-size="11">X-образные брёвна, горят к центру,</text>
+<text x="480" y="306" fill="#8fa6bf" font-size="11">4–8 ч; упоры-камни от раскатывания</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Нодья: 6–8 часов сна" data-note="Классика: три сухих бревна 1,5–2,5 м — два снизу параллельно (прогоревший паз вверх), третье сверху в паз; торцы выровнены, распорки-колышки между ними (зазор тяги 2–3 см). Тлеет ровным жаром всю ночь, дров на 20% меньше таёжного. Вариант два бревна + клинья: проще собирать. Ставить с НАВЕТРЕННОЙ стороны лежанки.">
+<g fill="#8a6a44" stroke="#c99b6a" stroke-width="2">
+<rect x="720" y="200" width="200" height="24" rx="10"/><rect x="720" y="168" width="200" height="24" rx="10"/>
+</g>
+<path d="M720 158 L920 158" stroke="#c99b6a" stroke-width="0"/>
+<g fill="#8a6a44" stroke="#c99b6a" stroke-width="2">
+<rect x="740" y="136" width="160" height="24" rx="10"/>
+</g>
+<g fill="#5c4f3a">
+<rect x="760" y="160" width="10" height="10" rx="2"/><rect x="870" y="160" width="10" height="10" rx="2"/>
+</g>
+<g stroke="#FF7B93" stroke-width="2" fill="none">
+<path d="M790 150 q-6 -10 2 -16 M840 150 q-6 -10 2 -16"/>
+</g>
+<text x="700" y="252" fill="#8fa6bf" font-size="11">3 бревна: 2 внизу пазом вверх, 1 сверху;</text>
+<text x="700" y="268" fill="#8fa6bf" font-size="11">зазор 2–3 см колышками = тяга; 6–8 ч тепла</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Канадский (охотничий) и площадка" data-note="Между двух кольев-вилок горизонтальные жерди «полкой», дрова на полке горят вниз — жар на уровне котелка/лежанки, экономный. Любая конструкция требует ПЛОЩАДКИ: 1–1,5 м минерализованной земли/камня, в стороне от корней деревьев (корень тлеет под землёй и даёт пожар через сутки!), 3 м от всего горючего, вода/ветка рядом.">
+<g stroke="#8a6a44" stroke-width="8">
+<path d="M80 380 v90 M280 380 v90"/>
+</g>
+<g stroke="#c99b6a" stroke-width="6">
+<path d="M80 400 h200 M80 424 h200"/>
+</g>
+<g stroke="#FF7B93" stroke-width="2.5" fill="none">
+<path d="M140 396 q-6 -12 2 -18 M200 396 q-6 -12 2 -18 M240 396 q-6 -12 2 -18"/>
+</g>
+<text x="60" y="500" fill="#8fa6bf" font-size="11">жерди-полка между кольями: жар на нужной высоте,</text>
+<text x="60" y="516" fill="#8fa6bf" font-size="11">дрова подаются на полку по мере сгорания</text>
+</g>
+
+<g class="dim-layer">
+<rect x="420" y="330" width="516" height="230" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="354" fill="#FF9E42" font-size="12" font-weight="bold">ВЫБОР ФОРМЫ (шпаргалка)</text>
+<g font-size="11.5" fill="#D6E3F0">
+<text x="436" y="378">быстро вскипятить/обогреть руки: типи</text>
+<text x="436" y="396">готовка в котелке + угли: колодец/звезда</text>
+<text x="436" y="414">ночёвка у огня без палатки: таёжный, нодья</text>
+<text x="436" y="432">экономный дежурный: звезда/канадский</text>
+<text x="436" y="450">сушка вещей: рефлектор (костёр + стенка сзади)</text>
+<text x="436" y="476" fill="#FF7B93">STOP: площадка 1–1,5 м минеральная, 3 м от</text>
+<text x="436" y="492" fill="#FF7B93">горючего, НЕ под ветками, не на торфе/корнях;</text>
+<text x="436" y="508" fill="#FF7B93">ветер сильный → переносим в укрытие-стенку;</text>
+<text x="436" y="524" fill="#FF7B93">уходя: залить, перемешать, пощупать (01/06-12)</text>
+<text x="436" y="546" fill="#8fa6bf" font-size="11">02-06 · Wikipedia: Campfire</text>
+</g>
+</g>
+
+<rect x="420" y="580" width="516" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="609" fill="#D6E3F0" font-size="11">ПОЗИЦИИ: 1 типи · 2 колодец/звезда · 3 таёжный · 4 нодья · 5 канадский и площадка</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm07">
+  <div class="asm-head"><span class="asm-title">02-07 · ПЕРЕНОС И ХРАНЕНИЕ ОГНЯ: угленоска и очаг поселения</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwC07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF9E42"/></marker>
+<pattern id="gridC07" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#3a2a12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridC07)"/>
+<text x="24" y="34" fill="#FF9E42" font-size="17" font-weight="bold">02-07 · ПЕРЕНОС И ХРАНЕНИЕ ОГНЯ: угленоска и очаг поселения</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">огонь исторически НЕСЕНО, а не добывался заново · угленоска несёт жар 2–6 часов · очаг поселения не гаснет месяцами</text>
+
+<g class="asm-step" data-n="1" data-name="Угленоска: три конструкции" data-note="① Берестяной туес с углями и золой (дышит, не гаснет; снаружи — сыромятный ремень). ② Глиняный горшок (08-03) с отверстиями внизу и крышкой: самый долгий жар. ③ Труба-«дымоход» из жести/полого ствола: тяга регулируется крышкой. Внутри всегда: зола снизу (изоляция), угли, зола сверху. Несут, держа за ручку, НЕ в закрытом рюкзаке (угар/пожар).">
+<g fill="#e8dcb8" stroke="#c99b6a" stroke-width="2.5">
+<path d="M80 140 l14 -60 h56 l14 60 Z"/>
+</g>
+<g fill="#5c6a72" stroke="#93B5CF" stroke-width="2.5">
+<path d="M200 90 h70 v70 h-70 Z" rx="6"/>
+<path d="M196 82 h78 v12 h-78 Z"/>
+</g>
+<g fill="#5c6a72" stroke="#93B5CF" stroke-width="2.5">
+<path d="M320 90 h50 v80 h-50 Z"/>
+<path d="M314 82 h62 v12 h-62 Z"/>
+</g>
+<g stroke="#8fa6bf" stroke-width="2">
+<path d="M330 110 h30 M330 130 h30 M330 150 h30"/>
+</g>
+<g fill="#FF7B93">
+<circle cx="115" cy="158" r="5"/><circle cx="235" cy="140" r="5"/><circle cx="345" cy="120" r="5"/>
+</g>
+<text x="60" y="210" fill="#8fa6bf" font-size="11">туес берестяной · глиняный горшок · жестяная труба</text>
+<text x="60" y="226" fill="#8fa6bf" font-size="11">слой: зола-угли-зола; отверстия = дыхание, крышка = тяга</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Укладка углей: зола — одеяло" data-note="На дно 3–5 см сухой золы, сверху горячие угли из сердцевины костра (не пламя, не головни с огнём), сверху засыпать золой на 2–3 см. Зола держит тепло и дозирует воздух: угли тлеют 2–6 часов. Больше углей и плотнее зола = дольше. Проверка в пути: туес тёплый снаружи — норма, горячий — раскрыть и остудить.">
+<rect x="470" y="110" width="150" height="110" rx="8" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5"/>
+<rect x="478" y="180" width="134" height="30" fill="#8a8f94"/>
+<g fill="#FF7B93">
+<rect x="486" y="150" width="26" height="26" rx="6"/><rect x="522" y="156" width="26" height="20" rx="6"/><rect x="558" y="148" width="26" height="28" rx="6"/>
+</g>
+<rect x="478" y="128" width="134" height="20" fill="#8a8f94" opacity="0.85"/>
+<text x="640" y="130" fill="#8fa6bf" font-size="11">зола 3–5 см → угли →</text>
+<text x="640" y="146" fill="#8fa6bf" font-size="11">зола 2–3 см: «одеяло»</text>
+<text x="640" y="162" fill="#8fa6bf" font-size="11">тление 2–6 ч</text>
+<text x="640" y="184" fill="#E07A5F" font-size="11">туес горячий снаружи —</text>
+<text x="640" y="200" fill="#E07A5F" font-size="11">раскрыть, остудить, не нести</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Очаг поселения: не гаснет никогда" data-note="Постоянный очаг (печь 06-14 / центральный костёр с каменным кольцом): дежурный на вахте поддерживает угли, утренний разжиг — от своих углей за 3 минуты. Правило поселения: уходящий забирает угли с собой или гасит очаг полностью — «тлеющий без присмотра» = пожар. У соседей огонь ПРОСЯТ (это норма гостеприимства), а не добывают трением каждый раз.">
+<circle cx="160" cy="360" r="60" fill="none" stroke="#8a8f94" stroke-width="10"/>
+<g fill="#FF7B93" opacity="0.9">
+<path d="M150 360 q-12 -22 4 -34 q12 16 4 26 q16 -8 8 -28 q18 18 6 40 Z"/>
+<path d="M186 366 q-8 -16 3 -24 q8 12 2 18 q12 -6 5 -20 q13 13 4 28 Z"/>
+</g>
+<g fill="#5c4f3a">
+<circle cx="130" cy="380" r="7"/><circle cx="196" cy="384" r="6"/>
+</g>
+<text x="240" y="340" fill="#8fa6bf" font-size="11">каменное кольцо, угли в центре,</text>
+<text x="240" y="356" fill="#8fa6bf" font-size="11">вахта поддерживает; ушёл — забрал</text>
+<text x="240" y="372" fill="#8fa6bf" font-size="11">угли или потушил ПОЛНОСТЬЮ</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Разжигание от углей: 3 минуты" data-note="Угли из угленоски — в ямку на площадке, сверху растопка-гнездо (02-05), раздувание веером/трубкой. Угли можно «оживить» даже холодные на вид: раздуть до красноты (5–10 мин терпения), добавить щепу. Если угни полностью остыли — серые, лёгкие — они мертвы: только новая добыча (02-01…04).">
+<g fill="#5c4f3a">
+<circle cx="480" cy="400" r="12"/><circle cx="510" cy="406" r="10"/><circle cx="540" cy="398" r="11"/>
+</g>
+<g stroke="#FF7B93" stroke-width="3" fill="none">
+<path d="M486 388 q-4 -8 2 -12 M516 392 q-4 -8 2 -12 M546 384 q-4 -8 2 -12"/>
+</g>
+<path d="M600 380 q30 -10 44 -34" stroke="#8fa6bf" stroke-width="2.5" fill="none" marker-end="url(#arwC07)"/>
+<path d="M640 330 l30 -10" stroke="#c99b6a" stroke-width="6" stroke-linecap="round"/>
+<text x="450" y="450" fill="#8fa6bf" font-size="11">угли в ямку → гнездо сверху → раздувание веером;</text>
+<text x="450" y="466" fill="#8fa6bf" font-size="11">серые и лёгкие угли мертвы — новая добыча</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Хранение запасного огня" data-note="«Страховой» очаг поселения: яма-очаг в глине/камне с толстым слоем углей под золой, накрытый листом жести — тлеет сутки+ без присмотра (проверяется!). Плюс сухие дрова под навесом всегда. В походе: угленоска на привале закапывается в золу ямки — тепло сохраняется до утра. Двойная страховка: угленоска + огниво в герметичной коробке (02-03).">
+<rect x="680" y="330" width="256" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="696" y="354" fill="#FF9E42" font-size="12" font-weight="bold">5 · СТРАХОВКА</text>
+<text x="696" y="376" fill="#D6E3F0" font-size="11">яма-очаг: угли под золой + жесть = сутки+</text>
+<text x="696" y="394" fill="#D6E3F0" font-size="11">сухие дрова под навесом — всегда</text>
+<text x="696" y="412" fill="#D6E3F0" font-size="11">в походе: угленоска в золу ямки на ночь</text>
+<text x="696" y="434" fill="#D6E3F0" font-size="11">дубль: угленоска + огниво герметично</text>
+<text x="696" y="456" fill="#8fa6bf" font-size="11">«два источника огня» — правило поселения</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="500" width="876" height="126" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="524" fill="#FF7B93" font-size="13" font-weight="bold">STOP! УГЛИ И УГАР</text>
+<text x="76" y="546" fill="#F3D9DD" font-size="11">угленоску НЕ в закрытый рюкзак/палатку: CO без цвета и запаха убивает во сне (06-14); нести в руке/на ремне снаружи;</text>
+<text x="76" y="564" fill="#F3D9DD" font-size="11">на стоянке угленоска — на камне/земле, в 1 м от травы и снаряжения; дети не переносят угли; рукавицы обязательны;</text>
+<text x="76" y="582" fill="#F3D9DD" font-size="11">«тлеющий без присмотра» очаг = пожар: уходишь — либо забираешь угли, либо заливаешь до холодного щупа рукой;</text>
+<text x="76" y="600" fill="#F3D9DD" font-size="11">в жилище с людьми угли на ночь не оставлять открытыми — только в печи с проверенной трубой (06-14)</text>
+<text x="76" y="620" fill="#8fa6bf" font-size="11">02-07 · ПОЗИЦИИ: 1 конструкции угленоски · 2 укладка зола-угли-зола · 3 очаг поселения · 4 разжиг 3 мин · 5 страховка</text>
+</g>
+
+<rect x="470" y="250" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<script>
+(() => {
+  document.querySelectorAll('.asm').forEach(box => {
+    const svg = box.querySelector('svg');
+    if (!svg) return;
+    const steps = Array.from(svg.querySelectorAll('.asm-step'));
+    const dim = svg.querySelector('.dim-layer');
+    const cap = box.querySelector('.asm-cap');
+    const cnt = box.querySelector('.asm-cnt');
+    if (!steps.length) return;
+    let i = 0;
+    const show = k => {
+      i = Math.max(0, Math.min(steps.length - 1, k));
+      steps.forEach((s, j) => { s.style.opacity = j === i ? '1' : (j < i ? '0.35' : '0'); });
+      const st = steps[i];
+      cap.textContent = (i + 1) + '. ' + (st.dataset.name || '') + ' — ' + (st.dataset.note || '');
+      cnt.textContent = 'деталь ' + (i + 1) + ' из ' + steps.length;
+    };
+    box.querySelector('.asm-prev').addEventListener('click', () => show(i - 1));
+    box.querySelector('.asm-next').addEventListener('click', () => show(i + 1));
+    const db = box.querySelector('.asm-dim');
+    if (db && dim) db.addEventListener('click', () => {
+      dim.style.display = dim.style.display === 'none' ? '' : 'none';
+    });
+    show(0);
+  });
+})();
+</script>
+<!-- ASM-BLOCK-END -->
 <section id="quiz" class="reveal">
   <div class="kicker">Проверка</div>
   <h2>Мини-квиз</h2>

@@ -159,6 +159,16 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+.asm{margin:30px 0;padding:16px 16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.asm-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.asm-title{font-family:var(--font-mono);color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.06em}
+.asm-cnt{color:var(--muted);font-family:var(--font-mono);font-size:13px}
+.asm-svg svg{width:100%;height:auto;display:block;border-radius:10px}
+.asm-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.asm-cap{margin:14px 0 0;color:var(--ink);font-size:15.5px;line-height:1.6;min-height:48px}
+.asm-step{transition:opacity .45s ease}
+@media (prefers-reduced-motion: reduce){.asm-step{transition:none}}
 </style>
 </head>
 <body>
@@ -385,6 +395,1560 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   <p>Натуральный каучук даёт гевея — ТРОПИЧЕСКОЕ дерево; в умеренной зоне его нет. Варианты: (1) запасы старых покрышек и резиновых изделий — резать, плавить, вулканизировать повторно; (2) гваюла и одуванчик кок-сагыз — каучуконосы умеренного климата, но выход мал и процесс трудоёмок (исторически — проекты военного времени). Вулканизация (Гудьир, 1839): каучук + 3–8% серы, нагреть до 140–150 °C — молекулы сшиваются, резина перестаёт течь на жаре и дубеть на морозе. Сера встречается самородная у вулканов/в гипсе; без неё — только сырой каучук. Практический вывод: до резины цивилизация тысячелетия обходилась кожей, пропитанной дёгтем, воском и маслами — и тебе хватит.</p>
 </section>
 
+<section id="drawA" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга I: земля и огонь (керамика)</h2>
+  <p class="lead">Глина, круг, горн и глазурь: первый синтетический материал человечества собирается по шагам. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./08-materialy-himiya-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm01">
+  <div class="asm-head"><span class="asm-title">08-01 · Глина: поиск, тесты, подготовка</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw801" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid801" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+<pattern id="clay801" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#4a6b72"/><circle cx="6" cy="6" r="1" fill="#4a6b72"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid801)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-01 · ГЛИНА: где искать, как проверить, как подготовить</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">разрез берега + три полевых теста · жирная глина трескается, тощая рассыпается — нужна середина</text>
+
+<g class="asm-step" data-n="1" data-name="Где искать" data-note="Обрывы речных берегов, овраги, кротиные кучи, дорожные выемки. Глина залегает ПОД дёрном и песком — серо-голубой/рыжий плотный слой. Сухая — твёрдая как камень, мокрая — скользкая и мылкая на ощупь.">
+<path d="M60 200 H440 V520 H60 Z" fill="none" stroke="#8fa6bf" stroke-width="2"/>
+<rect x="60" y="200" width="380" height="40" fill="#3a4a2e"/>
+<rect x="60" y="240" width="380" height="70" fill="#5c5238"/>
+<rect x="60" y="310" width="380" height="120" fill="url(#clay801)"/>
+<rect x="60" y="310" width="380" height="120" fill="#31525a" opacity="0.55"/>
+<rect x="60" y="430" width="380" height="90" fill="#2a3b52"/>
+<text x="80" y="226" fill="#7a8a5e" font-size="12">дёрн/трава</text>
+<text x="80" y="282" fill="#9a8a5e" font-size="12">песок/суглинок</text>
+<text x="80" y="375" fill="#4FD1C5" font-size="13" font-weight="bold">ГЛИНА (целевой слой)</text>
+<text x="80" y="480" fill="#8fa6bf" font-size="12">камень/плотный грунт</text>
+<path d="M470 310 h40 M470 430 h40" stroke="#4FD1C5" stroke-width="1.2"/>
+<path d="M510 310 V430" stroke="#4FD1C5" stroke-width="1.2" marker-start="url(#arw801)" marker-end="url(#arw801)"/>
+<text x="520" y="375" fill="#4FD1C5" font-size="12">слой 0,5–3 м</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Тест-колбаска" data-note="Скатай мокрую глину в колбаску Ø10 мм и согни в кольцо. Трещин нет — жирная (годится, но с отощителем). Рвётся сразу — тощая/песчаная (для грубой керамики с шамотом). Кольцо из треснувшей колбаски держится — идеальная середина.">
+<rect x="560" y="200" width="180" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="574" y="222" fill="#4FD1C5" font-size="12" font-weight="bold">ТЕСТ 1 · КОЛБАСКА</text>
+<path d="M600 290 q0 -40 40 -40 q40 0 40 40" fill="none" stroke="#b06a3a" stroke-width="9" stroke-linecap="round"/>
+<path d="M622 262 l4 -6 M640 254 l2 -7 M660 258 l5 -5" stroke="#FF7B93" stroke-width="2.5"/>
+<text x="574" y="316" fill="#8fa6bf" font-size="11">трещины = тощая, жирная —</text>
+<text x="574" y="330" fill="#8fa6bf" font-size="11">гладкое кольцо = пластичная</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Тест-отстой (банка)" data-note="Взболтай пробу в банке с водой и поставь. Через 1 мин осядет песок, через 5 — ил, глина висит часами. Границы видны слоями. Доля глины &gt;40% — месторождение стоящее.">
+<rect x="770" y="200" width="166" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="784" y="222" fill="#4FD1C5" font-size="12" font-weight="bold">ТЕСТ 2 · ОТСТОЙ</text>
+<rect x="796" y="232" width="40" height="86" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<rect x="798" y="296" width="36" height="20" fill="#8a7a5a"/>
+<rect x="798" y="280" width="36" height="16" fill="#5c6a72"/>
+<rect x="798" y="244" width="36" height="36" fill="#31525a"/>
+<path d="M846 250 h40 M846 282 h30 M846 306 h40" stroke="#8fa6bf" stroke-width="1"/>
+<text x="856" y="254" fill="#4FD1C5" font-size="10">глина (часы)</text>
+<text x="834" y="286" fill="#8fa6bf" font-size="10">ил (5 мин)</text>
+<text x="856" y="310" fill="#9a8a5e" font-size="10">песок (1 мин)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Сушка и дробление" data-note="Добытую глину подсуши до корки, разбей молотком на куски с орех. Мокрую не сей — забьёт сито.">
+<rect x="560" y="360" width="180" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="574" y="382" fill="#4FD1C5" font-size="12" font-weight="bold">ПОДГОТОВКА 1</text>
+<g fill="#b06a3a">
+<rect x="580" y="400" width="22" height="18" rx="3"/><rect x="610" y="404" width="18" height="14" rx="3"/><rect x="636" y="398" width="24" height="20" rx="3"/><rect x="668" y="404" width="16" height="14" rx="3"/><rect x="692" y="400" width="20" height="18" rx="3"/>
+</g>
+<text x="574" y="438" fill="#8fa6bf" font-size="11">подсушить → разбить до ореха</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Замачивание и сцеживание" data-note="Залей куски водой до каши, дай сутки постоять (раскиснет), процеди через ткань/сито 1 мм: корни и камни остаются в сите, чистая глиняная шликерная масса — в дело. Лишнюю воду слей после отстаивания.">
+<rect x="770" y="360" width="166" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="784" y="382" fill="#4FD1C5" font-size="12" font-weight="bold">ПОДГОТОВКА 2</text>
+<path d="M800 400 q24 26 48 0" fill="none" stroke="#4d9fe8" stroke-width="3"/>
+<rect x="792" y="404" width="64" height="34" rx="4" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M866 410 h40" stroke="#8fa6bf" stroke-width="2" marker-end="url(#arw801)"/>
+<text x="866" y="432" fill="#8fa6bf" font-size="10">сите 1 мм</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Выминка и отощитель" data-note="Меси как тесто, выгоняя воздух (пузырь = трещина при обжиге, = взрыв в печи!). Для крупных форм добавь отощитель: жжёный шамот, песок или дроблёный череп 10–30%. Колбаска из готовой массы гнётся без трещин.">
+<rect x="560" y="480" width="376" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="574" y="502" fill="#4FD1C5" font-size="12" font-weight="bold">ГОТОВАЯ МАССА</text>
+<path d="M580 530 q30 -18 60 0 q30 18 60 0" fill="none" stroke="#b06a3a" stroke-width="12" stroke-linecap="round"/>
+<text x="720" y="524" fill="#D6E3F0" font-size="11">вымешана до однородности,</text>
+<text x="720" y="540" fill="#D6E3F0" font-size="11">воздуха нет; отощитель 10–30%</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="580" fill="#4FD1C5" font-size="12">пластичность: кольцо Ø30–40 мм из колбаски Ø10 держится без разрывов — рабочая глина</text>
+<text x="60" y="600" fill="#4FD1C5" font-size="12">усушка при сушке 5–10%, при обжиге ещё 3–8% — закладывай размеры с запасом</text>
+</g>
+
+<rect x="60" y="80" width="300" height="100" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="74" y="102" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="74" y="124" fill="#D6E3F0" font-size="12">1 разрез: где копать · 2 колбаска</text>
+<text x="74" y="143" fill="#D6E3F0" font-size="12">3 отстой · 4 дробление · 5 цежение</text>
+<text x="74" y="162" fill="#D6E3F0" font-size="12">6 выминка + отощитель</text>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 08 Материалы и химия · лист 08-01</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Clay), Appropedia</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm02">
+  <div class="asm-head"><span class="asm-title">08-02 · Ножной круг и ручная лепка</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw802" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid802" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid802)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-02 · НОЖНОЙ КРУГ И РУЧНАЯ ЛЕПКА</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">разрез круга + три способа лепки · маховик решает всё: чем тяжелее, тем ровнее ход</text>
+
+<g class="asm-step" data-n="1" data-name="Жгутовая лепка (coil)" data-note="Базовый способ без всякого круга: колбаски Ø1,5–2 см укладываются спиралью, швы заглаживаются изнутри и снаружи. Каждый новый виток — насечки + шликер (глиняная сметана) как клей. Так строили посуду 10 000 лет.">
+<rect x="60" y="110" width="240" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="132" fill="#4FD1C5" font-size="12" font-weight="bold">СПОСОБ 1 · ЖГУТ</text>
+<path d="M120 230 h120 M116 230 q-14 -20 6 -30 M244 230 q14 -20 -6 -30" stroke="#b06a3a" stroke-width="0" fill="none"/>
+<path d="M118 226 q62 -14 124 0 q-62 12 -124 0" fill="#b06a3a"/>
+<path d="M124 206 q56 -14 112 0 q-56 12 -112 0" fill="#a55f30"/>
+<path d="M132 188 q48 -14 96 0 q-48 12 -96 0" fill="#b06a3a"/>
+<path d="M140 172 q40 -12 80 0" fill="none" stroke="#a55f30" stroke-width="10" stroke-linecap="round"/>
+<text x="76" y="252" fill="#8fa6bf" font-size="11">витки + насечки + шликер</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Ленточно-щипковая и лопатка+наковальня" data-note="Щипковая: шар глины, большой палец в центр, стенки вытягиваются щипками до 5–8 мм. Лопатка/наковальня: форма выбивается снаружи деревянной лопаткой, изнутри её держит каменная «наковальня» — так делают крупные горшки и кувшины.">
+<rect x="60" y="290" width="240" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="312" fill="#4FD1C5" font-size="12" font-weight="bold">СПОСОБ 2 · ЩИПОК / ЛОПАТКА</text>
+<path d="M120 400 q0 -60 45 -60 q45 0 45 60 Z" fill="none" stroke="#b06a3a" stroke-width="8"/>
+<circle cx="165" cy="356" r="9" fill="#0B1B2E" stroke="#b06a3a" stroke-width="3"/>
+<path d="M230 350 l18 -14 M230 350 q18 4 22 18" stroke="#c99b6a" stroke-width="4" fill="none"/>
+<ellipse cx="246" cy="384" rx="16" ry="24" fill="#5c6a72" stroke="#D6E3F0" stroke-width="2"/>
+<text x="76" y="428" fill="#8fa6bf" font-size="11">стенка 5–8 мм, лопатка снаружи,</text>
+<text x="76" y="442" fill="#8fa6bf" font-size="11">камень-наковальня изнутри</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Маховик круга" data-note="Диск Ø60–80 см, камень или набитый железом дуб, масса 20–40 кг. Тяжёлый маховик = ровный ход между толчками: крутанул — работаешь 8–15 секунд. Лёгкий диск останавливается на середине фразы.">
+<ellipse cx="620" cy="470" rx="130" ry="26" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3"/>
+<path d="M620 470 v-250" stroke="#93B5CF" stroke-width="10"/>
+<ellipse cx="620" cy="470" rx="130" ry="26" fill="none" stroke="#4FD1C5" stroke-width="2" stroke-dasharray="10 6"/>
+<text x="470" y="520" fill="#8fa6bf" font-size="12">маховик: Ø60–80 см, 20–40 кг</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Вал и подпятник" data-note="Вертикальный вал (дуб/железный пруток) вращается в подпятнике из смазанного камня/дерева и проходит через направляющую вкопанную в землю или раму. Соосность решает: бьющий вал = бьющая посуда.">
+<rect x="600" y="540" width="40" height="26" fill="#3d4f63" stroke="#D6E3F0" stroke-width="2"/>
+<text x="650" y="558" fill="#8fa6bf" font-size="12">подпятник + смазка салом</text>
+<path d="M560 300 h-40 M560 300 V470" stroke="#8fa6bf" stroke-width="0" fill="none"/>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Головка (бат) и центрирование" data-note="Съёмная деревянная головка сверху: ком глины (1–3 кг) бьётся об неё со всей силы (воздух долой!), затем центрируется мокрыми руками, локти уперты в колени. Не отцентрировал — каждый следующий шаг будет бить.">
+<ellipse cx="620" cy="212" rx="70" ry="14" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2.5"/>
+<ellipse cx="620" cy="192" rx="34" ry="20" fill="#b06a3a"/>
+<path d="M560 170 a70 70 0 0 1 20 -14" fill="none" stroke="#4FD1C5" stroke-width="2.5" marker-end="url(#arw802)"/>
+<text x="700" y="180" fill="#4FD1C5" font-size="12">мокрые руки,</text>
+<text x="700" y="196" fill="#4FD1C5" font-size="12">локти в колени</text>
+<text x="700" y="214" fill="#8fa6bf" font-size="12">ком бьётся о головку (воздух!)</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Вытяжка стенки" data-note="Большой палец в центр, вторая рука снаружи — стенка поднимается от дна к краю ровными проходами (3–5 проходов, не одним!). Толщина 4–6 мм для мисок, 6–10 для горшков. Быстро = неровно = трещина при обжиге.">
+<path d="M590 192 q30 -34 60 0" fill="none" stroke="#4FD1C5" stroke-width="3" marker-end="url(#arw802)"/>
+<path d="M600 180 q20 -22 40 0" fill="none" stroke="#b06a3a" stroke-width="7"/>
+<text x="700" y="248" fill="#8fa6bf" font-size="12">3–5 проходов снизу вверх</text>
+<text x="700" y="264" fill="#8fa6bf" font-size="12">стенка 4–10 мм</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="480" fill="#4FD1C5" font-size="12">толчок ногой/рукой каждые</text>
+<text x="60" y="498" fill="#4FD1C5" font-size="12">8–15 с — 40–80 об/мин</text>
+<path d="M490 220 A150 150 0 0 1 500 300" fill="none" stroke="#4FD1C5" stroke-width="2" marker-end="url(#arw802)" stroke-dasharray="6 4"/>
+<text x="60" y="580" fill="#4FD1C5" font-size="12">скорость круга: вытяжка 40–60 об/мин, подрезка и гладилка 60–80</text>
+<text x="60" y="600" fill="#4FD1C5" font-size="12">вода — рядом ведро и губка; мокрые руки, НЕ мокрая глина</text>
+</g>
+
+<rect x="330" y="80" width="290" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="344" y="102" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="344" y="124" fill="#D6E3F0" font-size="12">1 жгутовая лепка</text>
+<text x="344" y="143" fill="#D6E3F0" font-size="12">2 щипок / лопатка+наковальня</text>
+<text x="344" y="162" fill="#D6E3F0" font-size="12">3 маховик · 4 вал+подпятник</text>
+<text x="344" y="181" fill="#D6E3F0" font-size="12">5 головка+центрирование</text>
+<text x="344" y="200" fill="#D6E3F0" font-size="12">6 вытяжка стенки</text>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 08 Материалы и химия · лист 08-02</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Potter's wheel, Earthenware)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm03">
+  <div class="asm-head"><span class="asm-title">08-03 · Гончарный горн</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw803" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid803" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+<pattern id="brick803" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 12 V6 H24 M12 6 V0" fill="none" stroke="#4a3a30" stroke-width="1.5"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid803)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-03 · ГОНЧАРНЫЙ ГОРН: две камеры, одна тяга</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">разрез + кривая обжига · огонь НИКОГДА не касается посуды — только горячий газ</text>
+
+<g class="asm-step" data-n="1" data-name="Топочная камера (нижняя)" data-note="Яма/камера с колосниковой решёткой: дрова или уголь горят внизу, зола сыпется через решётку. Вход (топочное отверстие) закладывается кирпичом на время обжига.">
+<rect x="200" y="440" width="280" height="110" fill="url(#brick803)"/>
+<rect x="200" y="440" width="280" height="110" fill="#2a3b52" opacity="0.4"/>
+<path d="M230 520 q12 -26 24 0 q12 -26 24 0 q12 -26 24 0" fill="none" stroke="#FF9E42" stroke-width="5"/>
+<path d="M200 500 H480" stroke="#93B5CF" stroke-width="4" stroke-dasharray="10 8"/>
+<text x="130" y="580" fill="#8fa6bf" font-size="12">топка + колосник</text>
+<text x="360" y="520" fill="#93B5CF" font-size="11">колосник</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Решётка (под)" data-note="Перфорированная глиняная плита или кирпич с дырами между камерами: пламя не проходит, горячий газ — да. Без пода посуда закоптится и потрескается от прямого пламени.">
+<rect x="200" y="424" width="280" height="16" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2"/>
+<g fill="#0B1B2E"><circle cx="240" cy="432" r="4"/><circle cx="290" cy="432" r="4"/><circle cx="340" cy="432" r="4"/><circle cx="390" cy="432" r="4"/><circle cx="440" cy="432" r="4"/></g>
+<text x="490" y="437" fill="#c99b6a" font-size="12">под (отверстия Ø8–15 мм)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Обжиговая камера (купол)" data-note="Купол из кирпича/глины толщиной 15–25 см с загрузочным проёмом (замазывается глиной на время обжига). Посуда ставится в один-два яруса, НЕ касаясь стенок; между изделиями палец.">
+<path d="M200 424 V280 q0 -140 140 -140 q140 0 140 140 V424" fill="none" stroke="#D6E3F0" stroke-width="4"/>
+<path d="M200 424 V280 q0 -140 140 -140 q140 0 140 140 V424" fill="#152a44" opacity="0.4"/>
+<g stroke="#b06a3a" stroke-width="2.5" fill="#0d2038">
+<path d="M250 380 v-40 q0 -14 22 -14 q22 0 22 14 v40 Z"/>
+<path d="M320 380 v-30 q14 -20 28 0 v30 Z"/>
+<path d="M400 380 v-40 q0 -14 22 -14 q22 0 22 14 v40 Z"/>
+<path d="M250 320 v-30 q22 -16 44 0 v30 Z"/>
+<path d="M400 320 v-30 q22 -16 44 0 v30 Z"/>
+</g>
+<text x="490" y="300" fill="#b06a3a" font-size="12">посуда в ярусах,</text>
+<text x="490" y="316" fill="#b06a3a" font-size="12">стенок не касается</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Дымоход и шибер (тяга)" data-note="Дымовое окно вверху купола + шибер: открыт = сильная тяга и окислительный обжиг; прикрыт = газы стоят дольше, температура ползёт вверх экономнее. Тяга — твой руль температуры.">
+<rect x="320" y="96" width="40" height="50" fill="#152a44" stroke="#D6E3F0" stroke-width="3"/>
+<rect x="326" y="110" width="28" height="10" fill="#9a6b3f" stroke="#D6E3F0" stroke-width="1.5"/>
+<path d="M340 96 V60" stroke="#8fa6bf" stroke-width="3" marker-end="url(#arw803)"/>
+<text x="370" y="70" fill="#8fa6bf" font-size="12">дымоход + шибер</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Кривая обжига (утиль)" data-note="Сушка-свеча 0→100 °C медленно (пар выгоняем, а не взрываем); 100→300 органика дымит; 300→700 можно быстрее; 573 °C — кварцевый скачок: ТОРМОЗИ (глина перестраивает кристаллы, спешка = трещины); 900→950 выдержка 1–2 ч.">
+<rect x="600" y="96" width="336" height="230" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="616" y="118" fill="#4FD1C5" font-size="12" font-weight="bold">КРИВАЯ ОБЖИГА (УТИЛЬ)</text>
+<path d="M624 300 L660 292 L700 270 L724 258 L780 200 L830 170 L890 158" fill="none" stroke="#4FD1C5" stroke-width="3"/>
+<circle cx="724" cy="258" r="5" fill="#FF7B93"/>
+<text x="640" y="316" fill="#8fa6bf" font-size="10">0ч</text>
+<text x="880" y="316" fill="#8fa6bf" font-size="10">12ч</text>
+<text x="628" y="286" fill="#8fa6bf" font-size="10">100° свеча</text>
+<text x="684" y="248" fill="#8fa6bf" font-size="10">300° дым</text>
+<text x="700" y="234" fill="#FF7B93" font-size="10">573° ТОРМОЗИ</text>
+<text x="836" y="146" fill="#4FD1C5" font-size="10">900–950° · 1–2 ч</text>
+<text x="616" y="320" fill="#FF7B93" font-size="10">подъём ≤100 °C/ч, через 573 — ≤50 °C/ч</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Остывание" data-note="Остывает САМО, 1–2 суток, не открывать! Резкое охлаждение = трещины от термоудара (цеков): вся партия в мусор. Слушать «пение» остывающей печи — хороший знак, звонкий щелчок — плохой.">
+<path d="M620 360 q60 30 120 0" fill="none" stroke="#8fa6bf" stroke-width="3"/>
+<text x="600" y="392" fill="#8fa6bf" font-size="12">не открывать до &lt;100 °C (1–2 суток)</text>
+<text x="600" y="412" fill="#FF7B93" font-size="12">STOP: открыть горячую = трещины всей партии</text>
+</g>
+
+<g class="dim-layer">
+<path d="M160 424 V140" stroke="#4FD1C5" stroke-width="1.2" marker-start="url(#arw803)" marker-end="url(#arw803)"/>
+<text x="70" y="280" fill="#4FD1C5" font-size="12">высота 1,2–1,8 м</text>
+<path d="M160 140 H200 M160 424 H200" stroke="#4FD1C5" stroke-width="1.2"/>
+<text x="60" y="600" fill="#4FD1C5" font-size="12">стенка купола 15–25 см глины с шамотом/соломой · фундамент сухой, не на воде</text>
+<text x="60" y="620" fill="#4FD1C5" font-size="12">расход дров: 3–5 объёмов печи на обжиг · утиль 900–1000 °C, глазурный 1050–1200 °C</text>
+</g>
+
+<rect x="60" y="80" width="290" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="74" y="102" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="74" y="124" fill="#D6E3F0" font-size="12">1 топка + колосник</text>
+<text x="74" y="143" fill="#D6E3F0" font-size="12">2 под (перфорация)</text>
+<text x="74" y="162" fill="#D6E3F0" font-size="12">3 купол обжиговой камеры</text>
+<text x="74" y="181" fill="#D6E3F0" font-size="12">4 дымоход + шибер</text>
+<text x="74" y="200" fill="#D6E3F0" font-size="12">5 кривая обжига · 6 остывание</text>
+<text x="74" y="219" fill="#FF7B93" font-size="12">STOP: CO и ожоги — обжиг на воздухе</text>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 08 Материалы и химия · лист 08-03</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Kiln, Earthenware)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm04">
+  <div class="asm-head"><span class="asm-title">08-04 · Глазурь из золы</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw804" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid804" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid804)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-04 · ГЛАЗУРЬ ИЗ ЗОЛЫ: стеклуем посуду без химзавода</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">рецепт + тест-плитки + пищевая безопасность · зола = флюс, глина = держатель, песок = стекло</text>
+
+<g class="asm-step" data-n="1" data-name="Рецепт золы: 40/30/30" data-note="Базовая зольная глазурь: промытая древесная зола 40%, жирная глина 30%, мелкий песок (кварц) 30% + вода до сметаны. Зола лиственных пород плавится лучше хвойной. Всё ПРОСЕЯТЬ — крупинка = кратер на готовой глазури.">
+<rect x="60" y="110" width="380" height="170" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#4FD1C5" font-size="13" font-weight="bold">СОСТАВ (по объёму, сухое)</text>
+<rect x="90" y="150" width="128" height="46" fill="#8fa6bf"/>
+<text x="98" y="178" fill="#0B1B2E" font-size="12" font-weight="bold">зола 40%</text>
+<rect x="226" y="150" width="96" height="46" fill="#b06a3a"/>
+<text x="234" y="178" fill="#0B1B2E" font-size="12" font-weight="bold">глина 30%</text>
+<rect x="330" y="150" width="96" height="46" fill="#D6E3F0"/>
+<text x="338" y="178" fill="#0B1B2E" font-size="12" font-weight="bold">песок 30%</text>
+<text x="90" y="222" fill="#8fa6bf" font-size="11">+ вода до консистенции жидкой сметаны</text>
+<text x="90" y="240" fill="#8fa6bf" font-size="11">процежена через ткань/сито 0,3 мм</text>
+<text x="90" y="258" fill="#8fa6bf" font-size="11">плотность как у пахты: капля держит форму</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Промывка золы (по желанию)" data-note="Зола «сырьём» даёт мутные потёки. Промытая горячей водой (кальций остаётся, соли уходят) — чище и предсказуемее. Осадок высушить и смолоть.">
+<rect x="480" y="110" width="200" height="170" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="496" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">ПРОМЫВКА</text>
+<path d="M520 160 l50 0 l-10 60 h-30 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="524" y="186" width="42" height="30" fill="#2e5d8a" opacity="0.7"/>
+<path d="M584 170 q20 10 20 34 q0 16 12 20" fill="none" stroke="#8fa6bf" stroke-width="2" marker-end="url(#arw804)"/>
+<text x="496" y="242" fill="#8fa6bf" font-size="11">вода+зола → отстой →</text>
+<text x="496" y="258" fill="#8fa6bf" font-size="11">слить, осадок сушить</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Тест-плитки ВСЕГДА" data-note="Никакой глазури без пробников: 5–10 черепков, разная толщина слоя (1–3 окунания), один обжиг. Смотри: потёки, наколы, цвет. Зола от разных дров = разные результаты — партию дров поменял, тест повторил.">
+<rect x="710" y="110" width="226" height="170" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="726" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">ТЕСТ-ПЛИТКИ</text>
+<g fill="#6b4f2e" stroke="#D6E3F0" stroke-width="1.5">
+<rect x="726" y="150" width="40" height="56" rx="3"/>
+<rect x="776" y="150" width="40" height="56" rx="3"/>
+<rect x="826" y="150" width="40" height="56" rx="3"/>
+<rect x="876" y="150" width="40" height="56" rx="3"/>
+</g>
+<g fill="#4FD1C5" opacity="0.85">
+<rect x="726" y="164" width="40" height="30" rx="2"/>
+<rect x="776" y="160" width="40" height="38" rx="2"/>
+<rect x="826" y="156" width="40" height="46" rx="2"/>
+<rect x="876" y="152" width="40" height="54" rx="2"/>
+</g>
+<text x="726" y="226" fill="#8fa6bf" font-size="11">слой тоньше → толще</text>
+<text x="726" y="244" fill="#8fa6bf" font-size="11">потёк = слой велик или</text>
+<text x="726" y="260" fill="#8fa6bf" font-size="11">песка мало</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Нанесение: окунивание" data-note="Черепок СУХОЙ и обеспыленный. Окунул на 2–3 секунды, дал стечь, поставил сохнуть. Толщина сухого слоя ≈ 0,8–1,2 мм. Дно и нижний край НЕ глазуруем (прилипнет к поду печи намертво — зазор 5 мм).">
+<path d="M150 400 l60 0 l-12 90 h-36 Z" fill="none" stroke="#D6E3F0" stroke-width="3"/>
+<path d="M152 430 h56 l-8 56 h-40 Z" fill="#4FD1C5" opacity="0.8"/>
+<path d="M120 380 q60 -20 120 0" fill="none" stroke="#8fa6bf" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arw804)"/>
+<text x="96" y="516" fill="#8fa6bf" font-size="12">окунуть 2–3 с, дно чистое!</text>
+<path d="M160 486 h40" stroke="#FF7B93" stroke-width="3"/>
+<text x="210" y="492" fill="#FF7B93" font-size="11">5 мм от дна — без глазури</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Поливка и кисть" data-note="Крупные сосуды поливают из ковша (быстро, одним движением по кругу) или наносят кистью в 2–3 слоя с просушкой каждого. Следы кисти сгладятся в печи, если слой не тоньше 0,5 мм.">
+<path d="M380 380 q30 -10 60 10 q30 20 20 50 q-60 -20 -110 10 q-10 -50 30 -70" fill="none" stroke="#4FD1C5" stroke-width="3"/>
+<path d="M440 420 q40 30 70 70" stroke="#4FD1C5" stroke-width="3" fill="none" stroke-dasharray="4 6"/>
+<text x="360" y="516" fill="#8fa6bf" font-size="12">поливка одним движением</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Глазурный обжиг" data-note="1050–1200 °C (выше утильного), медленно через 573 °C в обе стороны. Глазурь сплавится в стекло при ~1100–1150. Передержал — потечёт с изделия; недожег — матовая шершавая (не пищевая!).">
+<rect x="560" y="360" width="180" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="384" fill="#4FD1C5" font-size="12" font-weight="bold">ОБЖИГ 2</text>
+<path d="M580 480 L610 470 L640 430 L670 400 L710 392" fill="none" stroke="#4FD1C5" stroke-width="3"/>
+<circle cx="670" cy="400" r="4" fill="#FF9E42"/>
+<text x="576" y="420" fill="#8fa6bf" font-size="11">пик 1050–1200 °C</text>
+<text x="576" y="438" fill="#8fa6bf" font-size="11">выдержка 30–60 мин</text>
+<text x="576" y="456" fill="#8fa6bf" font-size="11">остывание медленное (08-03)</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Пищевой тест" data-note="Готовая пищевая глазурь: гладкая как стекло, без наколов и трещинок-цека. Проверка: уксус в сосуд на 24 ч — цвет/вкус уксуса не изменился, глазурь не помутнела. Потрескавшаяся глазурь на пищевой посуде = бактерии в трещинах = только декор.">
+<rect x="770" y="360" width="166" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="786" y="384" fill="#4FD1C5" font-size="12" font-weight="bold">ПИЩЕВОЙ ТЕСТ</text>
+<path d="M800 410 l44 0 l-9 60 h-26 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<rect x="795" y="424" width="54" height="40" fill="#7BC96F" opacity="0.5"/>
+<text x="786" y="488" fill="#8fa6bf" font-size="11">уксус 24 ч —</text>
+<text x="786" y="502" fill="#8fa6bf" font-size="11">без изменений = ок</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="560" width="560" height="66" fill="#2b0f18" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="584" fill="#FF7B93" font-size="13" font-weight="bold">STOP · СВИНЕЦ</text>
+<text x="76" y="604" fill="#FF7B93" font-size="12">Никаких свинцовых глазурей (глёт/сурик) на пищевой посуде — свинец выщелачивается</text>
+<text x="76" y="620" fill="#FF7B93" font-size="12">в еду и накапливается в теле. Исторически делали — и травились. Мы так не делаем.</text>
+</g>
+
+<rect x="660" y="530" width="276" height="96" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="674" y="552" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="674" y="572" fill="#D6E3F0" font-size="12">1 рецепт 40/30/30 · 2 промывка золы</text>
+<text x="674" y="590" fill="#D6E3F0" font-size="12">3 тест-плитки · 4 окунивание</text>
+<text x="674" y="608" fill="#D6E3F0" font-size="12">5 поливка · 6 обжиг · 7 пищевой тест</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawB" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга II: известь, камень, уголь</h2>
+  <p class="lead">Растворы, бетон и топливо высокотемпературной химии — фундамент стройки и металлургии. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./08-materialy-himiya-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm05">
+  <div class="asm-head"><span class="asm-title">08-05 · Известковый цикл</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw805" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid805" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid805)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-05 · ИЗВЕСТКОВЫЙ ЦИКЛ: камень → известь → снова камень</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">CaCO₃ →(900 °C)→ CaO →(+H₂O)→ Ca(OH)₂ →(CO₂ из воздуха)→ CaCO₃ · основа раствора, побелки и щёлочи</text>
+
+<g class="asm-step" data-n="1" data-name="Сырьё: известняк/мел" data-note="Чистый известняк, мел, ракушечник. Проверка каплей уксуса: шипит и пузырится = карбонат, годится. Кремнистые и глинистые камни дают «тощую» гидравлическую известь — для растворов тоже сойдёт.">
+<rect x="60" y="110" width="270" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">1 · СЫРЬЁ</text>
+<g fill="#8fa6bf" stroke="#D6E3F0" stroke-width="1.5">
+<path d="M90 200 l30 -40 l34 40 Z"/><path d="M160 200 l26 -34 l30 34 Z"/><path d="M230 200 l32 -44 l30 44 Z"/>
+</g>
+<path d="M120 168 q6 -10 16 -8" fill="none" stroke="#7BC96F" stroke-width="2.5"/>
+<g fill="#7BC96F"><circle cx="128" cy="152" r="2.5"/><circle cx="134" cy="158" r="2"/><circle cx="122" cy="158" r="2"/></g>
+<text x="76" y="228" fill="#7BC96F" font-size="11">уксус: шипит = карбонат ✓</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Обжиг: известковая печь" data-note="Каменная/глиняная башня 1–2 м: вниз дрова, сверху слоями камень (куски с кулак). 900–1000 °C сутки-двое. Не дожёг = середина камнем; ПЕРЕЖЁГ (1200+) = «мёртвая» известь, гаситься не будет.">
+<path d="M120 320 q0 -50 70 -50 q70 0 70 50 v90 h-140 Z" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3"/>
+<g stroke="#8fa6bf" stroke-width="2">
+<path d="M130 400 h120 M130 380 h120 M130 360 h120 M134 340 h112"/>
+</g>
+<g fill="#b06a3a" stroke="#D6E3F0" stroke-width="1">
+<circle cx="150" cy="330" r="7"/><circle cx="180" cy="336" r="6"/><circle cx="212" cy="330" r="7"/><circle cx="240" cy="338" r="6"/>
+<circle cx="160" cy="370" r="6"/><circle cx="200" cy="366" r="7"/><circle cx="235" cy="372" r="6"/>
+</g>
+<path d="M140 410 q10 -18 20 0 q10 -18 20 0 q10 -18 20 0 q10 -18 20 0" fill="none" stroke="#FF9E42" stroke-width="4"/>
+<text x="270" y="300" fill="#8fa6bf" font-size="12">слои: камень/топливо</text>
+<text x="270" y="318" fill="#8fa6bf" font-size="12">900–1000 °C · 24–48 ч</text>
+<text x="120" y="440" fill="#FF9E42" font-size="11">топка</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Негашёная известь CaO (кипелка)" data-note="Белые лёгкие комки, шипят от воды. Хранить СУХОЙ (впитывает влагу и CO₂ из воздуха, теряет силу). Проверка качества: кусок в воду — распадается в пыль с шипением и нагревом за минуты = живая.">
+<rect x="420" y="110" width="230" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">3 · КИПЕЛКА (CaO)</text>
+<g fill="#D6E3F0" opacity="0.9">
+<circle cx="470" cy="190" r="16"/><circle cx="512" cy="200" r="12"/><circle cx="556" cy="186" r="17"/><circle cx="596" cy="198" r="11"/>
+</g>
+<path d="M436 224 h180" stroke="#8fa6bf" stroke-width="1"/>
+<text x="436" y="240" fill="#8fa6bf" font-size="11">шипение+нагрев в воде = живая</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Гашение: CaO + H₂O → Ca(OH)₂" data-note="Кипелку в яму/бак, залить водой (на 1 часть извести 2–3 части воды). БУРНАЯ реакция: кипение, пар до 150+ °C, брызги щёлочи. Стоит отойти и надеть очки. Результат — известковое тесто/молоко.">
+<rect x="700" y="110" width="236" height="140" fill="#2b0f18" stroke="#FF7B93" stroke-width="2" rx="6"/>
+<text x="716" y="134" fill="#FF7B93" font-size="12" font-weight="bold">4 · ГАШЕНИЕ — STOP!</text>
+<path d="M730 200 q16 -30 32 0 q16 -30 32 0 q16 -30 32 0 q16 -30 32 0" fill="none" stroke="#D6E3F0" stroke-width="3"/>
+<path d="M760 168 q8 -20 4 -34 M800 164 q10 -18 6 -32 M840 168 q8 -20 4 -34" fill="none" stroke="#FF7B93" stroke-width="2.5"/>
+<text x="716" y="222" fill="#FF7B93" font-size="11">пар 150 °C, брызги щёлочи:</text>
+<text x="716" y="238" fill="#FF7B93" font-size="11">очки, дистанция, не дышать паром</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Выдержка известкового теста" data-note="Тесто в яме под водой — месяцы (в идеале годы): чем дольше, тем пластичнее и жирнее раствор. «Мёртвая» (пережжённая) известь выдерживают дольше и размалывают. Яму огородить: щёлочь выжигает кожу и убивает скотину.">
+<rect x="420" y="300" width="516" height="80" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<rect x="440" y="320" width="476" height="40" fill="#D6E3F0" opacity="0.85" rx="4"/>
+<rect x="440" y="312" width="476" height="8" fill="#2e5d8a" opacity="0.8"/>
+<text x="440" y="308" fill="#8fa6bf" font-size="11">тесто под слоем воды — месяцы/годы</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Применения" data-note="Раствор 1:3 (тесто:песок) для кладки и штукатурки; молоко (1:10 с водой) — побелка (дезинфицирует!); тесто + зола = каустизация щёлочи (08-11); известковая вода — индикатор CO₂ (мутнеет).">
+<g stroke="#4FD1C5" stroke-width="2" fill="none">
+<path d="M420 440 h100 v70 h-100 Z M440 510 v30 M460 510 v30 M480 510 v30 M500 510 v30"/>
+<path d="M560 440 h100 v70 h-100 Z"/>
+<path d="M700 440 h100 v70 h-100 Z"/>
+<path d="M840 440 h96 v70 h-96 Z"/>
+</g>
+<text x="430" y="430" fill="#8fa6bf" font-size="11">кладка 1:3</text>
+<text x="570" y="430" fill="#8fa6bf" font-size="11">побелка 1:10</text>
+<text x="710" y="430" fill="#8fa6bf" font-size="11">каустизация</text>
+<text x="850" y="430" fill="#8fa6bf" font-size="11">CO₂-индикатор</text>
+<path d="M470 460 v30 M580 460 q20 20 0 40 M730 460 l30 30 M880 470 q10 10 -10 24" stroke="#4FD1C5" stroke-width="2" fill="none" marker-end="url(#arw805)"/>
+</g>
+
+<g class="dim-layer">
+<path d="M60 270 h300 v250" stroke="#4FD1C5" stroke-width="1.5" fill="none" stroke-dasharray="6 5" marker-end="url(#arw805)"/>
+<text x="60" y="560" fill="#4FD1C5" font-size="12">цикл замкнут: раствор твердеет, забирая CO₂ из воздуха и</text>
+<text x="60" y="578" fill="#4FD1C5" font-size="12">превращаясь обратно в камень (карбонизация — годы, слой за слоем)</text>
+<text x="60" y="606" fill="#4FD1C5" font-size="12">1 м³ известкового теста ≈ 2,5 м³ раствора 1:3 · расход дров ≈ 1:1 по объёму камня</text>
+</g>
+
+<rect x="600" y="560" width="336" height="60" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="582" fill="#8fa6bf" font-size="12">Rebuild · Модуль 08 · лист 08-05</text>
+<text x="614" y="602" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Lime kiln, Lime material)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm06">
+  <div class="asm-head"><span class="asm-title">08-06 · Растворы и бетон</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw806" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid806" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid806)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-06 · РАСТВОРЫ И БЕТОН: пропорции, вода, уход</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">главное правило: вода СВЕРХ нормы = прочность ВНИЗ · каждый +0,05 к В/Ц = минус ~10% прочности</text>
+
+<g class="asm-step" data-n="1" data-name="Таблица смесей (по объёму)" data-note="Кладочный раствор: 1 известь(тесто) : 3 песок. Штукатурка: 1 : 2–3. Бетон: 1 вяжущее : 2 песок : 4 щебень. Цементный (если нашёл/сделал): 1 : 3 для кладки. Пропорции меряются ОДНОЙ тарой (ведро=ведро).">
+<rect x="60" y="110" width="420" height="160" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#4FD1C5" font-size="13" font-weight="bold">СМЕСИ (1 : N по объёму)</text>
+<text x="76" y="158" fill="#D6E3F0" font-size="12">кладка (известь)      1 : 3      песок</text>
+<text x="76" y="178" fill="#D6E3F0" font-size="12">штукатурка            1 : 2–3    песок мелкий</text>
+<text x="76" y="198" fill="#D6E3F0" font-size="12">бетон                 1 : 2 : 4  песок+щебень</text>
+<text x="76" y="218" fill="#D6E3F0" font-size="12">цементная кладка      1 : 3      песок</text>
+<text x="76" y="242" fill="#8fa6bf" font-size="11">песок: речной, мытый, РАЗНЫЙ калибр (0,1–3 мм)</text>
+<text x="76" y="258" fill="#8fa6bf" font-size="11">вода: чистая, без глины и органики</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Водоцементное отношение" data-note="В/Ц ≈ 0,5: на 10 л вяжущего ~5 л воды, и ни каплей больше «чтоб легче мешалось». Жидкий раствор легко льётся и легко трескается: лишняя вода испаряется и оставляет дырки-поры. Консистенция: держит форму на кельме, сползает лениво.">
+<rect x="520" y="110" width="416" height="160" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="134" fill="#4FD1C5" font-size="13" font-weight="bold">В/Ц ≈ 0,45–0,6</text>
+<path d="M550 230 l40 0 l-8 -70 h-24 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="544" y="190" width="36" height="38" fill="#8fa6bf" opacity="0.8"/>
+<path d="M640 230 l40 0 l-8 -70 h-24 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="634" y="172" width="36" height="56" fill="#8fa6bf" opacity="0.45"/>
+<path d="M730 230 l40 0 l-8 -70 h-24 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="724" y="160" width="36" height="68" fill="#8fa6bf" opacity="0.25"/>
+<text x="536" y="250" fill="#7BC96F" font-size="11">норма ✓</text>
+<text x="628" y="250" fill="#FF9E42" font-size="11">жидковат</text>
+<text x="716" y="250" fill="#FF7B93" font-size="11">суп = трещины</text>
+<text x="800" y="170" fill="#8fa6bf" font-size="11">тест кельмой:</text>
+<text x="800" y="186" fill="#8fa6bf" font-size="11">держит форму,</text>
+<text x="800" y="202" fill="#8fa6bf" font-size="11">сползает лениво</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Замес: сухое потом вода" data-note="Сначала сухое (вяжущее+песок) до ОДНОРОДНОГО цвета — без серых и рыжих разводов. Потом вода порциями. Нарушил порядок = комки вяжущего, которые рванут позже или останутся сухим ядром.">
+<rect x="60" y="300" width="420" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="324" fill="#4FD1C5" font-size="12" font-weight="bold">ПОРЯДОК ЗАМЕСА</text>
+<path d="M90 370 q30 -24 60 0 q30 24 60 0" fill="none" stroke="#8fa6bf" stroke-width="4"/>
+<text x="86" y="398" fill="#8fa6bf" font-size="11">1 сухое до</text>
+<text x="86" y="412" fill="#8fa6bf" font-size="11">однородности</text>
+<path d="M250 370 h60" stroke="#4FD1C5" stroke-width="2.5" marker-end="url(#arw806)"/>
+<path d="M340 350 q14 20 0 40" fill="none" stroke="#4d9fe8" stroke-width="3"/>
+<path d="M330 340 q24 -8 34 6" fill="none" stroke="#4d9fe8" stroke-width="3"/>
+<text x="322" y="398" fill="#4d9fe8" font-size="11">2 вода порциями,</text>
+<text x="322" y="412" fill="#4d9fe8" font-size="11">перемешивая</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Кладка: шов 10–15 мм" data-note="Полный шов без пустот (раствор выдавливается со всех сторон камня/кирпича). Каждый ряд проверяй уровнем и шнуркой-причалкой. Пустота в шве = точка, откуда пойдёт вода и мороз.">
+<g stroke="#D6E3F0" stroke-width="2">
+<rect x="540" y="330" width="100" height="34" fill="#6b4f2e"/><rect x="648" y="330" width="100" height="34" fill="#6b4f2e"/><rect x="756" y="330" width="100" height="34" fill="#6b4f2e"/>
+<rect x="594" y="374" width="100" height="34" fill="#6b4f2e"/><rect x="702" y="374" width="100" height="34" fill="#6b4f2e"/><rect x="810" y="374" width="100" height="34" fill="#6b4f2e"/>
+</g>
+<path d="M520 347 H910" stroke="#4FD1C5" stroke-width="1" stroke-dasharray="8 5"/>
+<text x="524" y="322" fill="#8fa6bf" font-size="11">шнурка-причалка</text>
+<path d="M924 364 v20" stroke="#4FD1C5" stroke-width="1.2" marker-start="url(#arw806)" marker-end="url(#arw806)"/>
+<text x="880" y="404" fill="#4FD1C5" font-size="11">шов 10–15</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Бетонирование: слои и штыкование" data-note="Лить слоями ≤30 см, каждый штыковать (ломом/палкой) — выгнать пузыри. Пузырь = дырка = минус прочность и мостик для воды. Перерыв между слоями не больше часа, иначе холодный шов.">
+<rect x="60" y="440" width="420" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<rect x="90" y="470" width="120" height="60" fill="#5c6a72"/>
+<rect x="90" y="500" width="120" height="30" fill="#3d4f63"/>
+<path d="M150 460 V540" stroke="#4FD1C5" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="90" y="546" fill="#8fa6bf" font-size="11">слой ≤30 см + штыкование</text>
+<path d="M260 500 q20 -30 40 0" fill="none" stroke="#8fa6bf" stroke-width="3"/>
+<circle cx="330" cy="490" r="6" fill="none" stroke="#FF7B93" stroke-width="2"/>
+<circle cx="352" cy="506" r="4" fill="none" stroke="#FF7B93" stroke-width="2"/>
+<text x="316" y="536" fill="#FF7B93" font-size="11">пузыри — зло</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Уход: влага 7 дней" data-note="Свежий бетон/раствор НЕ сохнет, а твердеет (гидратация нужна вода!). Первые 7 суток: укрыть мокрой тканью/соломой, поливать 1–2 раза в день, не морозить. Пересох в первую неделю — прочность минус 30–50% навсегда.">
+<rect x="520" y="440" width="416" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="464" fill="#4FD1C5" font-size="12" font-weight="bold">УХОД 7 СУТОК</text>
+<path d="M540 500 q40 -20 80 0 q40 20 80 0 q40 -20 80 0" fill="none" stroke="#4d9fe8" stroke-width="2.5" stroke-dasharray="2 6"/>
+<path d="M560 484 v-14 M620 480 v-14 M680 484 v-14 M740 480 v-14 M800 484 v-14" stroke="#4d9fe8" stroke-width="2"/>
+<text x="536" y="526" fill="#8fa6bf" font-size="11">мокрая ткань/солома + полив 1–2 раза в день</text>
+<text x="536" y="544" fill="#8fa6bf" font-size="11">полная прочность — 28 суток (известь — месяцы!)</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="590" fill="#4FD1C5" font-size="12">известковый раствор твердеет ОТ ВОЗДУХА (карбонизация, см. 08-05): в сырой земле/под водой —</text>
+<text x="60" y="610" fill="#4FD1C5" font-size="12">не схватится никогда; цементный — наоборот, гидравлический (под водой работает). Не путать!</text>
+</g>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 08 · лист 08-06</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Mortar, Portland cement, Concrete)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm07">
+  <div class="asm-head"><span class="asm-title">08-07 · Древесный уголь</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw807" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid807" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid807)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-07 · ДРЕВЕСНЫЙ УГОЛЬ: топливо металлургии</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">два способа: куча (просто, грязно, 15–20%) и реторта (чище, 25–30% + побочка: уксус и дёготь)</text>
+
+<g class="asm-step" data-n="1" data-name="Сырьё: сухие дрова" data-note="Твёрдые породы (дуб, берёза, граб) = плотный жаркий уголь. Влажность &lt;20% (сезон сушки под навесом): сырое дерево уйдёт в пар и дым, выход упадёт вдвое. Поленья одного размера (полено с руку).">
+<rect x="60" y="110" width="300" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">1 · СЫРЬЁ</text>
+<g stroke="#6b4f2e" stroke-width="10" stroke-linecap="round">
+<path d="M90 200 h80 M90 180 h80 M180 200 h80 M180 180 h80 M135 165 h80"/>
+</g>
+<circle cx="280" cy="190" r="0" fill="none"/>
+<text x="270" y="176" fill="#8fa6bf" font-size="11">дуб/берёза,</text>
+<text x="270" y="192" fill="#8fa6bf" font-size="11">сушка год,</text>
+<text x="270" y="208" fill="#8fa6bf" font-size="11">&lt;20% влаги</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Куча: стог с дымоходом" data-note="Поленья встают вокруг центрального кола-дымохода, плотной пирамидой/полусферой 1–2 м. Чем плотнее укладка — тем ровнее идёт процесс и выше выход.">
+<path d="M560 330 q0 -120 130 -120 q130 0 130 120 Z" fill="#3d3428" stroke="#D6E3F0" stroke-width="2.5"/>
+<g stroke="#5c4f3a" stroke-width="3">
+<path d="M600 330 v-70 M640 330 v-100 M690 330 v-116 M740 330 v-100 M780 330 v-70"/>
+</g>
+<rect x="682" y="200" width="16" height="130" fill="#0B1B2E" stroke="#8fa6bf" stroke-width="2"/>
+<text x="706" y="220" fill="#8fa6bf" font-size="12">центральный дымоход</text>
+<path d="M560 330 H820" stroke="#8fa6bf" stroke-width="2.5"/>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Укрытие: трава/листва + земля" data-note="Поверх поленьев — слой травы/листвы, затем земля/зола 5–10 см: доступ воздуха только через управляемые отверстия. Не укрыл = сгорит в пепел, а не в уголь.">
+<path d="M556 322 q4 -128 134 -128 q130 0 134 128" fill="none" stroke="#7BC96F" stroke-width="8"/>
+<path d="M550 316 q6 -136 140 -136 q134 0 140 136" fill="none" stroke="#8a6a4a" stroke-width="10"/>
+<text x="840" y="240" fill="#7BC96F" font-size="12">трава 5 см</text>
+<text x="840" y="260" fill="#8a6a4a" font-size="12">земля 5–10 см</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Поджиг СВЕРХУ и дымовая шкала" data-note="Поджигают сверху (не снизу!). Дым — твой прибор: белый густой = сырое дерево, идёт сушка; жёлтый = пиролиз в разгаре; тонкий голубой = пора заканчивать. Ход 1–3 суток, дежурство и добавка отверстий снизу вверх по мере обугливания.">
+<path d="M690 186 v-40" stroke="#8fa6bf" stroke-width="4" marker-end="url(#arw807)"/>
+<g stroke-width="4" fill="none">
+<path d="M676 130 q8 -14 14 0 q6 -16 14 -2" stroke="#D6E3F0"/>
+</g>
+<rect x="420" y="110" width="240" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">4 · ШКАЛА ДЫМА</text>
+<text x="436" y="156" fill="#D6E3F0" font-size="11">белый густой — сушка (начало)</text>
+<text x="436" y="174" fill="#FF9E42" font-size="11">жёлтый/бурый — пиролиз (работа)</text>
+<text x="436" y="192" fill="#7BC96F" font-size="11">тонкий голубой — готово, глуши</text>
+<text x="436" y="214" fill="#FF7B93" font-size="11">STOP: CO! не спать у кучи,</text>
+<text x="436" y="228" fill="#FF7B93" font-size="11">ветер в спину не подставлять</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Глушение и выдержка" data-note="Голубой дым → закрыть все отверстия землёй наглухо. Остывает 1–2 суток БЕЗ доступа воздуха: открыл горячим — уголь вспыхнет и сгорит. Не терпелось многим — вместо угля зола.">
+<path d="M560 330 H820" stroke="#8a6a4a" stroke-width="12"/>
+<g stroke="#FF7B93" stroke-width="2.5" fill="none">
+<path d="M620 300 l-14 -14 M690 300 l-14 -14 M760 300 l-14 -14"/>
+</g>
+<text x="580" y="366" fill="#8fa6bf" font-size="12">всё закрыто · остывание 24–48 ч · не вскрывать горячим</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Реторта: бочка в бочке" data-note="Внутренняя железная бочка с дровами, герметичная кроме газоотводной трубки; снаружи обкладывается огнём. Газы уходят по трубке (горят — поджигай факел на выходе!) и не дают углю сгореть. Побочка в конденсаторе: древесный уксус + дёготь (08-16). Выход выше, дыма меньше.">
+<rect x="60" y="420" width="220" height="150" rx="10" fill="#3d3428" stroke="#D6E3F0" stroke-width="3"/>
+<rect x="86" y="440" width="168" height="110" rx="6" fill="#2a3b52" stroke="#93B5CF" stroke-width="2.5"/>
+<g stroke="#6b4f2e" stroke-width="7" stroke-linecap="round">
+<path d="M100 520 v-56 M130 520 v-56 M160 520 v-56 M190 520 v-56 M220 520 v-56"/>
+</g>
+<path d="M254 470 h56 v100" stroke="#93B5CF" stroke-width="4" fill="none"/>
+<path d="M310 570 v30" stroke="#93B5CF" stroke-width="4" fill="none" marker-end="url(#arw807)"/>
+<path d="M270 560 q14 -22 28 0" fill="none" stroke="#FF9E42" stroke-width="4"/>
+<text x="60" y="600" fill="#93B5CF" font-size="11">внешний огонь · газы → горят на факеле ·</text>
+<text x="60" y="616" fill="#93B5CF" font-size="11">конденсат: уксус+дёготь в приёмник</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Готовый уголь: проверка" data-note="Звенит при пересыпании, ломается с блестящим раковистым изломом, лёгкий, чёрный по всей толщине. Бурый в середине = недожог (в кузнечный горн нельзя: дымит и портит металл). Хранить сухим.">
+<rect x="420" y="420" width="516" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="444" fill="#4FD1C5" font-size="12" font-weight="bold">7 · КАЧЕСТВО</text>
+<g fill="#1a1a1a" stroke="#4FD1C5" stroke-width="2">
+<path d="M450 500 l26 -30 l30 22 l-14 26 l-36 -2 Z"/>
+<path d="M540 494 l30 -24 l28 26 l-20 22 l-32 -6 Z"/>
+<path d="M640 500 l24 -28 l30 20 l-12 26 l-36 -4 Z"/>
+</g>
+<text x="720" y="470" fill="#D6E3F0" font-size="11">звон при пересыпании ✓</text>
+<text x="720" y="488" fill="#D6E3F0" font-size="11">раковистый излом ✓</text>
+<text x="720" y="506" fill="#FF7B93" font-size="11">бурое ядро = недожог ✗</text>
+<text x="436" y="528" fill="#8fa6bf" font-size="11">выход: куча 15–20% массы · реторта 25–30% · энергия ~30 МДж/кг (дрова ~15)</text>
+</g>
+
+<g class="dim-layer">
+<text x="420" y="580" fill="#4FD1C5" font-size="12">на 1 кг железа в сыродутном горне уходит 4–8 кг угля (08-08):</text>
+<text x="420" y="600" fill="#4FD1C5" font-size="12">уголь — стратегический ресурс, жги постоянно и много</text>
+</g>
+
+<rect x="600" y="110" width="336" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="134" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="614" y="156" fill="#D6E3F0" font-size="12">1 сырьё · 2 стог с дымоходом</text>
+<text x="614" y="175" fill="#D6E3F0" font-size="12">3 укрытие · 4 поджиг+шкала дыма</text>
+<text x="614" y="194" fill="#D6E3F0" font-size="12">5 глушение · 6 реторта · 7 проверка</text>
+<text x="614" y="216" fill="#FF7B93" font-size="12">STOP: CO, горячее вскрытие, ретортный газ</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawC" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга III: железо</h2>
+  <p class="lead">От руды до полосы: сыродутный горн, кузница, наковальня. Самая горячая часть книги — во всех смыслах. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./08-materialy-himiya-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm08">
+  <div class="asm-head"><span class="asm-title">08-08 · Сыродутный горн</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw808" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid808" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid808)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-08 · СЫРОДУТНЫЙ ГОРН (bloomery): железо из руды за один день</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">разрез печи · железо НЕ плавится (1200–1300 &lt; 1538 °C) — получается губка-крица, из которой выковывают шлак</text>
+
+<g class="asm-step" data-n="1" data-name="Фундамент и шахта" data-note="Каменное основание, на нём глиняная/каменная шахта 1–1,5 м высотой, Ø внутри 30–50 см, стенка 15–25 см. Глину месить с песком/шамотом, сушить медленно. Трещина в стенке = потеря температуры = провал плавки.">
+<path d="M240 520 V200 q0 -30 30 -30 h100 q30 0 30 30 V520 Z" fill="#3d3428" stroke="#D6E3F0" stroke-width="3"/>
+<rect x="200" y="520" width="220" height="40" fill="#2a3b52" stroke="#8fa6bf" stroke-width="2.5"/>
+<path d="M270 520 V190 M350 520 V190" stroke="#0B1B2E" stroke-width="60" opacity="0.9"/>
+<path d="M270 190 V520 M350 190 V520" stroke="#5c4f3a" stroke-width="3"/>
+<text x="430" y="200" fill="#8fa6bf" font-size="12">шахта H = 1–1,5 м</text>
+<text x="430" y="218" fill="#8fa6bf" font-size="12">Ø внутр. 30–50 см</text>
+<text x="430" y="236" fill="#8fa6bf" font-size="12">стенка 15–25 см</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Предварительная сушка и прогрев" data-note="Новую печь сушат неделю (тень, потом слабый огонь). Перед плавкой прогреть 2–4 часа углём: мокрая/холодная глина треснет от термоудара, и плавка утечёт через стенку.">
+<g fill="none" stroke="#FF9E42" stroke-width="3">
+<path d="M285 480 q10 -20 20 0 q10 -20 20 0"/>
+<path d="M315 440 v-20 M300 448 v-14 M330 448 v-14"/>
+</g>
+<text x="430" y="280" fill="#FF9E42" font-size="12">прогрев 2–4 ч до загрузки</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Фурма и мехи" data-note="Глиняная/каменная трубка (фурма) входит в шахту у самого пода под углом 15–30° вниз, на глубину 5–10 см. Мехи двойного действия (или два попеременно) дают НЕПРЕРЫВНУЮ струю: прерывистое дутьё рвёт температурный режим. Привод: руки двух людей, нога, вода (07-03).">
+<path d="M420 470 L352 484" stroke="#93B5CF" stroke-width="10"/>
+<path d="M420 470 L352 484" stroke="#0B1B2E" stroke-width="4"/>
+<circle cx="470" cy="452" r="34" fill="#3d3428" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M436 452 h0 M470 452 l0 0" stroke="none"/>
+<path d="M470 420 l30 -20 l22 30 l-30 18 Z" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M440 466 h-16" stroke="#4d9fe8" stroke-width="3" marker-end="url(#arw808)"/>
+<text x="520" y="404" fill="#93B5CF" font-size="12">фурма 15–30° вниз,</text>
+<text x="520" y="420" fill="#93B5CF" font-size="12">вход в шахту 5–10 см</text>
+<text x="520" y="440" fill="#8fa6bf" font-size="12">мехи: непрерывное дутьё,</text>
+<text x="520" y="456" fill="#8fa6bf" font-size="12">~20–40 м³/ч воздуха</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Загрузка: уголь и руда слоями" data-note="Подготовь заранее: руда ОБЖЖЕНА (прокалить в костре — вода и сера уходят, куски разбить до ореха) и уголь. Загружать посменно: слой угля, слой руды (≈1:1 по объёму), и так всю плавку 6–12 часов, не давая столбу опускать ниже фурмы.">
+<g>
+<rect x="276" y="220" width="68" height="26" fill="#1a1a1a"/>
+<rect x="276" y="246" width="68" height="16" fill="#8a5a3a"/>
+<rect x="276" y="262" width="68" height="26" fill="#1a1a1a"/>
+<rect x="276" y="288" width="68" height="16" fill="#8a5a3a"/>
+<rect x="276" y="304" width="68" height="26" fill="#1a1a1a"/>
+<rect x="276" y="330" width="68" height="16" fill="#8a5a3a"/>
+</g>
+<text x="60" y="250" fill="#4FD1C5" font-size="12">слои: уголь (чёрный)</text>
+<text x="60" y="268" fill="#c99b6a" font-size="12">/ руда (рыжий)</text>
+<text x="60" y="292" fill="#8fa6bf" font-size="12">руда обожжена,</text>
+<text x="60" y="308" fill="#8fa6bf" font-size="12">дроблена до ореха</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Шлаковый леток" data-note="Жидкий шлак (2FeO·SiO₂, t пл. ~1180 °C) скапливается на поду и стекает через леток — наклонный жёлоб ниже фурмы. Шлаку надо УХОДИТЬ: утонет крица — железо получится в шлаковой каше. Леток держат приоткрытым глиняной пробкой.">
+<path d="M270 500 L200 528" stroke="#FF9E42" stroke-width="8"/>
+<path d="M200 528 L160 540" stroke="#FF9E42" stroke-width="5" marker-end="url(#arw808)"/>
+<text x="60" y="530" fill="#FF9E42" font-size="12">леток: шлак стекает</text>
+<text x="60" y="548" fill="#FF9E42" font-size="12">ниже фурмы, в яму</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Крица (bloom)" data-note="Через 6–12 ч внизу — раскалённая губка: железо, пропитанное шлаком, 1–10 кг. Доставай ломом/клещами (разобрать переднюю стенку или через леток), бегом на наковальню: пока белая — проковать, ВЫЖИМАЯ шлак. Удары частые, повороты на 90°.">
+<ellipse cx="310" cy="480" rx="34" ry="24" fill="#8a4a2a" stroke="#FF9E42" stroke-width="3"/>
+<g fill="#0B1B2E"><circle cx="300" cy="474" r="4"/><circle cx="318" cy="486" r="3"/><circle cx="308" cy="490" r="2.5"/><circle cx="322" cy="472" r="2"/></g>
+<path d="M348 470 q20 -14 40 -6" fill="none" stroke="#4FD1C5" stroke-width="2.5" marker-end="url(#arw808)"/>
+<text x="430" y="496" fill="#4FD1C5" font-size="12">губка железа+шлак</text>
+<text x="430" y="512" fill="#4FD1C5" font-size="12">→ проковка (08-09)</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Передел в ковкое железо" transform="translate(0,-56)" data-note="Прокованную крицу снова в горн → проковка → в горн (циклы «наваривания»): шлак выжимается, железо уплотняется в ПОЛОСУ. 3–6 циклов. Выход: 30–50% от металла в руде; расход угля 4–8 кг на кг железа. Полученное — сварочное железо (wrought iron): вязкое, не хрупкое, куётся и сваривается.">
+<rect x="560" y="520" width="376" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="544" fill="#4FD1C5" font-size="12" font-weight="bold">7 · ПЕРЕДЕЛ</text>
+<path d="M580 570 h60 M660 570 h60 M740 570 h60 M820 570 h60" stroke="#8fa6bf" stroke-width="2.5"/>
+<path d="M644 570 l10 -6 v12 Z M724 570 l10 -6 v12 Z M804 570 l10 -6 v12 Z M884 570 l10 -6 v12 Z" fill="#8fa6bf"/>
+<text x="576" y="592" fill="#8fa6bf" font-size="11">горн → проковка → горн → … 3–6 циклов → полоса</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="330" width="0" height="0" fill="none"/>
+<rect x="560" y="110" width="376" height="150" fill="#2b0f18" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="576" y="134" fill="#FF7B93" font-size="13" font-weight="bold">STOP · ГОРН</text>
+<text x="576" y="156" fill="#FF7B93" font-size="12">CO у горна — только на открытом воздухе/с тягой</text>
+<text x="576" y="174" fill="#FF7B93" font-size="12">крица 1200+ °C: клещи, фартук, щиток, НИКАКИХ</text>
+<text x="576" y="190" fill="#FF7B93" font-size="12">синтетических одежд; двое работают, третий смотрит</text>
+<text x="576" y="212" fill="#FF7B93" font-size="12">брызги шлака летят при пробивке летка — отойди</text>
+<text x="576" y="234" fill="#FF7B93" font-size="12">плавка 6–12 ч без перерыва: смены мехов заранее</text>
+<text x="60" y="600" fill="#4FD1C5" font-size="12">руда: болотная (дерновая), красная/бурая; магнитом искать на ручьях и пожарищах</text>
+<text x="60" y="620" fill="#4FD1C5" font-size="12">цвет в шахте: вишнёвый 800 · оранжевый 1000 · жёлтый 1150 · ослепительно-белый 1300+</text>
+</g>
+
+<rect x="60" y="80" width="300" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="74" y="102" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="74" y="124" fill="#D6E3F0" font-size="12">1 фундамент+шахта · 2 прогрев</text>
+<text x="74" y="143" fill="#D6E3F0" font-size="12">3 фурма+мехи · 4 слои загрузки</text>
+<text x="74" y="162" fill="#D6E3F0" font-size="12">5 шлаковый леток · 6 крица · 7 передел</text>
+<text x="74" y="181" fill="#FF7B93" font-size="12">STOP: CO, 1300 °C, шлак</text>
+
+<rect x="600" y="606" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm09">
+  <div class="asm-head"><span class="asm-title">08-09 · Кузнечный горн</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw809" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid809" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid809)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-09 · КУЗНЕЧНЫЙ ГОРН: подина, фурма, мехи, цветовая шкала</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">рабочее место кузнеца · уголь/кокс + дутьё = 1300+ °C локально · всё остальное — руки и глаз</text>
+
+<g class="asm-step" data-n="1" data-name="Подина и огневое гнездо" data-note="Очаг из камня/кирпича на глине, в центре — углубление (огневое гнездо) над фурмой: туда ссыпается раскалённый КОКС (спекающийся уголь). Размер гнезда = размер заготовки ×2.">
+<rect x="80" y="380" width="300" height="70" rx="8" fill="#3d3428" stroke="#D6E3F0" stroke-width="3"/>
+<path d="M180 380 q50 -46 100 0 Z" fill="#1a1a1a" stroke="#FF9E42" stroke-width="2"/>
+<g fill="#FF9E42" opacity="0.9">
+<circle cx="212" cy="364" r="5"/><circle cx="238" cy="356" r="6"/><circle cx="262" cy="364" r="5"/>
+</g>
+<text x="80" y="474" fill="#8fa6bf" font-size="12">подина (камень+глина) · огневое гнездо</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Фурма и поддув" data-note="Фурма входит под гнёздом снизу/сбоку. Дутьё ПОСТОЯННОЕ (мехи двойного действия): пауза — температура падает, окалина съедает заготовку. Уголь над гнездом держит «колпак» тепла: заготовка греется со всех сторон.">
+<path d="M230 450 V410" stroke="#93B5CF" stroke-width="8"/>
+<circle cx="230" cy="480" r="26" fill="#3d3428" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M230 506 l24 22 l-30 14 l-20 -26 Z" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M230 440 v-30" stroke="#4d9fe8" stroke-width="3" marker-end="url(#arw809)"/>
+<text x="80" y="560" fill="#93B5CF" font-size="12">фурма снизу · мехи двойного действия:</text>
+<text x="80" y="578" fill="#93B5CF" font-size="12">тяни-толкай, струя без пауз</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Дымоход/колпак" data-note="Над горном — колпак с трубой: тяга уводит CO и сернистый дым угля. Кузница БЕЗ вытяжки = медленное отравление угарным газом: головная боль, тошнота — и это не «устал».">
+<path d="M80 260 q150 -60 300 0 l-30 -40 q-120 -34 -240 0 Z" fill="#2a3b52" stroke="#8fa6bf" stroke-width="2.5"/>
+<path d="M230 220 V140" stroke="#8fa6bf" stroke-width="14"/>
+<path d="M230 140 V96" stroke="#8fa6bf" stroke-width="4" stroke-dasharray="8 8" marker-end="url(#arw809)"/>
+<text x="260" y="120" fill="#8fa6bf" font-size="12">дымоход: CO наружу</text>
+<text x="260" y="140" fill="#FF7B93" font-size="12">STOP: головная боль = выходи на воздух</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Цветовая шкала стали" data-note="Глаз кузнеца — термометр: тёмно-вишнёвый 600 °C (начало ковки), вишнёвый 800, оранжевый 1000, жёлтый 1150, белый 1300 (сварка, искры!). Куй от вишнёвого до оранжевого; ниже 600 бить НЕЛЬЗЯ — сталь трескается (хладноломкость).">
+<rect x="420" y="110" width="516" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="134" fill="#4FD1C5" font-size="13" font-weight="bold">ЦВЕТ → ТЕМПЕРАТУРА</text>
+<rect x="436" y="148" width="90" height="26" fill="#5a0f1e"/><text x="442" y="192" fill="#8fa6bf" font-size="10">600 тёмно-вишн.</text>
+<rect x="536" y="148" width="90" height="26" fill="#a01c2e"/><text x="548" y="192" fill="#8fa6bf" font-size="10">800 вишня</text>
+<rect x="636" y="148" width="90" height="26" fill="#e0682a"/><text x="646" y="192" fill="#8fa6bf" font-size="10">1000 оранжев.</text>
+<rect x="736" y="148" width="90" height="26" fill="#e8c84a"/><text x="750" y="192" fill="#8fa6bf" font-size="10">1150 жёлтый</text>
+<rect x="836" y="148" width="90" height="26" fill="#ffffff"/><text x="838" y="192" fill="#8fa6bf" font-size="10">1300 белый</text>
+<text x="436" y="216" fill="#7BC96F" font-size="11">ковка: вишнёвый → оранжевый (800–1000 °C)</text>
+<text x="436" y="232" fill="#FF7B93" font-size="11">ниже 600 — не бить! белый+искры = сварочный жар</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Операции: вытяжка, осадка, гибка" data-note="Вытяжка: бить по месту, продвигая заготовку (удлиняет). Осадка: бить в торец (утолщает). Гибка: на роге/в вилке, только в оранжевом цвете. Каждый нагрев — слой окалины: счищать щёткой/молотком, она съедает металл.">
+<rect x="420" y="270" width="516" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<path d="M450 330 h120 l20 -14 v28 l-20 -14" stroke="#FF9E42" stroke-width="8" fill="none"/>
+<text x="450" y="362" fill="#8fa6bf" font-size="11">вытяжка</text>
+<rect x="620" y="316" width="70" height="28" fill="#FF9E42"/>
+<path d="M655 300 v-14 M640 308 l-8 -12 M670 308 l8 -12" stroke="#FF9E42" stroke-width="4"/>
+<text x="628" y="362" fill="#8fa6bf" font-size="11">осадка</text>
+<path d="M760 336 q40 -40 80 0" fill="none" stroke="#FF9E42" stroke-width="8"/>
+<text x="770" y="362" fill="#8fa6bf" font-size="11">гибка на роге</text>
+<text x="860" y="300" fill="#8fa6bf" font-size="11">окалину</text>
+<text x="860" y="316" fill="#8fa6bf" font-size="11">счищать!</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Кузнечная сварка + флюс" data-note="Две детали в белом жаре (1300+, летят искры) с флюсом (бура ИЛИ мелкий песок) — ударить вместе: слиток без шва. Флюс растворяет окалину и не даёт металлу окисляться. Это как раз то, чем крица (08-08) становится полосой.">
+<path d="M450 440 h60 l30 -16 M570 440 h-60 l-30 -16" stroke="#D6E3F0" stroke-width="7" fill="none"/>
+<circle cx="510" cy="420" r="10" fill="#ffffff"/>
+<g stroke="#F5D547" stroke-width="2">
+<path d="M510 410 l-10 -18 M510 410 l6 -20 M510 410 l16 -12 M510 410 l-18 -8"/>
+</g>
+<text x="600" y="430" fill="#4FD1C5" font-size="12">белый жар + бура/песок + удар = одно целое</text>
+<text x="600" y="450" fill="#8fa6bf" font-size="12">искры «звёздочкой» — признак сварочной температуры</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Закалка и отпуск" data-note="Инструмент греют до НЕМАГНИТНОГО состояния (проверка: магнит не липнет, ~760–800 °C, вишнёвый) и резко в воду/масло = закалка (твёрдость). Потом ОТПУСК: снова нагрев до 200–300 °C (цвета побежалости: соломенный 220, коричневый 240, синий 300) — снимает хрупкость, оставляет твёрдость.">
+<rect x="420" y="480" width="516" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="504" fill="#4FD1C5" font-size="12" font-weight="bold">ЗАКАЛКА → ОТПУСК</text>
+<path d="M450 540 h70 l14 -10 v20 l-14 -10" stroke="#FF9E42" stroke-width="6" fill="none"/>
+<path d="M544 540 h40" stroke="#4d9fe8" stroke-width="2" marker-end="url(#arw809)"/>
+<rect x="590" y="520" width="40" height="50" fill="none" stroke="#4d9fe8" stroke-width="2.5"/>
+<path d="M594 546 q16 -8 32 0" fill="none" stroke="#4d9fe8" stroke-width="2"/>
+<text x="580" y="586" fill="#4d9fe8" font-size="11">в воду/масло</text>
+<path d="M660 545 h40" stroke="#4FD1C5" stroke-width="2" marker-end="url(#arw809)"/>
+<rect x="710" y="530" width="200" height="20" rx="4" fill="#e8c84a" opacity="0.5"/>
+<rect x="710" y="530" width="66" height="20" rx="4" fill="#c99b6a"/>
+<rect x="776" y="530" width="66" height="20" rx="4" fill="#8a5a3a"/>
+<rect x="842" y="530" width="68" height="20" rx="4" fill="#4d7fe8"/>
+<text x="710" y="568" fill="#8fa6bf" font-size="10">220 солома · 240 коричн. · 300 синий</text>
+<text x="710" y="586" fill="#8fa6bf" font-size="10">отпуск: цвет побежалости на лезвии</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="606" fill="#4FD1C5" font-size="12">вода для закалки — тёплая (не ледяная: трещины); масло для тонкого инструмента;</text>
+<text x="60" y="624" fill="#4FD1C5" font-size="12">закалка без отпуска = стекло, не инструмент: всегда отпуск после</text>
+</g>
+
+<rect x="60" y="110" width="300" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="74" y="132" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="74" y="154" fill="#D6E3F0" font-size="12">1 подина+гнездо · 2 фурма+мехи</text>
+<text x="74" y="173" fill="#D6E3F0" font-size="12">3 колпак · 4 цветовая шкала</text>
+<text x="74" y="192" fill="#D6E3F0" font-size="12">5 операции · 6 сварка · 7 закалка</text>
+<text x="74" y="214" fill="#FF7B93" font-size="12">STOP: CO, искры, окалина, пар закалки</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm10">
+  <div class="asm-head"><span class="asm-title">08-10 · Наковальня и молот</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw810" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid810" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid810)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-10 · НАКОВАЛЬНЯ И МОЛОТ ИЗ ХЛАМА</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">рессора/рельс = готовая пружинная сталь · наковальня без отскока — не наковальня, а подставка</text>
+
+<g class="asm-step" data-n="1" data-name="Доноры металла" data-note="Где взять пружинную/среднеуглеродистую сталь: автомобильные рессоры (лучшее!), рельс, обод колеса трактора, пружины. Проверка: искра на наждаке — сноп с «звёздочками» = углеродистая, годится; тусклые короткие искры = мягкая.">
+<rect x="60" y="110" width="300" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">1 · ДОНОРЫ</text>
+<path d="M80 190 q60 -40 120 -10 q60 30 120 -14" stroke="#93B5CF" stroke-width="9" fill="none"/>
+<rect x="86" y="206" width="120" height="16" fill="#6b6b78" stroke="#D6E3F0" stroke-width="1.5"/>
+<text x="76" y="232" fill="#8fa6bf" font-size="11">рессора · рельс · пружина · обод</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Наковальня из рельса" data-note="Самый быстрый путь: кусок рельса 40–60 см на массивной деревянной колоде. Плоская подошва рельса = лицо наковальни (вверх!), головка = подобие рога. Крепить скобами/цепями к колоде.">
+<path d="M120 320 h220 l-16 30 h-188 Z" fill="#6b6b78" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M120 350 h220 v14 h-220 Z" fill="#4a4a58" stroke="#8fa6bf" stroke-width="2"/>
+<rect x="90" y="364" width="280" height="56" fill="#5c4326" stroke="#D6E3F0" stroke-width="2.5"/>
+<g stroke="#8a6a4a" stroke-width="2">
+<path d="M100 372 v40 M140 372 v40 M180 372 v40 M220 372 v40 M260 372 v40 M300 372 v40 M340 372 v40"/>
+</g>
+<text x="380" y="336" fill="#8fa6bf" font-size="12">лицо (подошва рельса)</text>
+<text x="380" y="356" fill="#8fa6bf" font-size="12">головка = рог</text>
+<text x="380" y="396" fill="#c99b6a" font-size="12">колода: дубовое бревно,</text>
+<text x="380" y="414" fill="#c99b6a" font-size="12">высота по локоть (90–100 см)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Зоны классической наковальни" data-note="Лицо (плоская закалённая зона — основная работа), рог (конус — гибка колец), ступенька (правый край, не закалён — рубка зубилом, НЕ бить по ней молотком), квадратное отверстие (hardy — под инструмент), круглое (pritchel — пробивать дыры).">
+<rect x="60" y="450" width="380" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<path d="M90 530 h240 l50 -26 l10 16 l-56 30 h-244 Z" fill="#6b6b78" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="110" y="552" width="200" height="16" fill="#4a4a58"/>
+<circle cx="290" cy="522" r="7" fill="#0B1B2E" stroke="#4FD1C5" stroke-width="2"/>
+<rect x="150" y="515" width="16" height="16" fill="#0B1B2E" stroke="#4FD1C5" stroke-width="2"/>
+<text x="76" y="474" fill="#4FD1C5" font-size="12">лицо · рог (справа) · hardy □ · pritchel ○</text>
+<text x="76" y="586" fill="#8fa6bf" font-size="11">степенька между лицом и рогом — для зубила</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Тест отскока" data-note="Брось стальной шарик (подшипник) с 30 см на лицо: отскок ≥70% высоты = закалённая живая наковальня. Глухой «чвяк» = сырой металл: будет мяться от каждого удара, а энергию удара съедать.">
+<path d="M480 180 v60" stroke="#4FD1C5" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="480" cy="176" r="8" fill="#93B5CF"/>
+<path d="M480 250 v-36" stroke="#7BC96F" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arw810)"/>
+<rect x="460" y="250" width="40" height="8" fill="#6b6b78"/>
+<text x="500" y="200" fill="#7BC96F" font-size="12">отскок ≥70% ✓</text>
+<text x="500" y="220" fill="#FF7B93" font-size="12">&lt;40% = мнётся ✗</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Молот: голова и посадка" data-note="Кованая голова 0,8–1,5 кг (кузнечный), рукоять из ясеня/граба/гикори: волокна ВДОЛЬ, клинья — металлический поперёк + деревянный вдоль. Люфт головы = молоток-убийца, летающий по кузне.">
+<path d="M640 300 l110 -50" stroke="#8a6a4a" stroke-width="14" stroke-linecap="round"/>
+<rect x="596" y="252" width="80" height="42" rx="6" fill="#6b6b78" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M636 292 l-14 30 M650 292 l6 30" stroke="#4FD1C5" stroke-width="3"/>
+<text x="596" y="356" fill="#8fa6bf" font-size="12">клинья: металл поперёк +</text>
+<text x="596" y="374" fill="#8fa6bf" font-size="12">дерево вдоль волокна</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Второй молоток и клещи" data-note="Лёгкий ручник 300–600 г для точных ударов и осадки, кувалда-«кузнечный бой» 2–4 кг (или второй кузнец) для вытяжки. Клещи — под каждый профиль заготовки: круг, полоса, квадрат; держат заготовку БЕЗ твоих пальцев между ней и горном.">
+<path d="M760 330 l-80 40 M760 350 l-80 30" stroke="#93B5CF" stroke-width="6" stroke-linecap="round"/>
+<circle cx="762" cy="340" r="10" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<rect x="780" y="320" width="70" height="30" rx="4" fill="#6b6b78" stroke="#D6E3F0" stroke-width="2"/>
+<text x="770" y="386" fill="#8fa6bf" font-size="12">клещи: кольцо на рукоятках</text>
+<text x="770" y="404" fill="#8fa6bf" font-size="12">(не вырвет из рук)</text>
+</g>
+
+<g class="dim-layer">
+<text x="480" y="480" fill="#4FD1C5" font-size="12">высота колоды: лицо наковальни на уровне</text>
+<text x="480" y="498" fill="#4FD1C5" font-size="12">костяшек опущенной руки кузнеца</text>
+<text x="480" y="526" fill="#4FD1C5" font-size="12">масса наковальни ≥ 50× массы молота:</text>
+<text x="480" y="544" fill="#4FD1C5" font-size="12">лёгкая наковальня «прыгает» и крадёт удар</text>
+<text x="480" y="576" fill="#FF7B93" font-size="12">STOP: закалённая сталь колется — очки всегда;</text>
+<text x="480" y="594" fill="#FF7B93" font-size="12">не бить молотком по молотку (сталь на сталь)</text>
+</g>
+
+<rect x="600" y="110" width="336" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="132" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="614" y="154" fill="#D6E3F0" font-size="12">1 доноры металла · 2 рельс на колоде</text>
+<text x="614" y="173" fill="#D6E3F0" font-size="12">3 зоны наковальни · 4 тест отскока</text>
+<text x="614" y="192" fill="#D6E3F0" font-size="12">5 молот и посадка · 6 клещи/ручник</text>
+<text x="614" y="214" fill="#FF7B93" font-size="12">STOP: осколки закалки, люфт головы</text>
+
+<rect x="600" y="590" width="336" height="36" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="613" fill="#8fa6bf" font-size="12">08-10 · Источники: Wikipedia (Anvil)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawD" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга IV: щёлочь, мыло, кислоты</h2>
+  <p class="lead">Химия из золы и жира плюс красный плакат безопасности: что никогда нельзя смешивать. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./08-materialy-himiya-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm11">
+  <div class="asm-head"><span class="asm-title">08-11 · Поташ и щёлок</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw811" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid811" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid811)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-11 · ПОТАШ И ЩЁЛОК: химия из золы и извести</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">зола → щёлок (K₂CO₃) → поташ → каустизация известью → KOH · путь к мылу (08-12) и стеклу (08-15)</text>
+
+<g class="asm-step" data-n="1" data-name="Зола: какая и сколько" data-note="Твёрдые породы (дуб/бук/берёза) дают золы 1–3% массы дров и больше щёлочи, чем хвоя/трава. Зола чистая, БЕЗ углей и мусора (белая/серая). На 1 кг поташа нужно ~50–100 кг дров: жги постоянно, копи в сухом месте (дождь вымывает всю щёлочь за сутки).">
+<rect x="60" y="110" width="300" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">1 · ЗОЛА</text>
+<path d="M80 210 q40 -50 80 -8 q40 -40 80 -6 q40 -30 80 14" fill="#8fa6bf" opacity="0.5" stroke="#D6E3F0" stroke-width="2"/>
+<text x="76" y="222" fill="#8fa6bf" font-size="11">дуб/берёза ✓ · хранить СУХО</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Выщелачивающая бочка" data-note="Бочка с отверстиями в дне, ложный дно из соломы/тряпок (фильтр). Золю заливаешь горячей водой 1:2, настаиваешь сутки, сливаешь; свежую воду на ту же золу — вторая, более слабая порция (её — на следующую золу вместо свежей воды).">
+<rect x="420" y="110" width="200" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<path d="M450 140 l56 0 l-10 90 h-36 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="452" y="176" width="52" height="50" fill="#8fa6bf" opacity="0.7"/>
+<path d="M452 172 h52" stroke="#c99b6a" stroke-width="4" stroke-dasharray="5 3"/>
+<path d="M478 230 v22" stroke="#4FD1C5" stroke-width="3" marker-end="url(#arw811)"/>
+<text x="440" y="250" fill="#8fa6bf" font-size="10">солома-фильтр · слив = щёлок</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Тест крепости: яйцо" data-note="Сырое яйцо/картошка в щёлоке: тонет — слабо (на мыло не годится); всплыло так, что видно пятно с 20-копеечную монету (~Ø2 см) — рабочая плотность ~1,1–1,15 г/см³. Перо, опущенное в ГОРЯЧИЙ крепкий щёлок с известью, растворяется за час = едкая щёлочь получилась.">
+<rect x="660" y="110" width="276" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="676" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">3 · ТЕСТ ЯЙЦОМ</text>
+<path d="M690 180 l50 0 l-8 50 h-34 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<ellipse cx="715" cy="222" rx="10" ry="8" fill="#c99b6a"/>
+<path d="M790 180 l50 0 l-8 50 h-34 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<ellipse cx="815" cy="196" rx="10" ry="8" fill="#c99b6a"/>
+<circle cx="815" cy="194" r="4" fill="#7BC96F"/>
+<text x="676" y="248" fill="#8fa6bf" font-size="10">тонет = слабо · пятно Ø2 см = норма</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Выпарка до поташа" data-note="Щёлок выпарить в ЖЕЛЕЗНОМ котле (не алюминиевом! щёлочь его съест) — остаётся серый порошок: поташ K₂CO₃. Хранить сухим в закрытом. Поташ = флюс стекла (08-15), стирка, основа для каустизации.">
+<path d="M420 320 h120 v-10 M420 320 q60 50 120 0" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<g fill="none" stroke="#FF9E42" stroke-width="3">
+<path d="M450 350 q8 -14 16 0 M480 350 q8 -14 16 0 M510 350 q8 -14 16 0"/>
+</g>
+<path d="M560 320 h40" stroke="#4FD1C5" stroke-width="2.5" marker-end="url(#arw811)"/>
+<circle cx="640" cy="320" r="26" fill="#8fa6bf" opacity="0.7" stroke="#D6E3F0" stroke-width="2"/>
+<text x="600" y="366" fill="#8fa6bf" font-size="12">поташ (серый порошок)</text>
+<text x="420" y="392" fill="#FF7B93" font-size="12">STOP: щелочные пары — на воздухе, не вдыхать</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Каустизация: поташ + известь = KOH" data-note="Горячий раствор поташа + гашёная известь Ca(OH)₂ (08-05), кипятить 20–30 мин помешивая: Ca(OH)₂ забирает углекислоту, выпадает мел CaCO₃, в растворе остаётся ЕДКОЕ КАЛИ (KOH). Отстоять/процедить — прозрачный раствор щёлочи.">
+<rect x="60" y="420" width="540" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="444" fill="#4FD1C5" font-size="12" font-weight="bold">5 · КАУСТИЗАЦИЯ</text>
+<text x="76" y="472" fill="#D6E3F0" font-size="13">K₂CO₃ + Ca(OH)₂ → 2KOH + CaCO₃↓</text>
+<text x="76" y="498" fill="#8fa6bf" font-size="11">поташ + известковое молоко, кипячение 20–30 мин,</text>
+<text x="76" y="514" fill="#8fa6bf" font-size="11">мел оседает — раствор KOH слить; для NaOH — сода вместо поташа</text>
+<text x="76" y="534" fill="#FF7B93" font-size="11">STOP: KOH выжигает кожу/глаза — очки, перчатки, уксус рядом</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Что с этим делать" data-note="KOH/NaOH → мыло (08-12). Поташ → стекло (08-15), стирка шерсти (осторожно: шерсть растворяется в крепкой щёлочи!). Слабый щёлок → мытьё посуды, отбелка холста на солнце.">
+<rect x="640" y="420" width="296" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="444" fill="#4FD1C5" font-size="12" font-weight="bold">6 · ПРИМЕНЕНИЯ</text>
+<text x="656" y="468" fill="#D6E3F0" font-size="12">KOH → мыло 08-12</text>
+<text x="656" y="488" fill="#D6E3F0" font-size="12">K₂CO₃ → стекло 08-15, стирка</text>
+<text x="656" y="508" fill="#D6E3F0" font-size="12">слабый щёлок → посуда, холст</text>
+<text x="656" y="528" fill="#FF7B93" font-size="12">шерсть в крепком щёлоке растворяется</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="580" fill="#4FD1C5" font-size="12">выход: ~1 кг поташа из 100 кг хороших дров · щёлок хранится плохо (тянет CO₂ из воздуха) —</text>
+<text x="60" y="600" fill="#4FD1C5" font-size="12">выщелачил → сразу использовал или выпарил в поташ</text>
+<text x="60" y="626" fill="#FF7B93" font-size="12">ВСЕ ёмкости подписать «ЩЁЛОК — ЯД»: выглядит как вода</text>
+</g>
+
+<rect x="640" y="290" width="296" height="100" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="312" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="656" y="334" fill="#D6E3F0" font-size="12">1 зола · 2 бочка выщелачивания</text>
+<text x="656" y="352" fill="#D6E3F0" font-size="12">3 тест яйцом · 4 выпарка поташа</text>
+<text x="656" y="370" fill="#D6E3F0" font-size="12">5 каустизация · 6 применения</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm12">
+  <div class="asm-head"><span class="asm-title">08-12 · Мыло холодным способом</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw812" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid812" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid812)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-12 · МЫЛО ХОЛОДНЫМ СПОСОБОМ: точная навеска решает</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">жир + KOH/NaOH → мыло + глицерин · ошибка в щёлочи = либо сопля, либо щелочной ожог</text>
+
+<g class="asm-step" data-n="1" data-name="Жиры и их числа омыления" data-note="У каждого жира СВОЁ число омыления (сколько NaOH на грамм). Смешал жиры — считай средневзвешенно. Неизвестный жир — считай по свиному и заложи пережир побольше.">
+<rect x="60" y="110" width="420" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#4FD1C5" font-size="13" font-weight="bold">NaOH на 1 кг жира (SAP, NaOH)</text>
+<text x="76" y="158" fill="#D6E3F0" font-size="12">говяжий жир (tallow)      0,141 кг</text>
+<text x="76" y="178" fill="#D6E3F0" font-size="12">свиной (lard)             0,138 кг</text>
+<text x="76" y="198" fill="#D6E3F0" font-size="12">оливковое масло           0,134 кг</text>
+<text x="76" y="218" fill="#D6E3F0" font-size="12">подсолнечное              0,135 кг</text>
+<text x="76" y="242" fill="#8fa6bf" font-size="11">KOH = ×1,4 от цифры NaOH (мягкое/жидкое мыло)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Пережир (superfat) 5%" data-note="Умысленный НЕДОБОР щёлочи на 5%: часть жира останется свободной — мыло мягче для кожи и гарантированно без свободной щёлочи. Формула: щёлочь = (масса жира × SAP) × 0,95.">
+<rect x="520" y="110" width="416" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="134" fill="#4FD1C5" font-size="13" font-weight="bold">2 · ПЕРЕЖИР 5%</text>
+<text x="536" y="162" fill="#D6E3F0" font-size="14">m(NaOH) = m(жира) × SAP × 0,95</text>
+<text x="536" y="188" fill="#8fa6bf" font-size="12">пример: 1 кг свиного жира →</text>
+<text x="536" y="206" fill="#8fa6bf" font-size="12">1 × 0,138 × 0,95 = 0,131 кг NaOH = 131 г</text>
+<text x="536" y="232" fill="#FF7B93" font-size="12">весы обязательны: «на глазок» = брак/ожог</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Щелочной раствор: щёлочь В ВОДУ" data-note="Воду 33–38% от массы жиров отмерить, и ВСЫПАТЬ щёлочь в воду (не наоборот!), помешивая деревянной/стеклянной палкой. Раствор вскипит до 80–90 °C с едким паром — на воздухе или под тягой. Остудить до 35–45 °C. Посуда: стекло/нержавейка/эмаль без сколов, НЕ алюминий (реагирует с водородом!).">
+<rect x="60" y="290" width="420" height="160" fill="#2b0f18" stroke="#FF7B93" stroke-width="2" rx="6"/>
+<text x="76" y="314" fill="#FF7B93" font-size="13" font-weight="bold">3 · РАСТВОР — STOP!</text>
+<path d="M120 350 h80 l-14 70 h-52 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M128 396 h64" stroke="#4d9fe8" stroke-width="2"/>
+<g fill="#D6E3F0"><circle cx="150" cy="336" r="3"/><circle cx="162" cy="330" r="3"/><circle cx="174" cy="336" r="3"/></g>
+<path d="M162 322 v-18" stroke="#FF7B93" stroke-width="2.5" stroke-dasharray="4 3"/>
+<g fill="none" stroke="#FF7B93" stroke-width="2">
+<path d="M130 380 q6 -8 12 0 M150 372 q6 -8 12 0 M170 380 q6 -8 12 0"/>
+</g>
+<text x="230" y="350" fill="#D6E3F0" font-size="12">щёлочь ВСЫПАТЬ в воду,</text>
+<text x="230" y="368" fill="#D6E3F0" font-size="12">тонкой струйкой, помешивая</text>
+<text x="230" y="392" fill="#FF7B93" font-size="12">пар едкий: очки, перчатки, улица</text>
+<text x="230" y="410" fill="#FF7B93" font-size="12">уксус/вода для смыва рядом</text>
+<text x="230" y="428" fill="#FF7B93" font-size="12">НЕ алюминий · НЕ лить воду в щёлочь</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Жиры: вытопить и процедить" data-note="Сало/жир вытопить на медленном огне с водой, процедить через ткань, остудить. Обе смеси (жир и щелочной раствор) привести к 35–45 °C: горячее = расслоение, холодное = не смешается.">
+<rect x="520" y="290" width="180" height="160" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="314" fill="#4FD1C5" font-size="12" font-weight="bold">4 · ЖИР</text>
+<path d="M550 340 h100 l-12 70 h-76 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="552" y="366" width="96" height="42" fill="#e8d8a0" opacity="0.8"/>
+<path d="M570 428 q10 -14 20 0 M600 428 q10 -14 20 0" fill="none" stroke="#FF9E42" stroke-width="3"/>
+<text x="536" y="442" fill="#8fa6bf" font-size="10">вытопить, процедить, 35–45 °C</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Смешивание до «следа» (trace)" data-note="Влить щелочной раствор в жир, мешать (ложкой/мешалкой) до СЛЕДА: масса густеет как жидкая сметана, струйка с ложки держится на поверхности секунду. Недомешал — расслоится в форме; перемешал до пудинга — не разольёшь.">
+<rect x="730" y="290" width="206" height="160" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="746" y="314" fill="#4FD1C5" font-size="12" font-weight="bold">5 · TRACE (СЛЕД)</text>
+<path d="M770 340 h110 l-14 76 h-82 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="774" y="360" width="102" height="54" fill="#d8c890"/>
+<path d="M824 330 q8 14 -4 26" fill="none" stroke="#d8c890" stroke-width="5"/>
+<text x="746" y="436" fill="#8fa6bf" font-size="10">струйка держится на поверхности</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Форма, тепло, сутки" data-note="Разлить в форму (дерешко, выстланное тканью), укрыть одеялом/сеном (реакция сама греется, 24 ч). Не тревожить, не морозить. Через сутки — твёрдый брусок.">
+<rect x="60" y="480" width="420" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="504" fill="#4FD1C5" font-size="12" font-weight="bold">6 · ФОРМА + ТЕПЛО</text>
+<rect x="90" y="516" width="180" height="50" rx="4" fill="#5c4326" stroke="#D6E3F0" stroke-width="2"/>
+<rect x="98" y="522" width="164" height="38" fill="#d8c890"/>
+<path d="M300 516 q30 -20 60 0 q30 -20 60 0" fill="none" stroke="#c99b6a" stroke-width="6"/>
+<text x="310" y="556" fill="#8fa6bf" font-size="11">одеяло/солома, 24 ч покоя</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Нарезка и curing 4–6 недель" data-note="Нарезать бруски, сушить в тени с проветриванием 4–6 недель: омыление завершается, вода уходит, мыло становится твёрдым и мягким для кожи. Свежее мыло «злое» и быстро размокает. Готовность: брусок твёрдый, pH 7–9 (бумажка), «щиплет язык» — НЕ должен.">
+<rect x="520" y="480" width="416" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="504" fill="#4FD1C5" font-size="12" font-weight="bold">7 · CURING 4–6 НЕДЕЛЬ</text>
+<g fill="#d8c890" stroke="#c99b6a" stroke-width="2">
+<rect x="546" y="520" width="60" height="34" rx="3"/><rect x="616" y="520" width="60" height="34" rx="3"/><rect x="686" y="520" width="60" height="34" rx="3"/><rect x="756" y="520" width="60" height="34" rx="3"/>
+</g>
+<path d="M840 536 q20 -10 40 0 M840 548 q20 10 40 0" stroke="#8fa6bf" stroke-width="2" fill="none"/>
+<text x="536" y="576" fill="#8fa6bf" font-size="11">тень, проветривание, переворот раз в неделю · pH 7–9 готов</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="618" fill="#4FD1C5" font-size="12">проверка на свободную щёлочь: капля фенолфталеина/сок красной капусты — малиновый = щёлочь есть,</text>
+<text x="60" y="636" fill="#4FD1C5" font-size="12">переделывать (переварить с добавкой жира) — на кожу такое нельзя</text>
+</g>
+
+<rect x="660" y="60" width="276" height="40" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="674" y="86" fill="#8fa6bf" font-size="11">08-12 · Источники: Wikipedia (Soap, Saponification)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm13">
+  <div class="asm-head"><span class="asm-title">08-13 · Кислоты и красная таблица</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw813" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid813" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid813)"/>
+<text x="24" y="34" fill="#FF7B93" font-size="17" font-weight="bold">08-13 · КИСЛОТЫ И ЩЁЛОЧИ: что где взять и ЧТО НЕЛЬЗЯ СМЕШИВАТЬ</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">карта-предостережение · бытовая химия убивает не хуже лаборатории — смесь из-под раковины может быть боевым газом</text>
+
+<g class="asm-step" data-n="1" data-name="Правило №1: КИСЛОТУ В ВОДУ" data-note="Льём кислоту в воду тонкой струйкой при помешивании. Наоборот — вода плотнее всплывает в кислоте и вскипает на поверхности: брызги концентрированной кислоты в лицо. Мнемоника: «сначала вода, потом кислота — иначе большая беда».">
+<rect x="60" y="110" width="360" height="110" fill="#2b0f18" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="134" fill="#FF7B93" font-size="13" font-weight="bold">1 · РАЗБАВЛЕНИЕ</text>
+<path d="M90 150 l34 0 l-7 50 h-20 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<rect x="86" y="170" width="42" height="28" fill="#4d9fe8" opacity="0.6"/>
+<path d="M107 140 v-14" stroke="#7BC96F" stroke-width="2.5" marker-end="url(#arw813)"/>
+<text x="150" y="164" fill="#7BC96F" font-size="12">кислоту → в воду ✓</text>
+<path d="M280 150 l34 0 l-7 50 h-20 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M297 140 v-14" stroke="#FF7B93" stroke-width="2.5" marker-end="url(#arw813)"/>
+<g fill="none" stroke="#FF7B93" stroke-width="2"><path d="M276 132 q10 -8 20 0 q10 8 20 0"/><path d="M282 118 q8 -8 16 0"/></g>
+<text x="340" y="164" fill="#FF7B93" font-size="12">воду → в кислоту ✗</text>
+<text x="76" y="204" fill="#8fa6bf" font-size="11">вода вскипает на поверхности кислоты = брызги</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="КРАСНАЯ ТАБЛИЦА СМЕСЕЙ" data-note="Это не скучная теория: каждая строка — реальные смерти уборщиков, смешавших «что почище». Никогда не смешивай бытовую химию. Никогда.">
+<rect x="460" y="110" width="476" height="230" fill="#2b0f18" stroke="#FF7B93" stroke-width="3" rx="6"/>
+<text x="476" y="136" fill="#FF7B93" font-size="14" font-weight="bold">2 · СМЕРТЕЛЬНЫЕ СМЕСИ</text>
+<text x="476" y="162" fill="#D6E3F0" font-size="12">хлорка + ЛЮБАЯ кислота →</text>
+<text x="476" y="178" fill="#FF7B93" font-size="12">ХЛОР-ГАЗ (боевое отравляющее, WWI)</text>
+<text x="476" y="200" fill="#D6E3F0" font-size="12">хлорка + нашатырь → хлорамины (удушье)</text>
+<text x="476" y="222" fill="#D6E3F0" font-size="12">хлорка + спирт → хлороформ + HCl</text>
+<text x="476" y="244" fill="#D6E3F0" font-size="12">марганцовка + глицерин → самовозгорание</text>
+<text x="476" y="266" fill="#D6E3F0" font-size="12">селитра + уголь/сахар/сера → порох/взрыв</text>
+<text x="476" y="288" fill="#D6E3F0" font-size="12">кислота + сода в ЗАКРЫТОЙ таре → разрыв</text>
+<text x="476" y="310" fill="#D6E3F0" font-size="12">щёлочь + алюминий → водород + взрыв</text>
+<text x="476" y="330" fill="#8fa6bf" font-size="11">хранить отдельно, подписывать, детям не давать</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Уксус: концентрация вымораживанием" data-note="Пищевой уксус 5–9% → концентрат: заморозить, слить незамерзшую жидкость (это кислота), лёд выбросить (это вода). Повторить 2–3 раза → 20–30% для травления металла и чистки. Работает потому, что вода замерзает первой.">
+<rect x="60" y="250" width="360" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="274" fill="#4FD1C5" font-size="12" font-weight="bold">3 · ВЫМОРАЖИВАНИЕ УКСУСА</text>
+<path d="M90 300 l40 0 l-8 44 h-24 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M94 306 l14 14 M108 306 l-14 14 M120 310 l10 10 M130 310 l-10 10" stroke="#9fd8ef" stroke-width="2"/>
+<path d="M150 322 h40" stroke="#4FD1C5" stroke-width="2.5" marker-end="url(#arw813)"/>
+<path d="M200 300 l40 0 l-8 44 h-24 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<rect x="196" y="320" width="40" height="24" fill="#7BC96F" opacity="0.6"/>
+<text x="256" y="316" fill="#8fa6bf" font-size="11">лёд (вода) — выбросить</text>
+<text x="256" y="334" fill="#7BC96F" font-size="11">слив = концентрат 20–30%</text>
+<text x="256" y="352" fill="#8fa6bf" font-size="11">повторить 2–3 раза</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Серная кислота: откуда" data-note="Синтез серной в кустарных условиях = смертельно опасно (не делаем!). Источник — электролит автомобильных АКБ (30–37%): слить из исправной батареи, при необходимости упарить в СТЕКЛЯННОЙ/свинцовой посуде на песчаной бане, на воздухе. Упаривание = пары кислоты: респиратор не спасает, только дистанция и тяга.">
+<rect x="60" y="400" width="360" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="424" fill="#4FD1C5" font-size="12" font-weight="bold">4 · H₂SO₄ ИЗ АКБ</text>
+<rect x="90" y="440" width="70" height="60" rx="4" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M104 440 v-10 M146 440 v-10" stroke="#D6E3F0" stroke-width="4"/>
+<path d="M96 466 h58" stroke="#7BC96F" stroke-width="2"/>
+<path d="M180 470 h40" stroke="#4FD1C5" stroke-width="2.5" marker-end="url(#arw813)"/>
+<path d="M230 448 l24 0 l-5 44 h-14 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<rect x="228" y="466" width="28" height="24" fill="#7BC96F" opacity="0.7"/>
+<path d="M270 470 h30" stroke="#4FD1C5" stroke-width="2.5" marker-end="url(#arw813)"/>
+<text x="306" y="460" fill="#8fa6bf" font-size="11">электролит</text>
+<text x="306" y="478" fill="#8fa6bf" font-size="11">→ упарка →</text>
+<text x="306" y="496" fill="#8fa6bf" font-size="11">концентрат</text>
+<text x="76" y="518" fill="#FF7B93" font-size="11">STOP: пары, на воздухе, свинец в остатке — не в еду!</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Нейтрализация и первая помощь" data-note="Кислота на коже: смывать ВОДОЙ 15 минут, потом содовая кашица. Щёлочь на коже: вода 15 минут (уксус НЕ применять — тепловая реакция добавит ожог). Глаза: промывка водой 15–20 минут от внутреннего угла, к врачу. Пролито на пол: засыпать содой (кислота) или песком, собрать.">
+<rect x="460" y="370" width="476" height="160" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="476" y="394" fill="#4FD1C5" font-size="13" font-weight="bold">5 · ПЕРВАЯ ПОМОЩЬ</text>
+<text x="476" y="418" fill="#D6E3F0" font-size="12">кислота на кожу → вода 15 мин → содовая кашица</text>
+<text x="476" y="438" fill="#D6E3F0" font-size="12">щёлочь на кожу → вода 15 мин (БЕЗ уксуса!)</text>
+<text x="476" y="458" fill="#D6E3F0" font-size="12">глаза → вода 15–20 мин → врач, не тереть</text>
+<text x="476" y="478" fill="#D6E3F0" font-size="12">проглотил → НЕ вызывать рвоту, вода/молоко, врач</text>
+<text x="476" y="502" fill="#8fa6bf" font-size="12">у каждого рабочего места: ведро воды + сода + песок</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="560" width="876" height="66" fill="#2b0f18" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="584" fill="#FF7B93" font-size="13" font-weight="bold">ГЛАВНЫЙ ПРИНЦИП: если реакция неизвестна — НЕ смешивай. Одна банка хлорки + один стакан</text>
+<text x="76" y="604" fill="#FF7B93" font-size="12">средства от накипи в тесной ванной = газовая камера. Все работы с кислотами/щёлочами: улица или</text>
+<text x="76" y="620" fill="#FF7B93" font-size="12">сквозняк, очки, перчатки, длинный рукав, рядом вода и напарник.</text>
+</g>
+
+<rect x="60" y="60" width="360" height="40" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="86" fill="#8fa6bf" font-size="11">08-13 · Источники: Wikipedia (Chlorine, Acetic acid), CDC</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawE" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга V: куб, стекло, смола</h2>
+  <p class="lead">Дистилляция воды, стекло высокого передела и смолокурня: финал материальной лестницы. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./08-materialy-himiya-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm14">
+  <div class="asm-head"><span class="asm-title">08-14 · Перегонный куб</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw814" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid814" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid814)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-14 · ПЕРЕГОННЫЙ КУБ: чистая вода, уксус, эфирные масла</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">куб → сухопарник → змеевик в холодильной бочке · принцип: кипятишь одно — конденсируется другое</text>
+
+<g class="asm-step" data-n="1" data-name="Куб (котёл)" data-note="Медный/стальной котёл с крышкой, заполняется на ⅔ не больше (кипящая масса вспенивается). Огонь ровный, умеренный: бешеное кипение гонит муть и брызги в отбор.">
+<path d="M90 300 q0 -60 90 -60 q90 0 90 60 v120 q0 40 -90 40 q-90 0 -90 -40 Z" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3"/>
+<rect x="100" y="240" width="160" height="16" rx="6" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2"/>
+<rect x="100" y="300" width="160" height="100" fill="#4d9fe8" opacity="0.35"/>
+<path d="M130 460 q14 -24 28 0 q14 -24 28 0 q14 -24 28 0" fill="none" stroke="#FF9E42" stroke-width="4"/>
+<text x="80" y="500" fill="#8fa6bf" font-size="12">куб, заполнение ≤⅔</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Уплотнение крышки (замок из теста)" data-note="Стык крышки герметизируется ржаным тестом (мука+вода+соль) — исторический и рабочий герметик, снимается одним движением. Пар найдёт ЛЮБУЮ щель: незагерметизированный куб = потеря продукта и ожог паром.">
+<path d="M100 248 q80 -20 160 0" fill="none" stroke="#c99b6a" stroke-width="7"/>
+<text x="60" y="220" fill="#c99b6a" font-size="12">тестяной замок по стыку</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Сухопарник (опция)" data-note="Промежуточная банка между кубом и змеевиком: тяжёлые брызги и муть оседают здесь, не долетая до продукта. Для чистой воды — можно без него; для уксуса/масел — крайне желателен.">
+<rect x="430" y="180" width="120" height="100" rx="10" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<rect x="436" y="250" width="108" height="24" fill="#4d9fe8" opacity="0.4"/>
+<path d="M270 246 q80 -20 160 20" fill="none" stroke="#93B5CF" stroke-width="8"/>
+<path d="M270 240 q80 -26 158 14" fill="none" stroke="#D6E3F0" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="430" y="306" fill="#93B5CF" font-size="12">сухопарник: ловит брызги</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Змеевик в бочке-холодильнике" data-note="Медная трубка спиралью (5–8 витков, Ø8–12 мм) в бочке с холодной водой. Пар идёт СВЕРХУ ВНИЗ по спирали, вода меняется/протекает: верх бочки горячий — меняй! Тёплый холодильник = пары улетают мимо приёмника.">
+<path d="M550 230 h60 q40 0 40 30 q0 24 -40 24 q-40 0 -40 26 q0 24 40 24 q40 0 40 26 q0 24 -40 24 q-40 0 -40 26 q0 24 40 24 h50" fill="none" stroke="#b06a3a" stroke-width="8"/>
+<rect x="560" y="200" width="240" height="240" rx="14" fill="none" stroke="#4d9fe8" stroke-width="3"/>
+<rect x="563" y="260" width="234" height="177" fill="#4d9fe8" opacity="0.18"/>
+<path d="M810 300 h30 M810 380 h30" stroke="#4d9fe8" stroke-width="3" marker-end="url(#arw814)"/>
+<text x="820" y="286" fill="#4d9fe8" font-size="11">вода в</text>
+<text x="820" y="410" fill="#4d9fe8" font-size="11">горячий слив</text>
+<text x="560" y="462" fill="#8fa6bf" font-size="12">змеевик 5–8 витков, вода ТЕЧЁТ или меняется</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Приёмник и отбор «голов»" data-note="Первые 50–100 мл на каждые 10 л ВЫЛИТЬ («головы»: летучие дряни, включая метанол если в сырье был спирт). Основной отбор — «тело». Когда струя стала водянистой/запах изменился — «хвосты», в отдельную тару (в следующий перегон).">
+<path d="M860 452 v30" stroke="#4FD1C5" stroke-width="4" marker-end="url(#arw814)"/>
+<path d="M836 486 l48 0 l-10 40 h-28 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="830" y="506" width="60" height="18" fill="#4FD1C5" opacity="0.5"/>
+<text x="700" y="516" fill="#FF7B93" font-size="12">головы 50–100 мл/10 л — ВЫЛИТЬ</text>
+<text x="700" y="536" fill="#8fa6bf" font-size="12">тело — в чистую тару; хвосты — отдельно</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Производительность по теплу" data-note="Скрытая теплота пара 2260 кДж/кг: 1 кВт непрерывного нагрева ≈ 1,6 л дистиллята в час. Костёр 2–3 кВт → 3–5 л/ч. Хочешь быстрее — не сильнее кипение, а лучше теплообмен (иначе гонишь муть).">
+<rect x="60" y="560" width="500" height="66" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="584" fill="#4FD1C5" font-size="12" font-weight="bold">6 · СКОРОСТЬ</text>
+<text x="76" y="606" fill="#8fa6bf" font-size="12">1 кВт ≈ 1,6 л/ч · вода кипит при 100 °C, уксусная к-та при 118 °C</text>
+<text x="76" y="622" fill="#8fa6bf" font-size="12">масла эфирные — с паром, отбор по запаху/плёнке на воде</text>
+</g>
+
+<g class="dim-layer">
+<rect x="600" y="560" width="336" height="66" fill="#2b0f18" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="616" y="584" fill="#FF7B93" font-size="12" font-weight="bold">STOP · КУБ</text>
+<text x="616" y="604" fill="#FF7B93" font-size="11">никогда не гнать досуха (осадок → прогар)</text>
+<text x="616" y="620" fill="#FF7B93" font-size="11">замкнутая система без выхода пара = БОМБА</text>
+</g>
+
+<rect x="60" y="60" width="380" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="82" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="76" y="104" fill="#D6E3F0" font-size="12">1 куб ≤⅔ · 2 тестяной замок</text>
+<text x="76" y="123" fill="#D6E3F0" font-size="12">3 сухопарник · 4 змеевик+бочка</text>
+<text x="76" y="142" fill="#D6E3F0" font-size="12">5 приёмник, отбор голов · 6 скорость</text>
+<text x="76" y="164" fill="#8fa6bf" font-size="12">медь связывает серу — медный тракт лучше;</text>
+<text x="76" y="182" fill="#8fa6bf" font-size="12">оцинковку и свинец НЕ использовать (яды!)</text>
+<text x="76" y="200" fill="#FF7B93" font-size="12">STOP: метанол в голодах, ожоги паром</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm15">
+  <div class="asm-head"><span class="asm-title">08-15 · Стекло</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw815" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid815" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid815)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-15 · СТЕКЛО: песок + сода + известь = 1100 °C</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">шихта, варка, выдувание, отжиг · самый капризный материал курса: не отожжёг = всё треснет</text>
+
+<g class="asm-step" data-n="1" data-name="Шихта: 75/15/10" data-note="Чистый белый песок (кварц, промытый от глины) 75%, сода/поташ (08-11) 15%, гашёная известь (08-05) 10%. Сода — флюс: роняет температуру плавления кварца с 1700 до ~1100 °C. Известь — стабилизатор: без неё стекло растворится водой («жидкое стекло»).">
+<rect x="60" y="110" width="420" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#4FD1C5" font-size="13" font-weight="bold">1 · ШИХТА (по массе)</text>
+<rect x="90" y="150" width="180" height="40" fill="#D6E3F0"/>
+<text x="98" y="176" fill="#0B1B2E" font-size="12" font-weight="bold">песок кварц 75%</text>
+<rect x="276" y="150" width="48" height="40" fill="#8fa6bf"/>
+<text x="280" y="176" fill="#0B1B2E" font-size="11">сода 15%</text>
+<rect x="330" y="150" width="36" height="40" fill="#c99b6a"/>
+<text x="332" y="176" fill="#0B1B2E" font-size="10">известь 10%</text>
+<text x="90" y="212" fill="#8fa6bf" font-size="11">бой старого стекла (свой же, того же состава) — до 30%</text>
+<text x="90" y="230" fill="#8fa6bf" font-size="11">шихту просушить и просеять; смешать до однородности</text>
+<text x="90" y="248" fill="#8fa6bf" font-size="11">зелёное стекло = железо в песке; бесцветное — трудно</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Печь и тигель" data-note="Гончарный горн (08-03) не дотянет: нужна печь с принудительным дутьём (мехи!) и глиняный/керамический тигель внутри. Фриттование: сначала 800–900 °C до спекания шихты в комок (меньше пузырей), потом полная варка 1100–1300 °C 6–12 часов.">
+<path d="M120 340 q0 -60 100 -60 q100 0 100 60 v80 h-200 Z" fill="#3d3428" stroke="#D6E3F0" stroke-width="3"/>
+<path d="M170 400 l50 0 l-8 -44 h-34 Z" fill="#2a3b52" stroke="#93B5CF" stroke-width="2.5"/>
+<rect x="176" y="368" width="38" height="28" fill="#FF9E42" opacity="0.85"/>
+<path d="M340 400 h-40" stroke="#4d9fe8" stroke-width="4" marker-end="url(#arw815)"/>
+<circle cx="380" cy="400" r="30" fill="#3d3428" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M380 428 l20 24 l-34 10 l-16 -24 Z" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2"/>
+<text x="100" y="452" fill="#8fa6bf" font-size="12">печь 1100–1300 °C</text>
+<text x="100" y="470" fill="#8fa6bf" font-size="12">тигель в пламени</text>
+<text x="330" y="470" fill="#4d9fe8" font-size="12">мехи — непрерывно</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Набор массы и выдувание" data-note="Набрать комок расплава на железную трубку-понтию, обкатать на гладком камне/плите (марвер), продуть первый пузырь, крутя трубку БЕЗОСТАНОВОЧНО (стекло течёт вниз как мёд — остановился = брак). Формы: выдувание в деревянную мокрую форму, лепка лопатками.">
+<path d="M520 300 h200" stroke="#93B5CF" stroke-width="6"/>
+<ellipse cx="760" cy="300" rx="44" ry="34" fill="#FF9E42" opacity="0.9"/>
+<ellipse cx="760" cy="300" rx="24" ry="18" fill="#0B1B2E" opacity="0.6"/>
+<path d="M540 280 q30 -24 60 0" fill="none" stroke="#8fa6bf" stroke-width="3"/>
+<text x="520" y="350" fill="#8fa6bf" font-size="12">понтия (трубка) · марвер · крутить без остановки</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Отжиг: обязательный финал" data-note="Готовое изделие — в остывающую печь (450–500 °C) и остывать МЕДЛЕННО, сутки-двое, без сквозняков. Быстрое остывание = внутренние напряжения: изделие треснет само, позже, в руках. Проверка готового: между двумя скрещенными поляризаторами (плёнка с LCD-экрана) напряжение светится цветными полосами — брак.">
+<rect x="520" y="400" width="416" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="424" fill="#4FD1C5" font-size="13" font-weight="bold">4 · ОТЖИГ</text>
+<path d="M540 500 L600 492 L660 470 L720 456 L800 450 L880 448" fill="none" stroke="#FF9E42" stroke-width="3"/>
+<path d="M540 500 L600 494 L660 486 L720 480 L800 476 L880 474" fill="none" stroke="#4FD1C5" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="536" y="520" fill="#8fa6bf" font-size="11">рыжая: остыло быстро = напряжения = треснет</text>
+<text x="536" y="536" fill="#8fa6bf" font-size="11">бирюзовая: 450→20 °C за сутки-двое = живёт годами</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="500" fill="#4FD1C5" font-size="12">расход дров/угля огромный:</text>
+<text x="60" y="518" fill="#4FD1C5" font-size="12">стекло — самый дорогой</text>
+<text x="60" y="536" fill="#4FD1C5" font-size="12">«высокий передел» после</text>
+<text x="60" y="554" fill="#4FD1C5" font-size="12">металла. Сначала — посуда</text>
+<text x="60" y="572" fill="#4FD1C5" font-size="12">и окна, потом — линзы.</text>
+<text x="60" y="600" fill="#FF7B93" font-size="12">STOP: 1100 °C светится тускло —</text>
+<text x="60" y="618" fill="#FF7B93" font-size="12">ожог до касания не почувствуешь</text>
+</g>
+
+<rect x="600" y="60" width="336" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="82" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="614" y="104" fill="#D6E3F0" font-size="12">1 шихта 75/15/10 · 2 печь+тигель</text>
+<text x="614" y="123" fill="#D6E3F0" font-size="12">3 понтия, выдувание · 4 отжиг</text>
+<text x="614" y="145" fill="#FF7B93" font-size="12">STOP: тёмное свечение обманчиво,</text>
+<text x="614" y="163" fill="#FF7B93" font-size="12">щипцы/перчатки, глаза беречь от ИК</text>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 08 · лист 08-15</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Soda–lime glass)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm16">
+  <div class="asm-head"><span class="asm-title">08-16 · Дёготь, смола, вар</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw816" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid816" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid816)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-16 · ДЁГОТЬ, СМОЛА, ВАР: смолокурня из двух горшков</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">сухая перегонка смолистой древесины · дёготь = клей, пропитка, антисептик; вар = чёрная смола для лодок и крыш</text>
+
+<g class="asm-step" data-n="1" data-name="Смоляк (сырьё)" data-note="Сосновые пни и корни, простоявшие 2–5 лет (подсочка/сухостой): смола концентрируется. Наколоть щепой 3–5 см. Ель тоже годится, берёзовая КОРА (береста) даёт дёготь тоньше и светлее (для кожи).">
+<rect x="60" y="110" width="300" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">1 · СЫРЬЁ</text>
+<g stroke="#c99b6a" stroke-width="8" stroke-linecap="round">
+<path d="M90 200 l50 -40 M150 200 l-10 -50 M200 200 l20 -46 M250 200 l-30 -44"/>
+</g>
+<g fill="#8a5a3a"><circle cx="128" cy="176" r="4"/><circle cx="216" cy="182" r="4"/></g>
+<text x="76" y="222" fill="#8fa6bf" font-size="11">сосновый смоляк щепой 3–5 см, сухой</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Два горшка: перевёрнутая схема" data-note="Верхний горшок (с сырьём, горловина замазана глиной) стоит ДНОМ ВВЕРХ на нижнем, закопанном в землю; в дне верхнего — отверстие, дёготь стекает вниз. Снаружи верхний обкладывается костром. Классический скандинавский способ: дёготь уходит от огня вниз — не горит.">
+<path d="M560 300 l120 0 l-24 -120 h-72 Z" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="3"/>
+<path d="M556 300 q64 40 128 0" fill="#5c4326" stroke="#D6E3F0" stroke-width="3"/>
+<circle cx="620" cy="316" r="8" fill="#0B1B2E" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M580 340 l80 0 l-14 90 h-52 Z" fill="#3d3428" stroke="#D6E3F0" stroke-width="3"/>
+<rect x="540" y="430" width="160" height="14" fill="#2a3b52"/>
+<rect x="588" y="392" width="64" height="34" fill="#1a1a1a"/>
+<g fill="none" stroke="#FF9E42" stroke-width="4">
+<path d="M500 400 q14 -30 28 0 q14 -30 28 0"/>
+<path d="M680 400 q14 -30 28 0 q14 -30 28 0"/>
+</g>
+<text x="700" y="286" fill="#8fa6bf" font-size="12">верхний горшок:</text>
+<text x="700" y="302" fill="#8fa6bf" font-size="12">сырьё, горловина замазана</text>
+<text x="700" y="326" fill="#4FD1C5" font-size="12">отверстие в дне ↓</text>
+<text x="700" y="360" fill="#8fa6bf" font-size="12">нижний — закопан в землю,</text>
+<text x="700" y="376" fill="#8fa6bf" font-size="12">сборник дёгтя</text>
+<text x="700" y="404" fill="#FF9E42" font-size="12">костёр ВОКРУГ верхнего</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Режим: тление, не горение" data-note="Огонь средний, час-полтора: сырьё тлеет без воздуха (горловина замазана!), летучие уходят в нижний горшок. Дым белый густой — норма (это и есть дёготь-сырец). Доступ воздуха внутрь = сырьё сгорит в золу.">
+<g fill="none" stroke="#8fa6bf" stroke-width="3">
+<path d="M620 176 q10 -20 0 -36 q-10 -20 6 -34"/>
+<path d="M646 180 q10 -18 2 -34"/>
+</g>
+<text x="560" y="80" fill="#8fa6bf" font-size="12">белый дым из обмазки — процесс идёт</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Разбор и выход" data-note="Костру дать прогореть, конструкцию остудить (не вскрывать горячим — дёготь вспыхнет!). Выход: 15–25% от массы сухого смоляка. Нижний горшок = дёготь-сырец + вода (слить воду сверху — дёготь тяжелее).">
+<rect x="60" y="270" width="300" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="294" fill="#4FD1C5" font-size="12" font-weight="bold">4 · ВЫХОД</text>
+<path d="M90 310 l46 0 l-8 46 h-30 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<rect x="84" y="336" width="46" height="18" fill="#1a1a1a"/>
+<rect x="84" y="322" width="46" height="14" fill="#4d9fe8" opacity="0.5"/>
+<text x="160" y="330" fill="#8fa6bf" font-size="11">вода (слить)</text>
+<text x="160" y="348" fill="#D6E3F0" font-size="11">дёготь-сырец</text>
+<text x="160" y="366" fill="#8fa6bf" font-size="11">15–25% массы смоляка</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Вар (смола): упарка дёгтя" data-note="Дёготь уварить на медленном огне до густоты сметаны/меда = ВАР: конопатка лодок, обмазка крыш, саней, канатов. Уваривать НА УГЛЯХ в стороне от костра, помешивая: дёготь вспыхивает при ~90–100 °C парами! Крышкой не накрывать.">
+<path d="M100 430 l70 0 l-12 60 h-46 Z" fill="#1a1a1a" stroke="#D6E3F0" stroke-width="2.5"/>
+<g fill="none" stroke="#FF9E42" stroke-width="3">
+<path d="M110 510 q10 -18 20 0 q10 -18 20 0"/>
+</g>
+<path d="M135 424 q6 -12 0 -20" stroke="#8fa6bf" stroke-width="2" fill="none"/>
+<text x="200" y="450" fill="#FF7B93" font-size="12">STOP: пары дёгтя вспы­хивают;</text>
+<text x="200" y="468" fill="#FF7B93" font-size="12">уварка на углях, не на открытом</text>
+<text x="200" y="486" fill="#FF7B93" font-size="12">огне, без крышки, мешать</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Побочка: уксус и скипидар" data-note="Если гнать в закрытой реторте с холодильником (08-07/08-14), из смоляка дополнительно получишь: водный слой — древесный уксус (антисептик, протрава), лёгкий верхний слой — скипидар (растворитель, лекарство наружно — осторожно!).">
+<rect x="520" y="480" width="416" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="504" fill="#4FD1C5" font-size="12" font-weight="bold">6 · ПОБОЧНЫЕ ПРОДУКТЫ (реторта)</text>
+<text x="536" y="528" fill="#D6E3F0" font-size="12">водный слой → древесный уксус (антисептик)</text>
+<text x="536" y="548" fill="#D6E3F0" font-size="12">лёгкая фракция → скипидар (растворитель)</text>
+<text x="536" y="572" fill="#8fa6bf" font-size="12">уголь в реторте — бонусом (08-07)</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="600" fill="#4FD1C5" font-size="12">применения: пропитка канатов и дерева (от гнили), кожевание, смазка осей,</text>
+<text x="60" y="620" fill="#4FD1C5" font-size="12">конопатка, берестяной дёготь — для кожи и аптечки (антисептик наружно)</text>
+</g>
+
+<rect x="640" y="60" width="296" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="82" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="656" y="104" fill="#D6E3F0" font-size="12">1 смоляк щепой · 2 два горшка</text>
+<text x="656" y="123" fill="#D6E3F0" font-size="12">3 тление без воздуха · 4 выход</text>
+<text x="656" y="142" fill="#D6E3F0" font-size="12">5 вар (упарка) · 6 побочка</text>
+<text x="656" y="162" fill="#FF7B93" font-size="12">STOP: вспышка паров, горячий разбор</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<script>
+(() => {
+  document.querySelectorAll('.asm').forEach(box => {
+    const svg = box.querySelector('svg');
+    if (!svg) return;
+    const steps = Array.from(svg.querySelectorAll('.asm-step'));
+    const dim = svg.querySelector('.dim-layer');
+    const cap = box.querySelector('.asm-cap');
+    const cnt = box.querySelector('.asm-cnt');
+    if (!steps.length) return;
+    let i = 0;
+    const show = k => {
+      i = Math.max(0, Math.min(steps.length - 1, k));
+      steps.forEach((s, j) => { s.style.opacity = j === i ? '1' : (j < i ? '0.35' : '0'); });
+      const st = steps[i];
+      cap.textContent = (i + 1) + '. ' + (st.dataset.name || '') + ' — ' + (st.dataset.note || '');
+      cnt.textContent = 'деталь ' + (i + 1) + ' из ' + steps.length;
+    };
+    box.querySelector('.asm-prev').addEventListener('click', () => show(i - 1));
+    box.querySelector('.asm-next').addEventListener('click', () => show(i + 1));
+    const db = box.querySelector('.asm-dim');
+    if (db && dim) db.addEventListener('click', () => {
+      dim.style.display = dim.style.display === 'none' ? '' : 'none';
+    });
+    show(0);
+  });
+})();
+</script>
 <section id="quiz" class="reveal">
   <div class="kicker">Проверка</div>
   <h2>Мини-квиз</h2>
@@ -410,7 +1974,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
       <li>Charcoal / Tar — Wikipedia (кучный углежог, сухая перегонка): <a href="https://en.wikipedia.org/wiki/Charcoal">ссылка</a></li>
     </ul>
   </div>
-  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / rebuild · модуль 08 · статус: draft</p>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / rebuild · модуль 08 · статус: final (чертёжная книга утверждена)</p>
 </footer>
 
 </main>

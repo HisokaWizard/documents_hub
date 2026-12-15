@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw615" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid615" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid615)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-15 · КРЫША: солома, дранка, дернина — считаем нагрузку</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">угол 35–50° для соломы/дранки · дерновая крыша 150–250 кг/м² — стропила вдвое толще</text>
+
+<g class="asm-step" data-n="1" data-name="Уклон и выбор материала" data-note="Солома/тростник: 45–50° (вода бежит по стеблям, не впитывается). Дранка/гонт: 35–45°. Дерн: 15–30° (сползает на крутом — нужна решётка). Плоская крыша из этих материалов течёт всегда.">
+<path d="M80 220 L200 120 L320 220" fill="none" stroke="#E07A5F" stroke-width="4"/>
+<text x="218" y="208" fill="#E07A5F" font-size="13">45–50° солома</text>
+<path d="M360 220 L450 150 L540 220" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<text x="455" y="205" fill="#93B5CF" font-size="13">35–45° дранка</text>
+<path d="M580 220 L650 190 L720 220" fill="none" stroke="#7BC96F" stroke-width="4"/>
+<path d="M580 216 L650 186 L720 216" stroke="#7BC96F" stroke-width="8" opacity="0.3"/>
+<text x="600" y="246" fill="#7BC96F" font-size="13">15–30° дерн</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Стропила и обрешётка: считаем нагрузку" data-note="Нагрузка = вес кровли + снег (100–200 кг/м² в снежных районах). Дёрн 15 см = ~200 кг/м² ВЕЧНО: стропило Ø18–22 см шаг 60–80 см, обрешётка сплошная. Солома лёгкая (30–50 кг/м²): стропило Ø12–14 см шаг 80–100 см. Пролёт >4 м — промежуточная опора/затяжка.">
+<path d="M80 400 L280 300 L480 400" fill="none" stroke="#c99b6a" stroke-width="8"/>
+<g stroke="#c99b6a" stroke-width="5">
+<path d="M120 380 v20 M180 350 v50 M240 320 v80 M320 320 v80 M380 350 v50 M440 380 v20"/>
+</g>
+<path d="M120 400 h320" stroke="#8a5a3a" stroke-width="6"/>
+<path d="M180 350 h200" stroke="#8a5a3a" stroke-width="5"/>
+<text x="80" y="452" fill="#8fa6bf" font-size="12">стропила + затяжка (треугольник жёсткости);</text>
+<text x="80" y="468" fill="#8fa6bf" font-size="12">пролёт &gt;4 м — опора посередине</text>
+<rect x="520" y="300" width="416" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="324" fill="#E07A5F" font-size="12" font-weight="bold">НАГРУЗКИ (кг/м²)</text>
+<text x="536" y="348" fill="#D6E3F0" font-size="12">солома: 30–50 · дранка: 40–70 · дерн: 150–250</text>
+<text x="536" y="366" fill="#D6E3F0" font-size="12">снег: 100–200 (плюс к кровле, зимой не тает)</text>
+<text x="536" y="388" fill="#8fa6bf" font-size="11">правило большого пальца: суммарную нагрузку ×2</text>
+<text x="536" y="404" fill="#8fa6bf" font-size="11">закладывай в запас стропил — крышу не переделаешь</text>
+<text x="536" y="426" fill="#FF7B93" font-size="11">прогнулось/трещит — разгружать снег и усиливать СРАЗУ</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Гидроизоляция: береста" data-note="Между обрешёткой и кровлей — береста (листы внахлёст 5–8 см, снизу вверх): дышит, не гниёт, веками служит. Альтернативы: соломенные маты, промасленная ткань, рубероид со свалки. Конёк — двойной слой, самое уязвимое место.">
+<g fill="#e8dcb8" opacity="0.85">
+<path d="M100 500 q30 -8 60 0 v14 q-30 8 -60 0 Z"/>
+<path d="M140 486 q30 -8 60 0 v14 q-30 8 -60 0 Z"/>
+<path d="M180 472 q30 -8 60 0 v14 q-30 8 -60 0 Z"/>
+</g>
+<text x="260" y="510" fill="#8fa6bf" font-size="12">береста снизу вверх,</text>
+<text x="260" y="526" fill="#8fa6bf" font-size="12">внахлёст 5–8 см, конёк ×2</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Соломенная кровля" data-note="Снопы соломы (рожь/тростник) укладываются снизу вверх рядами, каждый ряд перекрывает предыдущий на ⅔, крепятся вязальной проволокой/лыком к обрешётке. Толщина готовой 25–35 см. Конёк — отдельное искусство: косичка/дёрн. Служит 15–30 лет, но ГОРИТ как порох — см. STOP.">
+<g stroke="#B8D94F" stroke-width="3">
+<path d="M540 560 q6 -30 30 -44 M556 566 q6 -30 30 -44 M572 572 q6 -30 30 -44 M588 578 q6 -30 30 -44"/>
+</g>
+<path d="M520 560 L640 490" stroke="#E07A5F" stroke-width="3"/>
+<text x="520" y="600" fill="#8fa6bf" font-size="12">ряды снизу вверх, перекрытие ⅔, толщина 25–35 см</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Дранка/гонт" data-note="Чурки осины/лиственницы Ø25–40 колоть радиально на пластины 5–8 мм (колотая держит воду вдоль волокон, пиленая — поперёк и гниёт). Укладка в 2–3 слоя со смещением стыков, как черепица, крепёж — деревянный шкант/гвоздь со свалки в верхнюю треть (чтобы вода не шла по гвоздю).">
+<g fill="#c99b6a" stroke="#8a5a3a" stroke-width="2">
+<rect x="700" y="540" width="46" height="14" rx="2"/><rect x="740" y="524" width="46" height="14" rx="2"/><rect x="780" y="508" width="46" height="14" rx="2"/><rect x="820" y="492" width="46" height="14" rx="2"/>
+<rect x="720" y="556" width="46" height="14" rx="2"/><rect x="760" y="540" width="46" height="14" rx="2"/><rect x="800" y="524" width="46" height="14" rx="2"/>
+</g>
+<text x="700" y="600" fill="#8fa6bf" font-size="12">колотая, 2–3 слоя вразбежку, шкант</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="60" width="280" height="62" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="80" fill="#FF7B93" font-size="12" font-weight="bold">STOP! СОЛОМА + ОГОНЬ</text>
+<text x="76" y="98" fill="#F3D9DD" font-size="11">труба с искрогасителем, 1,5 м от конька,</text>
+<text x="76" y="114" fill="#F3D9DD" font-size="11">глиняная обмазка у трубы — обязательно</text>
+<rect x="360" y="60" width="576" height="56" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="376" y="82" fill="#E07A5F" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="376" y="102" fill="#D6E3F0" font-size="11">1 уклоны · 2 нагрузки/стропила · 3 береста · 4 солома · 5 дранка · дерн-крыша = 2+3+решётка от сползания</text>
+</g>
+
+<rect x="60" y="270" width="0" height="0" fill="none"/>
+<rect x="740" y="140" width="196" height="80" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="756" y="162" fill="#E07A5F" font-size="12" font-weight="bold">СРОК СЛУЖБЫ</text>
+<text x="756" y="184" fill="#D6E3F0" font-size="11">дёрн: 30+ лет (чинить точечно)</text>
+<text x="756" y="200" fill="#D6E3F0" font-size="11">солома: 15–30 · дранка: 15–25</text>
+<text x="756" y="216" fill="#8fa6bf" font-size="11">ремонт дешевле полной замены: чинить сразу</text>
+</svg>

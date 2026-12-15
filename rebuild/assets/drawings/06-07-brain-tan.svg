@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw607" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid607" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid607)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-07 · МОЗГОВОЕ ДУБЛЕНИЕ (brain tan): мягкая кожа без химии</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">один мозг на одну шкуру (любого животного, ~200 г) · 6 стадий · результат: моющаяся замша</text>
+
+<g class="asm-step" data-n="1" data-name="Отмочка" data-note="Сухую/солёную шкуру — в чистую холодную воду на 12–24 ч до полного размокания. Вода должна быть прохладной: в тепле шкура «сварится» и полезет волос. Меняй воду, если мутная.">
+<rect x="60" y="100" width="240" height="90" rx="10" fill="#12345a" stroke="#4d9fe8" stroke-width="2.5"/>
+<path d="M90 140 q40 -20 90 0 q50 20 90 0" fill="none" stroke="#c99b6a" stroke-width="14" opacity="0.85"/>
+<text x="60" y="216" fill="#8fa6bf" font-size="12">холодная вода 12–24 ч,</text>
+<text x="60" y="232" fill="#8fa6bf" font-size="12">тёплая = шкура сварится</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Мездрение (fleshing)" data-note="На колоде тупым ножом/скребком счистить ВСЁ мясо, плёнки и жир с мездряной стороны. Остатки жира = пятна и гниль. Работать от хвоста к голове, не прорезая кожу насквозь. Это 40% всего труда.">
+<path d="M350 130 q80 -30 180 0 q30 10 20 30 q-10 20 -40 14 q-90 -20 -150 6 q-30 8 -34 -16 q-2 -22 24 -34" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<path d="M400 170 l100 -12" stroke="#FF7B93" stroke-width="5" stroke-linecap="round"/>
+<path d="M404 182 l96 -12" stroke="#93B5CF" stroke-width="4" stroke-dasharray="4 4"/>
+<text x="350" y="216" fill="#FF7B93" font-size="12">нож-скребок: мясо и плёнки —</text>
+<text x="350" y="232" fill="#FF7B93" font-size="12">ДО чистого светло-жёлтого слоя</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Удаление шерсти (если нужна голая кожа)" data-note="Замочить в зольном щёлоке (08-11) на 3–7 дней или в известковом растворе: волос вылезает пучками, счистить скребком. Для зимней одежды мех ОСТАВИТЬ — пропусти стадию (но щёлок слабее).">
+<g stroke="#D6E3F0" stroke-width="2">
+<path d="M620 120 v-16 M640 116 v-18 M660 120 v-16 M680 116 v-18 M700 120 v-16 M720 116 v-18 M740 120 v-16"/>
+</g>
+<path d="M600 120 h170" stroke="#c99b6a" stroke-width="12" stroke-linecap="round"/>
+<text x="600" y="160" fill="#8fa6bf" font-size="12">щёлок 3–7 дней: волос «полез» —</text>
+<text x="600" y="176" fill="#8fa6bf" font-size="12">счесать; мех нужен — не мочи в щёлоке</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Мозги (эмульсия масел)" data-note="Мозг (1 на шкуру) растереть с тёплой водой в кашицу-сметану, втереть в мездрю и весь объём кожи руками, растягивая. Жиры мозга заменяют воду в волокнах: при сушке коллаген не склеивается = кожа остаётся мягкой. Альтернатива: желток яиц + масло.">
+<ellipse cx="180" cy="330" rx="70" ry="44" fill="#e8b8c8" opacity="0.9" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M150 320 q30 -14 60 0 q-30 16 -60 0" fill="#c97a92"/>
+<path d="M260 330 q40 -10 70 20" stroke="#E07A5F" stroke-width="3" fill="none" marker-end="url(#arw607)"/>
+<path d="M340 330 q80 -24 160 0 q30 10 20 26 q-10 16 -40 10 q-80 -16 -130 6 q-26 6 -30 -14" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<text x="60" y="410" fill="#8fa6bf" font-size="12">1 мозг ≈ 200 г на шкуру:</text>
+<text x="60" y="426" fill="#8fa6bf" font-size="12">кашица втирается в объём кожи</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Сушка с разминкой (самое важное!)" data-note="Сушить при ПОСТОЯННОМ растягивании-разминании: тянуть через верёвку/край стола, мять руками, пока сохнет. Если высохнет без движения — станет доской: только мездрить заново и снова мочить. 2–6 часов активной работы.">
+<path d="M560 330 q60 -40 120 0" fill="none" stroke="#c99b6a" stroke-width="14"/>
+<path d="M560 330 q30 40 60 20 M680 330 q-30 40 -60 20" stroke="#E07A5F" stroke-width="3" fill="none" marker-end="url(#arw607)"/>
+<text x="560" y="410" fill="#E07A5F" font-size="12">тянуть, мять, перегибать</text>
+<text x="560" y="426" fill="#E07A5F" font-size="12">пока влажная → сухая</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Копчение (финиш: моющаяся кожа)" data-note="Без дыма brain tan боится воды: намокнет — задубеет. Сшить мешок/палатку из шкуры, дымить холодным дымом (40–60 °C, тлеющая гнилушка) 1–3 ч: альдегиды дыма фиксируют жиры — кожа переживёт стирку. Горячее 65+ = сварится.">
+<path d="M740 250 l60 -60 l60 60 v60 h-120 Z" fill="none" stroke="#c99b6a" stroke-width="3"/>
+<g stroke="#8fa6bf" stroke-width="2.5" opacity="0.8">
+<path d="M770 310 q-6 -30 6 -50 M800 310 q-8 -34 8 -56 M830 310 q-6 -30 6 -50"/>
+</g>
+<rect x="756" y="270" width="88" height="34" fill="#c99b6a" opacity="0.85" rx="4"/>
+<text x="700" y="360" fill="#8fa6bf" font-size="12">дым-мешок 40–60 °C, 1–3 ч</text>
+<text x="700" y="376" fill="#8fa6bf" font-size="12">→ кожа моется и не дубеет</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="460" width="876" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="484" fill="#E07A5F" font-size="13" font-weight="bold">ПРОВЕРКИ И ОШИБКИ</text>
+<text x="76" y="506" fill="#D6E3F0" font-size="12">✅ после мездрения: шкура равномерно светлая, без жира и плёнок · ✅ после мозгов: тяжёлая, «сальная» на ощупь</text>
+<text x="76" y="526" fill="#D6E3F0" font-size="12">⚠️ высохла доской → отмочить, снова мозги, разминать · ⚠️ жирные пятна → обезжирить (щёлок слабо) и заново</text>
+<text x="76" y="546" fill="#FF7B93" font-size="12">⚠️ вонь гнили на отмочке = шкура погибла · копчение только холодным дымом, на улице, без открытого огня внутри</text>
+<text x="76" y="562" fill="#8fa6bf" font-size="12">тест готовой кожи: мягкая как замша, тянется во все стороны, сгибается без хруста и белых заломов</text>
+</g>
+
+<rect x="60" y="586" width="876" height="44" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="613" fill="#8fa6bf" font-size="12">06-07 · ПОЗИЦИИ: 1 отмочка · 2 мездрение · 3 шерсть · 4 мозги · 5 сушка с разминкой · 6 копчение · Источники: Wikipedia (Brain tanning), Outdoor Life, Wild Abundance</text>
+</svg>

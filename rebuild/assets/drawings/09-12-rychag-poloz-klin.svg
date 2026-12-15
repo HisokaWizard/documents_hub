@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw912" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#93B5CF"/></marker>
+<pattern id="grid912" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#122a41" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid912)"/>
+<text x="24" y="34" fill="#93B5CF" font-size="17" font-weight="bold">09-12 · РЫЧАГ, ПОЛОЗЬЯ, КЛИН: камень 300 кг в одиночку</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">никогда не «надрыв» — всегда механика · подъём по 10 см, подкладка, ещё 10 см · спина и пальцы целы</text>
+
+<g class="asm-step" data-n="1" data-name="Рычаг: точка опоры решает" data-note="Выигрыш = отношение плеч: лом 1,5 м, опора в 20 см от камня → усилие ÷7: 300 кг поднимаются рукой в 45 кг. Правило трёх точек: камень, опора, ты — ВСЕГДА треугольником, никогда не линией «ты-камень» через опору (сорвётся — лом в зубы/грудь). Поднимаешь — подкладываешь клин/чурку, не держишь на весу.">
+<path d="M60 200 L240 120" stroke="#93B5CF" stroke-width="8" stroke-linecap="round"/>
+<circle cx="170" cy="152" r="10" fill="#5c6a72" stroke="#8fa6bf" stroke-width="2"/>
+<rect x="40" y="180" width="90" height="60" rx="8" fill="#3d4a5a" stroke="#8fa6bf" stroke-width="2.5"/>
+<path d="M250 116 v30" stroke="#E07A5F" stroke-width="3" marker-end="url(#arw912)"/>
+<text x="270" y="130" fill="#8fa6bf" font-size="11">плечо 130 см : 20 см =</text>
+<text x="270" y="148" fill="#8fa6bf" font-size="11">выигрыш ×6–7</text>
+<text x="270" y="170" fill="#E07A5F" font-size="11">300 кг → 45 кг на руке</text>
+<rect x="60" y="240" width="30" height="18" fill="#c99b6a"/>
+<text x="60" y="278" fill="#7BC96F" font-size="11">поднял — подложил клин,</text>
+<text x="60" y="294" fill="#7BC96F" font-size="11">на весу НЕ держат</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Полозья и катки: движение по горизонту" data-note="Груз на полозьях (доска/половина бревна, снизу пропитанная жиром/мылом): трение ÷3–5. Под полозья — круглые катки (бревёшки Ø10–15 см): трение качения ещё ÷3. Катки перекладывают сзади вперёд непрерывно. Направление правят рычагом сбоку (не руками перед грузом!).">
+<rect x="420" y="150" width="180" height="70" rx="10" fill="#3d4a5a" stroke="#8fa6bf" stroke-width="2.5"/>
+<rect x="410" y="220" width="200" height="16" rx="4" fill="#8a6a44" stroke="#c99b6a" stroke-width="2"/>
+<g fill="#c99b6a" stroke="#8a6a44" stroke-width="2">
+<circle cx="440" cy="252" r="14"/><circle cx="510" cy="252" r="14"/><circle cx="580" cy="252" r="14"/>
+</g>
+<path d="M620 180 h70" stroke="#E07A5F" stroke-width="3" marker-end="url(#arw912)"/>
+<path d="M640 252 q30 20 60 10" fill="none" stroke="#B8D94F" stroke-width="3" marker-end="url(#arw912)"/>
+<text x="700" y="262" fill="#B8D94F" font-size="11">катки назад→вперёд</text>
+<text x="700" y="278" fill="#B8D94F" font-size="11">непрерывно</text>
+<text x="420" y="296" fill="#8fa6bf" font-size="11">жир/мыло под полозья: трение ÷3–5</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Наклонная плоскость: пандус вместо подъёма" data-note="Поднять 300 кг на 1 м в лоб = 300 Дж×g… проще: пандус длиной 5 м требует втрое меньшего усилия (×3 длина = ÷3 сила + трение). Угол 10–20°. Поперечные планки на пандусе = ступени против отката. Лебёдка/ворот по пандусу (09-11) — и камень едет вверх один.">
+<path d="M80 430 L360 340 L360 430 Z" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<rect x="180" y="360" width="70" height="36" rx="6" fill="#3d4a5a" stroke="#8fa6bf" stroke-width="2.5" transform="rotate(-18 215 378)"/>
+<g stroke="#5c6a72" stroke-width="3">
+<path d="M120 416 l10 -4 M170 400 l10 -4 M220 384 l10 -4 M270 368 l10 -4 M320 352 l10 -4"/>
+</g>
+<text x="100" y="462" fill="#8fa6bf" font-size="11">5 м пандуса на 1 м высоты:</text>
+<text x="100" y="478" fill="#8fa6bf" font-size="11">сила ÷5 (минус трение ≈ ÷3), планки от отката</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Клин: малая сила, огромное давление" data-note="Клин = два наклонных плоскостей спиной к спине: сила вдоль → распор поперёк ×5–15 (зависит от угла: острее = сильнее, но застревает). Расколоть камень: сверлить/долбить лунки в ряд, забивать сухие деревянные клинья, залить водой — дерево разбухает и рвёт камень за ночь (античная техника). Раскачать валун: клин + рычаг по кругу.">
+<path d="M440 360 L520 400 L440 440 Z" fill="#93B5CF" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M530 400 h50" stroke="#E07A5F" stroke-width="4" marker-end="url(#arw912)"/>
+<text x="430" y="452" fill="#8fa6bf" font-size="11">удар вдоль клина = распор ×5–15 поперёк</text>
+<path d="M520 372 l30 -20 M520 428 l30 20" stroke="#B8D94F" stroke-width="3" marker-end="url(#arw912)"/>
+<text x="440" y="470" fill="#8fa6bf" font-size="11">лунки в ряд + сухие клинья + вода = камень рвётся за ночь</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Полная цепочка: камень 300 кг на место" data-note="1) Откопать/раскачать клиньями. 2) Рычагом приподнять на 10 см — подложить чурки с двух сторон. 3) Повторяя, поднять на высоту полозьев (30–40 см). 4) Завести полозья, катки. 5) Ворот/полиспаст тянет по пандусу или горизонту. 6) На месте: рычаг+клин для точной посадки. Время: день-два, силы: один человек + механика.">
+<rect x="620" y="120" width="316" height="200" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="144" fill="#93B5CF" font-size="12" font-weight="bold">5 · ЦЕПОЧКА ПОДЪЁМА</text>
+<text x="636" y="168" fill="#D6E3F0" font-size="11">① клинья: отделить/раскачать</text>
+<text x="636" y="188" fill="#D6E3F0" font-size="11">② рычаг +10 см → подкладка</text>
+<text x="636" y="208" fill="#D6E3F0" font-size="11">③ поднять до высоты полозьев</text>
+<text x="636" y="228" fill="#D6E3F0" font-size="11">④ полозья + катки</text>
+<text x="636" y="248" fill="#D6E3F0" font-size="11">⑤ ворот/полиспаст по пандусу</text>
+<text x="636" y="268" fill="#D6E3F0" font-size="11">⑥ точная посадка рычагом</text>
+<text x="636" y="292" fill="#8fa6bf" font-size="11">один человек + механика = 300 кг на место</text>
+<text x="636" y="308" fill="#8fa6bf" font-size="11">без единого «надрыва»</text>
+</g>
+
+<g class="dim-layer">
+<rect x="620" y="360" width="316" height="200" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="636" y="384" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ГРУЗ</text>
+<text x="636" y="408" fill="#F3D9DD" font-size="11">тело НИКОГДА между грузом и твёрдым</text>
+<text x="636" y="425" fill="#F3D9DD" font-size="11">(палец/нога/ребро под камнем = ампутация)</text>
+<text x="636" y="447" fill="#F3D9DD" font-size="11">груз на весу не держат: только подкладки</text>
+<text x="636" y="469" fill="#F3D9DD" font-size="11">подкладки — по обе стороны, не одна точка</text>
+<text x="636" y="491" fill="#F3D9DD" font-size="11">рычаг: линия «ты-опора-груз» — не прямая</text>
+<text x="636" y="513" fill="#F3D9DD" font-size="11">поднимать рывком на себя, не наваливаться</text>
+<text x="636" y="535" fill="#F3D9DD" font-size="11">грудью поверх лома (сорвётся — в лицо)</text>
+<text x="636" y="554" fill="#8fa6bf" font-size="11">сорвался? начни заново, не лови руками</text>
+</g>
+
+<rect x="80" y="520" width="480" height="100" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="544" fill="#93B5CF" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="96" y="566" fill="#D6E3F0" font-size="11">1 рычаг и три точки · 2 полозья/катки · 3 пандус 10–20°</text>
+<text x="96" y="584" fill="#D6E3F0" font-size="11">4 клин и расколка водой · 5 полная цепочка · STOP груз</text>
+<text x="96" y="606" fill="#8fa6bf" font-size="11">09-12 · Источники: Wikipedia (Lever, Inclined plane, Wedge)</text>
+</svg>

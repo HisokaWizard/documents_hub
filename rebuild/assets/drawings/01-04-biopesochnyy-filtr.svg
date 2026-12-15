@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwB04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58A6FF"/></marker>
+<pattern id="gridB04" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#12233c" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridB04)"/>
+<text x="24" y="34" fill="#58A6FF" font-size="17" font-weight="bold">01-04 · БИОПЕСОЧНЫЙ ФИЛЬТР: 99% бактерий без химии</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">биоплёнка (schmutzdecke) ест патогены · 0,4 м/ч скорость · работает 10+ лет · выход 12–40 л/сутки</text>
+
+<g class="asm-step" data-n="1" data-name="Корпус и слои: полный разрез" data-note="Бочка/бетонный короб 60–200 л, высота слоя песка 50–70 см. Слои СВЕРХУ ВНИЗ: стоячая вода 5 см → мелкий песок 0,15–0,35 мм (главный слой, 40–60 см) → разделитель (ткань/мелкий гравий 4 см) → гравий 6–12 мм (8 см) → гравий 12–25 мм (8 см) → дренажная труба у дна. Диффузор на входе (пластина/тарелка), чтобы струя не размывала песок.">
+<rect x="80" y="90" width="240" height="380" rx="10" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<rect x="84" y="120" width="232" height="24" fill="#12345a"/>
+<rect x="84" y="144" width="232" height="150" fill="#c9b87a"/>
+<rect x="84" y="294" width="232" height="10" fill="#5c4f3a"/>
+<rect x="84" y="304" width="232" height="40" fill="#8a8f94"/>
+<rect x="84" y="344" width="232" height="50" fill="#5c6a72"/>
+<g stroke="#4d9fe8" stroke-width="3">
+<path d="M190 70 v50" marker-end="url(#arwB04)"/>
+<path d="M320 400 h60" marker-end="url(#arwB04)"/>
+</g>
+<path d="M84 400 h232" stroke="#93B5CF" stroke-width="4"/>
+<path d="M300 400 v-16 h20 v16" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<g font-size="11.5" fill="#D6E3F0">
+<text x="360" y="118">стоячая вода 5 см</text>
+<text x="360" y="150">мелкий песок 0,15–0,35 мм</text>
+<text x="360" y="166">(40–60 см) — главный слой</text>
+<text x="360" y="200">на поверхности — биоплёнка</text>
+<text x="360" y="300">разделитель (ткань/мелкий гравий)</text>
+<text x="360" y="326">гравий 6–12 мм</text>
+<text x="360" y="370">гравий 12–25 мм</text>
+<text x="360" y="412">дренаж + выход чистой воды</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Биоплёнка: сердце фильтра" data-note="Через 1–3 недели постоянной подачи воды на песке вырастает schmutzdecke — живой слой бактерий и простейших, который СЪЕДАЕТ патогены. Пока плёнка зреет, фильтр даёт лишь ~30–60% очистки — не пить сырым! Зрелая плёнка + механика песка = 99–99,9% бактерий, 90–99% вирусов, простейшие почти все. Плёнку не трогать, песок не ворошить.">
+<g fill="#241a10" stroke="#7BC96F" stroke-width="2">
+<rect x="60" y="490" width="180" height="14" rx="4"/>
+</g>
+<g fill="#7BC96F">
+<circle cx="80" cy="490" r="3"/><circle cx="100" cy="488" r="3"/><circle cx="120" cy="490" r="3"/><circle cx="140" cy="488" r="3"/><circle cx="160" cy="490" r="3"/><circle cx="180" cy="488" r="3"/><circle cx="200" cy="490" r="3"/><circle cx="220" cy="488" r="3"/>
+</g>
+<path d="M150 470 v-16" stroke="#FF7B93" stroke-width="2.5" marker-end="url(#arwB04)"/>
+<circle cx="150" cy="446" r="6" fill="#FF7B93"/>
+<text x="270" y="460" fill="#7BC96F" font-size="11">schmutzdecke: живой слой поедает патогены;</text>
+<text x="270" y="476" fill="#7BC96F" font-size="11">зреет 1–3 недели постоянной подачи</text>
+<text x="270" y="500" fill="#FF7B93" font-size="11">не ворошить песок, не давать пересохнуть!</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Скорость потока: 0,4 м/ч" data-note="Вода должна ПРОСАЧИВАТЬСЯ, а не литься: ~0,4 м/ч (для слоя 50 см — 40–60 мин на прохождение). Быстро = мутная вода на выходе и плёнка не успевает. Медленно = песок заилился (см. обслуживание). Реально: бочка 100 л даёт 12–24 л/сутки питьевой воды — планировать суточную норму (01-09).">
+<path d="M560 90 q40 -20 80 0" fill="none" stroke="#4d9fe8" stroke-width="3"/>
+<path d="M600 100 v40" stroke="#4d9fe8" stroke-width="2.5" stroke-dasharray="4 4" marker-end="url(#arwB04)"/>
+<rect x="540" y="150" width="120" height="60" rx="6" fill="#0d2038" stroke="#31506f" stroke-width="1.5"/>
+<text x="556" y="176" fill="#58A6FF" font-size="11">0,4 м/ч:</text>
+<text x="556" y="194" fill="#D6E3F0" font-size="11">100 л бочка → 12–24 л/сут</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Подготовка песка" data-note="Речной/карьерный мелкий песок ПРОМЫТЬ: залить водой, взболтать, слить муть 5–10 раз, пока вода не станет чистой. Просеять через москитную сетку/ткань (фракция 0,15–0,35 мм — как мелкий сахар). Строительный «мытый» песок часто слишком крупный — плёнка не сядет, очистка упадёт. Гравий тоже промыть.">
+<rect x="700" y="130" width="236" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="716" y="154" fill="#58A6FF" font-size="12" font-weight="bold">4 · ПЕСОК</text>
+<text x="716" y="176" fill="#D6E3F0" font-size="11">промывка 5–10 раз до чистой воды</text>
+<text x="716" y="194" fill="#D6E3F0" font-size="11">просев: фракция как мелкий сахар</text>
+<text x="716" y="212" fill="#D6E3F0" font-size="11">0,15–0,35 мм, без глины и пыли</text>
+<text x="716" y="234" fill="#8fa6bf" font-size="11">проверка: горсть в воде — вода прозрачная</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Эксплуатация: пауза и ведра" data-note="Рабочий цикл: залить ведро (5–10 л), дождаться просачивания, ПАУЗА 1–2 ч (плёнка дышит кислородом стоячей воды и переваривает пойманное). 2–4 ведра в сутки-цикл оптимально. Постоянный поток без пауз убивает биоплёнку (анаэроб) — вода воняет и хуже чистит. Крышка обязательна: комары и мусор.">
+<g stroke="#4d9fe8" stroke-width="3" fill="none">
+<path d="M560 300 h80 v-16 M660 284 v16 h80"/>
+</g>
+<g fill="#D6E3F0" font-size="11.5">
+<text x="560" y="326">залить → просочилось → пауза 1–2 ч → снова</text>
+</g>
+<rect x="700" y="280" width="236" height="80" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="716" y="304" fill="#58A6FF" font-size="12" font-weight="bold">5 · РИТМ</text>
+<text x="716" y="326" fill="#D6E3F0" font-size="11">2–4 ведра/сутки циклами с паузами</text>
+<text x="716" y="344" fill="#D6E3F0" font-size="11">крышка + чистое ведро только для залива</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Обслуживание: помутнение выхода" data-note="Выход стал мутным/медленным — песок заилился: снять верхние 2–3 см песка с илом (аккуратно, плёнка вырастет заново за 1–2 недели), промыть снятый или заменить. Полный сброс: раз в 1–2 года. После паузы в работе &gt;3 дней (плёнка погибла) — снова ждать созревания 1–3 недели + контрольное кипячение/хлор первых партий.">
+<rect x="560" y="390" width="376" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="414" fill="#58A6FF" font-size="12" font-weight="bold">6 · ОБСЛУЖИВАНИЕ</text>
+<text x="576" y="436" fill="#D6E3F0" font-size="11">мутно/медленно: снять верхние 2–3 см песка</text>
+<text x="576" y="454" fill="#D6E3F0" font-size="11">плёнка восстановится за 1–2 недели</text>
+<text x="576" y="472" fill="#D6E3F0" font-size="11">простой &gt;3 дней: кипячение/хлор первых партий</text>
+<text x="576" y="490" fill="#D6E3F0" font-size="11">полная замена песка: раз в 1–2 года</text>
+<text x="576" y="512" fill="#8fa6bf" font-size="11">выходная ёмкость — только чистая, с крышкой</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="540" width="876" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="564" fill="#58A6FF" font-size="12" font-weight="bold">ПОЗИЦИИ И ГРАНИЦЫ</text>
+<text x="76" y="586" fill="#D6E3F0" font-size="11">1 разрез слоёв · 2 биоплёнка · 3 скорость 0,4 м/ч · 4 промывка песка · 5 ритм с паузами · 6 обслуживание</text>
+<text x="76" y="608" fill="#FF7B93" font-size="11">Границы: химию (нитраты/нефть) НЕ убирает; вирусы на 90–99% — при вспышке гепатита/полиомила добавляй</text>
+<text x="76" y="622" fill="#FF7B93" font-size="11">хлорирование после фильтра (остаточный хлор 0,2–0,5 мг/л защищает воду при хранении)</text>
+</g>
+
+<rect x="560" y="230" width="0" height="0" fill="none"/>
+</svg>

@@ -167,6 +167,16 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+.asm{margin:30px 0;padding:16px 16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.asm-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.asm-title{font-family:var(--font-mono);color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.06em}
+.asm-cnt{color:var(--muted);font-family:var(--font-mono);font-size:13px}
+.asm-svg svg{width:100%;height:auto;display:block;border-radius:10px}
+.asm-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.asm-cap{margin:14px 0 0;color:var(--ink);font-size:15.5px;line-height:1.6;min-height:48px}
+.asm-step{transition:opacity .45s ease}
+@media (prefers-reduced-motion: reduce){.asm-step{transition:none}}
 </style>
 </head>
 <body>
@@ -370,6 +380,925 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   <div class="note"><b>Главный закон связи поселения:</b> канал должен работать, когда всё остальное сломалось. Поэтому держи минимум ДВА независимых: например, телеграф по проводу + гелиограф по солнцу. Один выйдет из строя (обрыв, тучи) — останется второй.</div>
 </section>
 
+<!-- ASM-BLOCK-START -->
+<section id="drawA" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга I: провод и эфир</h2>
+  <p class="lead">Телеграфная линия, азбука Морзе, детекторный приёмник и антенны: электрическая связь от А до Я. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./10-svyaz-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm01">
+  <div class="asm-head"><span class="asm-title">10-01 · ТЕЛЕГРАФНАЯ ЛИНИЯ: столбы, изоляторы, ключ, батарея</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA01" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA01)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-01 · ТЕЛЕГРАФНАЯ ЛИНИЯ: столбы, изоляторы, ключ, батарея</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">однопроводная линия с возвратом через землю · 5–15 км между станциями · питание: вольтов столб (07-09) или аккумулятор (07-11)</text>
+
+<g class="asm-step" data-n="1" data-name="Столбы и провис провода" data-note="Столбы 5–7 м, шаг 40–60 м, глубина заделки 1/6 длины (80–120 см), трамбовка щебнем. Провод вешать с провисом (стрела 2–4% пролёта): зимой натяжение растёт — внатяг порвёт или вырвет столб. Изоляторы — стекло/фарфор (найденные бутылочные горлышки работают!), крепятся на штырь сверху столба.">
+<g stroke="#8a6a44" stroke-width="10" stroke-linecap="round">
+<path d="M100 300 V120 M330 300 V120 M560 300 V120"/>
+</g>
+<g stroke="#93B5CF" stroke-width="6">
+<path d="M86 130 h28 M316 130 h28 M546 130 h28"/>
+</g>
+<path d="M100 122 Q215 150 330 122 Q445 150 560 122" fill="none" stroke="#B8D94F" stroke-width="3"/>
+<path d="M215 136 v14" stroke="#E07A5F" stroke-width="2" marker-end="url(#arwA01)"/>
+<text x="240" y="156" fill="#E07A5F" font-size="11">провис 2–4%</text>
+<text x="60" y="330" fill="#8fa6bf" font-size="11">столб 5–7 м, шаг 40–60 м, заделка 1/6</text>
+<text x="330" y="330" fill="#8fa6bf" font-size="11">изолятор: стекло/фарфор на штыре</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Провод и соединения" data-note="Лучшее: медь/алюминий со свалки (проводка, обмотки). Железо/сталь (проволока, колючка) — сопротивление ×7: дальность падает до 1–2 км. Соединения: скрутка + пропайка (08-14) или плотно на болтах; каждый плохой контакт = потеря сигнала. Диаметр медь ≥1 мм, железо ≥3 мм.">
+<g stroke="#E07A5F" stroke-width="4" fill="none">
+<path d="M700 120 q20 -16 40 0 q20 16 40 0 q20 -16 40 0"/>
+</g>
+<text x="700" y="160" fill="#8fa6bf" font-size="11">скрутка виток к витку 5+ оборотов,</text>
+<text x="700" y="176" fill="#8fa6bf" font-size="11">пропаять/заизолировать смолой+лентой</text>
+<text x="700" y="200" fill="#B8D94F" font-size="11">медь ≥1 мм · железо ≥3 мм</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Заземление — второй провод" data-note="Однопроводная схема: ток идёт по линии и возвращается ЧЕРЕЗ ЗЕМЛЮ. Заземление: медная пластина/кусок жести 30×30 см или метровый штырь в ВЛАЖНЫЙ грунт на 1–2 м; сухой грунт полить солёной водой. Плохая земля = слабый сигнал на обоих концах: земля важнее батареи.">
+<path d="M700 240 v60" stroke="#B8D94F" stroke-width="3"/>
+<path d="M680 300 h40 M686 310 h28 M692 320 h16" stroke="#B8D94F" stroke-width="3"/>
+<rect x="740" y="290" width="30" height="34" fill="#5c6a72" stroke="#93B5CF" stroke-width="2"/>
+<text x="786" y="300" fill="#8fa6bf" font-size="11">штырь/пластина</text>
+<text x="786" y="316" fill="#8fa6bf" font-size="11">1–2 м во влажный грунт,</text>
+<text x="786" y="332" fill="#8fa6bf" font-size="11">сухой — солёная вода</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Батарея: 6–20 В" data-note="Вольтов столб (07-09): 20–40 пар медь-цинк дают 15–30 В — хватает на 5–15 км. Или свинцовый аккумулятор (07-11) 6–12 В. Ток линии 20–60 мА. Ключ включает батарею в линию; полярность не важна для звука, важна для гальванометра-приёмника.">
+<g fill="#3d4a5a" stroke="#93B5CF" stroke-width="2">
+<rect x="80" y="380" width="26" height="60" rx="3"/><rect x="112" y="380" width="26" height="60" rx="3"/><rect x="144" y="380" width="26" height="60" rx="3"/>
+</g>
+<g stroke="#E07A5F" stroke-width="3">
+<rect x="106" y="376" width="8" height="8" fill="#E07A5F"/><rect x="138" y="376" width="8" height="8" fill="#E07A5F"/><rect x="170" y="376" width="8" height="8" fill="#E07A5F"/>
+</g>
+<path d="M196 410 h60" stroke="#B8D94F" stroke-width="3" marker-end="url(#arwA01)"/>
+<text x="80" y="466" fill="#8fa6bf" font-size="11">вольтов столб 20–40 пар = 15–30 В</text>
+<text x="80" y="482" fill="#8fa6bf" font-size="11">или аккумулятор 6–12 В; ток 20–60 мА</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Ключ и приёмник (sounder)" data-note="Ключ: рычаг на пружине, контакт — два медных пятака, ход 3–5 мм (короткий ход = быстрые точки, меньше усталость). Приёмник: электромагнит (200–500 витков на гвозде/болте) стучит якорьком по наковаленке — звук «та-та». Тише вариант: гальванометр из компаса с обмоткой (стрелка качается).">
+<g fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5">
+<rect x="300" y="390" width="90" height="14" rx="4"/>
+<path d="M390 390 q40 -8 60 -26"/>
+</g>
+<circle cx="452" cy="362" r="6" fill="#B39DDB"/>
+<rect x="300" y="404" width="120" height="10" rx="3" fill="#8a6a44"/>
+<rect x="540" y="370" width="30" height="60" fill="#8a6a44" stroke="#c99b6a" stroke-width="2"/>
+<g stroke="#E07A5F" stroke-width="3">
+<path d="M546 380 h18 M546 390 h18 M546 400 h18 M546 410 h18 M546 420 h18"/>
+</g>
+<path d="M570 366 q30 -10 40 10" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<text x="300" y="446" fill="#8fa6bf" font-size="11">ключ: ход 3–5 мм, пружина возврата</text>
+<text x="540" y="452" fill="#8fa6bf" font-size="11">sounder: катушка</text>
+<text x="540" y="468" fill="#8fa6bf" font-size="11">стучит якорьком</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Проверка линии" data-note="До подключения: проверить на обрыв (батарея+sounder напрямую) и на землю (один конец заземлён, звук есть = утечка — искать касание веток/сырых столбов). Гроза — линию отключить и заземлить оба конца (наведённое напряжение бьёт больно). Нумерация столбов и журнал обходов = ремонт за часы, а не дни.">
+<rect x="640" y="380" width="296" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="404" fill="#B39DDB" font-size="12" font-weight="bold">6 · ПРОВЕРКА</text>
+<text x="656" y="426" fill="#D6E3F0" font-size="11">обрыв: батарея+sounder напрямую</text>
+<text x="656" y="444" fill="#D6E3F0" font-size="11">утечка: конец в землю, слушаем щелчки</text>
+<text x="656" y="462" fill="#D6E3F0" font-size="11">журнал: номер столба, дата, дефект</text>
+<text x="656" y="480" fill="#FF7B93" font-size="11">гроза: отключить, заземлить оба конца</text>
+</g>
+
+<g class="dim-layer">
+<rect x="640" y="80" width="296" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="102" fill="#B39DDB" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="656" y="124" fill="#D6E3F0" font-size="11">1 столбы/провис · 2 провод/скрутки</text>
+<text x="656" y="142" fill="#D6E3F0" font-size="11">3 заземление · 4 батарея 6–20 В</text>
+<text x="656" y="160" fill="#D6E3F0" font-size="11">5 ключ/sounder · 6 проверка линии</text>
+<text x="656" y="182" fill="#FF7B93" font-size="11">STOP: гроза, касание силовых линий</text>
+<text x="656" y="198" fill="#FF7B93" font-size="11">(если мир не погиб — не лезь на ЛЭП!)</text>
+</g>
+
+<rect x="640" y="510" width="296" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="532" fill="#B39DDB" font-size="12" font-weight="bold">ДАЛЬНОСТЬ</text>
+<text x="656" y="554" fill="#D6E3F0" font-size="11">медь 1 мм, 30 В: 10–15 км</text>
+<text x="656" y="572" fill="#D6E3F0" font-size="11">железо 3 мм, 30 В: 2–5 км</text>
+<text x="656" y="590" fill="#D6E3F0" font-size="11">релейная станция посередине: ×2</text>
+<text x="656" y="608" fill="#8fa6bf" font-size="11">10-01 · Wikipedia: Electric telegraph, Telegraph key</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm02">
+  <div class="asm-head"><span class="asm-title">10-02 · АЗБУКА МОРЗЕ: ритм важнее алфавита</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA02" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA02)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-02 · АЗБУКА МОРЗЕ: ритм важнее алфавита</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">точка = 1 ед. · тире = 3 ед. · пауза внутри знака 1 · между буквами 3 · между словами 7 · скорость задаёт ТОЧКА</text>
+
+<g class="asm-step" data-n="1" data-name="Единицы времени: основа всего" data-note="Вся азбука — пропорции, а не длительности. Единица = точка. При 15 зн/мин точка ~80 мс. Ошибки новичка: тире короче 3 точек, паузы между буквами сливаются со знаком. Метроном: щёлкать пальцами ровно — точка на каждый щелчок, тире держишь три.">
+<g fill="#B39DDB">
+<rect x="80" y="120" width="16" height="16" rx="4"/>
+<rect x="110" y="120" width="52" height="16" rx="4"/>
+</g>
+<g stroke="#8fa6bf" stroke-width="2" stroke-dasharray="4 4">
+<path d="M170 116 v24 M206 116 v24"/>
+</g>
+<text x="80" y="160" fill="#8fa6bf" font-size="11">точка 1ед · тире 3ед · пауза в знаке 1ед</text>
+<g fill="#B39DDB">
+<rect x="80" y="180" width="88" height="16" rx="4"/>
+</g>
+<g stroke="#8fa6bf" stroke-width="2" stroke-dasharray="4 4">
+<path d="M176 176 v24 M262 176 v24"/>
+</g>
+<text x="80" y="220" fill="#8fa6bf" font-size="11">между буквами 3ед</text>
+<g fill="#B39DDB">
+<rect x="80" y="240" width="200" height="16" rx="4"/>
+</g>
+<text x="80" y="280" fill="#8fa6bf" font-size="11">между словами 7ед</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Русский алфавит: учи блоками" data-note="Не по алфавиту — группами по звучанию: ЕИСТ (короткие), АУРЖВ (точка+тире), ДЛПНБ (тире+точка), ГЗЫЩЧ (длинные), ЪЬ (специальные). 2–3 группы в день, 15 минут. Порядок: сначала приём, потом передача (передавать легче, чем понимать).">
+<rect x="420" y="100" width="516" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="124" fill="#B39DDB" font-size="12" font-weight="bold">БЛОКИ ДЛЯ ЗАУЧИВАНИЯ</text>
+<g font-size="13" fill="#D6E3F0">
+<text x="436" y="150">Е ·    И ··   С ···  Т −    (только точки/тире)</text>
+<text x="436" y="172">А ·−   У ··−  Р ·−·  Ж ···− В ·−−</text>
+<text x="436" y="194">Д −··  Л ·−·· П ·−−· Н −·   Б −···</text>
+<text x="436" y="216">Г −−·  З −−·· Ы −·−− Щ −−·− Ч −−−·</text>
+<text x="436" y="238">К −·−  Х ····  Ц −·−· Ш −−−− Ю ··−− Я ·−·−</text>
+<text x="436" y="260">1 ·−−−− 2 ··−−− 3 ···−− 4 ····− 5 ·····</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Сигнал SOS и стандартные Q-коды" data-note="SOS: ···−−−··· БЕЗ пауз внутри — единый знак бедствия, знают все. Q-коды сокращают эфир: QRA (как меня слышно?), QTH (моё местоположение), QSL (принял/подтверждаю), QRZ (кто меня звал?), QRT (прекращаю передачу). Три буквы = целая фраза.">
+<g fill="#FF7B93">
+<rect x="420" y="310" width="10" height="10" rx="2"/><rect x="436" y="310" width="10" height="10" rx="2"/><rect x="452" y="310" width="10" height="10" rx="2"/>
+<rect x="474" y="310" width="34" height="10" rx="2"/><rect x="514" y="310" width="34" height="10" rx="2"/><rect x="554" y="310" width="34" height="10" rx="2"/>
+<rect x="600" y="310" width="10" height="10" rx="2"/><rect x="616" y="310" width="10" height="10" rx="2"/><rect x="632" y="310" width="10" height="10" rx="2"/>
+</g>
+<text x="660" y="320" fill="#FF7B93" font-size="13">SOS ···−−−···</text>
+<rect x="420" y="340" width="516" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="362" fill="#B39DDB" font-size="12" font-weight="bold">Q-КОДЫ (минимум)</text>
+<text x="436" y="384" fill="#D6E3F0" font-size="12">QRA слышимость · QTH местоположение · QSL принял/подтверждаю</text>
+<text x="436" y="402" fill="#D6E3F0" font-size="12">QRZ кто вызывал · QRT заканчиваю · QSY смените частоту/канал</text>
+<text x="436" y="420" fill="#8fa6bf" font-size="11">ответ QSL = «принял» — закрывает любую передачу</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Приём на слух: метод «та-ти-та»" data-note="Не считать точки мысленно — воспринимать знак ЦЕЛИКОМ как звук-мелодию («та-ти-та» = Р). Так читают телеграфисты: ритм-мелодия вместо разбора. Тренировка: запись/напарник шлёт 5 зн/мин, записываешь буквы; +1 зн/мин каждую неделю. 12 зн/мин — рабочая скорость линии.">
+<rect x="80" y="320" width="300" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="344" fill="#B39DDB" font-size="12" font-weight="bold">4 · СЛУХ</text>
+<text x="96" y="366" fill="#D6E3F0" font-size="11">знак = мелодия, не счёт точек</text>
+<text x="96" y="384" fill="#D6E3F0" font-size="11">«та» = точка, «ти/таа» = тире</text>
+<text x="96" y="402" fill="#D6E3F0" font-size="11">5 зн/мин старт → 12 зн/мин работа</text>
+<text x="96" y="420" fill="#8fa6bf" font-size="11">15 мин в день &gt; 3 часа раз в неделю</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Передача: ключ, фонарь, флаги" data-note="Один носитель = один ритм: телеграфный ключ (10-01), фонарь (вкл/выкл), флаги семафора (10-06), гелиограф (10-05), дым/звук (10-07/08). Держи ровный темп: приём на слух ломается от «плавающей» точки больше, чем от медленной скорости. Передавай медленнее, чем умеешь принимать.">
+<g fill="#B39DDB">
+<circle cx="500" cy="470" r="12"/><rect x="540" y="464" width="40" height="12" rx="3"/><circle cx="620" cy="470" r="12"/><rect x="660" y="464" width="40" height="12" rx="3"/>
+</g>
+<text x="420" y="510" fill="#8fa6bf" font-size="11">ключ · фонарь · флаги · зеркало · звук — ритм один</text>
+</g>
+
+<g class="dim-layer">
+<rect x="420" y="540" width="516" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="564" fill="#B39DDB" font-size="12" font-weight="bold">ПОЗИЦИИ И ПРАВИЛА</text>
+<text x="436" y="586" fill="#D6E3F0" font-size="11">1 единицы времени · 2 блоки алфавита · 3 SOS/Q-коды · 4 слух · 5 передача</text>
+<text x="436" y="606" fill="#8fa6bf" font-size="11">каждая передача заканчивается QSL от принимающего; нет QSL — повтор через 30 с</text>
+</g>
+
+<rect x="80" y="470" width="300" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="492" fill="#B39DDB" font-size="12" font-weight="bold">ПРАКТИКА</text>
+<text x="96" y="514" fill="#D6E3F0" font-size="11">день 1–3: ЕИСТ + своё имя</text>
+<text x="96" y="532" fill="#D6E3F0" font-size="11">неделя 2: весь алфавит, 5 зн/мин</text>
+<text x="96" y="550" fill="#D6E3F0" font-size="11">неделя 4: диктант 12 зн/мин, цифры</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm03">
+  <div class="asm-head"><span class="asm-title">10-03 · ДЕТЕКТОРНЫЙ ПРИЁМНИК: радио без батареек</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA03" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA03)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-03 · ДЕТЕКТОРНЫЙ ПРИЁМНИК: радио без батареек</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">энергию даёт сама радиоволна · антенна 20–40 м + хорошая земля = 80% успеха · слышно 10–50 км днём</text>
+
+<g class="asm-step" data-n="1" data-name="Схема: 5 деталей" data-note="Антенна → катушка с отводами (контура) → диод (детектор) → конденсатор/наушник параллельно → земля. Конденсатор можно убрать (чуть хуже избирательность). Наушник — только высокоомный (кристаллический/телефонная капсула 1–2 кОм): низкоомный (8–32 Ом) не заиграет никогда — энергии волны не хватит.">
+<g stroke="#B8D94F" stroke-width="3" fill="none">
+<path d="M80 130 h80"/>
+<path d="M200 130 h60"/>
+<path d="M260 130 h80 M340 130 h80 M420 130 h60"/>
+<path d="M480 130 h100 M580 130 v40"/>
+<path d="M80 130 v80 M80 210 h40"/>
+</g>
+<g stroke="#B39DDB" stroke-width="4" fill="none">
+<path d="M160 110 v40 M170 114 v32 M180 110 v40 M190 114 v32 M200 110 v40"/>
+</g>
+<path d="M260 116 l28 28 M288 116 l-28 28" stroke="#93B5CF" stroke-width="3"/>
+<path d="M252 130 h56" stroke="#93B5CF" stroke-width="3"/>
+<path d="M430 118 v24 M450 118 v24" stroke="#93B5CF" stroke-width="4"/>
+<circle cx="580" cy="196" r="24" fill="#3d4a5a" stroke="#B39DDB" stroke-width="3"/>
+<path d="M580 172 v-42 M480 130 v0" stroke="#B8D94F" stroke-width="3" fill="none"/>
+<path d="M80 210 l14 8 l-14 8 l14 8 l-14 8" stroke="#B8D94F" stroke-width="3" fill="none"/>
+<path d="M120 210 v20 h-20 M100 230 h40" stroke="#B8D94F" stroke-width="3"/>
+<text x="60" y="270" fill="#8fa6bf" font-size="11">антенна → катушка → диод → (конденсатор ∥ наушник) → земля</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Катушка: 80–120 витков с отводами" data-note="Каркас: труба/бутылка Ø5–10 см, провод в лаковой изоляции (со свалки: обмотки трансформаторов, реле) 0,3–0,5 мм, виток к витку в один слой. Отводы каждые 10 витков — подбор под станцию. Чем больше катушка и антенна — тем громче; настройка — крокодилом/зажимом по отводам.">
+<rect x="700" y="100" width="120" height="150" rx="12" fill="#3d4a5a" stroke="#93B5CF" stroke-width="3"/>
+<g stroke="#E07A5F" stroke-width="2">
+<path d="M700 116 h120 M700 132 h120 M700 148 h120 M700 164 h120 M700 180 h120 M700 196 h120 M700 212 h120 M700 228 h120"/>
+</g>
+<g fill="#B8D94F">
+<circle cx="700" cy="132" r="4"/><circle cx="700" cy="164" r="4"/><circle cx="700" cy="196" r="4"/><circle cx="700" cy="228" r="4"/>
+</g>
+<text x="640" y="280" fill="#8fa6bf" font-size="11">отводы каждые 10 витков:</text>
+<text x="640" y="296" fill="#8fa6bf" font-size="11">зажимом ищем станцию</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Детектор: диод или «кошачий ус»" data-note="Лучшее: германиевый диод (1N34, Д9, Д2 — со свалки/из старой аппаратуры). Своими руками: «кошачий ус» — пружинка из тонкой проволоки касается кристалла галенита (свинцовый блеск, PbS — найти можно), точка контакта ищется на слух. Пирит-детектор (ржавый пирит + лезвие) — работает, тихо.">
+<path d="M80 340 l40 40 l-40 40 Z" fill="#93B5CF" opacity="0.8"/>
+<path d="M120 340 v80" stroke="#93B5CF" stroke-width="3"/>
+<path d="M60 380 h20 M120 380 h40" stroke="#B8D94F" stroke-width="3"/>
+<text x="56" y="440" fill="#8fa6bf" font-size="11">диод: треугольник к «усу» (анод)</text>
+<circle cx="260" cy="380" r="26" fill="#3d4a5a" stroke="#B39DDB" stroke-width="3"/>
+<path d="M240 360 q26 26 -8 34" stroke="#E07A5F" stroke-width="2" fill="none"/>
+<text x="220" y="430" fill="#8fa6bf" font-size="11">«кошачий ус» по галениту:</text>
+<text x="220" y="446" fill="#8fa6bf" font-size="11">точку контакта ищем на слух</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Антенна и земля: 80% громкости" data-note="Антенна: провод 20–40 м как можно ВЫШЕ (дерево/мачта 5–10 м) и длиннее, изолированный от опор (верёвка+бутылочное горлышко = изолятор). Земля: штырь/труба 1–2 м во влажный грунт, к водопроводу/арматуре — ещё лучше. Без земли — не работает НИЧЕГО, даже с идеальной схемой.">
+<path d="M420 330 v90" stroke="#8a6a44" stroke-width="8"/>
+<path d="M420 330 q80 -16 170 0" fill="none" stroke="#B8D94F" stroke-width="3"/>
+<path d="M590 330 v-16" stroke="#B8D94F" stroke-width="3"/>
+<rect x="580" y="300" width="20" height="14" rx="4" fill="#93B5CF"/>
+<path d="M500 420 v40 M486 460 h28 M492 470 h16" stroke="#B8D94F" stroke-width="3"/>
+<text x="620" y="360" fill="#8fa6bf" font-size="11">антенна 20–40 м, высота 5–10 м,</text>
+<text x="620" y="376" fill="#8fa6bf" font-size="11">изолятор на каждой опоре</text>
+<text x="620" y="400" fill="#FF7B93" font-size="11">земля обязательна: штырь 1–2 м</text>
+<text x="620" y="416" fill="#FF7B93" font-size="11">во влажный грунт/водопровод</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Наушник и громкость" data-note="Телефонная капсула/кристаллический наушник 1–2 кОм (из старых телефонов — сокровище). Громкость = микроватты: слушать в тишине, одной капсулой. Усиление без питания невозможно: детекторный — приёмник для мощных близких станций. Слышно 10–50 км днём, ночью дальше (распространение волн лучше).">
+<circle cx="820" cy="360" r="30" fill="#3d4a5a" stroke="#B39DDB" stroke-width="4"/>
+<circle cx="820" cy="360" r="12" fill="#5c6a72"/>
+<path d="M820 330 v-14 h-40" stroke="#B8D94F" stroke-width="3" fill="none"/>
+<text x="700" y="420" fill="#8fa6bf" font-size="11">высокоомный 1–2 кОм:</text>
+<text x="700" y="436" fill="#8fa6bf" font-size="11">низкоомный не сыграет</text>
+<text x="700" y="456" fill="#8fa6bf" font-size="11">мощность — микроватты:</text>
+<text x="700" y="472" fill="#8fa6bf" font-size="11">тишина + одно ухо</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="480" width="856" height="146" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="504" fill="#B39DDB" font-size="12" font-weight="bold">СБОРКА И STOP</text>
+<text x="96" y="526" fill="#D6E3F0" font-size="11">① земля (штырь) ② антенна высоко и изолированно ③ катушка с отводами ④ диод ⑤ наушник — порядок важен:</text>
+<text x="96" y="544" fill="#D6E3F0" font-size="11">сначала земля+антенна, потом схема; 90% «не работает» = плохая земля или низкоомный наушник</text>
+<text x="96" y="566" fill="#D6E3F0" font-size="11">проверка: антенна + диод + наушник + земля (без катушки) = уже слышно самую мощную станцию (широкополосно)</text>
+<text x="96" y="592" fill="#FF7B93" font-size="11">STOP: антенну НЕ вешать вблизи/над линиями электропередачи и не под грозовым небом — наведённое</text>
+<text x="96" y="610" fill="#FF7B93" font-size="11">напряжение убивает; во время грозы антенна отключена и заземлена; изоляторы сухие, руки сухие</text>
+</g>
+
+<rect x="420" y="60" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm04">
+  <div class="asm-head"><span class="asm-title">10-04 · АНТЕННЫ И РАДИОВОЛНА: высота, длина, ночь и день</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA04" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA04)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-04 · АНТЕННЫ И РАДИОВОЛНА: высота, длина, ночь и день</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">длинные волны огибают землю · короткие отражаются от ионосферы ночью · антенна выше = слышно дальше</text>
+
+<g class="asm-step" data-n="1" data-name="Длина волны и размер антенны" data-note="λ = 300/f (МГц) метров. Идеальная антенна = λ/4 или λ/2; для СВ/ДВ станций (0,5–1,6 МГц) λ = 200–600 м — четверть волны 50–150 м нереальна, поэтому работает «электрическая длина»: длинный провод + хорошая земля компенсируют недостающие метры.">
+<path d="M80 180 q30 -60 60 0 q30 60 60 0 q30 -60 60 0 q30 60 60 0" fill="none" stroke="#B39DDB" stroke-width="3"/>
+<text x="80" y="230" fill="#8fa6bf" font-size="11">λ = 300/f · СВ 1 МГц → λ 300 м → антенна-четверть 75 м</text>
+<text x="80" y="248" fill="#8fa6bf" font-size="11">нет 75 м провода — не страшно: 20–40 м + земля тоже слышат</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Г-образная и наклонная: форма имеет значение" data-note="Горизонтальная часть ловит волну, вертикальный спуск — работает на землю: Г-образная (провод к дереву и вниз к приёмнику) — лучший компромисс. Наклонный луч (одна опора высоко, провод к земле под углом) — почти так же хорош. Луч между двух деревьев на 8–10 м — классика.">
+<path d="M100 300 h200 v80" fill="none" stroke="#B8D94F" stroke-width="3"/>
+<circle cx="100" cy="300" r="4" fill="#93B5CF"/><circle cx="300" cy="300" r="4" fill="#93B5CF"/>
+<path d="M300 380 l12 8 l-12 8 l12 8 l-12 8" stroke="#B8D94F" stroke-width="3" fill="none"/>
+<text x="80" y="430" fill="#8fa6bf" font-size="11">Г-образная: горизонталь высоко,</text>
+<text x="80" y="446" fill="#8fa6bf" font-size="11">спуск к приёмнику, конец в землю</text>
+<path d="M430 400 L540 300" stroke="#B8D94F" stroke-width="3"/>
+<path d="M540 300 v-20" stroke="#8a6a44" stroke-width="6"/>
+<text x="420" y="430" fill="#8fa6bf" font-size="11">наклонный луч: одна опора,</text>
+<text x="420" y="446" fill="#8fa6bf" font-size="11">проще ставить в одиночку</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Противовес (counterpoise) вместо земли" data-note="Земли нет (сухой грунт, камень, чердак): противовес — провод 5–20 м, изолированно разложенный/подвешенный рядом с приёмником. Заменяет заземление почти полностью. Два провода (антенна + противовес) = конденсатор с эфиром: детекторный работает даже на балконе.">
+<rect x="620" y="290" width="120" height="70" rx="8" fill="#3d4a5a" stroke="#B39DDB" stroke-width="3"/>
+<path d="M680 290 v-60 h160" fill="none" stroke="#B8D94F" stroke-width="3"/>
+<path d="M680 360 v40 q80 20 160 0" fill="none" stroke="#93B5CF" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="850" y="230" fill="#8fa6bf" font-size="11">антенна</text>
+<text x="850" y="404" fill="#8fa6bf" font-size="11">противовес 5–20 м</text>
+<text x="620" y="440" fill="#8fa6bf" font-size="11">изолированный, горизонтально;</text>
+<text x="620" y="456" fill="#8fa6bf" font-size="11">заменяет штырь в грунт</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="День и ночь: ионосфера" data-note="Днём слой D ионосферы поглощает средние/короткие волны — слышно только ближние станции (земная волна, 10–100 км). Ночью слой D исчезает, волны отражаются от слоя F — дальность ×5–10: ночью ловятся станции за сотни/тысячи км. Вывод: дальний приём планировать на ночь, дальняя связь — по ночному расписанию.">
+<path d="M80 560 q200 -220 400 0" fill="none" stroke="#B39DDB" stroke-width="2.5" stroke-dasharray="6 5"/>
+<path d="M80 560 q120 -60 240 0 q120 60 240 0" fill="none" stroke="#93B5CF" stroke-width="2.5"/>
+<path d="M80 420 q400 -80 800 0" fill="none" stroke="#5c6a72" stroke-width="14" opacity="0.35"/>
+<text x="500" y="410" fill="#8fa6bf" font-size="11">ионосфера: ночью слой D исчезает — отражение от F, дальность ×5–10</text>
+<text x="80" y="590" fill="#8fa6bf" font-size="11">земная волна (день, 10–100 км)</text>
+<text x="320" y="470" fill="#B39DDB" font-size="11">небесная волна (ночь)</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Помехи и как их обойти" data-note="Главные враги детекторного: грозовые разряды (треск по всему диапазону — летом приём хуже), линии электропередачи (жужжание 50 Гц), искрящие моторы. Уйти можно: антенна подальше от ЛЭП (50+ м), ориентация антенны перпендикулярно источнику помехи, приём ночью после грозового фронта.">
+<rect x="560" y="480" width="376" height="146" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="504" fill="#B39DDB" font-size="12" font-weight="bold">5 · ПОМЕХИ</text>
+<text x="576" y="526" fill="#D6E3F0" font-size="11">гроза: треск — переждать, антенну заземлить</text>
+<text x="576" y="544" fill="#D6E3F0" font-size="11">ЛЭП 50 Гц: антенна 50+ м в стороне</text>
+<text x="576" y="562" fill="#D6E3F0" font-size="11">моторы/искрение: время приёма сдвинуть</text>
+<text x="576" y="584" fill="#8fa6bf" font-size="11">антенна перпендикулярно помехе — слабее ловит</text>
+<text x="576" y="606" fill="#8fa6bf" font-size="11">лучший фильтр — высота антенны и ночь</text>
+</g>
+
+<g class="dim-layer">
+<rect x="560" y="100" width="376" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="124" fill="#B39DDB" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="576" y="146" fill="#D6E3F0" font-size="11">1 λ=300/f · 2 Г-образная/наклонный луч</text>
+<text x="576" y="164" fill="#D6E3F0" font-size="11">3 противовес без земли · 4 день/ночь</text>
+<text x="576" y="182" fill="#D6E3F0" font-size="11">5 помехи</text>
+<text x="576" y="204" fill="#FF7B93" font-size="11">STOP: гроза = антенна отключена и заземлена;</text>
+<text x="576" y="220" fill="#FF7B93" font-size="11">не вешать над/вблизи ЛЭП; наведение убивает</text>
+<text x="576" y="240" fill="#8fa6bf" font-size="11">10-04 · Wikipedia: Dipole antenna, Counterpoise</text>
+</g>
+
+<rect x="80" y="100" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawB" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга II: свет, звук, дым</h2>
+  <p class="lead">Гелиограф, флажковый семафор, барабан и сигнальные костры — связь без единого вольта. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./10-svyaz-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm05">
+  <div class="asm-head"><span class="asm-title">10-05 · ГЕЛИОГРАФ: зеркалом на 30 км</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA05" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA05)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-05 · ГЕЛИОГРАФ: зеркалом на 30 км</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">солнечный зайчик виден дальше любого дыма и флага · азбука Морзе заслонкой/наклоном · только солнце + прямая видимость</text>
+
+<g class="asm-step" data-n="1" data-name="Инструмент: два зеркала или одно" data-note="Одно зеркало (10×15 см и больше) + заслонка (ладонь/дощечка) для ритма. Два зеркала лучше: второе сверлит отверстие в центре первого — пятно на цели, а «зайчик» с дыркой наводится по тени/солнечному лучу через отверстие. Любой полированный металл (крышка, жесть, отполированная сталь) работает слабее, но работает.">
+<rect x="80" y="110" width="90" height="130" rx="6" fill="#3d4a5a" stroke="#93B5CF" stroke-width="3"/>
+<rect x="90" y="120" width="70" height="110" fill="#D6E3F0" opacity="0.25"/>
+<circle cx="125" cy="175" r="7" fill="#0B1B2E" stroke="#E07A5F" stroke-width="2.5"/>
+<path d="M190 130 l110 -30" stroke="#e8c84a" stroke-width="3" marker-end="url(#arwA05)"/>
+<circle cx="310" cy="88" r="22" fill="#e8c84a" opacity="0.9"/>
+<path d="M180 200 q60 30 140 20" fill="none" stroke="#B39DDB" stroke-width="3" marker-end="url(#arwA05)"/>
+<text x="330" y="140" fill="#8fa6bf" font-size="11">луч через центральное отверстие —</text>
+<text x="330" y="158" fill="#8fa6bf" font-size="11">маркер наводки: тень отверстия</text>
+<text x="330" y="176" fill="#8fa6bf" font-size="11">лежит на цели = зайчик там же</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Наводка на цель" data-note="Метод V-пальцев: смотришь на цель через растопыренные пальцы, ловишь зайчик так, чтобы он шёл между пальцами к цели. Или тень головы/зеркала: наводишь тень отверстия на цель. Проверка: напарник на цели подтверждает приём (QSL зеркалом или флагом). Без подтверждения — работа вслепую.">
+<path d="M100 300 l60 -50 M100 300 l80 -20" stroke="#e8c8a0" stroke-width="5" stroke-linecap="round"/>
+<path d="M180 250 l160 -40" stroke="#e8c84a" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arwA05)"/>
+<circle cx="360" cy="204" r="14" fill="none" stroke="#7BC96F" stroke-width="3"/>
+<path d="M354 204 h12 M360 198 v12" stroke="#7BC96F" stroke-width="2"/>
+<text x="390" y="210" fill="#8fa6bf" font-size="11">V-пальцы: цель между пальцами,</text>
+<text x="390" y="226" fill="#8fa6bf" font-size="11">зайчик идёт к цели</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Ритм Морзе: заслонка или наклон" data-note="Точка = закрыть/открыть 0,2 с, тире = 0,6 с, по азбуке единиц 10-02. Способы: заслонка перед зеркалом (чище), наклон зеркала в сторону (пятно уходит с цели), или «качание» пятна вверх-вниз. Стабильность важнее скорости: адресат на 20 км различает пятно 1–2 м.">
+<g fill="#e8c84a" opacity="0.9">
+<circle cx="110" cy="410" r="8"/>
+<rect x="134" y="404" width="28" height="12" rx="3"/>
+<circle cx="180" cy="410" r="8"/>
+</g>
+<rect x="200" y="396" width="16" height="28" fill="#5c6a72"/>
+<text x="230" y="416" fill="#8fa6bf" font-size="11">заслонка: та-ти-та... ритм 1:3</text>
+<text x="80" y="456" fill="#8fa6bf" font-size="11">0,2 с точка · 0,6 с тире · паузы как в 10-02</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Дальность и условия" data-note="Ясное солнце: зеркало 10×15 см — уверенно 10–20 км, до 30+ км в чистом воздухе (горы/степь). Угловой размер зайчика растёт с дистанцией: на 20 км пятно ~2 м — всё ещё заметно. Не работает: облака, дымка, низкое солнце (углы), сумерки. Запасной канал обязателен (дым/флаги/звук).">
+<rect x="420" y="360" width="240" height="100" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="384" fill="#B39DDB" font-size="12" font-weight="bold">4 · ДАЛЬНОСТЬ</text>
+<text x="436" y="406" fill="#D6E3F0" font-size="11">10×15 см: 10–20 км уверенно</text>
+<text x="436" y="424" fill="#D6E3F0" font-size="11">горы/чистый воздух: до 30+ км</text>
+<text x="436" y="442" fill="#FF7B93" font-size="11">облако = молчание: дубль каналом</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Дисциплина света" data-note="Зайчик виден ВСЕМ в округе, не только адресату: гелиограф — открытый канал (шифр обязателен, 10-10). Демаскирует позицию. «Не свети» — правило военного связиста: сеансы короткие, по расписанию, зеркало хранится закрытым (блики выдают даже случайно).">
+<rect x="700" y="360" width="236" height="100" fill="#2a1214" stroke="#FF7B93" stroke-width="2" rx="6"/>
+<text x="716" y="384" fill="#FF7B93" font-size="12" font-weight="bold">5 · СВЕТОМАСКИРОВКА</text>
+<text x="716" y="406" fill="#F3D9DD" font-size="11">зайчик виден всем → шифр</text>
+<text x="716" y="424" fill="#F3D9DD" font-size="11">сеансы по расписанию, короткие</text>
+<text x="716" y="442" fill="#F3D9DD" font-size="11">зеркало чехлится между сеансами</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="490" width="856" height="136" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="514" fill="#B39DDB" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="96" y="536" fill="#D6E3F0" font-size="11">1 зеркала (отверстие в центре) · 2 наводка V-пальцами · 3 ритм заслонкой</text>
+<text x="96" y="554" fill="#D6E3F0" font-size="11">4 дальность 10–30 км, солнце · 5 дисциплина света и шифр</text>
+<text x="96" y="580" fill="#FF7B93" font-size="11">STOP: не наводить зайчик в глаза людям и животным (солнечный ожог сетчатки — мгновенно</text>
+<text x="96" y="598" fill="#FF7B93" font-size="11">и необратимо); наводить ТОЛЬКО на цель-приёмника; не пускать зайчик на сухую траву/лес;</text>
+<text x="96" y="616" fill="#FF7B93" font-size="11">зеркалом не сигнализировать самолётам/незнакомым группам без решения старшего</text>
+</g>
+
+<rect x="700" y="100" width="236" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="716" y="124" fill="#B39DDB" font-size="12" font-weight="bold">НОЧНОЙ ВАРИАНТ</text>
+<text x="716" y="146" fill="#D6E3F0" font-size="11">фонарь за щитом (открыл/закрыл) —</text>
+<text x="716" y="164" fill="#D6E3F0" font-size="11">тот же Морзе, дальность 1–5 км;</text>
+<text x="716" y="182" fill="#D6E3F0" font-size="11">красный фильтр/слабый огонь —</text>
+<text x="716" y="200" fill="#D6E3F0" font-size="11">меньше демаскирует позицию</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm06">
+  <div class="asm-head"><span class="asm-title">10-06 · ФЛАЖКОВЫЙ СЕМАФОР: буквы углом рук</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA06" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA06" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA06)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-06 · ФЛАЖКОВЫЙ СЕМАФОР: буквы углом рук</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">8 позиций по 45° · 1–2 знака/с · виден 1–3 км в бинокль · тишина: работает без огня и электроники</text>
+
+<g class="asm-step" data-n="1" data-name="Флаги и стойка" data-note="Два флага 40×40 см на древках 50–60 см; контрастные к фону: яркие (красный/жёлтый) на зелёном/сером фоне, тёмные на снегу/небе. Положение «внимание»: флаги скрещены внизу перед собой. Каждая буква — две позиции (циферблат 1–7 + 0), положение держится секунду.">
+<g stroke="#8a6a44" stroke-width="5" stroke-linecap="round">
+<path d="M120 280 L80 200 M120 280 L160 200"/>
+</g>
+<rect x="60" y="176" width="36" height="36" fill="#FF7B93" transform="rotate(-20 78 194)"/>
+<rect x="144" y="176" width="36" height="36" fill="#FF7B93" transform="rotate(20 162 194)"/>
+<circle cx="120" cy="290" r="14" fill="#e8c8a0"/>
+<text x="60" y="340" fill="#8fa6bf" font-size="11">флаг 40×40, древко 50–60 см,</text>
+<text x="60" y="356" fill="#8fa6bf" font-size="11">контраст к фону важнее цвета</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Циферблат позиций 1–7" data-note="Круг делится на 7 позиций по 45° вокруг головы сигнальщика (позиция 1 — вниз-влево, 7 — вниз-вправо). Первый флаг буквы = младшая цифра, второй = старшая. Пример: А = 1+1 (оба вниз), Б = 1+2, В = 1+3... Таблицу выучить как азбуку: 30 знаков, час тренировки.">
+<circle cx="420" cy="240" r="110" fill="none" stroke="#31506f" stroke-width="2" stroke-dasharray="6 6"/>
+<g stroke="#B39DDB" stroke-width="3">
+<path d="M420 240 L342 318 M420 240 L312 262 M420 240 L322 190 M420 240 L370 145 M420 240 L470 145 M420 240 L518 190 M420 240 L528 262"/>
+</g>
+<g fill="#e8c84a" font-size="12" font-weight="bold">
+<text x="330" y="340">1</text><text x="292" y="270">2</text><text x="300" y="184">3</text><text x="362" y="136">4</text><text x="466" y="136">5</text><text x="530" y="184">6</text><text x="536" y="270">7</text>
+</g>
+<circle cx="420" cy="240" r="8" fill="#93B5CF"/>
+<text x="300" y="404" fill="#8fa6bf" font-size="11">7 позиций × 45° вокруг головы;</text>
+<text x="300" y="420" fill="#8fa6bf" font-size="11">буква = пара позиций (младшая + старшая)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Позиция «внимание» и паузы" data-note="Перед передачей: флаги скрещены внизу (позиция 0) — «внимание, начинаю». Между буквами — флаги вниз; между словами — пауза 2 с + круговое движение флагами. Ошибка принята: вращение флага над головой = «повтори последнее». Конец передачи: скрещивание над головой.">
+<g stroke="#8a6a44" stroke-width="5" stroke-linecap="round">
+<path d="M700 260 L660 330 M700 260 L740 330"/>
+</g>
+<rect x="640" y="320" width="34" height="34" fill="#FF7B93" transform="rotate(30 657 337)"/>
+<rect x="726" y="320" width="34" height="34" fill="#FF7B93" transform="rotate(-30 743 337)"/>
+<circle cx="700" cy="250" r="13" fill="#e8c8a0"/>
+<text x="790" y="290" fill="#8fa6bf" font-size="11">скрещены внизу =</text>
+<text x="790" y="306" fill="#8fa6bf" font-size="11">«внимание» / ошибка</text>
+<text x="790" y="322" fill="#8fa6bf" font-size="11">круг над головой =</text>
+<text x="790" y="338" fill="#8fa6bf" font-size="11">«повтори»</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Дальность и оптика" data-note="Глазом: 0,5–1,5 км (различимы позиции рук). В бинокль/подзорную трубу: 2–3 км. Против солнца и на пёстром фоне — не читается: выбирать позицию на ОДНОТОННОМ фоне (небо, поле, стена) и так, чтобы солнце было ЗА спиной сигнальщика. Ночью — два фонаря вместо флагов (тот же код).">
+<rect x="80" y="400" width="440" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="424" fill="#B39DDB" font-size="12" font-weight="bold">4 · ВИДИМОСТЬ</text>
+<text x="96" y="446" fill="#D6E3F0" font-size="11">глаз 0,5–1,5 км · бинокль 2–3 км · ночь: фонари</text>
+<text x="96" y="464" fill="#D6E3F0" font-size="11">однотонный фон + солнце за спиной сигнальщика</text>
+<text x="96" y="482" fill="#FF7B93" font-size="11">пёстрый лес/контрсвет = нечитаемо</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Скорость и тренировка" data-note="Нормальный темп: 8–12 букв/мин (позиция держится 1 с). Новичок: 3–4 буквы/мин — и это уже рабочая связь на километры. Тренировка: пара на 200 м, диктант словами, потом фразами; ошибка — сразу «повтори». Через неделю пара держит 8 букв/мин без усталости рук.">
+<rect x="560" y="400" width="376" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="424" fill="#B39DDB" font-size="12" font-weight="bold">5 · ТЕМП</text>
+<text x="576" y="446" fill="#D6E3F0" font-size="11">позиция 1 с = 8–12 букв/мин рабочая скорость</text>
+<text x="576" y="464" fill="#D6E3F0" font-size="11">пара на 200 м, диктант, «повтори» на ошибку</text>
+<text x="576" y="482" fill="#8fa6bf" font-size="11">неделя практики = устойчивые 8 букв/мин</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="520" width="856" height="106" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="544" fill="#B39DDB" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="96" y="566" fill="#D6E3F0" font-size="11">1 флаги/контраст · 2 циферблат 1–7 · 3 «внимание»/«повтори» · 4 видимость · 5 темп и тренировка</text>
+<text x="96" y="592" fill="#FF7B93" font-size="11">STOP: семафор читает ЛЮБОЙ, кто видит сигнальщика — открытый канал: только кодовые слова/шифр (10-10);</text>
+<text x="96" y="610" fill="#FF7B93" font-size="11">не сигнализировать незнакомцам; позиция сигнальщика демаскируется — менять после сеансов</text>
+</g>
+
+<rect x="700" y="100" width="236" height="100" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="716" y="124" fill="#B39DDB" font-size="12" font-weight="bold">КОМУ НУЖЕН</text>
+<text x="716" y="146" fill="#D6E3F0" font-size="11">поля/реки/склоны в 1–3 км,</text>
+<text x="716" y="164" fill="#D6E3F0" font-size="11">где нет провода, тихо для звука</text>
+<text x="716" y="182" fill="#D6E3F0" font-size="11">и нет батарей для рации —</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm07">
+  <div class="asm-head"><span class="asm-title">10-07 · ЗВУК: барабан, рог, свисток — коды слышимости</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA07" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA07)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-07 · ЗВУК: барабан, рог, свисток — коды слышимости</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">низкий звук огибает лес и рельеф · барабан 80–100 Гц слышно до 5–8 км ночью · ритм-коды, а не азбука Морзе</text>
+
+<g class="asm-step" data-n="1" data-name="Физика: почему низкий дальше" data-note="Низкие частоты меньше поглощаются листвой и огибают препятствия (дифракция): басовый барабан/рог летит в 3–5 раз дальше свиста. Ночью и над водой — инверсия, звук прижимается к земле и уходит дальше; днём в жару — вверх и тише. Ветер В СТОРОНУ слушателя усиливает, против — съедает половину дальности.">
+<path d="M80 200 q60 -80 120 0 q60 80 120 0" fill="none" stroke="#B39DDB" stroke-width="4" opacity="0.9"/>
+<path d="M80 240 q30 -30 60 0 q30 30 60 0 q30 -30 60 0 q30 30 60 0" fill="none" stroke="#93B5CF" stroke-width="2.5"/>
+<text x="340" y="180" fill="#B39DDB" font-size="11">низкий (80–150 Гц): далеко, огибает лес</text>
+<text x="340" y="240" fill="#93B5CF" font-size="11">высокий (2–4 кГц): близко, но разборчиво</text>
+<text x="340" y="206" fill="#8fa6bf" font-size="11">ночь/вода: дальше ×1,5–2; ветер навстречу: −50%</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Щелевой барабан (slit drum)" data-note="Бревно 1–2 м Ø40–60 см твёрдой породы, продольная щель 3–5 см, внутри выдалбливаются две полости с разными перемычками — два тона («мама/папа»). Бьют двумя колотушками: ритмы и тоновые сочетания = слова. Трещины недопустимы (глушит): сушить медленно, промаслить. Дальность: 2–8 км в тихую ночь.">
+<path d="M80 300 h220 a30 30 0 0 1 0 60 h-220 a30 30 0 0 1 0 -60 Z" fill="#8a6a44" stroke="#c99b6a" stroke-width="3"/>
+<rect x="120" y="294" width="140" height="14" rx="6" fill="#0B1B2E"/>
+<rect x="150" y="320" width="20" height="40" fill="#5c4f3a"/>
+<rect x="210" y="320" width="20" height="40" fill="#5c4f3a"/>
+<g stroke="#E07A5F" stroke-width="3" fill="none">
+<path d="M320 300 q30 -20 50 0 M340 340 q30 20 50 0"/>
+</g>
+<text x="80" y="400" fill="#8fa6bf" font-size="11">две полости = два тона; колотушки с двух сторон;</text>
+<text x="80" y="416" fill="#8fa6bf" font-size="11">дальность 2–8 км ночью в тишине</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Рог, свисток, рельс" data-note="Рог из бересты/жести/рога: раструб усиливает и направляет — 1–3 км. Свисток: самый разборчивый на 0,5–1 км (высокие частоты режут шум ветра/воды); у каждого члена группы свой свисток — узнавание по тембру. Рельс/труба на подвесе: металл звенит на 3–5 км, ритмы киянкой — «железный барабан» поселения.">
+<path d="M480 300 q100 -40 180 20 l14 26 q-110 -20 -180 14 Z" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<path d="M700 300 v80" stroke="#93B5CF" stroke-width="6"/>
+<circle cx="700" cy="292" r="8" fill="#93B5CF"/>
+<path d="M760 300 h120 v20 h-120 Z" fill="#5c6a72" stroke="#93B5CF" stroke-width="2"/>
+<path d="M820 290 v-20" stroke="#8fa6bf" stroke-width="4"/>
+<text x="480" y="400" fill="#8fa6bf" font-size="11">раструб рога · свисток личный · рельс на двух</text>
+<text x="480" y="416" fill="#8fa6bf" font-size="11">верёвках (подвес звенит громче земли)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Ритм-коды вместо Морзе" data-note="Звук плохо передаёт темп точек/тире на дистанции (эхо съедает ритм): практичнее короткие ритм-коды. Набор поселения: 1 удар = «внимание», 3 коротких = «сбор», 3 длинных = «тревога», непрерывная дробь = «пожар/нападение», 2+пауза+2 = «всё спокойно». Коды знают все, включая детей; смена кодов — раз в сезон.">
+<rect x="80" y="450" width="420" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="474" fill="#B39DDB" font-size="12" font-weight="bold">4 · КОДЫ (пример)</text>
+<g fill="#D6E3F0" font-size="12">
+<circle cx="110" cy="496" r="6"/><text x="130" y="500">×1 — внимание</text>
+<circle cx="110" cy="520" r="4"/><circle cx="122" cy="520" r="4"/><circle cx="134" cy="520" r="4"/><text x="150" y="524">×3 коротких — сбор</text>
+<rect x="104" y="538" width="18" height="8" rx="3"/><rect x="126" y="538" width="18" height="8" rx="3"/><rect x="148" y="538" width="18" height="8" rx="3"/><text x="176" y="548">×3 длинных — тревога</text>
+</g>
+<text x="96" y="566" fill="#8fa6bf" font-size="11">дробь без пауз = пожар; код знают все, смена раз в сезон</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Дисциплина шума" data-note="Каждый звук слышат и чужие: сигналы = публичный канал. Правила: сигнал тревоги только по решению дежурного; ложная тревоба наказывается (в следующий раз не прибегут); ночью — только экстренные коды; разговорные ритмы по барабану — только в шифре. Проверка связи: «1 удар» → ответ «1 удар» = канал жив (эхо не путать: ответ с другой стороны!).">
+<rect x="540" y="450" width="396" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="556" y="474" fill="#B39DDB" font-size="12" font-weight="bold">5 · ДИСЦИПЛИНА</text>
+<text x="556" y="496" fill="#D6E3F0" font-size="11">звук = открытый канал: коды и шифр</text>
+<text x="556" y="514" fill="#D6E3F0" font-size="11">тревога — только дежурный; ложная = наказание</text>
+<text x="556" y="532" fill="#D6E3F0" font-size="11">проверка: удар → ответ; эхо ≠ ответ</text>
+<text x="556" y="554" fill="#8fa6bf" font-size="11">эхо от склона/леса возвращается через 1–3 с — не путать</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="596" width="856" height="34" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="618" fill="#8fa6bf" font-size="11">10-07 · ПОЗИЦИИ: 1 физика дальности · 2 щелевой барабан · 3 рог/свисток/рельс · 4 ритм-коды · 5 дисциплина шума · Wikipedia: Slit drum, Whistle, Sound</text>
+</g>
+
+<rect x="560" y="80" width="376" height="170" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="102" fill="#B39DDB" font-size="12" font-weight="bold">ДАЛЬНОСТЬ (тихая ночь)</text>
+<text x="576" y="126" fill="#D6E3F0" font-size="11">щелевой барабан: 2–8 км</text>
+<text x="576" y="144" fill="#D6E3F0" font-size="11">рельс/металл: 3–5 км</text>
+<text x="576" y="162" fill="#D6E3F0" font-size="11">рог/раструб: 1–3 км</text>
+<text x="576" y="180" fill="#D6E3F0" font-size="11">свисток: 0,5–1 км (но разборчиво)</text>
+<text x="576" y="198" fill="#D6E3F0" font-size="11">голос: 0,2–0,4 км</text>
+<text x="576" y="222" fill="#8fa6bf" font-size="11">днём: всё делить на 1,5–2; ветер и дождь — ещё</text>
+<text x="576" y="238" fill="#8fa6bf" font-size="11">STOP: не проверять дальность криком ночью у воды</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm08">
+  <div class="asm-head"><span class="asm-title">10-08 · ДЫМ И ОГОНЬ: сигналы, которые видно за километры</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA08" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA08)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-08 · ДЫМ И ОГОНЬ: сигналы, которые видно за километры</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">белый дым на тёмном фоне, чёрный — на снегу/небе · три столба = «сбор/тревога» почти у всех народов · заслонка делает ритм</text>
+
+<g class="asm-step" data-n="1" data-name="Костёр-сигнал: заготовка заранее" data-note="Сигнальный костёр складывается ЗАРАНЕЕ (пирамида из сухого + сверху сырые ветки/трава/мох для дыма) и держится под навесом сухим. Разжечь по сигналу — 2–3 минуты (факел из бересты 02-огонь). Три костра треугольником на 50–100 м = международный знак бедствия.">
+<path d="M100 220 l60 -80 l60 80 Z" fill="none" stroke="#8a6a44" stroke-width="6"/>
+<g stroke="#7BC96F" stroke-width="4">
+<path d="M120 220 l30 -40 M200 220 l-30 -40 M140 220 v-46"/>
+</g>
+<g stroke="#FF7B93" stroke-width="3" fill="none">
+<path d="M150 140 q-10 -24 6 -36 q14 16 6 28 q18 -10 10 -34 q20 18 8 42 Z"/>
+</g>
+<g fill="#5c6a72" opacity="0.55">
+<circle cx="170" cy="86" r="16"/><circle cx="190" cy="64" r="20"/><circle cx="214" cy="46" r="24"/>
+</g>
+<text x="250" y="150" fill="#8fa6bf" font-size="11">пирамида: сухое внутри,</text>
+<text x="250" y="166" fill="#8fa6bf" font-size="11">сырое/трава сверху = дым</text>
+<text x="250" y="188" fill="#E07A5F" font-size="11">три костра треугольником =</text>
+<text x="250" y="204" fill="#E07A5F" font-size="11">бедствие (50–100 м между)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Белый или чёрный: контраст к фону" data-note="Белый дым (сырая трава/листва/мох поверх огня): виден на тёмном лесе/земле. Чёрный (резина, пластик со свалки, промасленные тряпки, смола): виден на снегу и ярком небе. Правило одно: дым должен КОНТРАСТИРОВАТЬ с фоном, иначе «невидимка». Резину жечь только для сигналов (ядовито — не дышать).">
+<g fill="#D6E3F0" opacity="0.6">
+<circle cx="480" cy="180" r="14"/><circle cx="498" cy="156" r="18"/><circle cx="520" cy="130" r="22"/>
+</g>
+<g fill="#241a10" stroke="#5c6a72" stroke-width="1.5">
+<circle cx="640" cy="180" r="14"/><circle cx="658" cy="156" r="18"/><circle cx="680" cy="130" r="22"/>
+</g>
+<rect x="440" y="210" width="280" height="40" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="452" y="228" fill="#8fa6bf" font-size="11">белый на тёмном фоне · чёрный на снегу/небе</text>
+<text x="452" y="244" fill="#FF7B93" font-size="11">резина/пластик: только сигнал, дым не вдыхать</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Заслонка: ритм из дыма" data-note="Плотная заслонка (одеяло/шалаш из веток/щит) накрывает костёр — дым копится; сброс — клуб уходит вверх. Так получаются «точки» и «тире» или счёт клубов (1, 2, 3 = коды 10-07). Один сигнальщик держит заслонку на шесте, второй следит за приёмом. Клубы видны 5–15 км по ветру.">
+<path d="M80 380 h120 v14 h-120 Z" fill="#8a6a44" transform="rotate(-14 140 387)"/>
+<path d="M200 380 v70" stroke="#8a6a44" stroke-width="6"/>
+<g fill="#5c6a72" opacity="0.6">
+<circle cx="150" cy="330" r="12"/><circle cx="168" cy="304" r="15"/><circle cx="120" cy="340" r="10"/>
+</g>
+<g stroke="#FF7B93" stroke-width="3" fill="none">
+<path d="M150 440 q-10 -20 6 -30 q12 14 4 24 q16 -8 8 -28 q18 16 6 34 Z"/>
+</g>
+<text x="260" y="330" fill="#8fa6bf" font-size="11">заслонка на шесте: накопил — сбросил;</text>
+<text x="260" y="348" fill="#8fa6bf" font-size="11">счёт клубов = код; ветер несёт 5–15 км</text>
+<text x="260" y="372" fill="#E07A5F" font-size="11">заслонка сухая и на длинном шесте (не руками!)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Ночные сигналы: огонь и факелы" data-note="Ночью дым не виден — работает огонь: закрытый фонарь (открыл/закрыл = Морзе, 10-05), круговое вращение факела = «иди сюда», вертикальные взмахи = «стой/опасно». Костры-маяки на возвышенностях: постоянный огонь на известной точке = ориентир и «я жив» (по гашению маяка видно ЧП).">
+<circle cx="560" cy="380" r="20" fill="#e8c84a" opacity="0.9"/>
+<g stroke="#e8c84a" stroke-width="3" fill="none" opacity="0.7">
+<path d="M520 340 a60 60 0 0 1 80 0 M510 328 a76 76 0 0 1 100 0"/>
+</g>
+<path d="M700 380 v-40" stroke="#8a6a44" stroke-width="6"/>
+<g stroke="#FF7B93" stroke-width="4" fill="none">
+<path d="M700 330 q-12 -20 4 -30 q12 16 4 24 q16 -8 8 -26 q18 16 6 32 Z"/>
+</g>
+<path d="M660 300 q40 -30 80 10" stroke="#E07A5F" stroke-width="2.5" fill="none" marker-end="url(#arwA08)"/>
+<text x="500" y="430" fill="#8fa6bf" font-size="11">фонарь: открыл/закрыл = Морзе</text>
+<text x="500" y="448" fill="#8fa6bf" font-size="11">круг факелом = «ко мне», вертикаль = «стой»</text>
+<text x="760" y="430" fill="#8fa6bf" font-size="11">маяк-костёр: горит = всё ок</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="480" width="856" height="146" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="96" y="504" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ОГОНЬ И ДЫМ</text>
+<text x="96" y="526" fill="#F3D9DD" font-size="11">сигнальный костёр — только на подготовленной площадке (камень/минералка, 2 м вокруг чисто), вода/ветка рядом;</text>
+<text x="96" y="544" fill="#F3D9DD" font-size="11">заслонка — на шесте, никогда руками и не тканью над открытым пламенем; ветер сильный = дым стелется, сигнал не виден,</text>
+<text x="96" y="562" fill="#F3D9DD" font-size="11">но искры летят дальше: в засуху/хвойном лесу дымовые сигналы ЗАПРЕЩЕНЫ — только огонь-фонарь под присмотром;</text>
+<text x="96" y="580" fill="#F3D9DD" font-size="11">резина/пластик: стоять с наветренной стороны, не вдыхать (фосген/диоксины), после сигнала костёр залить;</text>
+<text x="96" y="598" fill="#F3D9DD" font-size="11">ложный сигнал бедствия (3 костра) дезорганизует всех вокруг: только по решению старшего или реальной угрозе;</text>
+<text x="96" y="616" fill="#F3D9DD" font-size="11">уходя — тушить полностью: залить, перемешать, пощупать рукой угли (холодные = можно уйти)</text>
+</g>
+
+<rect x="560" y="80" width="376" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="102" fill="#B39DDB" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="576" y="126" fill="#D6E3F0" font-size="11">1 заготовка костра · 2 белый/чёрный дым</text>
+<text x="576" y="144" fill="#D6E3F0" font-size="11">3 заслонка-ритм · 4 ночной огонь/маяки</text>
+<text x="576" y="166" fill="#8fa6bf" font-size="11">классика: 3 столба дыма/3 костра = бедствие;</text>
+<text x="576" y="184" fill="#8fa6bf" font-size="11">1 клуб = «внимание», ритм по кодам 10-07</text>
+<text x="576" y="208" fill="#8fa6bf" font-size="11">10-08 · Wikipedia: Smoke signal</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawC" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга III: голос и дисциплина</h2>
+  <p class="lead">Телефон из хлама и протокол связи поселения: чтобы работало в самый плохой день. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./10-svyaz-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm09">
+  <div class="asm-head"><span class="asm-title">10-09 · ТЕЛЕФОН ИЗ ХЛАМА: угольный микрофон и капсула</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA09" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA09" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA09)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-09 · ТЕЛЕФОН ИЗ ХЛАМА: угольный микрофон и капсула</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">голос по двум проводам на 1–5 км · батарея обязательна (в отличие от детекторного) · обе станции одинаковы</text>
+
+<g class="asm-step" data-n="1" data-name="Схема двух станций" data-note="Каждая станция: батарея 3–6 В + угольный микрофон (говорить) + телефонная капсула (слушать), всё в одной линии на двух проводах. Простота Белла 1876 года: говоришь — уголь меняет сопротивление — ток модулируется — на той стороне капсула повторяет звук. Переключение «говорю/слушаю» тумблером или просто оба аппарата у лица.">
+<g stroke="#B8D94F" stroke-width="3" fill="none">
+<path d="M80 140 h120 M300 140 h200 M600 140 h120"/>
+<path d="M80 140 v100 h120 M200 240 h200 M400 240 v-100 M500 140 h100 M600 140 v100 h120 M720 240 h-220 M500 240 v-100"/>
+</g>
+<rect x="200" y="120" width="100" height="40" rx="6" fill="#3d4a5a" stroke="#B39DDB" stroke-width="3"/>
+<text x="212" y="145" fill="#D6E3F0" font-size="11">микрофон</text>
+<rect x="500" y="120" width="100" height="40" rx="6" fill="#3d4a5a" stroke="#93B5CF" stroke-width="3"/>
+<text x="516" y="145" fill="#D6E3F0" font-size="11">капсула</text>
+<g fill="#5c6a72" stroke="#93B5CF" stroke-width="2">
+<rect x="350" y="220" width="40" height="40" rx="4"/><rect x="410" y="220" width="40" height="40" rx="4"/>
+</g>
+<path d="M390 228 v24 M400 228 v24 M410 228 v24 M450 228 v24 M460 228 v24" stroke="#B8D94F" stroke-width="2.5"/>
+<text x="340" y="286" fill="#8fa6bf" font-size="11">батарея 3–6 В в линии обеих станций</text>
+<text x="760" y="180" fill="#8fa6bf" font-size="11">станция B</text>
+<text x="80" y="180" fill="#8fa6bf" font-size="11">станция A</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Угольный микрофон своими руками" data-note="Тубус (карандашная трубка/кость) с угольными стержнями (от батареек со свалки, самодельный уголь 08-07): между стержнем и мембраной — угольный порошок (толчёный древесный уголь, просеянный). Мембрана: жесть/слюда/плотная провощённая бумага. Звук давит на мембрану → порошок сжимается → сопротивление падает → ток растёт. Качество = однородность порошка и лёгкость мембраны.">
+<rect x="100" y="320" width="120" height="50" rx="8" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5"/>
+<g fill="#241a10" stroke="#5c6a72" stroke-width="1.5">
+<circle cx="130" cy="345" r="3"/><circle cx="145" cy="338" r="3"/><circle cx="158" cy="348" r="3"/><circle cx="172" cy="336" r="3"/><circle cx="186" cy="346" r="3"/><circle cx="140" cy="354" r="3"/><circle cx="168" cy="356" r="3"/><circle cx="198" cy="338" r="3"/>
+</g>
+<rect x="80" y="316" width="10" height="58" rx="3" fill="#c99b6a" stroke="#8a6a44" stroke-width="2"/>
+<path d="M50 345 h26" stroke="#E07A5F" stroke-width="3" marker-end="url(#arwA09)"/>
+<path d="M226 330 h30 M226 360 h30" stroke="#B8D94F" stroke-width="3"/>
+<text x="270" y="330" fill="#8fa6bf" font-size="11">мембрана (жесть) — звук;</text>
+<text x="270" y="348" fill="#8fa6bf" font-size="11">угольный порошок между</text>
+<text x="270" y="366" fill="#8fa6bf" font-size="11">мембраной и стержнем =</text>
+<text x="270" y="384" fill="#8fa6bf" font-size="11">переменное сопротивление</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Капсула-слушатель" data-note="Лучшее — телефонная капсула (наушник старых телефонов 1–2 кОм) со свалки. Своя: мембрана из жести + электромагнит (сотни витков тонкого провода на гвозде) + постоянный магнит (из динамиков/магнитных застёжек): ток модуляции дёргает мембрану. Своя капсула тише фабричной — рупор из бересты/воронки усиливает в разы.">
+<circle cx="560" cy="350" r="40" fill="#3d4a5a" stroke="#B39DDB" stroke-width="3"/>
+<circle cx="560" cy="350" r="16" fill="#5c6a72" stroke="#93B5CF" stroke-width="2"/>
+<path d="M600 330 q50 -20 90 10 q20 16 6 40 q-20 30 -60 20" fill="none" stroke="#8a6a44" stroke-width="4"/>
+<text x="520" y="420" fill="#8fa6bf" font-size="11">капсула + рупор из бересты:</text>
+<text x="520" y="436" fill="#8fa6bf" font-size="11">громкость ×3–5 без электричества</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Линия: два провода" data-note="Два изолированных провода (или один провод + земля как возврат — громкость ниже, но экономия). Изоляторы на столбах/деревьях (бутылочные горлышки, 10-01). Провис, грозозащита — как у телеграфа. Для 1–5 км достаточно медь 0,5 мм; дальше — толще или ретрансляция (усилителя нет: только громче капсула/рупор).">
+<path d="M740 320 q100 -26 200 0" fill="none" stroke="#B8D94F" stroke-width="3"/>
+<path d="M740 340 q100 26 200 0" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<circle cx="740" cy="320" r="5" fill="#5c6a72"/><circle cx="740" cy="340" r="5" fill="#5c6a72"/>
+<text x="740" y="390" fill="#8fa6bf" font-size="11">2 провода на изоляторах</text>
+<text x="740" y="406" fill="#8fa6bf" font-size="11">или 1 провод + земля</text>
+<text x="740" y="422" fill="#8fa6bf" font-size="11">медь 0,5 мм: до 5 км</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Дисциплина разговора" data-note="Линия общая (все станции слышат всех): позывные, короткие фразы, «приём/конец связи». Щелчки и фон — норма; говорить близко к мембране, громко, медленно. Батарею отключать между сеансами (угольный микрофон ест её даже в покое). Проверка линии перед разговором: стук по мембране слышен на той стороне.">
+<rect x="80" y="470" width="440" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="494" fill="#B39DDB" font-size="12" font-weight="bold">5 · ЭФИР</text>
+<text x="96" y="516" fill="#D6E3F0" font-size="11">позывной → сообщение → «приём» → подтверждение</text>
+<text x="96" y="534" fill="#D6E3F0" font-size="11">говорить у мембраны, громко, медленно</text>
+<text x="96" y="552" fill="#D6E3F0" font-size="11">батарею отключать между сеансами</text>
+<text x="96" y="574" fill="#8fa6bf" font-size="11">проверка: стук по мембране слышен у соседа</text>
+<text x="96" y="590" fill="#FF7B93" font-size="11">линия общая: приватности нет, шифр по 10-10</text>
+</g>
+
+<g class="dim-layer">
+<rect x="560" y="470" width="376" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="494" fill="#B39DDB" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="576" y="516" fill="#D6E3F0" font-size="11">1 схема A—B · 2 угольный микрофон</text>
+<text x="576" y="534" fill="#D6E3F0" font-size="11">3 капсула+рупор · 4 линия 1–5 км</text>
+<text x="576" y="552" fill="#D6E3F0" font-size="11">5 дисциплина эфира</text>
+<text x="576" y="574" fill="#FF7B93" font-size="11">STOP: угольный порошок не вдыхать (масло/пыль),</text>
+<text x="576" y="590" fill="#FF7B93" font-size="11">батареи — по правилам 07-09 (кислота/щёлочь!)</text>
+</g>
+
+<rect x="560" y="80" width="376" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="102" fill="#B39DDB" font-size="12" font-weight="bold">ЗАЧЕМ ТЕЛЕФОН, ЕСЛИ ЕСТЬ ТЕЛЕГРАФ</text>
+<text x="576" y="126" fill="#D6E3F0" font-size="11">голос не требует знания азбуки — говорят все,</text>
+<text x="576" y="144" fill="#D6E3F0" font-size="11">включая детей и раненых; скорость = разговорная.</text>
+<text x="576" y="166" fill="#D6E3F0" font-size="11">Минусы: нужна батарея (телеграф — тоже),</text>
+<text x="576" y="184" fill="#D6E3F0" font-size="11">дальность меньше, нельзя записать на ленту.</text>
+<text x="576" y="206" fill="#8fa6bf" font-size="11">10-09 · Wikipedia: Carbon microphone, Telephone</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm10">
+  <div class="asm-head"><span class="asm-title">10-10 · ПРОТОКОЛ СВЯЗИ ПОСЕЛЕНИЯ: каналы, вахты, шифр, план «Б»</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA10" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA10)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-10 · ПРОТОКОЛ СВЯЗИ ПОСЕЛЕНИЯ: каналы, вахты, шифр, план «Б»</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">связь без дисциплины = шум · дисциплина без резерва = тишина в худший день · всё на одной странице</text>
+
+<g class="asm-step" data-n="1" data-name="Карта каналов: кто с кем и чем" data-note="Каждая пара точек — основной и резервный канал по условиям: провод (телеграф/телефон) — надёжен, но уязвим; свет (гелиограф/фонарь) — днём и ночью; звук (барабан/рог) — ночью и в туман; дым — днём далеко; флаги — средняя дистанция; бегун/всадник — последний рубеж, работает всегда. Каналы дублируют друг друга по времени суток и погоде.">
+<rect x="60" y="100" width="420" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="124" fill="#B39DDB" font-size="12" font-weight="bold">МАТРИЦА КАНАЛОВ (пример)</text>
+<g font-size="11.5" fill="#D6E3F0">
+<text x="76" y="148">провод (телеграф/телефон): 1–15 км, любая погода</text>
+<text x="76" y="168">гелиограф: 10–30 км, ТОЛЬКО солнце + видимость</text>
+<text x="76" y="188">дым: 5–15 км день · огонь/фонарь: 1–10 км ночь</text>
+<text x="76" y="208">звук (барабан/рог): 2–8 км ночь, коды-ритмы</text>
+<text x="76" y="228">флаги: 1–3 км день, тишина, нужна видимость</text>
+<text x="76" y="248">бегун/лошадь: всегда, медленно, самое надёжное</text>
+<text x="76" y="268" fill="#8fa6bf">правило: у каждой пары ≥2 независимых канала</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Вахты и расписание" data-note="Приём ведётся по расписанию (окна связи): например 07:00, 13:00, 21:00 по 15 минут — проверка всех пар «вызов-ответ». Вне окон — только аварийные сигналы (3 костра, дробь барабана, SOS). Кто на вахте — знает всё поселение; пропуск окна без причины = разбор. Расписание вывешено у каждого узла.">
+<rect x="520" y="100" width="416" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="124" fill="#B39DDB" font-size="12" font-weight="bold">2 · ОКНА СВЯЗИ</text>
+<text x="536" y="146" fill="#D6E3F0" font-size="11">07:00 / 13:00 / 21:00 — по 15 мин, перекличка всех пар</text>
+<text x="536" y="164" fill="#D6E3F0" font-size="11">вне окон: только АВАРИЯ (3 огня, дробь, SOS)</text>
+<text x="536" y="182" fill="#D6E3F0" font-size="11">вахтенный записывает: кто, когда, что принял/передал</text>
+<text x="536" y="202" fill="#8fa6bf" font-size="11">нет ответа 2 окна подряд = высылают бегуна</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Шифр: простой и сменяемый" data-note="Все каналы открыты (дым видят все, провод слушается отводком). Минимум: книжный шифр — у обеих сторон одна книга, сообщение = страницы/строки/слова («127-4-3 = стр.127, 4-я строка, 3-е слово»). Ключ меняется раз в сезон и после любой утечки. Сигналы тревоги — отдельный короткий код (10-07).">
+<rect x="520" y="240" width="416" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="264" fill="#B39DDB" font-size="12" font-weight="bold">3 · КНИЖНЫЙ ШИФР</text>
+<text x="536" y="286" fill="#D6E3F0" font-size="11">«127-4-3»: стр. 127, строка 4, слово 3 общей книги</text>
+<text x="536" y="304" fill="#D6E3F0" font-size="11">книга одна на пару, экземпляр не покидает узел</text>
+<text x="536" y="322" fill="#D6E3F0" font-size="11">смена ключа: сезон / после утечки / после пленения узла</text>
+<text x="536" y="344" fill="#8fa6bf" font-size="11">аварийные коды — отдельно, коротко, знают все</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Журнал связи" data-note="У каждого узла тетрадь: дата/время, канал, корреспондент, текст (или код), кто передал/принял, подтверждение QSL. Через месяц журнал = статистика: какой канал когда работал, где провалы, кто молчуны. Разбор сбоев — по журналу, не по памяти. Хранить сухо (05-медицина, бумага боится влаги).">
+<rect x="60" y="310" width="420" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="334" fill="#B39DDB" font-size="12" font-weight="bold">4 · ЖУРНАЛ (форма строки)</text>
+<g font-size="11" fill="#D6E3F0">
+<text x="76" y="358">дата | время | канал | кто | текст/код | QSL</text>
+<text x="76" y="378">14.06 | 07:02 | барабан | вост.пост | 3-кор. | да</text>
+<text x="76" y="398">14.06 | 07:04 | гелиограф | мельница | 127-4-3 | да</text>
+<text x="76" y="418" fill="#8fa6bf">сухо, одна тетрадь на узел, разбор сбоев по записям</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="5" data-name="План «Б»: когда всё упало" data-note="Иерархия деградации: провод → свет/звук → дым → сигнальные точки (заранее согласованные места: костёр-маяк = «живы») → бегун по маршруту → встреча в точке сбора (заранее назначенное место и время: «полдень у брода»). Каждый знает свой следующий шаг БЕЗ команды: связь умерла — действует план.">
+<path d="M60 490 h836" stroke="#31506f" stroke-width="2"/>
+<g fill="#B39DDB">
+<circle cx="90" cy="490" r="7"/><circle cx="240" cy="490" r="7"/><circle cx="400" cy="490" r="7"/><circle cx="560" cy="490" r="7"/><circle cx="720" cy="490" r="7"/><circle cx="866" cy="490" r="7"/>
+</g>
+<g font-size="10.5" fill="#8fa6bf" text-anchor="middle">
+<text x="90" y="514">провод</text><text x="240" y="514">свет/звук</text><text x="400" y="514">дым</text><text x="560" y="514">маяки «живы»</text><text x="720" y="514">бегун</text><text x="866" y="514">точка сбора</text>
+</g>
+<text x="60" y="540" fill="#8fa6bf" font-size="11">деградация каналов слева направо; «точка сбора»: место и время известны всем заранее (полдень у брода)</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="560" width="876" height="70" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="584" fill="#B39DDB" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="76" y="606" fill="#D6E3F0" font-size="11">1 матрица каналов · 2 окна связи/вахты · 3 книжный шифр · 4 журнал · 5 план «Б» и точка сбора</text>
+<text x="76" y="624" fill="#8fa6bf" font-size="11">10-10 · Источники: Wikipedia (Semaphore, Signals), практика аварийной связи (ARES/RACES)</text>
+</g>
+
+<rect x="520" y="380" width="416" height="90" fill="#2a1214" stroke="#FF7B93" stroke-width="2" rx="6"/>
+<text x="536" y="404" fill="#FF7B93" font-size="12" font-weight="bold">STOP! ЛОЖНЫЕ СИГНАЛЫ</text>
+<text x="536" y="426" fill="#F3D9DD" font-size="11">сигнал бедствия (3 костра/SOS) — только реальная угроза:</text>
+<text x="536" y="444" fill="#F3D9DD" font-size="11">ложный вызов бросает всех на поиск и учит игнорировать</text>
+<text x="536" y="462" fill="#F3D9DD" font-size="11">настоящие сигналы — цена вопроса: чья-то жизнь</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<script>
+(() => {
+  document.querySelectorAll('.asm').forEach(box => {
+    const svg = box.querySelector('svg');
+    if (!svg) return;
+    const steps = Array.from(svg.querySelectorAll('.asm-step'));
+    const dim = svg.querySelector('.dim-layer');
+    const cap = box.querySelector('.asm-cap');
+    const cnt = box.querySelector('.asm-cnt');
+    if (!steps.length) return;
+    let i = 0;
+    const show = k => {
+      i = Math.max(0, Math.min(steps.length - 1, k));
+      steps.forEach((s, j) => { s.style.opacity = j === i ? '1' : (j < i ? '0.35' : '0'); });
+      const st = steps[i];
+      cap.textContent = (i + 1) + '. ' + (st.dataset.name || '') + ' — ' + (st.dataset.note || '');
+      cnt.textContent = 'деталь ' + (i + 1) + ' из ' + steps.length;
+    };
+    box.querySelector('.asm-prev').addEventListener('click', () => show(i - 1));
+    box.querySelector('.asm-next').addEventListener('click', () => show(i + 1));
+    const db = box.querySelector('.asm-dim');
+    if (db && dim) db.addEventListener('click', () => {
+      dim.style.display = dim.style.display === 'none' ? '' : 'none';
+    });
+    show(0);
+  });
+})();
+</script>
+<!-- ASM-BLOCK-END -->
 <section id="quiz" class="reveal">
   <div class="kicker">Проверка</div>
   <h2>Мини-квиз</h2>

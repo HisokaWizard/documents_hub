@@ -156,6 +156,16 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+.asm{margin:30px 0;padding:16px 16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.asm-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.asm-title{font-family:var(--font-mono);color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.06em}
+.asm-cnt{color:var(--muted);font-family:var(--font-mono);font-size:13px}
+.asm-svg svg{width:100%;height:auto;display:block;border-radius:10px}
+.asm-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.asm-cap{margin:14px 0 0;color:var(--ink);font-size:15.5px;line-height:1.6;min-height:48px}
+.asm-step{transition:opacity .45s ease}
+@media (prefers-reduced-motion: reduce){.asm-step{transition:none}}
 </style>
 </head>
 <body>
@@ -375,6 +385,1402 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   <div class="note warn"><b>Сыромять vs дублёная:</b> сыромятная кожа (просто высушенная без дубления) каменеет от воды и гниёт — годится только на жёсткие ремни/стяжки. Вся одежда и мягкое — только продубленное и прокопчённое.</div>
 </section>
 
+<!-- ASM-BLOCK-START -->
+<section id="drawA" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга I: ткань и нить</h2>
+  <p class="lead">Физика одежды, полный цикл льна, канаты и швейный набор: из чего на самом деле сделана одежда. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./06-ukrytie-odezhda-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm01">
+  <div class="asm-head"><span class="asm-title">06-01 · ФИЗИКА ОДЕЖДЫ: слои и пять каналов утечки</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw601" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid601" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid601)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-01 · ФИЗИКА ОДЕЖДЫ: слои и пять каналов утечки</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">одежда не греет — она держит СВОЙ воздух · мокрая одежда = −90% изоляции (вода проводит тепло в 25 раз лучше воздуха)</text>
+
+<g class="asm-step" data-n="1" data-name="Тело и каналы потерь" data-note="Тело — печка на 100 Вт в покое. Теряет тепло пятью путями: излучение (~60% на морозе), конвекция (ветер!), теплопроводность (контакт с холодным), испарение (пот), дыхание. Одежда бьёт по первым трём.">
+<circle cx="180" cy="150" r="34" fill="#e8c8a0"/>
+<rect x="150" y="184" width="60" height="120" rx="16" fill="#e8c8a0"/>
+<rect x="152" y="304" width="22" height="90" fill="#e8c8a0"/>
+<rect x="186" y="304" width="22" height="90" fill="#e8c8a0"/>
+<g stroke="#FF7B93" stroke-width="2.5" fill="none">
+<path d="M222 140 q30 -10 44 -26" marker-end="url(#arw601)"/>
+<path d="M216 200 q34 -4 48 -14"/>
+<path d="M136 200 q-34 -4 -48 -14"/>
+<path d="M170 400 q-14 22 -6 36"/>
+</g>
+<text x="270" y="110" fill="#FF7B93" font-size="11">излучение</text>
+<text x="270" y="182" fill="#FF7B93" font-size="11">конвекция (ветер ×5)</text>
+<text x="30" y="182" fill="#FF7B93" font-size="11">испарение</text>
+<text x="120" y="450" fill="#FF7B93" font-size="11">проводимость (земля!)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Слой 1 — базовый (отвод)" data-note="К телу — то, что ОТВОДИТ пот, а не впитывает: шерсть (лучшее: греет даже мокрая), синтетика со свалки. ХЛОПОК — враг: намок, остыл, не высох = гипотермия. «Cotton kills» — не фигура речи.">
+<path d="M150 184 h60 v120 h-60 Z" fill="none" stroke="#7BC96F" stroke-width="0"/>
+<rect x="146" y="184" width="68" height="120" rx="14" fill="none" stroke="#7BC96F" stroke-width="3" stroke-dasharray="6 4"/>
+<path d="M214 230 q26 0 34 -18" stroke="#7BC96F" stroke-width="2.5" fill="none" marker-end="url(#arw601)"/>
+<text x="270" y="222" fill="#7BC96F" font-size="12">1 базовый: шерсть/синтетика,</text>
+<text x="270" y="238" fill="#7BC96F" font-size="12">пот уходит НАРУЖУ</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Слой 2 — утепляющий (воздух)" data-note="Флис, шерстяной свитер, мех, ватник: задача — задержать воздух в порах. Чем больше сухого воздуха на кг веса — тем теплее. Два тонких слоя теплее одного толстого (между ними ещё прослойка).">
+<rect x="140" y="178" width="80" height="132" rx="18" fill="none" stroke="#E07A5F" stroke-width="3" stroke-dasharray="2 5"/>
+<text x="270" y="270" fill="#E07A5F" font-size="12">2 утепление: флис/шерсть/мех —</text>
+<text x="270" y="286" fill="#E07A5F" font-size="12">держит неподвижный воздух</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Слой 3 — штормовой (ветер/вода)" data-note="Плотная ткань от ветра (брезент, промасленная ткань, плотная шерсть). Ветер 10 м/с при −5 °C ощущается как −15: сдувает тёплый пограничный слой. Полная непромокаемость без мембран = парник: пот не уходит, мокнешь изнутри.">
+<rect x="134" y="172" width="92" height="144" rx="22" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<path d="M60 200 q40 0 66 12 M50 240 q44 0 76 8" stroke="#93B5CF" stroke-width="2.5" fill="none" marker-end="url(#arw601)"/>
+<text x="270" y="316" fill="#93B5CF" font-size="12">3 штормовка: ветер не продувает,</text>
+<text x="270" y="332" fill="#93B5CF" font-size="12">но пар наружу выпускает</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Изоляция снизу" data-note="Земля крадёт тепло в 50–100 раз быстрее воздуха: коврик/лапник 10–15 см, лёжа — подстилка 30–45 см. Спать на голой земле = гарантированная гипотермия даже летом.">
+<rect x="120" y="396" width="140" height="16" rx="4" fill="#7BC96F"/>
+<rect x="120" y="412" width="140" height="10" fill="#5c6a72"/>
+<text x="270" y="400" fill="#7BC96F" font-size="12">коврик+лапник: лёжа 30–45 см,</text>
+<text x="270" y="416" fill="#7BC96F" font-size="12">сидя — хоть на бревне, но не на земле</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Шкала clo: сколько чего держит" data-note="1 clo = комфорт сидя при 21 °C. Ориентиры: рубашка 0,15 · свитер шерсть 0,4–0,8 · флис толстый 0,8–1,2 · куртка пух/ватник 1,5–2,5 · меховая парка 2,5–4. Сумма слоёв ≈ сумма clo. Цель зимой: 2,5–4 clo.">
+<rect x="560" y="420" width="376" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="444" fill="#E07A5F" font-size="13" font-weight="bold">CLO (тепловое сопротивление)</text>
+<rect x="576" y="458" width="30" height="16" fill="#93B5CF"/><text x="614" y="471" fill="#D6E3F0" font-size="12">рубашка — 0,15</text>
+<rect x="576" y="480" width="90" height="16" fill="#93B5CF"/><text x="674" y="493" fill="#D6E3F0" font-size="12">шерстяной свитер — 0,4–0,8</text>
+<rect x="576" y="502" width="130" height="16" fill="#93B5CF"/><text x="714" y="515" fill="#D6E3F0" font-size="12">толстый флис — 0,8–1,2</text>
+<rect x="576" y="524" width="220" height="16" fill="#E07A5F"/><text x="804" y="537" fill="#D6E3F0" font-size="12">пуховик/ватник — 1,5–2,5</text>
+<rect x="576" y="546" width="300" height="16" fill="#7BC96F"/><text x="576" y="582" fill="#D6E3F0" font-size="12">меховая парка — 2,5–4 · зима: цель 2,5–4 clo</text>
+</g>
+
+<g class="dim-layer">
+<text x="560" y="120" fill="#E07A5F" font-size="13" font-weight="bold">ПРАВИЛА СЛОЁВ</text>
+<text x="560" y="146" fill="#D6E3F0" font-size="12">мокрое не греет: вспотел — сними слой ДО пота</text>
+<text x="560" y="166" fill="#D6E3F0" font-size="12">замёрз — двигайся, добавь слой, поешь (еда = топливо печки)</text>
+<text x="560" y="186" fill="#D6E3F0" font-size="12">голова/шея/кисти: до 30% потерь — шапка обязательна</text>
+<text x="560" y="206" fill="#FF7B93" font-size="12">дрожь = последний поезд: до неё не доводить</text>
+<text x="560" y="232" fill="#8fa6bf" font-size="12">ветер −5 °C + 10 м/с ощущается как −15 °C</text>
+<text x="560" y="252" fill="#8fa6bf" font-size="12">влажность та же история: сырой холод злее сухого</text>
+</g>
+
+<rect x="560" y="290" width="376" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="312" fill="#E07A5F" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="576" y="334" fill="#D6E3F0" font-size="12">1 каналы потерь · 2 базовый слой · 3 утепление</text>
+<text x="576" y="352" fill="#D6E3F0" font-size="12">4 штормовка · 5 изоляция снизу · 6 шкала clo</text>
+<text x="576" y="370" fill="#FF7B93" font-size="12">STOP: хлопок в холод, сон на голой земле</text>
+
+<rect x="24" y="560" width="500" height="66" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="40" y="582" fill="#8fa6bf" font-size="12">Rebuild · Модуль 06 Укрытие и одежда · лист 06-01</text>
+<text x="40" y="602" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Clo unit, Layering), Stanford EHS, MedlinePlus</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm02">
+  <div class="asm-head"><span class="asm-title">06-02 · ЛЁН/КРАПИВА: от стебля до нити — полный цикл</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw602" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid602" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+<pattern id="water602" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 q3 -3 6 0 t6 0" fill="none" stroke="#2e5d8a" stroke-width="1.2"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid602)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-02 · ЛЁН/КРАПИВА: от стебля до нити — полный цикл</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">шесть стадий, 3–5 недель · волокно живёт в КОРЕ стебля, сердцевина — отход (костра)</text>
+
+<g class="asm-step" data-n="1" data-name="Теребление (сбор)" data-note="Лён НЕ косят — выдёргивают с корнем (теребят): волокно идёт до самого низа стебля. Собирают при пожелтении нижних коробочек, сушат в снопах стоя. Крапиву берут в июле-августе, стебли 1,5–2,5 м.">
+<g stroke="#7BC96F" stroke-width="3">
+<path d="M110 250 V150 M130 250 V140 M150 250 V155 M170 250 V145"/>
+</g>
+<g fill="#B8D94F">
+<circle cx="110" cy="146" r="6"/><circle cx="130" cy="136" r="6"/><circle cx="150" cy="151" r="6"/><circle cx="170" cy="141" r="6"/>
+</g>
+<path d="M96 252 h90" stroke="#8fa6bf" stroke-width="2"/>
+<path d="M140 268 v22" stroke="#E07A5F" stroke-width="3" marker-end="url(#arw602)"/>
+<text x="60" y="310" fill="#8fa6bf" font-size="12">с корнем, снопами,</text>
+<text x="60" y="326" fill="#8fa6bf" font-size="12">сушка стоя</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Мочка (реттинг)" data-note="Стебли в воде (пруд/бочка с гнётом) 5–14 дней: бактерии съедают клей (пектин), держащий кору. Признак готовности: стебель ломается с сухим треском, кора снимается чулком. Воняет ужасно — это норма. Передержал — волокно гниёт.">
+<rect x="60" y="350" width="200" height="110" rx="8" fill="url(#water602)"/>
+<rect x="60" y="350" width="200" height="110" rx="8" fill="none" stroke="#4d9fe8" stroke-width="2.5"/>
+<g stroke="#7BC96F" stroke-width="4">
+<path d="M84 440 V370 M112 444 V374 M140 440 V368 M168 444 V372 M196 440 V370 M224 442 V372"/>
+</g>
+<rect x="80" y="356" width="160" height="14" fill="#5c6a72" opacity="0.8"/>
+<text x="60" y="486" fill="#8fa6bf" font-size="12">гнёт сверху · 5–14 дней · ломкий треск = готово</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Сушка и мятьё (трепало)" data-note="Просушить снопы до хруста. Мялка/трепало: стебель ломают поперёк — костра (деревянная сердцевина) крошится и вываливается, волокно остаётся. Альтернатива без мялки: бить палкой по разложенным стеблям.">
+<g stroke="#c99b6a" stroke-width="6" stroke-linecap="round">
+<path d="M320 200 h140"/>
+</g>
+<path d="M330 216 l30 -32 h80 l30 32" fill="none" stroke="#8fa6bf" stroke-width="4"/>
+<g fill="#5c4f3a">
+<circle cx="352" cy="230" r="4"/><circle cx="380" cy="236" r="3"/><circle cx="404" cy="228" r="4"/><circle cx="430" cy="234" r="3"/>
+</g>
+<text x="320" y="260" fill="#8fa6bf" font-size="12">мялка: костра крошится,</text>
+<text x="320" y="276" fill="#8fa6bf" font-size="12">волокно целое</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Трепание (scutching)" data-note="Деревянным ножом-скребком счищают остатки костры, ударяя по пучку вдоль волокон. Выход — «длинное волокно» (горсть блестящих нитей 40–90 см). Короткий очёс — на верёвки и набивку.">
+<g stroke="#B8D94F" stroke-width="2.5">
+<path d="M520 150 v120 M528 150 v120 M536 150 v120 M544 150 v120 M552 150 v120"/>
+</g>
+<path d="M570 170 l40 100" stroke="#c99b6a" stroke-width="10" stroke-linecap="round"/>
+<text x="500" y="296" fill="#8fa6bf" font-size="12">скребок вдоль пучка,</text>
+<text x="500" y="312" fill="#8fa6bf" font-size="12">костра осыпается</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Чесание (hackling)" data-note="Гребни от редкого к частому: распутать, удалить очёс, уложить волокна параллельно. Железные гребни (гвозди в доске) или костяные. После частого гребня — «кудель»: лента готовая к прядению.">
+<g stroke="#93B5CF" stroke-width="2">
+<path d="M660 200 v-40 M672 200 v-46 M684 200 v-40 M696 200 v-46 M708 200 v-40 M720 200 v-46"/>
+</g>
+<rect x="650" y="200" width="80" height="14" fill="#5c6a72"/>
+<g stroke="#B8D94F" stroke-width="2" opacity="0.9">
+<path d="M660 196 q40 -30 90 -20 M666 200 q40 -22 92 -12"/>
+</g>
+<text x="640" y="246" fill="#8fa6bf" font-size="12">редкий → частый гребень</text>
+<text x="640" y="262" fill="#8fa6bf" font-size="12">выход: кудель</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Прядение (веретено)" data-note="Веретено с пряслицем: вытягивай кудель левой, крути правой — скрутка бежит вверх и превращает ленту в нить. Нить наматывается на веретено. Производительность: 50–100 м/час у новичка — на рубаху уйдёт неделя чистого прядения.">
+<path d="M820 340 v120" stroke="#c99b6a" stroke-width="5"/>
+<circle cx="820" cy="430" r="26" fill="#5c6a72" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M820 340 q-40 -30 -80 -20" stroke="#B8D94F" stroke-width="2.5" fill="none"/>
+<path d="M830 352 a14 14 0 1 0 -20 0" fill="none" stroke="#E07A5F" stroke-width="2.5" marker-end="url(#arw602)"/>
+<text x="770" y="306" fill="#8fa6bf" font-size="12">кудель → вытяжка</text>
+<text x="770" y="322" fill="#8fa6bf" font-size="12">→ скрутка → нить</text>
+<text x="846" y="440" fill="#8fa6bf" font-size="12">пряслице</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="510" width="876" height="116" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="534" fill="#E07A5F" font-size="13" font-weight="bold">ЦИФРЫ ЦИКЛА</text>
+<text x="76" y="556" fill="#D6E3F0" font-size="12">1 м² грядки льна ≈ 100–200 г волокна ≈ 800–1600 м нити · рубаха ≈ 3–5 км нити</text>
+<text x="76" y="576" fill="#D6E3F0" font-size="12">весь цикл (поле → нить): 3–5 недель работы · альтернативы: крапива (дичком), конопля, липовое лыко (кора)</text>
+<text x="76" y="596" fill="#FF7B93" font-size="12">мочка в стоячей воде = сероводород: не дышать над бочкой вблизи, не в питьевом водоёме</text>
+<text x="76" y="616" fill="#8fa6bf" font-size="12">лыко (липа): кора снята в мае-июне, мочка 1–2 недели → прочные верёвки и лапти без прядения</text>
+</g>
+
+<rect x="560" y="80" width="376" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="102" fill="#E07A5F" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="576" y="124" fill="#D6E3F0" font-size="12">1 теребление · 2 мочка · 3 мятьё</text>
+<text x="576" y="143" fill="#D6E3F0" font-size="12">4 трепание · 5 чесание · 6 прядение</text>
+<text x="576" y="165" fill="#8fa6bf" font-size="12">волокно льна: 20–90 см, прочнее хлопка,</text>
+<text x="576" y="183" fill="#8fa6bf" font-size="12">гладкое, антибактериальное — но мнётся и</text>
+<text x="576" y="200" fill="#8fa6bf" font-size="12">не тянется (крой свободный!)</text>
+
+<rect x="280" y="80" width="240" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="296" y="102" fill="#E07A5F" font-size="13" font-weight="bold">ЧТО ДЕЛАТЬ ИЗ ЧЕГО</text>
+<text x="296" y="124" fill="#D6E3F0" font-size="12">длинное волокно → нить,</text>
+<text x="296" y="142" fill="#D6E3F0" font-size="12">ткань, шитьё</text>
+<text x="296" y="164" fill="#D6E3F0" font-size="12">очёс → верёвки (06-03),</text>
+<text x="296" y="182" fill="#D6E3F0" font-size="12">набивка, трут</text>
+<text x="296" y="200" fill="#D6E3F0" font-size="12">костра → подстилка скоту</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm03">
+  <div class="asm-head"><span class="asm-title">06-03 · ВЕРЁВКИ И КАНАТЫ: крути правильно — не порвётся</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw603" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid603" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid603)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-03 · ВЕРЁВКИ И КАНАТЫ: крути правильно — не порвётся</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">волокно → нить → прядь → канат · скрутки ЧЕРЕДУЮТСЯ (Z-S-Z), иначе всё распускается</text>
+
+<g class="asm-step" data-n="1" data-name="Волокно → нить" data-note="Пучок волокон (лён 06-02, крапива, липовое лыко, солома, сухожилия, найденный шпагат) скручивается в нить. Скрутка — одна и та же у всех нитей партии: иначе канат поведёт.">
+<g stroke="#B8D94F" stroke-width="2">
+<path d="M80 180 q30 -12 60 0 q30 12 60 0 M80 196 q30 -12 60 0 q30 12 60 0 M80 212 q30 -12 60 0 q30 12 60 0"/>
+</g>
+<path d="M210 196 h60" stroke="#E07A5F" stroke-width="3" marker-end="url(#arw603)"/>
+<path d="M280 180 q20 16 0 32 M288 178 q26 18 0 36" stroke="#E07A5F" stroke-width="3" fill="none"/>
+<text x="80" y="248" fill="#8fa6bf" font-size="12">Z-скрутка (по часовой, как буква Z наклон)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Правило чередования скруток" data-note="Нити (Z) скручивают в прядь ПРОТИВ — (S), пряди скручивают в канат снова ПРОТИВ — (Z). Каждая скрутка держит предыдущую: канат не распускается сам и равномерен под нагрузкой.">
+<g stroke="#E07A5F" stroke-width="3" fill="none">
+<path d="M380 160 q-24 20 0 40 q24 20 0 40"/>
+<path d="M396 160 q-24 20 0 40 q24 20 0 40"/>
+</g>
+<path d="M430 200 h50" stroke="#8fa6bf" stroke-width="2" marker-end="url(#arw603)"/>
+<g stroke="#93B5CF" stroke-width="3" fill="none">
+<path d="M500 160 q24 20 0 40 q-24 20 0 40"/>
+<path d="M516 160 q24 20 0 40 q-24 20 0 40"/>
+</g>
+<path d="M550 200 h50" stroke="#8fa6bf" stroke-width="2" marker-end="url(#arw603)"/>
+<g stroke="#7BC96F" stroke-width="4" fill="none">
+<path d="M620 155 q-28 22 0 45 q28 22 0 45"/>
+<path d="M638 155 q-28 22 0 45 q28 22 0 45"/>
+<path d="M656 155 q-28 22 0 45 q28 22 0 45"/>
+</g>
+<text x="356" y="270" fill="#E07A5F" font-size="12">нить Z</text>
+<text x="476" y="270" fill="#93B5CF" font-size="12">прядь S</text>
+<text x="600" y="270" fill="#7BC96F" font-size="12">канат Z (3 пряди)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Свивка трёх прядей" data-note="Классика: три пряди на крючьях, скрутить каждую отдельно до упора, свести вместе под натяжением — они сами обвиваются в канат. Один держит середину (вертлюг), двое крутят. Равное натяжение = ровный канат.">
+<g stroke="#7BC96F" stroke-width="5" fill="none">
+<path d="M720 130 q30 34 -6 44 q-36 10 -6 44 q30 34 -6 44"/>
+<path d="M760 130 q30 34 -6 44 q-36 10 -6 44 q30 34 -6 44"/>
+<path d="M800 130 q30 34 -6 44 q-36 10 -6 44 q30 34 -6 44"/>
+</g>
+<circle cx="760" cy="106" r="14" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<text x="700" y="290" fill="#8fa6bf" font-size="12">крючья/вертлюг:</text>
+<text x="700" y="306" fill="#8fa6bf" font-size="12">скрутка под натяжением</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Толщина и прочность" data-note="Прочность ≈ площади сечения: канат вдвое толще — вчетверо прочнее. Ориентиры для льняного/крапивного: Ø4 мм ~200 кг · Ø8 мм ~800 кг · Ø12 мм ~1800 кг (НОСИТЬ человека: только с запасом ×10, т.е. Ø12+ и только страховка груза).">
+<circle cx="120" cy="380" r="8" fill="none" stroke="#B8D94F" stroke-width="4"/>
+<circle cx="170" cy="380" r="14" fill="none" stroke="#B8D94F" stroke-width="5"/>
+<circle cx="236" cy="380" r="20" fill="none" stroke="#B8D94F" stroke-width="6"/>
+<text x="96" y="430" fill="#8fa6bf" font-size="11">4 мм</text>
+<text x="146" y="430" fill="#8fa6bf" font-size="11">8 мм</text>
+<text x="208" y="430" fill="#8fa6bf" font-size="11">12 мм</text>
+<text x="280" y="368" fill="#8fa6bf" font-size="12">~200 кг</text>
+<text x="280" y="386" fill="#8fa6bf" font-size="12">~800 кг</text>
+<text x="280" y="404" fill="#8fa6bf" font-size="12">~1800 кг</text>
+<text x="96" y="452" fill="#FF7B93" font-size="12">людей не вешать: ×10 запас,</text>
+<text x="96" y="468" fill="#FF7B93" font-size="12">мокрый −30%, узел −40%!</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Марка (бандаж) и огон" data-note="Концы обматывают ниткой (марка) и пропитывают воском/дёгтем — иначе распустится. Петля-огон вплётается (пробивка прядей) и служит вечно; петля узлом теряет 40% прочности — где можно, плети, а не вяжи.">
+<g stroke="#E07A5F" stroke-width="5" fill="none">
+<path d="M420 380 h120 q40 0 40 30 q0 30 -40 30 h-120"/>
+</g>
+<g stroke="#B8D94F" stroke-width="2">
+<path d="M520 376 v10 M530 376 v10 M540 376 v10"/>
+</g>
+<text x="420" y="466" fill="#8fa6bf" font-size="12">марка + воск/дёготь · огон вместо узла</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Тест и хранение" data-note="Каждую партию — на разрыв с грузом ×1,5 от рабочего (не над собой!). Хранить в сухости, от солнца и грызунов; дёготь/воск продлевают жизнь. Гниль, плесень, жёсткость на изгибе — в утиль, не в дело.">
+<rect x="640" y="350" width="296" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="374" fill="#E07A5F" font-size="12" font-weight="bold">6 · КОНТРОЛЬ</text>
+<text x="656" y="398" fill="#D6E3F0" font-size="12">разрыв-тест ×1,5 рабочего груза</text>
+<text x="656" y="418" fill="#D6E3F0" font-size="12">осмотр перед каждым использованием</text>
+<text x="656" y="438" fill="#D6E3F0" font-size="12">сухо, тень, дёготь · гниль = утиль</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="530" fill="#E07A5F" font-size="13" font-weight="bold">ЗАПАС ПРОЧНОСТИ</text>
+<text x="60" y="554" fill="#D6E3F0" font-size="12">груз: ×5 · подъём людей (не в курсе, но если жизнь зависит): ×10–15</text>
+<text x="60" y="574" fill="#D6E3F0" font-size="12">узел съедает до 40–50% прочности — выбирай «мягкие» (восьмёрка, булинь)</text>
+<text x="60" y="594" fill="#D6E3F0" font-size="12">мокрая верёвка −20–30% (кроме нейлона со свалки: он воду любит меньше)</text>
+<text x="60" y="614" fill="#D6E3F0" font-size="12">cинтетика со свалки (буксировочные тросы, альпинизм) — сокровище: ×3–5 прочнее</text>
+</g>
+
+<rect x="640" y="80" width="296" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="102" fill="#E07A5F" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="656" y="124" fill="#D6E3F0" font-size="12">1 нить Z · 2 чередование Z-S-Z</text>
+<text x="656" y="143" fill="#D6E3F0" font-size="12">3 свивка трёх прядей</text>
+<text x="656" y="162" fill="#D6E3F0" font-size="12">4 толщины/прочность · 5 марка+огон</text>
+<text x="656" y="180" fill="#D6E3F0" font-size="12">6 тест и хранение</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm04">
+  <div class="asm-head"><span class="asm-title">06-04 · ИГЛЫ, ШИЛЬЯ, НАПЁРСТКИ: швейный набор с нуля</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw604" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid604" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid604)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-04 · ИГЛЫ, ШИЛЬЯ, НАПЁРСТКИ: швейный набор с нуля</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">кость, проволока, гвоздь · ушко — самое сложное: сверлится ДО закалки/шлифовки</text>
+
+<g class="asm-step" data-n="1" data-name="Костяная игла" data-note="Из трубчатой кости (птица/мелкое животное): расколоть, обточить о камень до игольной формы. Ушко: два отверстия рядом, прокол шилом/кремнем, перемычку между ними снять. Длина 5–9 см, толщина 2–3 мм — для кожи и грубой ткани.">
+<path d="M80 180 L300 168 L306 176 L300 184 L80 194 Q66 187 80 180" fill="#e8dcb8" stroke="#D6E3F0" stroke-width="2"/>
+<circle cx="286" cy="176" r="3" fill="#0B1B2E"/>
+<circle cx="274" cy="177" r="3" fill="#0B1B2E"/>
+<path d="M276 179 L285 178" stroke="#0B1B2E" stroke-width="3"/>
+<text x="80" y="224" fill="#8fa6bf" font-size="12">кость: два прокола, перемычку снять —</text>
+<text x="80" y="240" fill="#8fa6bf" font-size="12">овальное ушко не колется</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Игла из проволоки/гвоздя" data-note="Проволока 1–2 мм (скрепки, тросик, пружина): расплющить один конец молотком, просверлить/проколоть ушко (раскалив и проколов шилом — проще), заточить другой конец на камне. Гвоздь: откусить шляпку — готовое шило.">
+<path d="M80 300 L320 292" stroke="#93B5CF" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="304" cy="292" rx="8" ry="3.5" fill="#0B1B2E" stroke="#93B5CF" stroke-width="1.5"/>
+<path d="M320 292 l18 -1" stroke="#D6E3F0" stroke-width="2"/>
+<text x="80" y="332" fill="#8fa6bf" font-size="12">расплющить → ушко (прокол по горячему)</text>
+<text x="80" y="348" fill="#8fa6bf" font-size="12">→ заточка на камне → закалка в масле (опция)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Шило" data-note="Для кожи и толстых слоёв: сначала ПРОКОЛ шилом, потом игла. Гранёное шило (из гвоздя/напильника) рвёт ткань меньше круглого. Шило + восковая нить = седельный шов по коже без машинки.">
+<path d="M380 280 l140 -30" stroke="#c99b6a" stroke-width="10" stroke-linecap="round"/>
+<path d="M520 250 l50 -10" stroke="#93B5CF" stroke-width="6"/>
+<path d="M570 240 l26 -5" stroke="#D6E3F0" stroke-width="2.5"/>
+<text x="380" y="316" fill="#8fa6bf" font-size="12">гранёное жало: прокол без разрыва волокна</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Напёрсток" data-note="Из кости, кожи в 4 слоя, монеты с бортиком, жести. Защищает среднюю фалангу: толстая кожа и войлок прошиваются только с напёрстком — иначе кровавые мозоли к вечеру.">
+<path d="M680 260 q0 -40 40 -40 q40 0 40 40 v20 h-80 Z" fill="#5c6a72" stroke="#D6E3F0" stroke-width="2.5"/>
+<g fill="#0B1B2E">
+<circle cx="700" cy="244" r="2.5"/><circle cx="720" cy="240" r="2.5"/><circle cx="740" cy="244" r="2.5"/>
+<circle cx="700" cy="260" r="2.5"/><circle cx="720" cy="256" r="2.5"/><circle cx="740" cy="260" r="2.5"/>
+</g>
+<text x="660" y="310" fill="#8fa6bf" font-size="12">вмятины-упор: игла не соскальзывает</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Нитки: навощить!" data-note="Лён/крапива/сухожилие + воск: нить протянуть через пчелиный воск — не путается, не гниёт, легче входит в ушко и ткань. Сухожилия (из ног/спины оленя) расщепить на волокна: при высыхании стягивают шов намертво — для обуви и ножен.">
+<path d="M400 380 q60 -30 120 0 q60 30 120 0" stroke="#B8D94F" stroke-width="3" fill="none"/>
+<rect x="660" y="360" width="50" height="34" rx="8" fill="#e8c84a" opacity="0.9"/>
+<path d="M700 376 h60" stroke="#B8D94F" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="400" y="428" fill="#8fa6bf" font-size="12">нить через воск: гладкая, крепкая, не гниёт</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Иглы: размеры и хранение" data-note="Набор: толстая (кожа, 5–9 см), средняя (ткань, 4–5 см), тонкая (заплатки, из проволоки). Хранить в кости-игольнице/пробке, воткнутыми в ткань — ржавая или сломанная игла = испорченная работа.">
+<g stroke="#93B5CF" stroke-width="4" stroke-linecap="round">
+<path d="M420 480 l100 -6"/><path d="M420 500 l80 -4"/><path d="M420 520 l60 -3"/>
+</g>
+<text x="530" y="482" fill="#8fa6bf" font-size="11">кожа</text>
+<text x="510" y="502" fill="#8fa6bf" font-size="11">ткань</text>
+<text x="490" y="522" fill="#8fa6bf" font-size="11">заплатки</text>
+</g>
+
+<g class="dim-layer">
+<rect x="620" y="440" width="316" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="464" fill="#E07A5F" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="636" y="486" fill="#D6E3F0" font-size="12">1 костяная игла · 2 проволочная</text>
+<text x="636" y="505" fill="#D6E3F0" font-size="12">3 шило · 4 напёрсток</text>
+<text x="636" y="524" fill="#D6E3F0" font-size="12">5 вощение нити · 6 набор/хранение</text>
+<text x="636" y="546" fill="#FF7B93" font-size="12">STOP: иглы в чехле, не в одежде на себе;</text>
+<text x="636" y="562" fill="#FF7B93" font-size="12">укол ржавым = столбняк-риск (модуль 05)</text>
+</g>
+
+<rect x="620" y="80" width="316" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="102" fill="#E07A5F" font-size="13" font-weight="bold">МАТЕРИАЛЫ</text>
+<text x="636" y="124" fill="#D6E3F0" font-size="12">кость, проволока, скрепки, гвозди,</text>
+<text x="636" y="142" fill="#D6E3F0" font-size="12">найденные иглы (сокровище!), воск,</text>
+<text x="636" y="160" fill="#D6E3F0" font-size="12">сухожилия, лён/крапива (06-02)</text>
+<text x="636" y="182" fill="#8fa6bf" font-size="12">время на иглу: кость ~1 ч, проволока ~20 мин</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm05">
+  <div class="asm-head"><span class="asm-title">06-05 · ЧЕТЫРЕ ШВА, КОТОРЫХ ХВАТИТ НА ВСЁ</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw605" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid605" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid605)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-05 · ЧЕТЫРЕ ШВА, КОТОРЫХ ХВАТИТ НА ВСЁ</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">срез ткани сверху · стежок 3–5 мм · каждый шов — свой профиль нагрузки</text>
+
+<g class="asm-step" data-n="1" data-name="Смёточный (running stitch)" data-note="Игла ныряет вперёд одинаковыми стежками. Держит слабо — это ВРЕМЕННЫЙ шов: разметка, наживка перед основным швом, сборки. Шаг 5–8 мм.">
+<rect x="60" y="110" width="400" height="70" fill="#3d3428" opacity="0.8" stroke="#8fa6bf" stroke-width="2"/>
+<path d="M80 145 h50 M160 145 h50 M240 145 h50 M320 145 h50 M400 145 h40" stroke="#B8D94F" stroke-width="4"/>
+<text x="60" y="206" fill="#8fa6bf" font-size="12">временно: наживка, сборки, разметка</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Назад иголку (backstitch)" data-note="Каждый стежок возвращается в предыдущий прокол: нить НЕПРЕРЫВНА по всей длине — самый прочный ручной шов, замена машинной строчки. Шаг 3–4 мм. Тянет долго — зато держит.">
+<rect x="520" y="110" width="400" height="70" fill="#3d3428" opacity="0.8" stroke="#8fa6bf" stroke-width="2"/>
+<path d="M540 145 q12 -22 24 0 q12 22 24 0 q12 -22 24 0 q12 22 24 0 q12 -22 24 0 q12 22 24 0 q12 -22 24 0 q12 22 24 0 q12 -22 24 0 q12 22 24 0 q12 -22 24 0 q12 22 24 0 q12 -22 24 0 q12 22 24 0" stroke="#E07A5F" stroke-width="3.5" fill="none"/>
+<text x="520" y="206" fill="#8fa6bf" font-size="12">основной шов одежды и снаряжения</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Запошивочный (flat-felled)" data-note="Шов джинсов и рубах: два края сложены и прострочены ДВУМЯ линиями, срез спрятан внутри. Не треплется, не натирает кожу, двойная прочность. Минус: расход ткани +1,5 см на шов. Для белья и плечевых — стандарт.">
+<rect x="60" y="260" width="400" height="120" fill="none" stroke="none"/>
+<path d="M80 300 h160 l30 30 h60 l30 -30 h80" fill="none" stroke="#8fa6bf" stroke-width="0"/>
+<rect x="80" y="290" width="150" height="20" fill="#5c6a72"/>
+<rect x="230" y="290" width="60" height="20" fill="#5c6a72" transform="rotate(90 260 300) scale(1)" opacity="0"/>
+<path d="M230 290 v20 h40 v-20 Z" fill="#4a5a6a"/>
+<rect x="270" y="290" width="170" height="20" fill="#5c6a72"/>
+<path d="M250 290 v-14 h20 v34 h-20" fill="none" stroke="#5c6a72" stroke-width="8"/>
+<path d="M240 300 h40 M240 308 h40" stroke="#E07A5F" stroke-width="3"/>
+<path d="M80 282 h150 M310 282 h130" stroke="#93B5CF" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="80" y="348" fill="#8fa6bf" font-size="12">срез завёрнут внутрь, две строчки;</text>
+<text x="80" y="364" fill="#8fa6bf" font-size="12">гладко с обеих сторон — не натирает</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Обмёточный (whipstitch)" data-note="Через край по спирали: не даёт срезу сыпаться, соединяет кожу, зашивает дыры, крепит подкладку. Для кожи — с проколом шилом и вощёной нитью (седельный вариант: две иглы навстречу).">
+<rect x="520" y="260" width="400" height="120" fill="none" stroke="none"/>
+<rect x="540" y="290" width="170" height="20" fill="#5c6a72"/>
+<rect x="730" y="290" width="170" height="20" fill="#5c6a72"/>
+<g stroke="#E07A5F" stroke-width="3" fill="none">
+<path d="M710 288 q20 -14 40 0 v24 q-20 14 -40 0 Z"/>
+<path d="M720 284 q14 -10 28 0 M720 316 q14 10 28 0"/>
+<path d="M726 300 q10 -10 16 0 q-6 10 -16 0"/>
+</g>
+<text x="540" y="348" fill="#8fa6bf" font-size="12">спираль через край: края не сыпятся,</text>
+<text x="540" y="364" fill="#8fa6bf" font-size="12">дыры, кожа, подкладка</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Начало и конец нити" data-note="Старт: узелок ИЛИ 2–3 обратных стежка на месте (надёжнее, узелок вылезает). Финиш: 2–3 обратных стежка, обрезать с хвостиком 3 мм. Нитку вощить, длину — не больше размаха рук (длинная путается и рвётся).">
+<rect x="60" y="420" width="860" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="444" fill="#E07A5F" font-size="12" font-weight="bold">5 · УЗЛЫ НИТИ</text>
+<path d="M90 470 q8 -14 16 0 q8 14 16 0" stroke="#B8D94F" stroke-width="3" fill="none"/>
+<text x="140" y="474" fill="#8fa6bf" font-size="11">старт: обратные стежки</text>
+<path d="M360 470 q8 -14 16 0 q8 14 16 0 M392 470 q8 -14 16 0" stroke="#B8D94F" stroke-width="3" fill="none"/>
+<text x="430" y="474" fill="#8fa6bf" font-size="11">финиш: 2–3 обратных + хвост 3 мм</text>
+<text x="720" y="474" fill="#8fa6bf" font-size="11">нить ≤ размаха рук, вощёная</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="540" width="860" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="564" fill="#E07A5F" font-size="13" font-weight="bold">КАКОЙ ШОВ ГДЕ</text>
+<text x="76" y="586" fill="#D6E3F0" font-size="12">нагрузка/растяжение: backstitch или felled · сыпучий край: whipstitch · кожа: седельный двумя иглами</text>
+<text x="76" y="606" fill="#D6E3F0" font-size="12">бельё и плечи: felled (гладко) · заплатки: whipstitch/подшивочный · скорость: running (временно!)</text>
+</g>
+
+<rect x="520" y="60" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawB" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга II: крой и кожа</h2>
+  <p class="lead">От выкройки рубахи до мягкой замши из мозга и вечной кожи из дубовой коры. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./06-ukrytie-odezhda-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm06">
+  <div class="asm-head"><span class="asm-title">06-06 · БАЗОВАЯ ВЫКРОЙКА: рубаха и штаны без чертежей из журнала</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw606" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid606" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid606)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-06 · БАЗОВАЯ ВЫКРОЙКА: рубаха и штаны без чертежей из журнала</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">Т-образный крой: ткань экономится, посадка свободная · припуск на швы 1–1,5 см везде</text>
+
+<g class="asm-step" data-n="1" data-name="Снять мерки" data-note="Сантиметром (или верёвкой+линейкой): обхват груди ОГ, длина рубахи (плечо→бедро), длина рукава (плечо→запястье через локоть согнутый), обхват запястья, обхват бёдер, длина штанины. Мерки +5–10 см свободы = размер детали.">
+<rect x="60" y="110" width="330" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#E07A5F" font-size="12" font-weight="bold">МЕРКИ (шнуром или лентой)</text>
+<text x="76" y="156" fill="#D6E3F0" font-size="12">ОГ грудь · ДР рубаха · ДРук рукав</text>
+<text x="76" y="174" fill="#D6E3F0" font-size="12">ОЗ запястье · ОБ бёдра · ДШт штанина</text>
+<text x="76" y="196" fill="#8fa6bf" font-size="11">свобода: ОГ+10 см, ОБ+15 см, длина +5 см</text>
+<text x="76" y="214" fill="#8fa6bf" font-size="11">шить «на вырост» и под пояс лучше, чем в обтяг</text>
+<text x="76" y="236" fill="#FF7B93" font-size="11">примерка на каждом этапе — дешевле переделки</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Т-образная рубаха" data-note="Один прямоугольник на тело (ОГ+10 × ДР) + два на рукава (ДРук × ОЗ+20). Сложить тело вдвое, вырезать горловину по центру сгиба (ширина шеи+6 см), сшить плечи, вшить рукава, боковые швы. Ноль отходов почти.">
+<path d="M480 110 h330 v150 h-330 Z" fill="none" stroke="#E07A5F" stroke-width="3" stroke-dasharray="8 5"/>
+<path d="M480 150 h100 M710 150 h100" stroke="#E07A5F" stroke-width="3"/>
+<rect x="580" y="110" width="130" height="150" fill="#3d3428" opacity="0.7" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M616 110 q30 26 58 0" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<text x="620" y="190" fill="#D6E3F0" font-size="12">тело</text>
+<text x="492" y="140" fill="#8fa6bf" font-size="11">рукав</text>
+<text x="730" y="140" fill="#8fa6bf" font-size="11">рукав</text>
+<text x="612" y="98" fill="#93B5CF" font-size="11">горловина</text>
+<text x="480" y="286" fill="#8fa6bf" font-size="12">прямоугольники: тело ОГ+10 × ДР; рукавы ДРук × (ОЗ+20)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Ластовица" data-note="Квадрат 10–15 см под мышку: снимает натяжение, даёт свободу движений и спасает шов от разрыва. Исторический элемент всех крестьянских рубах — не лень, а инженерия.">
+<rect x="580" y="150" width="0" height="0" fill="none"/>
+<path d="M840 190 l44 0 l0 44 l-44 0 Z" fill="#7BC96F" opacity="0.75" stroke="#D6E3F0" stroke-width="2"/>
+<text x="820" y="262" fill="#7BC96F" font-size="12">ластовица 10–15 см</text>
+<text x="820" y="278" fill="#7BC96F" font-size="12">= свобода + прочный шов</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Штаны: два прямоугольника + клин" data-note="Каждая штанина — прямоугольник (ОБ/2+8 × ДШт), сшить шаговый шов, соединить задним/передним клином (ромб 20–30 см) — иначе не сядут и порвутся при приседании. Пояс — кулиска со шнуром (ремень 06-08).">
+<path d="M480 330 l80 0 l30 200 h-60 l-30 -140 l-30 140 h-60 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M650 330 l80 0 l30 200 h-60 l-30 -140 l-30 140 h-60 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M560 330 l40 40 l40 -40" fill="none" stroke="#7BC96F" stroke-width="3"/>
+<text x="480" y="560" fill="#8fa6bf" font-size="12">2 прямоугольника + клин;</text>
+<text x="480" y="576" fill="#8fa6bf" font-size="12">пояс-кулиска + шнур</text>
+<text x="640" y="560" fill="#8fa6bf" font-size="12">низ подвернуть: ровный край</text>
+<text x="640" y="576" fill="#8fa6bf" font-size="12">не сыпется (felled-шов)</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Разметка и раскрой" data-note="Раскладывать по долевой (волокна вдоль тела — не перекосит при стирке). Мелок/обмылок/уголёк для разметки; резать остро заточенным ножом по линейке (ножницы — роскошь со свалки). Детали подписать, парные сложить.">
+<path d="M800 330 h140 v200 h-140 Z" fill="#3d3428" opacity="0.6" stroke="#8fa6bf" stroke-width="2"/>
+<g stroke="#5c6a72" stroke-width="1.5">
+<path d="M800 350 h140 M800 380 h140 M800 410 h140 M800 440 h140 M800 470 h140 M800 500 h140"/>
+</g>
+<path d="M870 320 v220" stroke="#E07A5F" stroke-width="3" marker-start="url(#arw606)" marker-end="url(#arw606)"/>
+<text x="806" y="556" fill="#E07A5F" font-size="12">долевая нить ВДОЛЬ тела</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="300" width="330" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="324" fill="#E07A5F" font-size="13" font-weight="bold">ПОРЯДОК РАБОТЫ</text>
+<text x="76" y="346" fill="#D6E3F0" font-size="12">1 мерки → 2 макет из тряпья (если ткань ценная)</text>
+<text x="76" y="364" fill="#D6E3F0" font-size="12">3 раскрой с припуском 1–1,5 см</text>
+<text x="76" y="382" fill="#D6E3F0" font-size="12">4 смётка (running) → примерка</text>
+<text x="76" y="400" fill="#D6E3F0" font-size="12">5 основной шов (backstitch/felled)</text>
+<text x="76" y="418" fill="#D6E3F0" font-size="12">6 подшивка краёв, пояс, завязки</text>
+<text x="76" y="440" fill="#8fa6bf" font-size="11">льняная рубаха от раскроя: 15–25 ч работы</text>
+</g>
+
+<rect x="60" y="480" width="330" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="504" fill="#E07A5F" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="76" y="526" fill="#D6E3F0" font-size="12">1 мерки · 2 Т-рубаха · 3 ластовица</text>
+<text x="76" y="544" fill="#D6E3F0" font-size="12">4 штаны · 5 раскрой по долевой</text>
+<text x="76" y="566" fill="#8fa6bf" font-size="11">детская одежда: та же схема, мерки ребёнка,</text>
+<text x="76" y="582" fill="#8fa6bf" font-size="11">запас побольше (растёт быстрее, чем шьётся)</text>
+
+<rect x="620" y="596" width="316" height="36" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="619" fill="#8fa6bf" font-size="11">06-06 · Источники: Wikipedia (Sewing, Smock-frock)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm07">
+  <div class="asm-head"><span class="asm-title">06-07 · МОЗГОВОЕ ДУБЛЕНИЕ (brain tan): мягкая кожа без химии</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw607" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid607" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid607)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-07 · МОЗГОВОЕ ДУБЛЕНИЕ (brain tan): мягкая кожа без химии</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">один мозг на одну шкуру (любого животного, ~200 г) · 6 стадий · результат: моющаяся замша</text>
+
+<g class="asm-step" data-n="1" data-name="Отмочка" data-note="Сухую/солёную шкуру — в чистую холодную воду на 12–24 ч до полного размокания. Вода должна быть прохладной: в тепле шкура «сварится» и полезет волос. Меняй воду, если мутная.">
+<rect x="60" y="100" width="240" height="90" rx="10" fill="#12345a" stroke="#4d9fe8" stroke-width="2.5"/>
+<path d="M90 140 q40 -20 90 0 q50 20 90 0" fill="none" stroke="#c99b6a" stroke-width="14" opacity="0.85"/>
+<text x="60" y="216" fill="#8fa6bf" font-size="12">холодная вода 12–24 ч,</text>
+<text x="60" y="232" fill="#8fa6bf" font-size="12">тёплая = шкура сварится</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Мездрение (fleshing)" data-note="На колоде тупым ножом/скребком счистить ВСЁ мясо, плёнки и жир с мездряной стороны. Остатки жира = пятна и гниль. Работать от хвоста к голове, не прорезая кожу насквозь. Это 40% всего труда.">
+<path d="M350 130 q80 -30 180 0 q30 10 20 30 q-10 20 -40 14 q-90 -20 -150 6 q-30 8 -34 -16 q-2 -22 24 -34" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<path d="M400 170 l100 -12" stroke="#FF7B93" stroke-width="5" stroke-linecap="round"/>
+<path d="M404 182 l96 -12" stroke="#93B5CF" stroke-width="4" stroke-dasharray="4 4"/>
+<text x="350" y="216" fill="#FF7B93" font-size="12">нож-скребок: мясо и плёнки —</text>
+<text x="350" y="232" fill="#FF7B93" font-size="12">ДО чистого светло-жёлтого слоя</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Удаление шерсти (если нужна голая кожа)" data-note="Замочить в зольном щёлоке (08-11) на 3–7 дней или в известковом растворе: волос вылезает пучками, счистить скребком. Для зимней одежды мех ОСТАВИТЬ — пропусти стадию (но щёлок слабее).">
+<g stroke="#D6E3F0" stroke-width="2">
+<path d="M620 120 v-16 M640 116 v-18 M660 120 v-16 M680 116 v-18 M700 120 v-16 M720 116 v-18 M740 120 v-16"/>
+</g>
+<path d="M600 120 h170" stroke="#c99b6a" stroke-width="12" stroke-linecap="round"/>
+<text x="600" y="160" fill="#8fa6bf" font-size="12">щёлок 3–7 дней: волос «полез» —</text>
+<text x="600" y="176" fill="#8fa6bf" font-size="12">счесать; мех нужен — не мочи в щёлоке</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Мозги (эмульсия масел)" data-note="Мозг (1 на шкуру) растереть с тёплой водой в кашицу-сметану, втереть в мездрю и весь объём кожи руками, растягивая. Жиры мозга заменяют воду в волокнах: при сушке коллаген не склеивается = кожа остаётся мягкой. Альтернатива: желток яиц + масло.">
+<ellipse cx="180" cy="330" rx="70" ry="44" fill="#e8b8c8" opacity="0.9" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M150 320 q30 -14 60 0 q-30 16 -60 0" fill="#c97a92"/>
+<path d="M260 330 q40 -10 70 20" stroke="#E07A5F" stroke-width="3" fill="none" marker-end="url(#arw607)"/>
+<path d="M340 330 q80 -24 160 0 q30 10 20 26 q-10 16 -40 10 q-80 -16 -130 6 q-26 6 -30 -14" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<text x="60" y="410" fill="#8fa6bf" font-size="12">1 мозг ≈ 200 г на шкуру:</text>
+<text x="60" y="426" fill="#8fa6bf" font-size="12">кашица втирается в объём кожи</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Сушка с разминкой (самое важное!)" data-note="Сушить при ПОСТОЯННОМ растягивании-разминании: тянуть через верёвку/край стола, мять руками, пока сохнет. Если высохнет без движения — станет доской: только мездрить заново и снова мочить. 2–6 часов активной работы.">
+<path d="M560 330 q60 -40 120 0" fill="none" stroke="#c99b6a" stroke-width="14"/>
+<path d="M560 330 q30 40 60 20 M680 330 q-30 40 -60 20" stroke="#E07A5F" stroke-width="3" fill="none" marker-end="url(#arw607)"/>
+<text x="560" y="410" fill="#E07A5F" font-size="12">тянуть, мять, перегибать</text>
+<text x="560" y="426" fill="#E07A5F" font-size="12">пока влажная → сухая</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Копчение (финиш: моющаяся кожа)" data-note="Без дыма brain tan боится воды: намокнет — задубеет. Сшить мешок/палатку из шкуры, дымить холодным дымом (40–60 °C, тлеющая гнилушка) 1–3 ч: альдегиды дыма фиксируют жиры — кожа переживёт стирку. Горячее 65+ = сварится.">
+<path d="M740 250 l60 -60 l60 60 v60 h-120 Z" fill="none" stroke="#c99b6a" stroke-width="3"/>
+<g stroke="#8fa6bf" stroke-width="2.5" opacity="0.8">
+<path d="M770 310 q-6 -30 6 -50 M800 310 q-8 -34 8 -56 M830 310 q-6 -30 6 -50"/>
+</g>
+<rect x="756" y="270" width="88" height="34" fill="#c99b6a" opacity="0.85" rx="4"/>
+<text x="700" y="360" fill="#8fa6bf" font-size="12">дым-мешок 40–60 °C, 1–3 ч</text>
+<text x="700" y="376" fill="#8fa6bf" font-size="12">→ кожа моется и не дубеет</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="460" width="876" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="484" fill="#E07A5F" font-size="13" font-weight="bold">ПРОВЕРКИ И ОШИБКИ</text>
+<text x="76" y="506" fill="#D6E3F0" font-size="12">✅ после мездрения: шкура равномерно светлая, без жира и плёнок · ✅ после мозгов: тяжёлая, «сальная» на ощупь</text>
+<text x="76" y="526" fill="#D6E3F0" font-size="12">⚠️ высохла доской → отмочить, снова мозги, разминать · ⚠️ жирные пятна → обезжирить (щёлок слабо) и заново</text>
+<text x="76" y="546" fill="#FF7B93" font-size="12">⚠️ вонь гнили на отмочке = шкура погибла · копчение только холодным дымом, на улице, без открытого огня внутри</text>
+<text x="76" y="562" fill="#8fa6bf" font-size="12">тест готовой кожи: мягкая как замша, тянется во все стороны, сгибается без хруста и белых заломов</text>
+</g>
+
+<rect x="60" y="586" width="876" height="44" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="613" fill="#8fa6bf" font-size="12">06-07 · ПОЗИЦИИ: 1 отмочка · 2 мездрение · 3 шерсть · 4 мозги · 5 сушка с разминкой · 6 копчение · Источники: Wikipedia (Brain tanning), Outdoor Life, Wild Abundance</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm08">
+  <div class="asm-head"><span class="asm-title">06-08 · РАСТИТЕЛЬНОЕ ДУБЛЕНИЕ И СЫРОМЯТЬ</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw608" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid608" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid608)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-08 · РАСТИТЕЛЬНОЕ ДУБЛЕНИЕ И СЫРОМЯТЬ</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">дубильная яма: кора дуба/ивы/ели · месяцы ожидания → вечная кожа для ремней и обуви · сыромять — быстрый вариант</text>
+
+<g class="asm-step" data-n="1" data-name="Сбор коры (танины)" data-note="Весной (сокодвижение) — кора снимается пластами: дуб (самый крепкий дубитель), ива, ель, ольха. Сушить, дробить. Танин связывает коллаген: кожа перестаёт гнить и становится устойчивой к воде.">
+<path d="M90 100 h40 v120 h-40 Z" fill="#5c4f3a" stroke="#8a6a44" stroke-width="2.5"/>
+<path d="M96 106 q14 30 0 60 q-14 30 0 50" fill="none" stroke="#8a6a44" stroke-width="3"/>
+<path d="M140 120 q30 -20 46 4" fill="none" stroke="#c99b6a" stroke-width="8"/>
+<g stroke="#7BC96F" stroke-width="2.5" fill="none">
+<path d="M200 100 q20 30 0 50 M220 110 q20 26 0 44"/>
+</g>
+<text x="70" y="250" fill="#8fa6bf" font-size="12">дуб/ива/ель: кора весной,</text>
+<text x="70" y="266" fill="#8fa6bf" font-size="12">сушить, дробить в щепу</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Подготовка шкуры" data-note="Отмочка и мездрение как в 06-07, шерсть снять (щёлок/известь или скоблить сухую). Шкура должна быть чистой и обезжиренной — жир блокирует танины. Затем промыть от щёлочи в чистой воде сутки.">
+<path d="M300 130 q60 -24 140 0 q20 8 12 22 q-8 14 -30 8 q-70 -14 -110 4 q-20 6 -24 -10 q-2 -16 12 -24" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<path d="M330 176 l90 -10" stroke="#93B5CF" stroke-width="4" stroke-linecap="round"/>
+<text x="300" y="212" fill="#8fa6bf" font-size="12">чистая, без шерсти и жира,</text>
+<text x="300" y="228" fill="#8fa6bf" font-size="12">промытая от щёлочи</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Дубильная яма: перекладка" data-note="Яма/бочка: слой коры — слой шкуры — слой коры, залить холодной водой (настой коры = «дубильный сок»). Шкуры перекладывать раз в 2–4 недели в более крепкий раствор (от слабого к сильному — иначе корка снаружи, сырое внутри).">
+<rect x="540" y="90" width="300" height="150" rx="8" fill="#0d2038" stroke="#31506f" stroke-width="2.5"/>
+<g>
+<rect x="556" y="200" width="268" height="16" fill="#5c4f3a"/>
+<rect x="556" y="180" width="268" height="14" fill="#c99b6a" opacity="0.9"/>
+<rect x="556" y="160" width="268" height="16" fill="#5c4f3a"/>
+<rect x="556" y="140" width="268" height="14" fill="#c99b6a" opacity="0.9"/>
+<rect x="556" y="120" width="268" height="16" fill="#5c4f3a"/>
+</g>
+<rect x="556" y="100" width="268" height="16" fill="#12345a" opacity="0.8"/>
+<text x="556" y="262" fill="#8fa6bf" font-size="12">кора-шкура-кора, вода сверху,</text>
+<text x="556" y="278" fill="#8fa6bf" font-size="12">перекладка в крепкий раствор</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Выдержка" data-note="Тонкая шкура (олень, коза): 2–3 месяца. Толстая (бык): 6–12 месяцев. Проверка: срез равномерного коричневого цвета на всю толщину; белая полоса в центре = не продубилась. Держать в тени, +5…+20 °C.">
+<rect x="60" y="310" width="300" height="90" rx="8" fill="#0d2038" stroke="#31506f" stroke-width="1.5"/>
+<rect x="80" y="330" width="260" height="24" fill="#8a5a3a"/>
+<rect x="80" y="354" width="260" height="0" fill="none"/>
+<path d="M80 342 h260" stroke="#e8c8a0" stroke-width="0"/>
+<rect x="80" y="330" width="260" height="6" fill="#a97a4a"/>
+<rect x="80" y="348" width="260" height="6" fill="#a97a4a"/>
+<text x="96" y="386" fill="#7BC96F" font-size="12">✅ срез ровный коричневый = готово</text>
+<text x="380" y="340" fill="#FF7B93" font-size="12">⚠️ белое в центре —</text>
+<text x="380" y="356" fill="#FF7B93" font-size="12">ещё месяц в свежий раствор</text>
+<text x="60" y="428" fill="#8fa6bf" font-size="12">2–3 мес (тонкая) · 6–12 мес (бычья)</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Отделка" data-note="Промыть, отжать, сушить в натяжку (не до костей — слегка влажную), размять через верёвку, прожировать (топлёный жир/масло втереть), при желании коптить (06-07 шаг 6). Получается плотная коричневая кожа для ремней, ножен, обуви.">
+<path d="M520 330 h280 v70 h-280 Z" fill="none" stroke="#c99b6a" stroke-width="0"/>
+<ellipse cx="600" cy="360" rx="46" ry="26" fill="#8a5a3a" stroke="#c99b6a" stroke-width="2.5"/>
+<path d="M680 360 q20 -20 46 -6 q26 14 10 34 q-16 20 -42 8 q-26 -12 -14 -36" fill="#e8c84a" opacity="0.7"/>
+<text x="520" y="428" fill="#8fa6bf" font-size="12">сушка в натяжку → разминка → жировка</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Сыромять: быстрый вариант" data-note="Шкура БЕЗ дубления: отмочить, смездрить, сушить в сильной натяжке на раме (садится как барабан). Получается жёсткая полупрозрачная кожа: ремни, шнурки, обмотки, барабаны. В воде размокает и стягивается — ЭТИМ пользуются: мокрой обмотал, высохла — стянула намертво.">
+<rect x="60" y="470" width="260" height="130" rx="8" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<path d="M84 494 h212 v82 h-212 Z" fill="#e8dcb8" opacity="0.75"/>
+<text x="60" y="624" fill="#93B5CF" font-size="12">рама-пяльцы: сушка в натяжении</text>
+<rect x="380" y="470" width="240" height="130" rx="8" fill="#0d2038" stroke="#31506f" stroke-width="1.5"/>
+<text x="396" y="494" fill="#E07A5F" font-size="12" font-weight="bold">СЫРОМЯТЬ vs ДУБЛЁНАЯ</text>
+<text x="396" y="516" fill="#D6E3F0" font-size="11">сыромять: дни · жёсткая · боится воды</text>
+<text x="396" y="534" fill="#D6E3F0" font-size="11">дублёная: месяцы · гибкая · не гниёт</text>
+<text x="396" y="552" fill="#D6E3F0" font-size="11">brain tan: недели · мягкая замша</text>
+<text x="396" y="574" fill="#8fa6bf" font-size="11">шнурки сыромяти режутся по спирали</text>
+<text x="396" y="590" fill="#8fa6bf" font-size="11">из цельной шкуры — десятки метров</text>
+</g>
+
+<g class="dim-layer">
+<rect x="660" y="470" width="276" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="676" y="494" fill="#E07A5F" font-size="13" font-weight="bold">СТОП И ГИГИЕНА</text>
+<text x="676" y="516" fill="#FF7B93" font-size="11">сырьё гниёт: перчатки, мухи/личинки —</text>
+<text x="676" y="532" fill="#FF7B93" font-size="11">яма вдали от жилья и воды (запах!)</text>
+<text x="676" y="552" fill="#D6E3F0" font-size="11">не дубить шкуры с язвами/нарывами</text>
+<text x="676" y="568" fill="#D6E3F0" font-size="11">(сибирская язва в почве живёт годами —</text>
+<text x="676" y="584" fill="#D6E3F0" font-size="11">подозрительный палёж не брать вообще)</text>
+</g>
+
+<rect x="660" y="80" width="276" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="676" y="102" fill="#E07A5F" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="676" y="124" fill="#D6E3F0" font-size="12">1 кора (танины) · 2 подготовка</text>
+<text x="676" y="142" fill="#D6E3F0" font-size="12">3 яма-перекладка · 4 выдержка+тест среза</text>
+<text x="676" y="160" fill="#D6E3F0" font-size="12">5 отделка (жировка) · 6 сыромять</text>
+<text x="676" y="182" fill="#8fa6bf" font-size="11">дубовая кора: танинов до 15–20%</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm09">
+  <div class="asm-head"><span class="asm-title">06-09 · ОБУВЬ: мокасины, поршни и стелька из травы</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw609" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid609" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid609)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-09 · ОБУВЬ: мокасины, поршни и стелька из травы</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">обувь шьётся по слепку стопы + 1–1,5 см · кожа: brain tan (мягкая) или сыромять (подошва)</text>
+
+<g class="asm-step" data-n="1" data-name="Выкройка по стопе" data-note="Обвести стопу на картоне/бересте стоя (под весом стопа распластывается — это правильная мерка). Припуск 1–1,5 см. Подошва мокасина = обводка; поршень = обводка + 3 см со всех сторон.">
+<path d="M90 160 q10 -50 40 -60 q40 -14 70 10 q24 20 20 60 q-2 40 -10 70 q-6 24 -40 26 q-40 2 -56 -20 q-18 -24 -24 -86" fill="none" stroke="#E07A5F" stroke-width="3"/>
+<path d="M78 148 q12 -54 44 -64 q44 -16 76 10 q26 22 22 66 q-2 44 -12 76 q-6 26 -42 28 q-44 2 -62 -22 q-20 -26 -26 -94" fill="none" stroke="#8fa6bf" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="70" y="300" fill="#8fa6bf" font-size="12">стоя, под весом: +1–1,5 см мокасин,</text>
+<text x="70" y="316" fill="#8fa6bf" font-size="12">+3 см поршень</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Мокасин: детали" data-note="Подошва (1 шт) + союзка/вампа (Т-образная деталь на подъём) + задник (полоса вокруг пятки). Кожа brain tan или дублёная 2–3 мм. Шьётся наизнанку, потом выворачивается.">
+<path d="M330 130 q20 -30 60 -30 q40 0 60 30 q16 26 10 60 q-6 34 -20 60 q-10 18 -50 18 q-40 0 -50 -18 q-14 -26 -20 -60 q-6 -34 10 -60" fill="none" stroke="#c99b6a" stroke-width="3"/>
+<path d="M360 110 q40 -14 80 0 v100 q-40 14 -80 0 Z" fill="#8a5a3a" opacity="0.6" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M480 160 q40 -10 80 10 l-20 70 q-40 -14 -70 -6" fill="none" stroke="#c99b6a" stroke-width="3"/>
+<text x="330" y="252" fill="#8fa6bf" font-size="12">подошва</text>
+<text x="380" y="100" fill="#8fa6bf" font-size="12">союзка</text>
+<text x="500" y="150" fill="#8fa6bf" font-size="12">задник</text>
+<text x="330" y="272" fill="#8fa6bf" font-size="12">шить наизнанку → вывернуть</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Сборка: седельный шов" data-note="Проколы шилом по разметке 4–5 мм от края, шаг 5 мм. Две иглы с вощёной нитью навстречу (седельный шов): даже если нить перетрётся — шов не распустится. Нитку натягивать равномерно, не прорезая кожу.">
+<g stroke="#E07A5F" stroke-width="3" fill="none">
+<path d="M620 120 q30 20 0 40 q-30 20 0 40 q30 20 0 40"/>
+<path d="M660 120 q-30 20 0 40 q30 20 0 40 q-30 20 0 40"/>
+</g>
+<g stroke="#93B5CF" stroke-width="2.5">
+<path d="M596 130 h14 M596 170 h14 M596 210 h14 M676 130 h14 M676 170 h14 M676 210 h14"/>
+</g>
+<text x="600" y="272" fill="#8fa6bf" font-size="12">две иглы навстречу, вощёная нить,</text>
+<text x="600" y="288" fill="#8fa6bf" font-size="12">5 мм от края, шаг 5 мм</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Поршни (постолы): обувь за час" data-note="Прямоугольник сыромяти/бересты/шины вокруг стопы, края собрать на шнурок, шнурок вокруг щиколотки. Нулевой крой, чинится в поле. Под низ — сено/трава/ткань (тепло + комфорт). Историческая обувь половины Евразии.">
+<rect x="740" y="120" width="180" height="110" rx="12" fill="#c99b6a" opacity="0.8" stroke="#8a6a44" stroke-width="2.5"/>
+<path d="M750 130 q80 -16 160 0 M750 220 q80 16 160 0" fill="none" stroke="#E07A5F" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M830 175 q-40 20 -80 10 M830 175 q40 20 80 10" fill="none" stroke="#B8D94F" stroke-width="3.5"/>
+<text x="700" y="272" fill="#8fa6bf" font-size="12">стяжка по краю шнуром,</text>
+<text x="700" y="288" fill="#8fa6bf" font-size="12">обмотка вокруг щиколотки</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Стелька и утепление" data-note="Сухая трава/сено 1–2 см в обувь = изоляция от земли (вспомни 06-01: земля крадёт тепло). Менять ежедневно. Войлок из шерсти (свалять мокрую шерсть с мылом 08-12) — стельки многоразовые. Мех внутрь — зимний вариант.">
+<path d="M90 400 q80 -24 180 0 q30 10 24 26 q-6 16 -36 10 q-90 -16 -140 4 q-24 8 -30 -12" fill="#8a5a3a" opacity="0.75" stroke="#c99b6a" stroke-width="2.5"/>
+<g stroke="#B8D94F" stroke-width="2.5">
+<path d="M120 404 q10 -14 24 -8 M160 398 q10 -14 24 -8 M200 398 q10 -14 24 -8 M240 402 q10 -14 24 -8"/>
+</g>
+<text x="90" y="470" fill="#8fa6bf" font-size="12">трава 1–2 см, менять ежедневно;</text>
+<text x="90" y="486" fill="#8fa6bf" font-size="12">войлок/мех — многоразовые стельки</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Уход и подошва" data-note="Кожаная подошва скользит и стирается: нашивай заплатки из сыромяти/шины, или ходи по росе аккуратно. Сушить обувь ТОЛЬКО вдали от огня (сыромять от жара каменеет и трескается), набив травой/бумагой. Прожировать раз в сезон.">
+<rect x="380" y="380" width="260" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="396" y="404" fill="#E07A5F" font-size="12" font-weight="bold">6 · УХОД</text>
+<text x="396" y="428" fill="#D6E3F0" font-size="12">сушка вдали от огня, набивка</text>
+<text x="396" y="446" fill="#D6E3F0" font-size="12">подошва: сыромять/шина заплатками</text>
+<text x="396" y="464" fill="#D6E3F0" font-size="12">жировка раз в сезон</text>
+<text x="396" y="486" fill="#FF7B93" font-size="12">мокрую сыромять не тянуть —</text>
+<text x="396" y="502" fill="#FF7B93" font-size="12">сядет на полразмера</text>
+<rect x="660" y="380" width="276" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="676" y="404" fill="#E07A5F" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="676" y="426" fill="#D6E3F0" font-size="11">1 слепок стопы (+1,5/3 см)</text>
+<text x="676" y="444" fill="#D6E3F0" font-size="11">2 детали мокасина</text>
+<text x="676" y="462" fill="#D6E3F0" font-size="11">3 седельный шов · 4 поршни</text>
+<text x="676" y="480" fill="#D6E3F0" font-size="11">5 стелька · 6 уход/подошва</text>
+</g>
+
+<g class="dim-layer">
+<rect x="90" y="520" width="846" height="94" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="106" y="544" fill="#E07A5F" font-size="13" font-weight="bold">ПРОВЕРКИ</text>
+<text x="106" y="566" fill="#D6E3F0" font-size="12">✅ мокасин сел по ноге, пальцы не упираются на спуске · ✅ шов гладкий, не натирает · ✅ в поршнях нога не «гуляет»</text>
+<text x="106" y="586" fill="#FF7B93" font-size="12">⚠️ натирает = не те припуски: распороть и перешить СРАЗУ (мозоль в лесу = инфекция-риск, модуль 05)</text>
+<text x="106" y="606" fill="#8fa6bf" font-size="12">первая пара — тренировочная из тряпья/старых джинсов: мокасин шьётся за 4–8 ч, поршни за 1 ч</text>
+</g>
+
+<rect x="24" y="330" width="0" height="0" fill="none"/>
+<text x="700" y="330" fill="#8fa6bf" font-size="11">06-09 · Источники: Wikipedia (Moccasin), выкройки поршней</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm10">
+  <div class="asm-head"><span class="asm-title">06-10 · МЕХ: выделка, сшивка и уход за шубой</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw610" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid610" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid610)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-10 · МЕХ: выделка, сшивка и уход за шубой</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">мех = самая тёплая одежда до синтетики: парка = 2,5–4 clo · мездра тоньше кожи — обращаться бережно</text>
+
+<g class="asm-step" data-n="1" data-name="Съёмка и первичная обработка" data-note="Снимать «чулком» (от задних лап к голове) или «ковром» (разрез по животу). Сразу удалить кровь/жир опилками, вынуть хрящи из ушей/лап. Обезжирить мездру: тупым скребком вдоль шкуры (не поперёк — рвётся), сало выжимать тряпкой с опилками.">
+<path d="M100 140 q60 -40 150 -20 q60 14 90 -6 q20 10 10 30 q-10 20 -40 16 q-70 16 -130 4 q-50 -10 -70 -6 q-20 -8 -10 -18" fill="#8a6a44" stroke="#c99b6a" stroke-width="2.5"/>
+<g stroke="#D6E3F0" stroke-width="2">
+<path d="M120 128 q60 -30 140 -14 M130 140 q50 -22 130 -8"/>
+</g>
+<text x="90" y="212" fill="#8fa6bf" font-size="12">мехом вниз на столе: опилки + скребок,</text>
+<text x="90" y="228" fill="#8fa6bf" font-size="12">движения ВДОЛЬ хребта</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Сушка на правилке" data-note="Натянуть мездрой наружу на правилку (проволочный/деревянный овал по форме шкуры, НЕ внатяг до треска — 5–10% свободы) в тени, при сквозняке. Солнце и печка сварят жир, мех пожелтеет. Высохла за 2–4 дня — сырьё хранится годами.">
+<ellipse cx="480" cy="170" rx="110" ry="70" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<path d="M400 130 q80 -40 160 0 q60 40 0 80 q-80 40 -160 0 q-60 -40 0 -80" fill="#e8dcb8" opacity="0.85" stroke="#c99b6a" stroke-width="2.5"/>
+<text x="420" y="272" fill="#8fa6bf" font-size="12">правило: тень + сквозняк,</text>
+<text x="420" y="288" fill="#8fa6bf" font-size="12">не внатяг, 2–4 дня</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Отмока и разминка" data-note="Перед шитьём сухую шкуру отмочить (солёная вода сутки, против бактерий), смездрить дочиста, затем РАЗМЯТЬ: тянуть через тупое ребро доски/верёвку, мять руками, пока мездра не станет мягкой как ткань. Не размял = шуба стоит колом.">
+<path d="M660 120 q60 40 0 90 q-40 30 20 60" fill="none" stroke="#c99b6a" stroke-width="14" stroke-linecap="round"/>
+<path d="M640 160 h80" stroke="#E07A5F" stroke-width="5" stroke-linecap="round"/>
+<text x="640" y="292" fill="#8fa6bf" font-size="12">через ребро доски: мягкая как ткань</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Раскрой меха: направление ворса" data-note="ВСЕ детали кроятся ворсом ВНИЗ (у человека — от головы к ногам), иначе швы топорщатся и снег/дождь задерживается. Мелком по мездре, резать ОСТРЫМ лезвием только кожу, не трогая волос (ножницы режут мех — не бери их).">
+<g stroke="#7BC96F" stroke-width="2.5">
+<path d="M110 340 v24 M130 340 v24 M150 340 v24 M170 340 v24 M190 340 v24 M210 340 v24"/>
+</g>
+<path d="M96 340 h134 v24 h-134 Z" fill="#8a6a44" opacity="0.8"/>
+<path d="M240 352 h60" stroke="#E07A5F" stroke-width="3" marker-end="url(#arw610)"/>
+<text x="96" y="394" fill="#7BC96F" font-size="12">ворс ВНИЗ у всех деталей</text>
+<text x="96" y="412" fill="#8fa6bf" font-size="12">резать лезвием по мездре, волос не сечь</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Скорняжный шов" data-note="Край к краю, через край мелкими стежками 2–3 мм вощёной нитью, затягивая так, чтобы ворс закрыл шов. После сшивки — расчесать шов щёткой/пальцами, волос ляжет и шва не видно. Не тяни мездру при шитье — поползёт.">
+<rect x="380" y="330" width="120" height="30" fill="#8a6a44" stroke="#c99b6a" stroke-width="2"/>
+<rect x="510" y="330" width="120" height="30" fill="#8a6a44" stroke="#c99b6a" stroke-width="2"/>
+<g stroke="#E07A5F" stroke-width="2.5" fill="none">
+<path d="M496 326 q8 10 0 20 M504 326 q8 10 0 20 M512 326 q8 10 0 20 M520 326 q8 10 0 20"/>
+</g>
+<text x="380" y="394" fill="#8fa6bf" font-size="12">через край, 2–3 мм, ворс закрывает шов,</text>
+<text x="380" y="412" fill="#8fa6bf" font-size="12">расчесать после сшивки</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Уход за мехом" data-note="Намок — трясти, сушить при комнатной температуре (НЕ у огня: мездра сварится и потрескается). Хранить в темноте, свободно, от моли — полынь/табак/кедровая стружка в мешочках. Раз в год проветривать на морозе (мороз убивает личинок моли).">
+<rect x="660" y="330" width="276" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="676" y="354" fill="#E07A5F" font-size="12" font-weight="bold">6 · УХОД</text>
+<text x="676" y="378" fill="#D6E3F0" font-size="12">мокрый: трясти, сушить вдали от тепла</text>
+<text x="676" y="396" fill="#D6E3F0" font-size="12">хранение: темнота, свободно, от моли</text>
+<text x="676" y="414" fill="#D6E3F0" font-size="12">морозное проветривание раз в год</text>
+<text x="676" y="436" fill="#FF7B93" font-size="12">жир/кровь на мехе = моль и гниль:</text>
+<text x="676" y="452" fill="#FF7B93" font-size="12">опилки + бензин/щёлок точечно</text>
+</g>
+
+<g class="dim-layer">
+<rect x="96" y="470" width="840" height="100" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="112" y="494" fill="#E07A5F" font-size="13" font-weight="bold">ТЕПЛО И ВЕС</text>
+<text x="112" y="516" fill="#D6E3F0" font-size="12">меховая парка: 2,5–4 clo — теплее любого ватника при том же весе · капюшон с опушкой: вокруг лица создаётся «тёплый карман»</text>
+<text x="112" y="536" fill="#D6E3F0" font-size="12">опушка из россомахи/волка не обмерзает от дыхания (на остальном мехе дыхание льдом — минус) · лапы/хвост — не выбрасывать: наушники, варежки</text>
+<text x="112" y="558" fill="#8fa6bf" font-size="12">двойная шуба мехом внутрь/наружу — экстремум для −40: олений мех полый, плавает и греет даже мокрым</text>
+</g>
+
+<rect x="96" y="586" width="840" height="44" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="112" y="613" fill="#8fa6bf" font-size="12">06-10 · ПОЗИЦИИ: 1 съёмка/обезжиривание · 2 сушка на правилке · 3 отмока+разминка · 4 крой ворсом вниз · 5 скорняжный шов · 6 уход · Источники: Wikipedia (Tanning, Fur)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawC" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга III: узлы и стены</h2>
+  <p class="lead">Десять узлов наизусть, укрытие на одну ночь, сруб на сто лет, печь без угара и крыша, которая держит снег. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./06-ukrytie-odezhda-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm11">
+  <div class="asm-head"><span class="asm-title">06-11 · 10 КРИТИЧЕСКИХ УЗЛОВ + ПОЛИСПАСТ</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw611" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid611" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid611)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-11 · 10 КРИТИЧЕСКИХ УЗЛОВ + ПОЛИСПАСТ</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">каждый узел: за что тянуть (жирное) → как затянуть → чем плох под нагрузкой</text>
+
+<g class="asm-step" data-n="1" data-name="Стопорные: простой и восьмёрка" data-note="Простой узел — заглушка на конце (вяжется одной рукой). Восьмёрка — не затягивается намертво и держит на 20% лучше: стопор №1 для всего.">
+<g stroke="#B8D94F" stroke-width="6" fill="none">
+<path d="M90 120 q24 -24 48 0 q24 24 48 0"/>
+<path d="M280 110 q-30 30 0 60 q30 -30 0 -60 q30 30 0 60"/>
+</g>
+<text x="80" y="216" fill="#8fa6bf" font-size="12">простой · восьмёрка</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Булинь: король петель" data-note="Несхватывающаяся петля: вяжется вокруг дерева/столба/человека за 3 секунды, держит надёжно, развязывается после нагрузки. «Кролик из норы, вокруг дерева, обратно в нору». Единственный узел, который надо уметь вязать за спиной.">
+<g stroke="#E07A5F" stroke-width="6" fill="none">
+<path d="M400 170 q30 -50 80 -30 q50 20 10 60 q-30 30 -70 10"/>
+<path d="M420 130 q-24 40 10 70"/>
+</g>
+<circle cx="490" cy="150" r="24" fill="none" stroke="#E07A5F" stroke-width="6"/>
+<text x="400" y="216" fill="#E07A5F" font-size="12">петля не затягивается, вяжется быстро</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Шкотовый: соединить два конца" data-note="Разные по толщине верёвки — только им (прямой на разных толщинах ПОЛЗЁТ). Контроль: хвосты 10 см, под нагрузкой не «ездят». Для критичного — двойной шкотовый.">
+<g stroke="#93B5CF" stroke-width="6" fill="none">
+<path d="M620 110 q40 40 80 40 q40 0 80 -40"/>
+<path d="M680 150 q20 -40 60 -20 q-30 40 -60 20"/>
+</g>
+<text x="640" y="216" fill="#8fa6bf" font-size="12">шкотовый (для разных толщин)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Семейство удавок" data-note="Выбленочный: к столбу/перекладине, держит поперёк, регулируется. Удавка лесоруба (timber hitch): вокруг бревна — тянет, не сползает. Штыки: два полуштыка = якорная привязка (не ползёт никогда).">
+<g stroke="#B8D94F" stroke-width="5" fill="none">
+<path d="M100 300 q20 -30 50 0 q-20 30 -50 0 M150 300 q20 -30 50 0 q-20 30 -50 0"/>
+</g>
+<rect x="90" y="270" width="12" height="60" fill="#5c6a72"/>
+<g stroke="#E07A5F" stroke-width="5" fill="none">
+<path d="M280 280 q40 -20 60 20 M290 300 q40 -20 60 20 M300 320 q40 -20 50 20"/>
+</g>
+<text x="70" y="370" fill="#8fa6bf" font-size="12">выбленочный</text>
+<text x="260" y="370" fill="#8fa6bf" font-size="12">удавка+штыки: якорь, бревно</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Самозатягивающиеся и регулируемые" data-note="Прусик: обмотка вокруг основной верёвки — держит под нагрузкой, двигается без неё (страховка, подъём, растяжка). Регулируемая петля (taut-line): палаточные оттяжки — натянул и держит, подвинул — отпустил.">
+<g stroke="#7BC96F" stroke-width="5" fill="none">
+<path d="M480 270 v60"/>
+<path d="M468 280 q24 -12 24 0 q0 12 -24 0 q24 -12 24 12 q0 12 -24 0"/>
+</g>
+<path d="M600 270 q30 30 0 60 q30 -30 0 -60" stroke="#E07A5F" stroke-width="5" fill="none"/>
+<text x="450" y="370" fill="#8fa6bf" font-size="12">прусик · taut-line (оттяжки)</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="ОПАСНЫЕ: прямой узел" data-note="Прямой (рифовый) под нагрузкой ПОЛЗЁТ — классика аварий. Только для связывания ОДИНАКОВЫХ верёвок без нагрузки + контрольные узелки на хвостах. Груз тащить — НИКОГДА.">
+<g stroke="#FF7B93" stroke-width="6" fill="none">
+<path d="M680 280 q30 20 60 0 M680 320 q30 -20 60 0"/>
+<path d="M660 268 l-30 -12 M770 332 l30 12"/>
+</g>
+<text x="640" y="370" fill="#FF7B93" font-size="12">прямой: ПОЛЗЁТ под нагрузкой!</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Полиспаст: выигрыш в силе" data-note="Блоки (колесо/гладкий камень/карабин) + верёвка: каждая дополнительная ветвь = ×1 сила, −скорость. 2:1 — поднять 60 кг усилием 30; 3:1 — 20; 4:1 — 15. Режущие углы верёвки обмотать тряпкой. Поднимаешь груз — НИКТО под ним.">
+<rect x="90" y="430" width="830" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<circle cx="200" cy="450" r="16" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<path d="M184 450 v90 M216 450 v90" stroke="#E07A5F" stroke-width="4"/>
+<rect x="170" y="540" width="60" height="14" fill="#5c6a72"/>
+<text x="250" y="480" fill="#D6E3F0" font-size="12">2:1</text>
+<circle cx="420" cy="450" r="16" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<circle cx="420" cy="530" r="16" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<path d="M404 450 v80 M436 450 v80 M420 434 v-24" stroke="#E07A5F" stroke-width="4"/>
+<text x="470" y="480" fill="#D6E3F0" font-size="12">3:1</text>
+<g stroke="#E07A5F" stroke-width="4" fill="none">
+<path d="M620 440 v100 M660 440 v100 M700 440 v100"/>
+<path d="M600 440 h120"/>
+</g>
+<circle cx="620" cy="440" r="10" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<circle cx="700" cy="440" r="10" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<text x="740" y="480" fill="#D6E3F0" font-size="12">4:1 (Z-риг): бревно, лодка, камень</text>
+<text x="110" y="600" fill="#FF7B93" font-size="12">трение съедает 10–20% на блок · стопор после подъёма (прусик) · людей под грузом не бывает</text>
+</g>
+
+<g class="dim-layer">
+<rect x="90" y="576" width="830" height="56" fill="none"/>
+</g>
+
+<rect x="700" y="80" width="236" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="716" y="102" fill="#E07A5F" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="716" y="124" fill="#D6E3F0" font-size="12">1 стопоры · 2 булинь</text>
+<text x="716" y="142" fill="#D6E3F0" font-size="12">3 шкотовый · 4 удавки</text>
+<text x="716" y="160" fill="#D6E3F0" font-size="12">5 прусик/taut-line</text>
+<text x="716" y="178" fill="#FF7B93" font-size="12">6 прямой — опасен</text>
+<text x="716" y="196" fill="#D6E3F0" font-size="12">7 полиспаст 2:1–4:1</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm12">
+  <div class="asm-head"><span class="asm-title">06-12 · УКРЫТИЕ LEAN-TO / DEBRIS HUT: размеры, которые греют</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw612" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid612" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid612)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-12 · УКРЫТИЕ LEAN-TO / DEBRIS HUT: размеры, которые греют</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">правило: чем МЕНЬШЕ объём внутри, тем теплее от тела · покрытие 60–90 см · подстилка 30–45 см</text>
+
+<g class="asm-step" data-n="1" data-name="Выбор места" data-note="Сухо (не в яме/русло — вода и холодный воздух стекают вниз), не под сухостоем («вдовьи деревья» падают без предупреждения!), спиной к господствующему ветру, рядом топливо и вода, но выше линии паводка. Проверь небо: нет ли сухих сучьев над головой.">
+<circle cx="150" cy="140" r="60" fill="none" stroke="#7BC96F" stroke-width="2.5" stroke-dasharray="7 6"/>
+<text x="98" y="144" fill="#7BC96F" font-size="11">выше</text>
+<text x="98" y="158" fill="#7BC96F" font-size="11">паводка</text>
+<path d="M240 180 q30 -40 10 -80" stroke="#FF7B93" stroke-width="3" fill="none"/>
+<path d="M246 96 l8 -14 M256 100 l14 -6" stroke="#FF7B93" stroke-width="3"/>
+<text x="270" y="120" fill="#FF7B93" font-size="11">сухостой — НЕ здесь</text>
+<path d="M90 200 h130" stroke="#8fa6bf" stroke-width="3" marker-end="url(#arw612)"/>
+<text x="60" y="234" fill="#8fa6bf" font-size="12">ветер в спину укрытию</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Конёк и каркас lean-to" data-note="Конёк: жердь 3–4 м между двух деревьев (или на рогульках), высота спереди ~1,2 м (сел — не задел головой). Уклон 45°: вода стекает, снег сползает, тепло от огня отражается вниз. Слишком круто — задувает, полого — течёт.">
+<g stroke="#c99b6a" stroke-width="8" stroke-linecap="round">
+<path d="M330 250 V110 M560 250 V110 M330 120 H560"/>
+<path d="M330 130 L440 250 M390 130 L500 250 M450 130 L560 250"/>
+</g>
+<path d="M336 126 L446 246" stroke="#E07A5F" stroke-width="2" marker-end="url(#arw612)"/>
+<text x="470" y="180" fill="#E07A5F" font-size="13">45°</text>
+<text x="330" y="278" fill="#8fa6bf" font-size="12">конёк ~1,2 м, рёбра шагом 30 см</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Покрытие: снизу вверх, 60–90 см" data-note="Лапник/листва/кора/трава укладываются СНИЗУ ВВЕРХ (как черепица — вода стекает наружу). Толщина 60–90 см рыхлого слоя (сядет до 40–50). Проверка: сквозь покрытие не видно неба. Задняя стенка глухая, боковины — от ветра.">
+<g stroke="#7BC96F" stroke-width="3" fill="none">
+<path d="M340 240 q10 -12 22 0 M352 226 q10 -12 22 0 M364 212 q10 -12 22 0 M376 198 q10 -12 22 0 M388 184 q10 -12 22 0 M400 170 q10 -12 22 0"/>
+<path d="M356 240 q10 -12 22 0 M368 226 q10 -12 22 0 M380 212 q10 -12 22 0 M392 198 q10 -12 22 0 M404 184 q10 -12 22 0 M416 170 q10 -12 22 0"/>
+</g>
+<text x="330" y="310" fill="#7BC96F" font-size="12">черепицей снизу вверх,</text>
+<text x="330" y="326" fill="#7BC96F" font-size="12">60–90 см, неба не видно</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Подстилка: 30–45 см (не жалеть!)" data-note="Земля вытягивает тепло в 50–100 раз быстрее воздуха: подстилка — ГЛАВНЫЙ элемент, важнее крыши. Лапник/листва/трава/камыш 30–45 см рыхлого (просядет — добавить). Проверка: лёг — не чувствуешь ни одного бугра.">
+<rect x="600" y="230" width="330" height="20" fill="#7BC96F" opacity="0.85"/>
+<g stroke="#B8D94F" stroke-width="2">
+<path d="M610 232 q20 -10 40 0 M660 232 q20 -10 40 0 M710 232 q20 -10 40 0 M760 232 q20 -10 40 0 M810 232 q20 -10 40 0 M860 232 q20 -10 40 0"/>
+</g>
+<rect x="600" y="250" width="330" height="10" fill="#5c4f3a"/>
+<path d="M940 226 v34" stroke="#E07A5F" stroke-width="2.5" marker-start="url(#arw612)" marker-end="url(#arw612)"/>
+<text x="600" y="290" fill="#8fa6bf" font-size="12">30–45 см рыхлого · бугров не чувствуешь = норма</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Огонь-отражатель" data-note="Костёр в 1–2 м от входа (не ближе: искры на покрытие), за ним отражатель — бревно/стенка из жердей: жар идёт в укрытие, а не в небо. Ночью — нодья (три бревна, тлеют 6–8 ч). У входа порог из бревна: тепло не выдувает.">
+<g fill="#FF7B93">
+<path d="M470 400 q-12 -22 0 -34 q12 14 8 22 q16 -10 12 -30 q18 16 10 42 Z"/>
+</g>
+<rect x="440" y="400" width="80" height="12" rx="4" fill="#5c4f3a"/>
+<path d="M400 420 h220" stroke="#8a6a44" stroke-width="8" stroke-linecap="round"/>
+<path d="M520 350 q40 -30 90 -20" stroke="#E07A5F" stroke-width="2.5" fill="none" marker-end="url(#arw612)"/>
+<path d="M560 340 q30 -34 70 -30" stroke="#E07A5F" stroke-width="2.5" fill="none" marker-end="url(#arw612)"/>
+<text x="60" y="456" fill="#8fa6bf" font-size="12">отражатель за костром: жар — в укрытие;</text>
+<text x="60" y="472" fill="#8fa6bf" font-size="12">1–2 м от входа, нодья на ночь</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Водоотвод и вход" data-note="По периметру — канавка 15–20 см с отводом вниз по склону (дождь не зальёт). Вход: занавес из ткани/лапника/шкуры, перекрывающий проём с запасом. Дежурный «ремонт» покрытия после каждого дождя/ветра.">
+<path d="M100 520 q30 16 70 10 q40 -6 70 8" stroke="#4d9fe8" stroke-width="4" fill="none" stroke-dasharray="8 6"/>
+<path d="M240 538 q20 6 40 24" stroke="#4d9fe8" stroke-width="4" fill="none" marker-end="url(#arw612)"/>
+<rect x="90" y="480" width="160" height="34" rx="6" fill="#0d2038" stroke="#31506f" stroke-width="1.5"/>
+<text x="100" y="502" fill="#D6E3F0" font-size="11">канавка → отвод вниз</text>
+<text x="280" y="502" fill="#8fa6bf" font-size="12">вход-занавес с перекрытием,</text>
+<text x="280" y="518" fill="#8fa6bf" font-size="12">ремонт покрытия после непогоды</text>
+</g>
+
+<g class="dim-layer">
+<rect x="600" y="330" width="336" height="200" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="616" y="354" fill="#E07A5F" font-size="13" font-weight="bold">ПРОВЕРКИ И ЧИСЛА</text>
+<text x="616" y="376" fill="#D6E3F0" font-size="12">✅ сквозь крышу не видно неба</text>
+<text x="616" y="394" fill="#D6E3F0" font-size="12">✅ лёжа нет бугров и тяги снизу</text>
+<text x="616" y="412" fill="#D6E3F0" font-size="12">✅ объём минимальный: только лечь+сесть</text>
+<text x="616" y="434" fill="#FF7B93" font-size="12">⚠️ яма/русло = вода+морозный карман</text>
+<text x="616" y="452" fill="#FF7B93" font-size="12">⚠️ костёр ближе 1 м — искры на крышу</text>
+<text x="616" y="470" fill="#FF7B93" font-size="12">⚠️ герметично закрылся с углями = CO!</text>
+<text x="616" y="492" fill="#8fa6bf" font-size="12">debris hut (конус) — тот же принцип,</text>
+<text x="616" y="508" fill="#8fa6bf" font-size="12">но для одного: объём тела греет купол</text>
+</g>
+
+<rect x="600" y="546" width="336" height="84" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="616" y="568" fill="#E07A5F" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="616" y="590" fill="#D6E3F0" font-size="12">1 место · 2 конёк 45° · 3 покрытие 60–90 см</text>
+<text x="616" y="608" fill="#D6E3F0" font-size="12">4 подстилка 30–45 см · 5 огонь-отражатель</text>
+<text x="616" y="626" fill="#D6E3F0" font-size="12">6 водоотвод и вход</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm13">
+  <div class="asm-head"><span class="asm-title">06-13 · СРУБ: от фундамента до усадки без единого гвоздя</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw613" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid613" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid613)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-13 · СРУБ: от фундамента до усадки без единого гвоздя</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">брёвна 20–28 см · паз = половина диаметра · гвозди в срубе — зло (дерево играет, гвоздь рвёт)</text>
+
+<g class="asm-step" data-n="1" data-name="Фундамент: камни и дренаж" data-note="НЕ на землю: нижний венец сгниёт за 5 лет. Крупные камни по углам и через 1,5–2 м, выровнять по уровню, подсыпка щебня. Первый венец (оклад) — из самой стойкой породы (лиственница/дуб), гидроизоляция: береста/смола/рубероид со свалки между камнем и деревом.">
+<g fill="#5c6a72">
+<rect x="80" y="220" width="70" height="36" rx="10"/><rect x="260" y="220" width="70" height="36" rx="10"/><rect x="440" y="220" width="70" height="36" rx="10"/>
+</g>
+<rect x="70" y="196" width="460" height="24" rx="8" fill="#8a5a3a" stroke="#c99b6a" stroke-width="2.5"/>
+<g stroke="#4d9fe8" stroke-width="2" stroke-dasharray="4 4">
+<path d="M60 262 h500"/>
+</g>
+<text x="80" y="296" fill="#8fa6bf" font-size="12">камни + щебень, оклад — лиственница/дуб,</text>
+<text x="80" y="312" fill="#8fa6bf" font-size="12">прослойка от капиллярной влаги</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Вруб «в чашу» (обло)" data-note="Классика: на конце бревна полукруглая чаша по форме нижнего бревна (чертилка-циркуль копирует профиль), сверху продольный паз = ½ диаметра. Чаша ВВЕРХ дном (ложится на бревно ниже) — вода не стоит в замке. Инструмент: топор, чертилка, тесло.">
+<g fill="#8a5a3a" stroke="#c99b6a" stroke-width="2.5">
+<rect x="620" y="180" width="300" height="30" rx="15"/>
+<rect x="600" y="210" width="30" height="180" rx="15"/>
+</g>
+<path d="M600 210 a15 15 0 0 0 30 0" fill="#0B1B2E" stroke="#c99b6a" stroke-width="2"/>
+<path d="M636 195 h284" stroke="#E07A5F" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="660" y="330" fill="#E07A5F" font-size="12">чаша вверх дном,</text>
+<text x="660" y="346" fill="#E07A5F" font-size="12">паз ½ диаметра</text>
+<text x="660" y="420" fill="#8fa6bf" font-size="12">чертилка копирует</text>
+<text x="660" y="436" fill="#8fa6bf" font-size="12">профиль соседа</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Угол «в лапу» и ласточкин хвост" data-note="«В лапу» (без остатка): экономит лес, угол холоднее — обязателен напуск конопатки. «Ласточкин хвост»: трапеция в замке держит угол без нагелей и не расходится при усушке — лучший выбор для углов бани/сарая. Плотность: лист бумаги не проходит в стык.">
+<path d="M120 400 l110 -40 l40 30 l-110 40 Z" fill="#8a5a3a" stroke="#c99b6a" stroke-width="2.5"/>
+<path d="M270 400 l-110 -40 l-40 30 l110 40 Z" fill="#a97a4a" stroke="#c99b6a" stroke-width="2.5"/>
+<path d="M140 470 l90 -20 l30 24 l-90 20 Z" fill="#8a5a3a" stroke="#c99b6a" stroke-width="2.5"/>
+<path d="M290 470 l-90 -20 l-30 24 l90 20 Z" fill="#a97a4a" stroke="#c99b6a" stroke-width="2.5"/>
+<text x="120" y="540" fill="#8fa6bf" font-size="12">ласточкин хвост: замок держит угол,</text>
+<text x="120" y="556" fill="#8fa6bf" font-size="12">бумага в стык не проходит</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Нагели и перевязка" data-note="Каждые 2–3 венца скрепляются деревянными нагелями (дуб/берёза, Ø 25–30 мм) в шахматном порядке — брёвна не «поведёт» винтом. Отверстия НЕ до конца: нагель работает на сдвиг, не на подпор. Металл ржавеет и рвёт дерево.">
+<g stroke="#D6E3F0" stroke-width="4">
+<path d="M380 396 v-46 M460 396 v-46 M540 396 v-46"/>
+</g>
+<rect x="360" y="396" width="200" height="0" fill="none"/>
+<text x="360" y="440" fill="#8fa6bf" font-size="12">нагель Ø25–30, шахматка,</text>
+<text x="360" y="456" fill="#8fa6bf" font-size="12">через 2–3 венца, дерево не металл</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Проёмы: обсадная коробка" data-note="Сруб садится на 3–7% за годы: жёсткая рама окна/двери будет раздавлена. Решение: проём с пазом, в него скользящая обсада (коробка), сверху зазор 5–8 см, забитый мягким (пакля/мох). Дом сядет — окно цело.">
+<rect x="640" y="440" width="130" height="90" fill="#0B1B2E" stroke="#93B5CF" stroke-width="4"/>
+<rect x="652" y="452" width="106" height="78" fill="none" stroke="#c99b6a" stroke-width="6"/>
+<path d="M640 434 h130" stroke="#E07A5F" stroke-width="3"/>
+<text x="640" y="424" fill="#E07A5F" font-size="12">зазор 5–8 см</text>
+<text x="790" y="470" fill="#8fa6bf" font-size="12">обсада скользит</text>
+<text x="790" y="486" fill="#8fa6bf" font-size="12">в пазу, дом садится —</text>
+<text x="790" y="502" fill="#8fa6bf" font-size="12">стекло целое</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Конопатка и усадка" data-note="Межвенцовый утеплитель: сухой мох (сфагнум/кукушкин лён — антисептик) или пакля, слой 1–2 см с подгибом краёв. Конопатят дважды: при сборке и через год после основной усадки, снизу вверх по венцу, лопаткой-конопаткой. Год под крышей без отделки = норма.">
+<g stroke="#B8D94F" stroke-width="4" fill="none">
+<path d="M100 580 q30 -8 60 0 q30 8 60 0 q30 -8 60 0 q30 8 60 0"/>
+</g>
+<text x="100" y="616" fill="#8fa6bf" font-size="12">мох/пакля 1–2 см, дважды: при сборке и через год</text>
+</g>
+
+<g class="dim-layer">
+<rect x="600" y="80" width="336" height="96" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="616" y="102" fill="#FF7B93" font-size="13" font-weight="bold">STOP! БЕЗОПАСНОСТЬ СРУБА</text>
+<text x="616" y="124" fill="#D6E3F0" font-size="11">бревно 6 м Ø24 ≈ 120–150 кг: только вдвоём-втроём,</text>
+<text x="616" y="140" fill="#D6E3F0" font-size="11">подъём по наклонным слегам, руки не в стыках</text>
+<text x="616" y="158" fill="#FF7B93" font-size="11">верхние венцы с лесов/козел, не с нижних брёвен;</text>
+<text x="616" y="172" fill="#FF7B93" font-size="11">топор всегда острый (тупой = сорванный удар в ногу)</text>
+</g>
+
+<rect x="380" y="80" width="200" height="96" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="396" y="102" fill="#E07A5F" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="396" y="124" fill="#D6E3F0" font-size="11">1 фундамент · 2 чаша</text>
+<text x="396" y="141" fill="#D6E3F0" font-size="11">3 угол/ласточкин хвост</text>
+<text x="396" y="158" fill="#D6E3F0" font-size="11">4 нагели · 5 обсада</text>
+<text x="396" y="172" fill="#D6E3F0" font-size="11">6 конопатка</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm14">
+  <div class="asm-head"><span class="asm-title">06-14 · ПЕЧЬ И ДЫМОХОД: физика тяги и главный убийца — CO</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw614" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid614" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid614)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-14 · ПЕЧЬ И ДЫМОХОД: физика тяги и главный убийца — CO</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">тяга = высота × разница температур · печь греет конвекцией+излучением · CO не пахнет НИЧЕМ</text>
+
+<g class="asm-step" data-n="1" data-name="Физика тяги" data-note="Горячий газ легче холодного — всплывает по трубе, создавая разрежение в топке: это и есть тяга. Длинная вертикальная труба = сильная тяга; горизонтальные участки и холодная труба = тяги нет (дым в комнату). Правило: труба выше конька на 0,5+ м, вертикаль ≥ 2 м до первого поворота.">
+<path d="M100 300 h90 v-180 h40" fill="none" stroke="#93B5CF" stroke-width="16" opacity="0.35"/>
+<path d="M100 300 h90 v-180 h40" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<g stroke="#FF7B93" stroke-width="3" fill="none">
+<path d="M120 290 v-40 M120 220 v-40 M120 150 v-40 M170 130 h40"/>
+</g>
+<text x="60" y="340" fill="#8fa6bf" font-size="12">ΔT × высота = тяга:</text>
+<text x="60" y="356" fill="#8fa6bf" font-size="12">выше конька 0,5 м,</text>
+<text x="60" y="372" fill="#8fa6bf" font-size="12">вертикаль ≥2 м</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Топка, зольник, колосник" data-note="Классика: топка 30–50 см (полено+20%), под ней колосник (решётка), под ним зольник с поддувалом. Регулировка жара = поддувало: открыл — тяга сильнее, жарче; прикрыл — медленнее. Дверца топки плотная — иначе дым и выпавшие угли.">
+<rect x="300" y="120" width="220" height="180" fill="#0d2038" stroke="#c99b6a" stroke-width="4" rx="6"/>
+<rect x="320" y="150" width="180" height="90" fill="#1a0f08" stroke="#8a5a3a" stroke-width="3"/>
+<g stroke="#FF7B93" stroke-width="2.5" fill="none">
+<path d="M350 220 q-8 -18 4 -28 q10 12 6 18 q14 -8 8 -24 q16 14 6 34 Z"/>
+<path d="M420 224 q-8 -18 4 -28 q10 12 6 18 q14 -8 8 -24 q16 14 6 34 Z"/>
+</g>
+<g stroke="#93B5CF" stroke-width="3">
+<path d="M320 250 h180"/>
+<path d="M330 250 v10 M360 250 v10 M390 250 v10 M420 250 v10 M450 250 v10 M480 250 v10"/>
+</g>
+<rect x="330" y="266" width="160" height="24" fill="#241a10" stroke="#8a5a3a" stroke-width="2"/>
+<text x="530" y="180" fill="#8fa6bf" font-size="12">топка 30–50 см</text>
+<text x="530" y="252" fill="#93B5CF" font-size="12">колосник</text>
+<text x="530" y="282" fill="#8fa6bf" font-size="12">зольник+поддувало</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Дымоход: материал и чистка" data-note="Труба из кирпича/глины/жести (нержавейка со свалки — идеал). Внутри гладкая, без горизонтальных «полок» для сажи. Каждую осень — чистка ёршиком/грузом на верёвке: креозот горит при 1000 °C, пожар трубы сжигает дом за час. Заслонка-вьюшка закрывается ТОЛЬКО когда угли потухли.">
+<rect x="700" y="100" width="60" height="180" fill="#5c6a72" stroke="#93B5CF" stroke-width="3"/>
+<path d="M730 100 v-24" stroke="#8fa6bf" stroke-width="3" marker-end="url(#arw614)"/>
+<g fill="#241a10">
+<rect x="708" y="140" width="44" height="10"/><rect x="708" y="190" width="44" height="10"/><rect x="708" y="240" width="44" height="10"/>
+</g>
+<text x="776" y="150" fill="#8fa6bf" font-size="12">чистка ёршиком</text>
+<text x="776" y="166" fill="#8fa6bf" font-size="12">раз в сезон:</text>
+<text x="776" y="182" fill="#FF7B93" font-size="12">креозот = пожар</text>
+<text x="776" y="198" fill="#FF7B93" font-size="12">трубы, дом за час</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Отступы от горючего" data-note="Без защиты: 40–50 см от печи/трубы до дерева, стены. С защитным экраном (кирпич/жесть на ножках + воздушный зазор 3 см): 20–25 см. Пол под печью и 50 см перед топкой — несгораемый (кирпич/жесть/глина). Искры летят дальше, чем думаешь.">
+<rect x="300" y="360" width="120" height="100" fill="#8a5a3a" stroke="#c99b6a" stroke-width="3" rx="4"/>
+<path d="M420 360 h100 M420 460 h100" stroke="#E07A5F" stroke-width="2" marker-start="url(#arw614)" marker-end="url(#arw614)"/>
+<rect x="520" y="350" width="14" height="120" fill="#7BC96F" opacity="0.7"/>
+<rect x="540" y="350" width="70" height="120" fill="#3d3428" stroke="#8fa6bf" stroke-width="2"/>
+<text x="300" y="492" fill="#E07A5F" font-size="12">без экрана 40–50 см · с экраном 20–25 см</text>
+<text x="300" y="510" fill="#8fa6bf" font-size="12">пол: кирпич/жесть под печью и 50 см перед ней</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Теплоотдача: щиток и лежанка" data-note="Голая труба выбрасывает 60–70% тепла наружу. Щиток (змеевик дымохода внутри кирпичной/глиняной массы) забирает его в дом: русская печь и rocket mass heater — один принцип. Дымообороты чистятся лючками. Тяга после щитка падает — трубу выше.">
+<path d="M640 520 h60 v-120 h60 v120 h60" fill="none" stroke="#FF7B93" stroke-width="10" opacity="0.4"/>
+<path d="M640 520 h60 v-120 h60 v120 h60" fill="none" stroke="#93B5CF" stroke-width="2.5"/>
+<rect x="620" y="380" width="220" height="160" fill="none" stroke="#c99b6a" stroke-width="4" rx="6"/>
+<path d="M820 380 v-40" stroke="#93B5CF" stroke-width="10" opacity="0.5"/>
+<text x="620" y="568" fill="#8fa6bf" font-size="12">змеевик в массе: тепло в дом, дым наружу</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Угарный газ: правила жизни" data-note="CO — без цвета и запаха, убивает во сне; симптомы: головная боль → тошнота → слабость → обморок. ПРАВИЛА: вьюшку закрывать только ПОСЛЕ полного потухания углей (синие язычки = рано!); приток воздуха в дом всегда; трещины в печи замазывать глиной; головная боль у всей семьи = ВСЕ наружу, проветрить.">
+<rect x="60" y="400" width="230" height="158" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="424" fill="#FF7B93" font-size="13" font-weight="bold">6 · CO — ТИХИЙ УБИЙЦА</text>
+<text x="76" y="446" fill="#F3D9DD" font-size="11">вьюшка: только после потухания углей</text>
+<text x="76" y="463" fill="#F3D9DD" font-size="11">синие язычки пламени = ЗАКРЫВАТЬ РАНО</text>
+<text x="76" y="480" fill="#F3D9DD" font-size="11">приток воздуха всегда открыт</text>
+<text x="76" y="497" fill="#F3D9DD" font-size="11">головная боль/тошнота у всех —</text>
+<text x="76" y="514" fill="#F3D9DD" font-size="11">НАРУЖУ, проветривание, осмотр</text>
+<text x="76" y="536" fill="#FF7B93" font-size="11">никогда не спать с тлеющими углями</text>
+<text x="76" y="550" fill="#FF7B93" font-size="11">и закрытой вьюшкой</text>
+</g>
+
+<g class="dim-layer">
+<rect x="600" y="588" width="336" height="44" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="616" y="615" fill="#8fa6bf" font-size="11">06-14 · Источники: Wikipedia (Chimney, Wood-burning stove, Rocket mass heater, Creosote)</text>
+</g>
+
+<rect x="380" y="80" width="0" height="0" fill="none"/>
+<rect x="60" y="80" width="210" height="116" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="102" fill="#E07A5F" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="76" y="124" fill="#D6E3F0" font-size="11">1 тяга · 2 топка/колосник</text>
+<text x="76" y="141" fill="#D6E3F0" font-size="11">3 дымоход+чистка</text>
+<text x="76" y="158" fill="#D6E3F0" font-size="11">4 отступы · 5 щиток</text>
+<text x="76" y="175" fill="#FF7B93" font-size="11">6 CO-правила (STOP)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm15">
+  <div class="asm-head"><span class="asm-title">06-15 · КРЫША: солома, дранка, дернина — считаем нагрузку</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw615" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid615" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid615)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-15 · КРЫША: солома, дранка, дернина — считаем нагрузку</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">угол 35–50° для соломы/дранки · дерновая крыша 150–250 кг/м² — стропила вдвое толще</text>
+
+<g class="asm-step" data-n="1" data-name="Уклон и выбор материала" data-note="Солома/тростник: 45–50° (вода бежит по стеблям, не впитывается). Дранка/гонт: 35–45°. Дерн: 15–30° (сползает на крутом — нужна решётка). Плоская крыша из этих материалов течёт всегда.">
+<path d="M80 220 L200 120 L320 220" fill="none" stroke="#E07A5F" stroke-width="4"/>
+<text x="218" y="208" fill="#E07A5F" font-size="13">45–50° солома</text>
+<path d="M360 220 L450 150 L540 220" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<text x="455" y="205" fill="#93B5CF" font-size="13">35–45° дранка</text>
+<path d="M580 220 L650 190 L720 220" fill="none" stroke="#7BC96F" stroke-width="4"/>
+<path d="M580 216 L650 186 L720 216" stroke="#7BC96F" stroke-width="8" opacity="0.3"/>
+<text x="600" y="246" fill="#7BC96F" font-size="13">15–30° дерн</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Стропила и обрешётка: считаем нагрузку" data-note="Нагрузка = вес кровли + снег (100–200 кг/м² в снежных районах). Дёрн 15 см = ~200 кг/м² ВЕЧНО: стропило Ø18–22 см шаг 60–80 см, обрешётка сплошная. Солома лёгкая (30–50 кг/м²): стропило Ø12–14 см шаг 80–100 см. Пролёт >4 м — промежуточная опора/затяжка.">
+<path d="M80 400 L280 300 L480 400" fill="none" stroke="#c99b6a" stroke-width="8"/>
+<g stroke="#c99b6a" stroke-width="5">
+<path d="M120 380 v20 M180 350 v50 M240 320 v80 M320 320 v80 M380 350 v50 M440 380 v20"/>
+</g>
+<path d="M120 400 h320" stroke="#8a5a3a" stroke-width="6"/>
+<path d="M180 350 h200" stroke="#8a5a3a" stroke-width="5"/>
+<text x="80" y="452" fill="#8fa6bf" font-size="12">стропила + затяжка (треугольник жёсткости);</text>
+<text x="80" y="468" fill="#8fa6bf" font-size="12">пролёт &gt;4 м — опора посередине</text>
+<rect x="520" y="300" width="416" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="324" fill="#E07A5F" font-size="12" font-weight="bold">НАГРУЗКИ (кг/м²)</text>
+<text x="536" y="348" fill="#D6E3F0" font-size="12">солома: 30–50 · дранка: 40–70 · дерн: 150–250</text>
+<text x="536" y="366" fill="#D6E3F0" font-size="12">снег: 100–200 (плюс к кровле, зимой не тает)</text>
+<text x="536" y="388" fill="#8fa6bf" font-size="11">правило большого пальца: суммарную нагрузку ×2</text>
+<text x="536" y="404" fill="#8fa6bf" font-size="11">закладывай в запас стропил — крышу не переделаешь</text>
+<text x="536" y="426" fill="#FF7B93" font-size="11">прогнулось/трещит — разгружать снег и усиливать СРАЗУ</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Гидроизоляция: береста" data-note="Между обрешёткой и кровлей — береста (листы внахлёст 5–8 см, снизу вверх): дышит, не гниёт, веками служит. Альтернативы: соломенные маты, промасленная ткань, рубероид со свалки. Конёк — двойной слой, самое уязвимое место.">
+<g fill="#e8dcb8" opacity="0.85">
+<path d="M100 500 q30 -8 60 0 v14 q-30 8 -60 0 Z"/>
+<path d="M140 486 q30 -8 60 0 v14 q-30 8 -60 0 Z"/>
+<path d="M180 472 q30 -8 60 0 v14 q-30 8 -60 0 Z"/>
+</g>
+<text x="260" y="510" fill="#8fa6bf" font-size="12">береста снизу вверх,</text>
+<text x="260" y="526" fill="#8fa6bf" font-size="12">внахлёст 5–8 см, конёк ×2</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Соломенная кровля" data-note="Снопы соломы (рожь/тростник) укладываются снизу вверх рядами, каждый ряд перекрывает предыдущий на ⅔, крепятся вязальной проволокой/лыком к обрешётке. Толщина готовой 25–35 см. Конёк — отдельное искусство: косичка/дёрн. Служит 15–30 лет, но ГОРИТ как порох — см. STOP.">
+<g stroke="#B8D94F" stroke-width="3">
+<path d="M540 560 q6 -30 30 -44 M556 566 q6 -30 30 -44 M572 572 q6 -30 30 -44 M588 578 q6 -30 30 -44"/>
+</g>
+<path d="M520 560 L640 490" stroke="#E07A5F" stroke-width="3"/>
+<text x="520" y="600" fill="#8fa6bf" font-size="12">ряды снизу вверх, перекрытие ⅔, толщина 25–35 см</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Дранка/гонт" data-note="Чурки осины/лиственницы Ø25–40 колоть радиально на пластины 5–8 мм (колотая держит воду вдоль волокон, пиленая — поперёк и гниёт). Укладка в 2–3 слоя со смещением стыков, как черепица, крепёж — деревянный шкант/гвоздь со свалки в верхнюю треть (чтобы вода не шла по гвоздю).">
+<g fill="#c99b6a" stroke="#8a5a3a" stroke-width="2">
+<rect x="700" y="540" width="46" height="14" rx="2"/><rect x="740" y="524" width="46" height="14" rx="2"/><rect x="780" y="508" width="46" height="14" rx="2"/><rect x="820" y="492" width="46" height="14" rx="2"/>
+<rect x="720" y="556" width="46" height="14" rx="2"/><rect x="760" y="540" width="46" height="14" rx="2"/><rect x="800" y="524" width="46" height="14" rx="2"/>
+</g>
+<text x="700" y="600" fill="#8fa6bf" font-size="12">колотая, 2–3 слоя вразбежку, шкант</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="60" width="280" height="62" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="80" fill="#FF7B93" font-size="12" font-weight="bold">STOP! СОЛОМА + ОГОНЬ</text>
+<text x="76" y="98" fill="#F3D9DD" font-size="11">труба с искрогасителем, 1,5 м от конька,</text>
+<text x="76" y="114" fill="#F3D9DD" font-size="11">глиняная обмазка у трубы — обязательно</text>
+<rect x="360" y="60" width="576" height="56" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="376" y="82" fill="#E07A5F" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="376" y="102" fill="#D6E3F0" font-size="11">1 уклоны · 2 нагрузки/стропила · 3 береста · 4 солома · 5 дранка · дерн-крыша = 2+3+решётка от сползания</text>
+</g>
+
+<rect x="60" y="270" width="0" height="0" fill="none"/>
+<rect x="740" y="140" width="196" height="80" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="756" y="162" fill="#E07A5F" font-size="12" font-weight="bold">СРОК СЛУЖБЫ</text>
+<text x="756" y="184" fill="#D6E3F0" font-size="11">дёрн: 30+ лет (чинить точечно)</text>
+<text x="756" y="200" fill="#D6E3F0" font-size="11">солома: 15–30 · дранка: 15–25</text>
+<text x="756" y="216" fill="#8fa6bf" font-size="11">ремонт дешевле полной замены: чинить сразу</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<script>
+(() => {
+  document.querySelectorAll('.asm').forEach(box => {
+    const svg = box.querySelector('svg');
+    if (!svg) return;
+    const steps = Array.from(svg.querySelectorAll('.asm-step'));
+    const dim = svg.querySelector('.dim-layer');
+    const cap = box.querySelector('.asm-cap');
+    const cnt = box.querySelector('.asm-cnt');
+    if (!steps.length) return;
+    let i = 0;
+    const show = k => {
+      i = Math.max(0, Math.min(steps.length - 1, k));
+      steps.forEach((s, j) => { s.style.opacity = j === i ? '1' : (j < i ? '0.35' : '0'); });
+      const st = steps[i];
+      cap.textContent = (i + 1) + '. ' + (st.dataset.name || '') + ' — ' + (st.dataset.note || '');
+      cnt.textContent = 'деталь ' + (i + 1) + ' из ' + steps.length;
+    };
+    box.querySelector('.asm-prev').addEventListener('click', () => show(i - 1));
+    box.querySelector('.asm-next').addEventListener('click', () => show(i + 1));
+    const db = box.querySelector('.asm-dim');
+    if (db && dim) db.addEventListener('click', () => {
+      dim.style.display = dim.style.display === 'none' ? '' : 'none';
+    });
+    show(0);
+  });
+})();
+</script>
+<!-- ASM-BLOCK-END -->
 <section id="quiz" class="reveal">
   <div class="kicker">Проверка</div>
   <h2>Мини-квиз</h2>

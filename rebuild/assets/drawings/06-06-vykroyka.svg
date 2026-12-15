@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw606" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid606" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid606)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-06 · БАЗОВАЯ ВЫКРОЙКА: рубаха и штаны без чертежей из журнала</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">Т-образный крой: ткань экономится, посадка свободная · припуск на швы 1–1,5 см везде</text>
+
+<g class="asm-step" data-n="1" data-name="Снять мерки" data-note="Сантиметром (или верёвкой+линейкой): обхват груди ОГ, длина рубахи (плечо→бедро), длина рукава (плечо→запястье через локоть согнутый), обхват запястья, обхват бёдер, длина штанины. Мерки +5–10 см свободы = размер детали.">
+<rect x="60" y="110" width="330" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#E07A5F" font-size="12" font-weight="bold">МЕРКИ (шнуром или лентой)</text>
+<text x="76" y="156" fill="#D6E3F0" font-size="12">ОГ грудь · ДР рубаха · ДРук рукав</text>
+<text x="76" y="174" fill="#D6E3F0" font-size="12">ОЗ запястье · ОБ бёдра · ДШт штанина</text>
+<text x="76" y="196" fill="#8fa6bf" font-size="11">свобода: ОГ+10 см, ОБ+15 см, длина +5 см</text>
+<text x="76" y="214" fill="#8fa6bf" font-size="11">шить «на вырост» и под пояс лучше, чем в обтяг</text>
+<text x="76" y="236" fill="#FF7B93" font-size="11">примерка на каждом этапе — дешевле переделки</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Т-образная рубаха" data-note="Один прямоугольник на тело (ОГ+10 × ДР) + два на рукава (ДРук × ОЗ+20). Сложить тело вдвое, вырезать горловину по центру сгиба (ширина шеи+6 см), сшить плечи, вшить рукава, боковые швы. Ноль отходов почти.">
+<path d="M480 110 h330 v150 h-330 Z" fill="none" stroke="#E07A5F" stroke-width="3" stroke-dasharray="8 5"/>
+<path d="M480 150 h100 M710 150 h100" stroke="#E07A5F" stroke-width="3"/>
+<rect x="580" y="110" width="130" height="150" fill="#3d3428" opacity="0.7" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M616 110 q30 26 58 0" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<text x="620" y="190" fill="#D6E3F0" font-size="12">тело</text>
+<text x="492" y="140" fill="#8fa6bf" font-size="11">рукав</text>
+<text x="730" y="140" fill="#8fa6bf" font-size="11">рукав</text>
+<text x="612" y="98" fill="#93B5CF" font-size="11">горловина</text>
+<text x="480" y="286" fill="#8fa6bf" font-size="12">прямоугольники: тело ОГ+10 × ДР; рукавы ДРук × (ОЗ+20)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Ластовица" data-note="Квадрат 10–15 см под мышку: снимает натяжение, даёт свободу движений и спасает шов от разрыва. Исторический элемент всех крестьянских рубах — не лень, а инженерия.">
+<rect x="580" y="150" width="0" height="0" fill="none"/>
+<path d="M840 190 l44 0 l0 44 l-44 0 Z" fill="#7BC96F" opacity="0.75" stroke="#D6E3F0" stroke-width="2"/>
+<text x="820" y="262" fill="#7BC96F" font-size="12">ластовица 10–15 см</text>
+<text x="820" y="278" fill="#7BC96F" font-size="12">= свобода + прочный шов</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Штаны: два прямоугольника + клин" data-note="Каждая штанина — прямоугольник (ОБ/2+8 × ДШт), сшить шаговый шов, соединить задним/передним клином (ромб 20–30 см) — иначе не сядут и порвутся при приседании. Пояс — кулиска со шнуром (ремень 06-08).">
+<path d="M480 330 l80 0 l30 200 h-60 l-30 -140 l-30 140 h-60 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M650 330 l80 0 l30 200 h-60 l-30 -140 l-30 140 h-60 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M560 330 l40 40 l40 -40" fill="none" stroke="#7BC96F" stroke-width="3"/>
+<text x="480" y="560" fill="#8fa6bf" font-size="12">2 прямоугольника + клин;</text>
+<text x="480" y="576" fill="#8fa6bf" font-size="12">пояс-кулиска + шнур</text>
+<text x="640" y="560" fill="#8fa6bf" font-size="12">низ подвернуть: ровный край</text>
+<text x="640" y="576" fill="#8fa6bf" font-size="12">не сыпется (felled-шов)</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Разметка и раскрой" data-note="Раскладывать по долевой (волокна вдоль тела — не перекосит при стирке). Мелок/обмылок/уголёк для разметки; резать остро заточенным ножом по линейке (ножницы — роскошь со свалки). Детали подписать, парные сложить.">
+<path d="M800 330 h140 v200 h-140 Z" fill="#3d3428" opacity="0.6" stroke="#8fa6bf" stroke-width="2"/>
+<g stroke="#5c6a72" stroke-width="1.5">
+<path d="M800 350 h140 M800 380 h140 M800 410 h140 M800 440 h140 M800 470 h140 M800 500 h140"/>
+</g>
+<path d="M870 320 v220" stroke="#E07A5F" stroke-width="3" marker-start="url(#arw606)" marker-end="url(#arw606)"/>
+<text x="806" y="556" fill="#E07A5F" font-size="12">долевая нить ВДОЛЬ тела</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="300" width="330" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="324" fill="#E07A5F" font-size="13" font-weight="bold">ПОРЯДОК РАБОТЫ</text>
+<text x="76" y="346" fill="#D6E3F0" font-size="12">1 мерки → 2 макет из тряпья (если ткань ценная)</text>
+<text x="76" y="364" fill="#D6E3F0" font-size="12">3 раскрой с припуском 1–1,5 см</text>
+<text x="76" y="382" fill="#D6E3F0" font-size="12">4 смётка (running) → примерка</text>
+<text x="76" y="400" fill="#D6E3F0" font-size="12">5 основной шов (backstitch/felled)</text>
+<text x="76" y="418" fill="#D6E3F0" font-size="12">6 подшивка краёв, пояс, завязки</text>
+<text x="76" y="440" fill="#8fa6bf" font-size="11">льняная рубаха от раскроя: 15–25 ч работы</text>
+</g>
+
+<rect x="60" y="480" width="330" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="504" fill="#E07A5F" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="76" y="526" fill="#D6E3F0" font-size="12">1 мерки · 2 Т-рубаха · 3 ластовица</text>
+<text x="76" y="544" fill="#D6E3F0" font-size="12">4 штаны · 5 раскрой по долевой</text>
+<text x="76" y="566" fill="#8fa6bf" font-size="11">детская одежда: та же схема, мерки ребёнка,</text>
+<text x="76" y="582" fill="#8fa6bf" font-size="11">запас побольше (растёт быстрее, чем шьётся)</text>
+
+<rect x="620" y="596" width="316" height="36" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="619" fill="#8fa6bf" font-size="11">06-06 · Источники: Wikipedia (Sewing, Smock-frock)</text>
+</svg>

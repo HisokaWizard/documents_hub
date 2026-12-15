@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA09" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA09" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA09)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-09 · ТЕЛЕФОН ИЗ ХЛАМА: угольный микрофон и капсула</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">голос по двум проводам на 1–5 км · батарея обязательна (в отличие от детекторного) · обе станции одинаковы</text>
+
+<g class="asm-step" data-n="1" data-name="Схема двух станций" data-note="Каждая станция: батарея 3–6 В + угольный микрофон (говорить) + телефонная капсула (слушать), всё в одной линии на двух проводах. Простота Белла 1876 года: говоришь — уголь меняет сопротивление — ток модулируется — на той стороне капсула повторяет звук. Переключение «говорю/слушаю» тумблером или просто оба аппарата у лица.">
+<g stroke="#B8D94F" stroke-width="3" fill="none">
+<path d="M80 140 h120 M300 140 h200 M600 140 h120"/>
+<path d="M80 140 v100 h120 M200 240 h200 M400 240 v-100 M500 140 h100 M600 140 v100 h120 M720 240 h-220 M500 240 v-100"/>
+</g>
+<rect x="200" y="120" width="100" height="40" rx="6" fill="#3d4a5a" stroke="#B39DDB" stroke-width="3"/>
+<text x="212" y="145" fill="#D6E3F0" font-size="11">микрофон</text>
+<rect x="500" y="120" width="100" height="40" rx="6" fill="#3d4a5a" stroke="#93B5CF" stroke-width="3"/>
+<text x="516" y="145" fill="#D6E3F0" font-size="11">капсула</text>
+<g fill="#5c6a72" stroke="#93B5CF" stroke-width="2">
+<rect x="350" y="220" width="40" height="40" rx="4"/><rect x="410" y="220" width="40" height="40" rx="4"/>
+</g>
+<path d="M390 228 v24 M400 228 v24 M410 228 v24 M450 228 v24 M460 228 v24" stroke="#B8D94F" stroke-width="2.5"/>
+<text x="340" y="286" fill="#8fa6bf" font-size="11">батарея 3–6 В в линии обеих станций</text>
+<text x="760" y="180" fill="#8fa6bf" font-size="11">станция B</text>
+<text x="80" y="180" fill="#8fa6bf" font-size="11">станция A</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Угольный микрофон своими руками" data-note="Тубус (карандашная трубка/кость) с угольными стержнями (от батареек со свалки, самодельный уголь 08-07): между стержнем и мембраной — угольный порошок (толчёный древесный уголь, просеянный). Мембрана: жесть/слюда/плотная провощённая бумага. Звук давит на мембрану → порошок сжимается → сопротивление падает → ток растёт. Качество = однородность порошка и лёгкость мембраны.">
+<rect x="100" y="320" width="120" height="50" rx="8" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5"/>
+<g fill="#241a10" stroke="#5c6a72" stroke-width="1.5">
+<circle cx="130" cy="345" r="3"/><circle cx="145" cy="338" r="3"/><circle cx="158" cy="348" r="3"/><circle cx="172" cy="336" r="3"/><circle cx="186" cy="346" r="3"/><circle cx="140" cy="354" r="3"/><circle cx="168" cy="356" r="3"/><circle cx="198" cy="338" r="3"/>
+</g>
+<rect x="80" y="316" width="10" height="58" rx="3" fill="#c99b6a" stroke="#8a6a44" stroke-width="2"/>
+<path d="M50 345 h26" stroke="#E07A5F" stroke-width="3" marker-end="url(#arwA09)"/>
+<path d="M226 330 h30 M226 360 h30" stroke="#B8D94F" stroke-width="3"/>
+<text x="270" y="330" fill="#8fa6bf" font-size="11">мембрана (жесть) — звук;</text>
+<text x="270" y="348" fill="#8fa6bf" font-size="11">угольный порошок между</text>
+<text x="270" y="366" fill="#8fa6bf" font-size="11">мембраной и стержнем =</text>
+<text x="270" y="384" fill="#8fa6bf" font-size="11">переменное сопротивление</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Капсула-слушатель" data-note="Лучшее — телефонная капсула (наушник старых телефонов 1–2 кОм) со свалки. Своя: мембрана из жести + электромагнит (сотни витков тонкого провода на гвозде) + постоянный магнит (из динамиков/магнитных застёжек): ток модуляции дёргает мембрану. Своя капсула тише фабричной — рупор из бересты/воронки усиливает в разы.">
+<circle cx="560" cy="350" r="40" fill="#3d4a5a" stroke="#B39DDB" stroke-width="3"/>
+<circle cx="560" cy="350" r="16" fill="#5c6a72" stroke="#93B5CF" stroke-width="2"/>
+<path d="M600 330 q50 -20 90 10 q20 16 6 40 q-20 30 -60 20" fill="none" stroke="#8a6a44" stroke-width="4"/>
+<text x="520" y="420" fill="#8fa6bf" font-size="11">капсула + рупор из бересты:</text>
+<text x="520" y="436" fill="#8fa6bf" font-size="11">громкость ×3–5 без электричества</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Линия: два провода" data-note="Два изолированных провода (или один провод + земля как возврат — громкость ниже, но экономия). Изоляторы на столбах/деревьях (бутылочные горлышки, 10-01). Провис, грозозащита — как у телеграфа. Для 1–5 км достаточно медь 0,5 мм; дальше — толще или ретрансляция (усилителя нет: только громче капсула/рупор).">
+<path d="M740 320 q100 -26 200 0" fill="none" stroke="#B8D94F" stroke-width="3"/>
+<path d="M740 340 q100 26 200 0" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<circle cx="740" cy="320" r="5" fill="#5c6a72"/><circle cx="740" cy="340" r="5" fill="#5c6a72"/>
+<text x="740" y="390" fill="#8fa6bf" font-size="11">2 провода на изоляторах</text>
+<text x="740" y="406" fill="#8fa6bf" font-size="11">или 1 провод + земля</text>
+<text x="740" y="422" fill="#8fa6bf" font-size="11">медь 0,5 мм: до 5 км</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Дисциплина разговора" data-note="Линия общая (все станции слышат всех): позывные, короткие фразы, «приём/конец связи». Щелчки и фон — норма; говорить близко к мембране, громко, медленно. Батарею отключать между сеансами (угольный микрофон ест её даже в покое). Проверка линии перед разговором: стук по мембране слышен на той стороне.">
+<rect x="80" y="470" width="440" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="494" fill="#B39DDB" font-size="12" font-weight="bold">5 · ЭФИР</text>
+<text x="96" y="516" fill="#D6E3F0" font-size="11">позывной → сообщение → «приём» → подтверждение</text>
+<text x="96" y="534" fill="#D6E3F0" font-size="11">говорить у мембраны, громко, медленно</text>
+<text x="96" y="552" fill="#D6E3F0" font-size="11">батарею отключать между сеансами</text>
+<text x="96" y="574" fill="#8fa6bf" font-size="11">проверка: стук по мембране слышен у соседа</text>
+<text x="96" y="590" fill="#FF7B93" font-size="11">линия общая: приватности нет, шифр по 10-10</text>
+</g>
+
+<g class="dim-layer">
+<rect x="560" y="470" width="376" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="494" fill="#B39DDB" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="576" y="516" fill="#D6E3F0" font-size="11">1 схема A—B · 2 угольный микрофон</text>
+<text x="576" y="534" fill="#D6E3F0" font-size="11">3 капсула+рупор · 4 линия 1–5 км</text>
+<text x="576" y="552" fill="#D6E3F0" font-size="11">5 дисциплина эфира</text>
+<text x="576" y="574" fill="#FF7B93" font-size="11">STOP: угольный порошок не вдыхать (масло/пыль),</text>
+<text x="576" y="590" fill="#FF7B93" font-size="11">батареи — по правилам 07-09 (кислота/щёлочь!)</text>
+</g>
+
+<rect x="560" y="80" width="376" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="102" fill="#B39DDB" font-size="12" font-weight="bold">ЗАЧЕМ ТЕЛЕФОН, ЕСЛИ ЕСТЬ ТЕЛЕГРАФ</text>
+<text x="576" y="126" fill="#D6E3F0" font-size="11">голос не требует знания азбуки — говорят все,</text>
+<text x="576" y="144" fill="#D6E3F0" font-size="11">включая детей и раненых; скорость = разговорная.</text>
+<text x="576" y="166" fill="#D6E3F0" font-size="11">Минусы: нужна батарея (телеграф — тоже),</text>
+<text x="576" y="184" fill="#D6E3F0" font-size="11">дальность меньше, нельзя записать на ленту.</text>
+<text x="576" y="206" fill="#8fa6bf" font-size="11">10-09 · Wikipedia: Carbon microphone, Telephone</text>
+</svg>

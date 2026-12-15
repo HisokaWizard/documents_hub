@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw813" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid813" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid813)"/>
+<text x="24" y="34" fill="#FF7B93" font-size="17" font-weight="bold">08-13 · КИСЛОТЫ И ЩЁЛОЧИ: что где взять и ЧТО НЕЛЬЗЯ СМЕШИВАТЬ</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">карта-предостережение · бытовая химия убивает не хуже лаборатории — смесь из-под раковины может быть боевым газом</text>
+
+<g class="asm-step" data-n="1" data-name="Правило №1: КИСЛОТУ В ВОДУ" data-note="Льём кислоту в воду тонкой струйкой при помешивании. Наоборот — вода плотнее всплывает в кислоте и вскипает на поверхности: брызги концентрированной кислоты в лицо. Мнемоника: «сначала вода, потом кислота — иначе большая беда».">
+<rect x="60" y="110" width="360" height="110" fill="#2b0f18" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="134" fill="#FF7B93" font-size="13" font-weight="bold">1 · РАЗБАВЛЕНИЕ</text>
+<path d="M90 150 l34 0 l-7 50 h-20 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<rect x="86" y="170" width="42" height="28" fill="#4d9fe8" opacity="0.6"/>
+<path d="M107 140 v-14" stroke="#7BC96F" stroke-width="2.5" marker-end="url(#arw813)"/>
+<text x="150" y="164" fill="#7BC96F" font-size="12">кислоту → в воду ✓</text>
+<path d="M280 150 l34 0 l-7 50 h-20 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M297 140 v-14" stroke="#FF7B93" stroke-width="2.5" marker-end="url(#arw813)"/>
+<g fill="none" stroke="#FF7B93" stroke-width="2"><path d="M276 132 q10 -8 20 0 q10 8 20 0"/><path d="M282 118 q8 -8 16 0"/></g>
+<text x="340" y="164" fill="#FF7B93" font-size="12">воду → в кислоту ✗</text>
+<text x="76" y="204" fill="#8fa6bf" font-size="11">вода вскипает на поверхности кислоты = брызги</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="КРАСНАЯ ТАБЛИЦА СМЕСЕЙ" data-note="Это не скучная теория: каждая строка — реальные смерти уборщиков, смешавших «что почище». Никогда не смешивай бытовую химию. Никогда.">
+<rect x="460" y="110" width="476" height="230" fill="#2b0f18" stroke="#FF7B93" stroke-width="3" rx="6"/>
+<text x="476" y="136" fill="#FF7B93" font-size="14" font-weight="bold">2 · СМЕРТЕЛЬНЫЕ СМЕСИ</text>
+<text x="476" y="162" fill="#D6E3F0" font-size="12">хлорка + ЛЮБАЯ кислота →</text>
+<text x="476" y="178" fill="#FF7B93" font-size="12">ХЛОР-ГАЗ (боевое отравляющее, WWI)</text>
+<text x="476" y="200" fill="#D6E3F0" font-size="12">хлорка + нашатырь → хлорамины (удушье)</text>
+<text x="476" y="222" fill="#D6E3F0" font-size="12">хлорка + спирт → хлороформ + HCl</text>
+<text x="476" y="244" fill="#D6E3F0" font-size="12">марганцовка + глицерин → самовозгорание</text>
+<text x="476" y="266" fill="#D6E3F0" font-size="12">селитра + уголь/сахар/сера → порох/взрыв</text>
+<text x="476" y="288" fill="#D6E3F0" font-size="12">кислота + сода в ЗАКРЫТОЙ таре → разрыв</text>
+<text x="476" y="310" fill="#D6E3F0" font-size="12">щёлочь + алюминий → водород + взрыв</text>
+<text x="476" y="330" fill="#8fa6bf" font-size="11">хранить отдельно, подписывать, детям не давать</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Уксус: концентрация вымораживанием" data-note="Пищевой уксус 5–9% → концентрат: заморозить, слить незамерзшую жидкость (это кислота), лёд выбросить (это вода). Повторить 2–3 раза → 20–30% для травления металла и чистки. Работает потому, что вода замерзает первой.">
+<rect x="60" y="250" width="360" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="274" fill="#4FD1C5" font-size="12" font-weight="bold">3 · ВЫМОРАЖИВАНИЕ УКСУСА</text>
+<path d="M90 300 l40 0 l-8 44 h-24 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M94 306 l14 14 M108 306 l-14 14 M120 310 l10 10 M130 310 l-10 10" stroke="#9fd8ef" stroke-width="2"/>
+<path d="M150 322 h40" stroke="#4FD1C5" stroke-width="2.5" marker-end="url(#arw813)"/>
+<path d="M200 300 l40 0 l-8 44 h-24 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<rect x="196" y="320" width="40" height="24" fill="#7BC96F" opacity="0.6"/>
+<text x="256" y="316" fill="#8fa6bf" font-size="11">лёд (вода) — выбросить</text>
+<text x="256" y="334" fill="#7BC96F" font-size="11">слив = концентрат 20–30%</text>
+<text x="256" y="352" fill="#8fa6bf" font-size="11">повторить 2–3 раза</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Серная кислота: откуда" data-note="Синтез серной в кустарных условиях = смертельно опасно (не делаем!). Источник — электролит автомобильных АКБ (30–37%): слить из исправной батареи, при необходимости упарить в СТЕКЛЯННОЙ/свинцовой посуде на песчаной бане, на воздухе. Упаривание = пары кислоты: респиратор не спасает, только дистанция и тяга.">
+<rect x="60" y="400" width="360" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="424" fill="#4FD1C5" font-size="12" font-weight="bold">4 · H₂SO₄ ИЗ АКБ</text>
+<rect x="90" y="440" width="70" height="60" rx="4" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M104 440 v-10 M146 440 v-10" stroke="#D6E3F0" stroke-width="4"/>
+<path d="M96 466 h58" stroke="#7BC96F" stroke-width="2"/>
+<path d="M180 470 h40" stroke="#4FD1C5" stroke-width="2.5" marker-end="url(#arw813)"/>
+<path d="M230 448 l24 0 l-5 44 h-14 Z" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<rect x="228" y="466" width="28" height="24" fill="#7BC96F" opacity="0.7"/>
+<path d="M270 470 h30" stroke="#4FD1C5" stroke-width="2.5" marker-end="url(#arw813)"/>
+<text x="306" y="460" fill="#8fa6bf" font-size="11">электролит</text>
+<text x="306" y="478" fill="#8fa6bf" font-size="11">→ упарка →</text>
+<text x="306" y="496" fill="#8fa6bf" font-size="11">концентрат</text>
+<text x="76" y="518" fill="#FF7B93" font-size="11">STOP: пары, на воздухе, свинец в остатке — не в еду!</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Нейтрализация и первая помощь" data-note="Кислота на коже: смывать ВОДОЙ 15 минут, потом содовая кашица. Щёлочь на коже: вода 15 минут (уксус НЕ применять — тепловая реакция добавит ожог). Глаза: промывка водой 15–20 минут от внутреннего угла, к врачу. Пролито на пол: засыпать содой (кислота) или песком, собрать.">
+<rect x="460" y="370" width="476" height="160" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="476" y="394" fill="#4FD1C5" font-size="13" font-weight="bold">5 · ПЕРВАЯ ПОМОЩЬ</text>
+<text x="476" y="418" fill="#D6E3F0" font-size="12">кислота на кожу → вода 15 мин → содовая кашица</text>
+<text x="476" y="438" fill="#D6E3F0" font-size="12">щёлочь на кожу → вода 15 мин (БЕЗ уксуса!)</text>
+<text x="476" y="458" fill="#D6E3F0" font-size="12">глаза → вода 15–20 мин → врач, не тереть</text>
+<text x="476" y="478" fill="#D6E3F0" font-size="12">проглотил → НЕ вызывать рвоту, вода/молоко, врач</text>
+<text x="476" y="502" fill="#8fa6bf" font-size="12">у каждого рабочего места: ведро воды + сода + песок</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="560" width="876" height="66" fill="#2b0f18" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="584" fill="#FF7B93" font-size="13" font-weight="bold">ГЛАВНЫЙ ПРИНЦИП: если реакция неизвестна — НЕ смешивай. Одна банка хлорки + один стакан</text>
+<text x="76" y="604" fill="#FF7B93" font-size="12">средства от накипи в тесной ванной = газовая камера. Все работы с кислотами/щёлочами: улица или</text>
+<text x="76" y="620" fill="#FF7B93" font-size="12">сквозняк, очки, перчатки, длинный рукав, рядом вода и напарник.</text>
+</g>
+
+<rect x="60" y="60" width="360" height="40" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="86" fill="#8fa6bf" font-size="11">08-13 · Источники: Wikipedia (Chlorine, Acetic acid), CDC</text>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwE03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7BC96F"/></marker>
+<pattern id="gridE03" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1a2b12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridE03)"/>
+<text x="24" y="34" fill="#7BC96F" font-size="17" font-weight="bold">04-03 · ГРЯДКА: от целины до урожая без плуга</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">высокая грядка греется на 2 недели раньше · no-dig (без перекопки) сохраняет структуру · ширина — по руке, не по спине</text>
+
+<g class="asm-step" data-n="1" data-name="Размеры: ширина по руке" data-note="Ширина 90–120 см: дотянуться до центра с любой стороны (прополка без топтания). Длина любая (обычно 3–6 м). Проходы 40–50 см. Высота: на земле 10–20 см, высокая коробчатая 30–50 см (север, глина, дренаж). Ориентация сев-юг — солнце равномерно; на склоне — поперёк склона (террасой, против эрозии).">
+<rect x="60" y="120" width="340" height="120" fill="#3d4a2a" stroke="#7BC96F" stroke-width="3" rx="6"/>
+<rect x="60" y="250" width="340" height="34" fill="#1a2b12" stroke="#5c6a72" stroke-width="2" rx="4"/>
+<g stroke="#8fa6bf" stroke-width="2">
+<path d="M230 106 v-16 M214 96 h32" marker-end="url(#arwE03)"/>
+</g>
+<text x="180" y="80" fill="#D6E3F0" font-size="11">90–120 см</text>
+<g stroke="#8fa6bf" stroke-width="2">
+<path d="M230 300 v14"/>
+</g>
+<text x="180" y="330" fill="#8fa6bf" font-size="11">проход 40–50 см</text>
+<g fill="#7BC96F" opacity="0.8">
+<circle cx="110" cy="150" r="8"/><circle cx="160" cy="150" r="8"/><circle cx="210" cy="150" r="8"/><circle cx="260" cy="150" r="8"/><circle cx="310" cy="150" r="8"/><circle cx="360" cy="150" r="8"/>
+<circle cx="110" cy="200" r="8"/><circle cx="160" cy="200" r="8"/><circle cx="210" cy="200" r="8"/><circle cx="260" cy="200" r="8"/><circle cx="310" cy="200" r="8"/><circle cx="360" cy="200" r="8"/>
+</g>
+<text x="60" y="356" fill="#8fa6bf" font-size="11">длина 3–6 м; север-юг; на склоне — террасой</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Слоёный пирог с целины (лазанья)" data-note="Прямо по дёрну, без перекопки: ① картон/газеты без глянца внахлёст (глушим траву), ② зелёное (трава, навоз) 10 см, ③ коричневое (листья, солома) 10–15 см, ④ компост/земля 10–15 см, проливка каждого слоя водой. Сажать можно сразу (в лунки с землёй) или через месяц. Дёрн снизу перегнивает за сезон в гумус. Общая высота 30–40 см, к осени осядет на треть.">
+<g>
+<rect x="440" y="240" width="220" height="16" fill="#8a8f94" opacity="0.6"/>
+<rect x="440" y="224" width="220" height="16" fill="#7BC96F" opacity="0.8"/>
+<rect x="440" y="200" width="220" height="24" fill="#8a6a44"/>
+<rect x="440" y="176" width="220" height="24" fill="#3d2c1a"/>
+</g>
+<g stroke="#8fa6bf" stroke-width="1.5">
+<path d="M670 248 h24 M670 232 h24 M670 212 h24 M670 188 h24"/>
+</g>
+<text x="700" y="252" fill="#8fa6bf" font-size="10.5">дёрн/картон</text>
+<text x="700" y="236" fill="#8fa6bf" font-size="10.5">зелёное 10 см</text>
+<text x="700" y="216" fill="#8fa6bf" font-size="10.5">коричневое 10–15</text>
+<text x="700" y="192" fill="#8fa6bf" font-size="10.5">компост/земля 10–15</text>
+<text x="440" y="286" fill="#8fa6bf" font-size="11">итог 30–40 см; проливка каждого слоя;</text>
+<text x="440" y="302" fill="#8fa6bf" font-size="11">садка сразу в лунки; за сезон дёрн = гумус</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Короб: когда земля под грядкой плохая" data-note="Доски 4–5 см × 30–50 см высотой, длина 3–6 м; стяжки/колья по углам и через 1,5 м (земля давит!). На дно — ветки/хворост 10–15 см (дренаж+объём), затем слои как в «лазанье». Внутри короба глина/песок/строительный мусор — не страшно. На дно под ветки — картон от кротов? Нет: кроты ходят снизу — сетка металлическая, если кроты проблема. Срок службы досок 5–8 лет (лиственница дольше, не красить химией внутрь).">
+<g stroke="#c99b6a" stroke-width="8">
+<rect x="60" y="400" width="340" height="90" fill="none" rx="4"/>
+</g>
+<g fill="#5c4f3a">
+<rect x="80" y="450" width="300" height="30" rx="4"/>
+</g>
+<g fill="#8a6a44">
+<rect x="80" y="436" width="300" height="14" rx="3"/>
+</g>
+<g fill="#3d2c1a">
+<rect x="80" y="418" width="300" height="18" rx="3"/>
+</g>
+<g fill="#7BC96F" opacity="0.85">
+<circle cx="130" cy="412" r="7"/><circle cx="200" cy="410" r="8"/><circle cx="270" cy="412" r="7"/><circle cx="340" cy="410" r="8"/>
+</g>
+<text x="60" y="522" fill="#8fa6bf" font-size="11">доски 30–50 см, колья через 1,5 м;</text>
+<text x="60" y="538" fill="#8fa6bf" font-size="11">дно: хворост 10–15 см → слои; сетка от кротов</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="No-dig: не копаем, кормим сверху" data-note="После старта грядку НЕ перекапывать: корни и черви строят структуру сами, перекопка разрушает её и поднимает семена сорняков. Каждый год: 3–5 см компоста сверху (осенью или весной), мульча (солома/листья/трава подвяленная) 5–10 см. Посадка — в лунки/борозды. Урожайность no-dig к 3–4 году догоняет и обгоняет копаную при меньших трудозатрах (эксперименты типа Charles Dowding).">
+<rect x="440" y="380" width="496" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="456" y="404" fill="#7BC96F" font-size="12" font-weight="bold">4 · NO-DIG ПРАВИЛА</text>
+<text x="456" y="426" fill="#D6E3F0" font-size="11">не перекапывать после старта — корни+черви делают структуру</text>
+<text x="456" y="444" fill="#D6E3F0" font-size="11">ежегодно: компост 3–5 см сверху + мульча 5–10 см</text>
+<text x="456" y="462" fill="#D6E3F0" font-size="11">посадка в лунки/борозды; сорняков меньше (семена не поднимаются)</text>
+<text x="456" y="484" fill="#8fa6bf" font-size="11">к 3–4 году урожай ≥ копаной грядки при меньшем труде</text>
+<text x="456" y="502" fill="#8fa6bf" font-size="11">исключение: тяжёлую глину один раз разрыхлить вилами при старте</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="550" width="876" height="76" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="574" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ПОЗИЦИИ И ЗДРАВЫЙ СМЫСЛ</text>
+<text x="76" y="596" fill="#F3D9DD" font-size="11">1 размеры · 2 лазанья с целины · 3 короб · 4 no-dig. Грядку не ставить: в тени (&lt;6 ч солнца — не урожай),</text>
+<text x="76" y="612" fill="#F3D9DD" font-size="11">в низине-болоте (вымокнет), вплотную к стенам (сырость/грызуны). Короб не красить изнутри пропиткой — яд в почву. 04-03 · Wikipedia: Raised bed gardening, No-dig gardening</text>
+</g>
+
+<rect x="700" y="120" width="0" height="0" fill="none"/>
+</svg>

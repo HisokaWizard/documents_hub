@@ -160,6 +160,16 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+.asm{margin:30px 0;padding:16px 16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.asm-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.asm-title{font-family:var(--font-mono);color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.06em}
+.asm-cnt{color:var(--muted);font-family:var(--font-mono);font-size:13px}
+.asm-svg svg{width:100%;height:auto;display:block;border-radius:10px}
+.asm-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.asm-cap{margin:14px 0 0;color:var(--ink);font-size:15.5px;line-height:1.6;min-height:48px}
+.asm-step{transition:opacity .45s ease}
+@media (prefers-reduced-motion: reduce){.asm-step{transition:none}}
 </style>
 </head>
 <body>
@@ -371,6 +381,807 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   <p>Пока печати нет, знание хранит эпос — и это не развлечение, а формат хранения: ритм и рифма не дают тексту «поплыть» (сказитель воспроизводит формулу, а не слова). Пословицы — сжатые инструкции («не плюй в колодец»), сказки — тренажёры опасных ситуаций, календарные песни — агротехнический календарь. Праздник на солнцестояние — это ещё и напоминание: пора сеять.</p>
 </section>
 
+<!-- ASM-BLOCK-START -->
+<section id="drawA" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга I: игры и музыка</h2>
+  <p class="lead">Честные кости и мельница из ничего, колода карт в три слоя, монохорд с разметкой пифагорейских долей, гусли за вечер и флейта с расчётом отверстий. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./11-duh-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm01">
+  <div class="asm-head"><span class="asm-title">11-01 · ИГРЫ ИЗ НИЧЕГО: кости, шашки, мельница</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwG01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C792EA"/></marker>
+<pattern id="gridG01" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#241a2e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridG01)"/>
+<text x="24" y="34" fill="#C792EA" font-size="17" font-weight="bold">11-01 · ИГРЫ ИЗ НИЧЕГО: кости, шашки, мельница</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">игра — не роскошь: тренировка счёта и стратегии, снятие стресса поселения, валюта зимних вечеров · делается за вечер из того, что под рукой</text>
+
+<g class="asm-step" data-n="1" data-name="Кости: правильный куб" data-note="Кубик 12–18 мм из кости (бычья цевка — идеал), твёрдого дерева (дуб/берёза), обожжённой глины, свинца. Критерий честности: все грани равны (±0,5 мм), углы скруглены одинаково, точки высверлены/выжжены на ОДИНАКОВУЮ глубину (иначе грань перевешивает). Противоположные грани дают 7: 1↔6, 2↔5, 3↔4. Проверка: 30 бросков — каждая грань 3–7 раз (грубо), подозрение — в солёную воду (всплывающая грань тяжелее). Пара костей + стаканчик из бересты = портативное казино поселения.">
+<g fill="#D6E3F0" stroke="#8fa6bf" stroke-width="2">
+<rect x="80" y="110" width="56" height="56" rx="8"/>
+</g>
+<g fill="#0B1B2E">
+<circle cx="96" cy="126" r="4"/><circle cx="120" cy="150" r="4"/><circle cx="96" cy="150" r="4"/><circle cx="120" cy="126" r="4"/><circle cx="108" cy="138" r="4"/>
+</g>
+<g fill="#D6E3F0" stroke="#8fa6bf" stroke-width="2">
+<rect x="160" y="110" width="56" height="56" rx="8"/>
+</g>
+<g fill="#0B1B2E"><circle cx="188" cy="138" r="5"/></g>
+<text x="80" y="200" fill="#8fa6bf" font-size="11">12–18 мм; грани ±0,5 мм;</text>
+<text x="80" y="216" fill="#8fa6bf" font-size="11">1↔6, 2↔5, 3↔4 (сумма 7);</text>
+<text x="80" y="232" fill="#8fa6bf" font-size="11">проверка честности — солёная вода</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Шашки: доска и фишки" data-note="Доска 8×8, клетка 30–45 мм (вся доска 24–36 см): выжечь по линейке на доске (паяльник/раскалённый прут) или расчертить углём и покрыть воском/олифой (09-14). Фишки: 24+24 — деревянные кружки Ø 25–35 мм × 8 мм (напилить ножовкой, зачистить), или глиняные (обжечь, 08-03), или кости-пуговицы, или каштаны/желуди для походной версии. Два цвета: светлое дерево vs подмороженное/морёное в отваре коры дуба или золе. Правила русские: ход по диагонали вперёд, взятие обязательное, дамка — по всей диагонали.">
+<g stroke="#8fa6bf" stroke-width="1.5" fill="none">
+<rect x="330" y="110" width="120" height="120"/>
+<path d="M350 110 v120 M370 110 v120 M390 110 v120 M410 110 v120 M430 110 v120 M450 110 v120 M470 110 v120 M330 130 h120 M330 150 h120 M330 170 h120 M330 190 h120 M330 210 h120 M330 230 h120 M330 250 h120"/>
+</g>
+<g fill="#e8dcb8">
+<circle cx="360" cy="220" r="9"/><circle cx="400" cy="220" r="9"/><circle cx="440" cy="220" r="9"/>
+</g>
+<g fill="#3d2c1a">
+<circle cx="380" cy="140" r="9"/><circle cx="420" cy="140" r="9"/>
+</g>
+<text x="480" y="130" fill="#8fa6bf" font-size="11">8×8, клетка 30–45 мм;</text>
+<text x="480" y="146" fill="#8fa6bf" font-size="11">фишки Ø25–35 × 8 мм, 24+24;</text>
+<text x="480" y="162" fill="#8fa6bf" font-size="11">морение: кора дуба/зола;</text>
+<text x="480" y="178" fill="#8fa6bf" font-size="11">взятие обязательное</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Мельница (9 мужей): древнее шашек" data-note="Поле — три вложенных квадрата с серединами сторон (24 точки), выжечь/вырезать на доске 30×30 см. Фишек по 9. Игра из двух фаз: выставление (по очереди на любые точки) и движение (на соседнюю по линии). «Мельница» = три в ряд — снимаешь фишку противника (из его мельниц — нельзя, пока есть другие). Остались 3 фишки — можно «летать» на любую точку. Возраст: 1400+ лет (Египет, Рим — merels), правила дошли без изменений; идеальная игра для обучения стратегии детей: 5 минут объяснения, годы мастерства.">
+<g stroke="#C792EA" stroke-width="2.5" fill="none">
+<rect x="660" y="100" width="160" height="160"/>
+<rect x="690" y="130" width="100" height="100"/>
+<rect x="720" y="160" width="40" height="40"/>
+<path d="M740 100 v60 M740 200 v60 M660 180 h60 M760 180 h60"/>
+</g>
+<g fill="#e8dcb8"><circle cx="740" cy="100" r="7"/><circle cx="660" cy="180" r="7"/></g>
+<g fill="#3d2c1a"><circle cx="820" cy="180" r="7"/><circle cx="740" cy="260" r="7"/></g>
+<g stroke="#C792EA" stroke-width="3"><circle cx="740" cy="100" r="12" fill="none" opacity="0.6"/><circle cx="700" cy="100" r="0" fill="none"/></g>
+<text x="620" y="292" fill="#8fa6bf" font-size="11">24 точки, 9+9 фишек; три в ряд = «мельница» —</text>
+<text x="620" y="308" fill="#8fa6bf" font-size="11">сними фишку; 3 фишки = можно летать</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Ещё пять игр за вечер" data-note="КРЁСТ-ТОЧКИ (dots and boxes): поле точек 6×6, по очереди соединять соседние 2 точки, замкнул квадрат — забрал и ходишь ещё. НАРДЫ-предок (tabula): доска 24 клина, 15+15 фишек, кости — правила реконструируются по описаниям. ГОРОДКИ/БАБКИ: надбитые кости животных + палка-бита — метательная игра всех кочевников. СОЛОМЕННЫЕ БИРКИ: пучок соломинок разной длины — тянуть жребий/игры на угад. ВЕРЕВОЧНЫЕ ФИГУРЫ (string figures): «колыбель для кошки» — 3 м шнура, развивает моторику детей и память узоров; у эскимосов/японцев — сотни фигур-историй.">
+<rect x="60" y="340" width="480" height="160" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="364" fill="#C792EA" font-size="12" font-weight="bold">4 · ИГРОВОЙ НАБОР ПОСЕЛЕНИЯ</text>
+<text x="76" y="386" fill="#D6E3F0" font-size="11">крёст-точки: поле точек, замкни квадрат (мел/уголь+камешки)</text>
+<text x="76" y="402" fill="#D6E3F0" font-size="11">табула/нарды-предок: 24 клина, 15+15, кости</text>
+<text x="76" y="418" fill="#D6E3F0" font-size="11">бабки: надбитые кости + бита (метание)</text>
+<text x="76" y="434" fill="#D6E3F0" font-size="11">соломенные бирки: жребий и угадайки</text>
+<text x="76" y="450" fill="#D6E3F0" font-size="11">верёвочные фигуры: 3 м шнура — «колыбель для кошки»</text>
+<text x="76" y="472" fill="#8fa6bf" font-size="11">полный набор: 6 игр, 2 вечера работы, 0 затрат;</text>
+<text x="76" y="488" fill="#8fa6bf" font-size="11">хранить в одном коробе — «игральной казне»</text>
+</g>
+
+<g class="dim-layer">
+<rect x="580" y="340" width="356" height="160" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="596" y="364" fill="#C792EA" font-size="12" font-weight="bold">ПОЗИЦИИ И ЗАЧЕМ</text>
+<text x="596" y="386" fill="#D6E3F0" font-size="11">1 кости · 2 шашки · 3 мельница · 4 набор</text>
+<text x="596" y="408" fill="#D6E3F0" font-size="11">игра — технология выживания: счёт и стратегия</text>
+<text x="596" y="424" fill="#D6E3F0" font-size="11">(дети учатся вероятностям на костях), разрядка</text>
+<text x="596" y="440" fill="#D6E3F0" font-size="11">стресса, социальный клей зимних вечеров;</text>
+<text x="596" y="456" fill="#D6E3F0" font-size="11">турниры — часть праздника (11-08)</text>
+<text x="596" y="478" fill="#FF7B93" font-size="11">STOP: не играть на еду и нужное (проигрыш</text>
+<text x="596" y="492" fill="#FF7B93" font-size="11">семейного запаса = голод); детям — без ставок</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="520" width="876" height="106" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="544" fill="#FF7B93" font-size="13" font-weight="bold">STOP! АЗАРТ И ДОЛГИ</text>
+<text x="76" y="566" fill="#F3D9DD" font-size="11">Игры на интерес — да; на еду, инструмент, скот, «отработку» — НЕТ: один неурожайный год</text>
+<text x="76" y="582" fill="#F3D9DD" font-size="11">превращает карточный долг в голод семьи. Правило поселения: ставка — только «внутренняя»</text>
+<text x="76" y="598" fill="#F3D9DD" font-size="11">(проигравший моет посуду/носит воду неделю), дети играют без ставок, долги игрой не берутся.</text>
+<text x="76" y="618" fill="#8fa6bf" font-size="11">11-01 · Wikipedia: Dice, Checkers (Draughts), Nine Men's Morris, String figure</text>
+</g>
+
+<rect x="330" y="260" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm02">
+  <div class="asm-head"><span class="asm-title">11-02 · КОЛОДА КАРТ СВОИМИ РУКАМИ: 36 листов бумаги и клейстер</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwG02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C792EA"/></marker>
+<pattern id="gridG02" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#241a2e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridG02)"/>
+<text x="24" y="34" fill="#C792EA" font-size="17" font-weight="bold">11-02 · КОЛОДА КАРТ СВОИМИ РУКАМИ: 36 листов бумаги и клейстер</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">карты исторически — бумага, склеенная в несколько слоёв, с росписью и «рубашкой» · колода живёт годы при восковой пропитке</text>
+
+<g class="asm-step" data-n="1" data-name="Материалы: бумага, клейстер, краски" data-note="Бумага: самодельная из тряпичной массы (11-07) или любая найденная (книжные форзацы, оберточная — плотная). Клейстер: мука (1 часть) + вода (4 части), заварить помешивая до киселя, остудить (08-13 хлебное — тот же клей). Краски: железистые чернила (11-06) — линии; сажа+клей — чёрное; отвар луковой шелухи/коры — коричневое; сок свёклы/ягод — красное (выцветает — закреплять квасцами). Рубашка: один повторяющийся узор (штамп из картофелины/репы — вырезать, макать, печатать сеткой).">
+<g fill="#e8dcb8" stroke="#c99b6a" stroke-width="2">
+<rect x="70" y="110" width="90" height="60" rx="3"/>
+</g>
+<g fill="#C792EA" opacity="0.4">
+<rect x="90" y="126" width="120" height="60" rx="3" transform="rotate(8 150 156)"/>
+</g>
+<g fill="#4d9fe8" opacity="0.6">
+<path d="M230 130 q16 -20 32 0 q16 20 -16 40 q-32 -20 -16 -40 Z"/>
+</g>
+<text x="60" y="208" fill="#8fa6bf" font-size="11">бумага своя (11-07) или найденная;</text>
+<text x="60" y="224" fill="#8fa6bf" font-size="11">клейстер: мука 1:4, заварить до киселя;</text>
+<text x="60" y="240" fill="#8fa6bf" font-size="11">краски: чернила/сажа/отвары; штамп-рубашка</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Слоёный бутерброд карты" data-note="Карта = 3 слоя: ЛИЦО (рисунок), СРЕДИНА (плотность), РУБАШКА (узор). Слои клеятся клейстером, сушатся под прессом (доски + камни) 12–24 ч — иначе коробление. Размер карты 55×85 мм (как игральная) или 60×90 — под свою ладонь. Кромки обрезать ОСТРЫМ ножом по линейке одним движением (рваный край расслаивается). После склейки: пропитка воском (растопить, остудить до жидкого, натереть карту тряпкой, отполировать) — карты не липнут, тасуются, живут годы и не боятся влаги.">
+<g fill="#e8dcb8" stroke="#c99b6a" stroke-width="2">
+<rect x="380" y="120" width="80" height="16" rx="2"/>
+<rect x="390" y="104" width="80" height="16" rx="2"/>
+<rect x="400" y="88" width="80" height="16" rx="2"/>
+</g>
+<g stroke="#C792EA" stroke-width="2" fill="none">
+<path d="M500 96 h60 M500 112 h60 M500 128 h60"/>
+</g>
+<text x="568" y="100" fill="#8fa6bf" font-size="10.5">лицо</text>
+<text x="568" y="116" fill="#8fa6bf" font-size="10.5">середина</text>
+<text x="568" y="132" fill="#8fa6bf" font-size="10.5">рубашка</text>
+<g stroke="#8fa6bf" stroke-width="2.5" fill="none">
+<path d="M390 170 v30 M470 170 v30 M390 200 h80"/>
+</g>
+<text x="380" y="238" fill="#8fa6bf" font-size="11">55×85 мм, клейстер, пресс 12–24 ч,</text>
+<text x="380" y="254" fill="#8fa6bf" font-size="11">обрезка одним движением, воск+полировка</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Состав колоды: 36 карт" data-note="Русская колода 36: масти — вины/чаши (♠♥♣♦ рисовать свои символы: копьё, сердце, клевер, бубен-ромб), достоинства 6-10, валет, дама, король, туз. Масти — по трафарету (вырезать из бересты/картона), достоинства — угловой индекс цифрой/символом крупно + маленький в углу. Фигуры рисовать СХЕМОЙ (корона/веер/копьё), не портретами: узнаваемость важнее красоты. Одна колода = 36 лиц + 36 рубах + 12 середин = ~84 заготовки. Работа на 2–3 вечера вдвоём (конвейер: один режет, один клеит).">
+<g fill="#e8dcb8" stroke="#c99b6a" stroke-width="2">
+<rect x="660" y="90" width="56" height="84" rx="5"/>
+<rect x="700" y="100" width="56" height="84" rx="5"/>
+<rect x="740" y="110" width="56" height="84" rx="5"/>
+</g>
+<g fill="#FF7B93"><path d="M768 138 q-8 -10 0 -14 q8 4 0 14 M768 144 l-5 10 h10 Z"/></g>
+<g fill="#C792EA" opacity="0.8"><circle cx="688" cy="132" r="10"/></g>
+<g fill="#4d9fe8" opacity="0.8"><path d="M716 148 l12 -12 l12 12 l-12 12 Z"/></g>
+<text x="640" y="220" fill="#8fa6bf" font-size="11">36 карт, 4 масти (свои символы),</text>
+<text x="640" y="236" fill="#8fa6bf" font-size="11">6→туз; трафареты мастей из бересты;</text>
+<text x="640" y="252" fill="#8fa6bf" font-size="11">~84 заготовки, 2–3 вечера вдвоём</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Роспись: трафарет и штампы" data-note="Масть-трафарет: вырезать символ из бересты/плотной бумаги, прикладывать, наносить краску тычком тряпичного тампона (ровный слой, не растекается). Угол-индекс: отдельный маленький трафарет цифры/буквы (В, Д, К, Т). Рубашка: картофельный штамп (разрезать, вырезать узор, макать в краску, печатать сеткой через трафарет-рамку) или узор «в горошек» по шнуру (шнур в краске прижать — волнистая линия). Симметричный узор обязателен: рубашка не должна выдавать карту при взгляде.">
+<rect x="60" y="290" width="520" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="314" fill="#C792EA" font-size="12" font-weight="bold">4 · РОСПИСЬ БЕЗ ХУДОЖНИКА</text>
+<text x="76" y="336" fill="#D6E3F0" font-size="11">трафарет масти (береста) + тычок тампоном = ровный слой</text>
+<text x="76" y="352" fill="#D6E3F0" font-size="11">угловой индекс В/Д/К/Т — маленький трафарет</text>
+<text x="76" y="368" fill="#D6E3F0" font-size="11">рубашка: картофельный штамп сеткой или шнур-волна;</text>
+<text x="76" y="384" fill="#D6E3F0" font-size="11">симметрия обязательна — рубашка не выдаёт карту</text>
+<text x="76" y="406" fill="#8fa6bf" font-size="11">краски сушить сутки до восковки; слой тонкий —</text>
+<text x="76" y="422" fill="#8fa6bf" font-size="11">толстый трескается при тасовке</text>
+</g>
+
+<g class="dim-layer">
+<rect x="620" y="290" width="316" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="314" fill="#C792EA" font-size="12" font-weight="bold">ХРАНЕНИЕ И РЕМОНТ</text>
+<text x="636" y="336" fill="#D6E3F0" font-size="11">коробок из бересты/дощечек (08-16),</text>
+<text x="636" y="352" fill="#D6E3F0" font-size="11">воск раз в сезон, сухо;</text>
+<text x="636" y="368" fill="#D6E3F0" font-size="11">потрёпанная карта — переклеить слой</text>
+<text x="636" y="384" fill="#D6E3F0" font-size="11">лица; колода живёт 3–5 лет;</text>
+<text x="636" y="400" fill="#D6E3F0" font-size="11">«краплёные» карты изымать: доверие</text>
+<text x="636" y="416" fill="#D6E3F0" font-size="11">к колоде = честность игры (11-01)</text>
+<text x="636" y="432" fill="#8fa6bf" font-size="11">11-02 · Wikipedia: Playing card</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Игры для колоды" data-note="ДУРАК (подкидной): классика — 36 карт, 2–6 игроков, козырь открывается, бить младшей той же масти или любым козырем. ТЫСЯЧАНАЯ/очковые: счёт до 1000 взятками (мар-косья). ПАСЬЯНСЫ для одиночки: «веер», «четыре туза» — зимние вечера в карауле (10-модуль: дежурный не спит с пользой). Детская «пьяница»: вся колода пополам, по карте вверх, старшая забирает — правила на 10 секунд, играют с 5 лет. Ставки — только внутренние (11-01 STOP).">
+<rect x="60" y="460" width="876" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="484" fill="#C792EA" font-size="12" font-weight="bold">5 · ВО ЧТО ИГРАТЬ</text>
+<text x="76" y="506" fill="#D6E3F0" font-size="11">дурак подкидной (2–6) · очковые/тысяча (счёт взятками) · пасьянсы для караула и одиночки ·</text>
+<text x="76" y="522" fill="#D6E3F0" font-size="11">детская «пьяница» (с 5 лет) · фокусы для праздника (11-08) · шулерские приёмы — только как шоу</text>
+<text x="76" y="542" fill="#FF7B93" font-size="11">STOP: играем на интерес; еда/инструменты/скот ставкой не бывают — см. 11-01</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="570" width="876" height="56" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="594" fill="#FF7B93" font-size="13" font-weight="bold">STOP! КРАЙ КАРТЫ И КЛЕЙСТЕР</text>
+<text x="76" y="616" fill="#F3D9DD" font-size="11">резак по линейке — пальцы за линией реза, детям не резать; клейстер портится за сутки (заваривать свежий);</text>
+</g>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm03">
+  <div class="asm-head"><span class="asm-title">11-03 · МОНОХОРД: математика, которую слышно</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwG03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C792EA"/></marker>
+<pattern id="gridG03" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#241a2e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridG03)"/>
+<text x="24" y="34" fill="#C792EA" font-size="17" font-weight="bold">11-03 · МОНОХОРД: математика, которую слышно</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">одна струна + подвижная подставка = весь строй музыки · 2:1 октава, 3:2 квинта, 4:3 кварта — Пифагор услышал это 2500 лет назад</text>
+
+<g class="asm-step" data-n="1" data-name="Устройство: доска, колки, струна" data-note="Доска-резонатор 60–100 см (сухая ель/сосна 2–3 см, лучше с полостью-корытом или приклеенной коробкой снизу — громче). Струна: стальная проволока (от троса/пружины), жила (06-03), конский волос скрученный (тише). Колки: деревянный клин в отверстии + натяжка (или гвоздь-вращение — осторожно, рвёт). Под струной — ПОДВИЖНАЯ подставка (брусок 2×3 см), её позиция делит струну на доли. Открытая струна = основной тон; прижим подставкой = другие ноты.">
+<path d="M60 160 h560" stroke="#93B5CF" stroke-width="2.5"/>
+<g fill="#8a6a44" stroke="#c99b6a" stroke-width="2">
+<rect x="50" y="140" width="26" height="50" rx="4"/>
+<rect x="604" y="140" width="26" height="50" rx="4"/>
+</g>
+<path d="M50 152 l-26 -8 M50 176 l-26 8" stroke="#c99b6a" stroke-width="4"/>
+<g fill="#c99b6a">
+<rect x="330" y="150" width="14" height="26" rx="2"/>
+</g>
+<path d="M337 176 v20" stroke="#8fa6bf" stroke-width="2" marker-end="url(#arwG03)"/>
+<g fill="#3d4a5a">
+<rect x="60" y="190" width="570" height="14" rx="4"/>
+</g>
+<text x="60" y="236" fill="#8fa6bf" font-size="11">доска 60–100 см (ель/сосна 2–3 см), струна-проволока/жила,</text>
+<text x="60" y="252" fill="#8fa6bf" font-size="11">колки-клинья, подвижная подставка делит струну</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Отношения: 2:1, 3:2, 4:3" data-note="Длина L = 1 (вся струна, тон C). Подставка на 1/2 → октава выше (2:1). На 1/3 от конца (2/3 длины) → квинта (3:2, G). На 1/4 (3/4 длины) → кварта (4:3, F). Эти отношения КОНСОНИРУЮТ (звучат слитно) — физика: частоты совпадают в гармониках. Из квинт собирается вся гамма: C→G→D→A→E→H→F# (каждый шаг ×3/2, при переходе через октаву ÷2) — пифагорейский строй. Волшебство для детей: «музыка — это дроби, которые слышно».">
+<g stroke="#8fa6bf" stroke-width="1.5">
+<path d="M480 120 v130 M640 120 v130"/>
+</g>
+<path d="M480 150 h160" stroke="#C792EA" stroke-width="3"/>
+<path d="M480 180 h107" stroke="#B8D94F" stroke-width="3"/>
+<path d="M480 210 h120" stroke="#4d9fe8" stroke-width="3"/>
+<g fill="#c99b6a">
+<rect x="560" y="143" width="10" height="14" rx="2"/><rect x="587" y="173" width="10" height="14" rx="2"/><rect x="600" y="203" width="10" height="14" rx="2"/>
+</g>
+<text x="656" y="154" fill="#C792EA" font-size="11">1/2 → октава (2:1)</text>
+<text x="656" y="184" fill="#B8D94F" font-size="11">2/3 → квинта (3:2)</text>
+<text x="656" y="214" fill="#4d9fe8" font-size="11">3/4 → кварта (4:3)</text>
+<text x="480" y="278" fill="#8fa6bf" font-size="11">квинтовый круг C→G→D→A→E→H→F#:</text>
+<text x="480" y="294" fill="#8fa6bf" font-size="11">×3/2 шаг, ÷2 через октаву = вся гамма из одной струны</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Разметка мензуры: 12 делений" data-note="Шкала под струной: отметить L/2 (октава), L/3 и 2L/3 (квинты), L/4 и 3L/4 (кварты), L/5, 2L/5… (терции 5:4). Практика: натянуть струну, настроив на удобный тон (не звенит-не провисает), найти Л/2 на слух (должно звучать «та же нота, выше»), отметить — дальше все отметки линейкой от L: 1/2=500 мм при L=1000, 1/3=333, 1/4=250, 1/5=200. Подставка на отметках даёт чистые интервалы — монохорд становится НАСТРОЕЧНЫМ инструментом для гуслей/флейты (11-04/05).">
+<rect x="60" y="310" width="480" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="334" fill="#C792EA" font-size="12" font-weight="bold">3 · ОТМЕТКИ НА СТРУНЕ L = 1000 мм</text>
+<text x="76" y="356" fill="#D6E3F0" font-size="11">1/2 = 500 мм (октава) · 1/3 = 333 (квинта вверх)</text>
+<text x="76" y="372" fill="#D6E3F0" font-size="11">1/4 = 250 (две октавы) · 1/5 = 200 (большая терция)</text>
+<text x="76" y="388" fill="#D6E3F0" font-size="11">2/3 = 667 (квинта вниз) · 3/4 = 750 (кварта вниз)</text>
+<text x="76" y="410" fill="#8fa6bf" font-size="11">сначала на слух (октава = «та же нота»), потом линейкой;</text>
+<text x="76" y="426" fill="#8fa6bf" font-size="11">монохорд = эталон для настройки всех инструментов</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Гармоники: флажолеты" data-note="Лёгкое касание пальцем точно над отметкой 1/2 (не прижимая!) + щипок другой рукой = флажолет: струна делится колебанием, звучит октава — чистый «свистящий» тон. То же на 1/3 (дуодецима), 1/4 (две октавы). Гармоники слышны в каждом звуке струны (обертоны) — они делают тембр; прижав струну коротко-жестко (демпфер), убираем гармоники = глухой звук. Опыт для вечера: спеть ноту в струну — струна отзовётся в унисон (резонанс), дети видят физику.">
+<g stroke="#93B5CF" stroke-width="2.5" fill="none">
+<path d="M600 350 q80 -30 160 0"/>
+<path d="M600 390 q80 -30 160 0"/>
+</g>
+<g fill="#e8c8a0">
+<circle cx="680" cy="338" r="7"/>
+</g>
+<g stroke="#C792EA" stroke-width="2" fill="none" opacity="0.8">
+<path d="M780 330 q14 -10 28 0 q14 10 28 0 M780 350 q14 -10 28 0 q14 10 28 0"/>
+</g>
+<text x="600" y="430" fill="#8fa6bf" font-size="11">касание над 1/2 + щипок = флажолет-октава;</text>
+<text x="600" y="446" fill="#8fa6bf" font-size="11">пение в струну — резонанс в унисон</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="470" width="876" height="156" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="494" fill="#FF7B93" font-size="13" font-weight="bold">STOP! СТРУНА ПОД НАПРЯЖЕНИЕМ</text>
+<text x="76" y="518" fill="#F3D9DD" font-size="11">перетянутая стальная струна ЛОПАЕТСЯ как хлыст: глаза беречь (не наклоняться над струной</text>
+<text x="76" y="534" fill="#F3D9DD" font-size="11">при натяжке), тянуть постепенно, колки-гвозди не крутить пассатижами рывком;</text>
+<text x="76" y="556" fill="#F3D9DD" font-size="11">доска-резонатор должна быть СУХОЙ: сырая треснет от натяжения; трещину клеить</text>
+<text x="76" y="572" fill="#F3D9DD" font-size="11">(09-14) и стягивать до натяжки новой струны;</text>
+<text x="76" y="594" fill="#F3D9DD" font-size="11">детям — щипать готовое, натяжку делает взрослый; конец струны после колка загнуть/</text>
+<text x="76" y="610" fill="#F3D9DD" font-size="11">оплавить-зажать (колет пальцы)</text>
+</g>
+
+<text x="76" y="462" fill="#8fa6bf" font-size="10.5">11-03 · ПОЗИЦИИ: 1 устройство · 2 отношения · 3 разметка · 4 гармоники | Wikipedia: Monochord, Pythagorean tuning</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm04">
+  <div class="asm-head"><span class="asm-title">11-04 · ГУСЛИ ЗА ОДИН ВЕЧЕР: 5–9 струн, долблёный корпус</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwG04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C792EA"/></marker>
+<pattern id="gridG04" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#241a2e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridG04)"/>
+<text x="24" y="34" fill="#C792EA" font-size="17" font-weight="bold">11-04 · ГУСЛИ ЗА ОДИН ВЕЧЕР: 5–9 струн, долблёный корпус</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">звучащая доска 50–70 см, струны-жилы/проволока, строй по монохорду (11-03) · проще гуслей только варган из пилки</text>
+
+<g class="asm-step" data-n="1" data-name="Корпус: долблёный или щипковый" data-note="ВАРИАНТ А (долблёный, громче): липа/ольха/осина — чурка-пластина 50–70 см × 25–35 см × 5–7 см, выбрать долотом/выжечь углем корыто глубиной 3–4 см, стенка 8–10 мм; сверху звучащая доска 4–6 мм (ель!) клеится/прибивается мелкими гвоздями или клеится рыбьим/мездровым клеем (06-08). ВАРИАНТ Б (щитовой, быстрее): доска 15–20 мм сплошная + бортики по периметру — тише, но за вечер реально. Отверстия-голосники: 2 круга Ø 20–30 мм в углах деки. Сушка: только сухое дерево, сырое треснет и поведёт деку.">
+<g fill="#8a6a44" stroke="#c99b6a" stroke-width="2.5">
+<path d="M80 150 L320 120 L360 170 L120 205 Z"/>
+</g>
+<g fill="#3d2c1a" opacity="0.8">
+<path d="M100 152 L310 126 L338 164 L128 194 Z"/>
+</g>
+<g fill="#c99b6a">
+<path d="M80 150 L320 120 L360 170 L120 205 Z" opacity="0.35"/>
+</g>
+<ellipse cx="150" cy="176" rx="14" ry="9" fill="#0B1B2E" transform="rotate(-8 150 176)"/>
+<ellipse cx="300" cy="152" rx="14" ry="9" fill="#0B1B2E" transform="rotate(-8 300 152)"/>
+<text x="60" y="240" fill="#8fa6bf" font-size="11">корыто 50–70 × 25–35 × 5–7 см, стенка 8–10 мм;</text>
+<text x="60" y="256" fill="#8fa6bf" font-size="11">дека ель 4–6 мм; голосники Ø20–30 мм ×2;</text>
+<text x="60" y="272" fill="#8fa6bf" font-size="11">вариант Б: доска 15–20 мм + бортики (тише, быстрее)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Струны и колки: 5–9 штук" data-note="Струны: стальная проволока Ø 0,3–0,5 мм (верхние), жила кручёная 1–1,5 мм (нижние, тёплый тембр, тянется — часто подстраивать), рыболовная леска-аналог (найденная). Колки: сухие дубовые/берёзовые колышки Ø 8–10 мм, конус, в отверстия в головке корпуса; трение держит натяжение (натереть мелом/золой если скользит, мылом если заедает). Нижние концы струн — на штифты/гвоздики у хвоста. Мензура (рабочая длина) 40–55 см. Нагрузка на корпус мала — клееная дека держит.">
+<g fill="#8a6a44" stroke="#c99b6a" stroke-width="2">
+<rect x="430" y="110" width="60" height="130" rx="8"/>
+</g>
+<g stroke="#c99b6a" stroke-width="4" stroke-linecap="round">
+<path d="M440 122 h-22 M452 140 h-22 M464 158 h-22 M476 176 h-22 M484 194 h-22"/>
+</g>
+<g stroke="#D6E3F0" stroke-width="1.5">
+<path d="M490 122 h260 M490 140 h260 M490 158 h260 M490 176 h260 M490 194 h260"/>
+</g>
+<g fill="#5c6a72">
+<rect x="750" y="112" width="14" height="92" rx="3"/>
+</g>
+<text x="430" y="252" fill="#8fa6bf" font-size="11">колки-конусы Ø8–10 мм (дуб/берёза), мел/зола от скольжения;</text>
+<text x="430" y="268" fill="#8fa6bf" font-size="11">проволока 0,3–0,5 мм верх, жила 1–1,5 мм низ; мензура 40–55 см</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Строй: пентатоника — прощает ошибки" data-note="Простейший строй 5 струн — пентатоника (ля-до-ре-ми-соль или любые 5 ступеней без полутонов): ЛЮБАЯ комбинация звучит согласовано — импровизация доступна с первого вечера (народные наигрыши именно пентатонные). Настройка по монохорду (11-03): октава 2:1, квинта 3:2, кварта 4:3 — прикладывать подставку монохорда, сравнивать на слух биения (исчезли биения = чисто). 9 струн: пентатоника в двух октавах. Бриджи (подставки струн) — костяные/дубовые планки на деке: высота 8–12 мм, струна не должна задевать деку при щипке.">
+<rect x="60" y="300" width="480" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="324" fill="#C792EA" font-size="12" font-weight="bold">3 · СТРОЙ И НАСТРОЙКА</text>
+<text x="76" y="346" fill="#D6E3F0" font-size="11">5 струн: пентатоника (без полутонов) — всё звучит;</text>
+<text x="76" y="362" fill="#D6E3F0" font-size="11">9 струн: пентатоника в двух октавах</text>
+<text x="76" y="384" fill="#D6E3F0" font-size="11">настройка по монохорду: биения пропали = чисто;</text>
+<text x="76" y="400" fill="#D6E3F0" font-size="11">бриджи кость/дуб 8–12 мм, струна не задевает деку</text>
+<text x="76" y="422" fill="#8fa6bf" font-size="11">жилы тянутся первые дни — подстраивать перед каждой игрой</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Техника игры: два приёма" data-note="ЩИПОК (пальцы/медиатор-косточка): мелодия и переборы; палец идёт «на себя», кисть свободна. БРЕНЧАНИЕ (глушение ладонью + щипок всеми пальцами): ритм-аккомпанемент пляске (11-08) — ладонь лежит на струнах у бриджа, снимает длину, даёт «бубенцовый» эффект. Гусли кладутся на колени горизонтально (крыловидные) или на стол; ремень через корпус — для игры стоя на празднике. Наигрыши передавать устно (11-08): три такта выучить со слуху легче, чем читать ноты.">
+<g stroke="#e8c8a0" stroke-width="7" stroke-linecap="round" fill="none">
+<path d="M620 350 q20 26 44 20"/>
+</g>
+<g stroke="#D6E3F0" stroke-width="2">
+<path d="M600 400 h280"/>
+<path d="M600 412 h280"/>
+<path d="M600 424 h280"/>
+</g>
+<g stroke="#C792EA" stroke-width="2" fill="none" opacity="0.8">
+<path d="M700 380 q10 -12 20 0 q10 12 20 0 M760 380 q10 -12 20 0 q10 12 20 0"/>
+</g>
+<text x="600" y="456" fill="#8fa6bf" font-size="11">щипок «на себя» — мелодия; бренчание с глушением</text>
+<text x="600" y="472" fill="#8fa6bf" font-size="11">ладонью — ритм пляске; на колени или на стол</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="450" width="480" height="176" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="474" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ИНСТРУМЕНТ И БЕЗОПАСНОСТЬ</text>
+<text x="76" y="496" fill="#F3D9DD" font-size="11">долбление/выжигание корыта — огонь и стамеска: щепка летит от себя,</text>
+<text x="76" y="512" fill="#F3D9DD" font-size="11">выжигание только на воздухе (дым), не над лицом;</text>
+<text x="76" y="534" fill="#F3D9DD" font-size="11">струна под натяжением лопается хлыстом (11-03): тянуть постепенно,</text>
+<text x="76" y="550" fill="#F3D9DD" font-size="11">не наклоняться над декой; концы проволоки загнуть/зажать;</text>
+<text x="76" y="572" fill="#F3D9DD" font-size="11">клей рыбий/мездровый варить на водяной бане, не на открытом огне;</text>
+<text x="76" y="594" fill="#F3D9DD" font-size="11">сырое дерево не использовать: корпус поведёт, дека отклеится;</text>
+<text x="76" y="616" fill="#8fa6bf" font-size="11">ПОЗИЦИИ: 1 корпус · 2 струны · 3 строй · 4 техника · Wikipedia: Gusli</text>
+</g>
+
+<rect x="560" y="500" width="376" height="126" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="524" fill="#C792EA" font-size="12" font-weight="bold">БЫСТРЕЕ ЧАСА: ВАРИАНТЫ</text>
+<text x="576" y="546" fill="#D6E3F0" font-size="11">варган из ножовочного полотна: язычок пропилен,</text>
+<text x="576" y="562" fill="#D6E3F0" font-size="11">рамка согнута, звук во рту-резонаторе;</text>
+<text x="576" y="584" fill="#D6E3F0" font-size="11">музыкальная пила (поющая): смычок-шнур с канифолью;</text>
+<text x="576" y="600" fill="#D6E3F0" font-size="11">бокалы с водой: строй высотой столба воды;</text>
+<text x="576" y="618" fill="#D6E3F0" font-size="11">бубен: обечайка+кожа (06-08) на гвоздях-кольцах</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm05">
+  <div class="asm-head"><span class="asm-title">11-05 · ФЛЕЙТА И СВИРЕЛЬ: расчёт отверстий</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwG05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C792EA"/></marker>
+<pattern id="gridG05" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#241a2e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridG05)"/>
+<text x="24" y="34" fill="#C792EA" font-size="17" font-weight="bold">11-05 · ФЛЕЙТА И СВИРЕЛЬ: расчёт отверстий</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">звук = столб воздуха: длина трубы задаёт основной тон, отверстия укорачивают столб · ивовая свирель делается за час</text>
+
+<g class="asm-step" data-n="1" data-name="Продольная флейта: устройство" data-note="Трубка 40–60 см (ива/бузина с выбитой сердцевиной, бамбук-аналог, прочный тростник — только безопасная древесина/тростник). Срез-свисток у верхнего края: скос 30–45° снаружи, кромка острая (о неё рассекается воздух). Первое отверстие — не выше 2–3 см от свистка-кромки. Пробка (если торец глухой) — в 1–2 см от кромки. 6 игровых отверстий Ø 5–7 мм по нижней линии (пальцы естественно ложатся). Внутренность гладкая: шероховатость глушит звук.">
+<g fill="#8a6a44" stroke="#c99b6a" stroke-width="2.5">
+<rect x="60" y="130" width="560" height="40" rx="18"/>
+</g>
+<path d="M90 130 l30 12 l-30 8 Z" fill="#0B1B2E"/>
+<g fill="#0B1B2E">
+<circle cx="150" cy="150" r="6"/><circle cx="210" cy="150" r="6"/><circle cx="270" cy="150" r="6"/><circle cx="330" cy="150" r="6"/><circle cx="390" cy="150" r="6"/><circle cx="450" cy="150" r="6"/>
+</g>
+<path d="M96 116 l-24 -18" stroke="#8fa6bf" stroke-width="2.5" marker-end="url(#arwG05)"/>
+<text x="60" y="206" fill="#8fa6bf" font-size="11">40–60 см, свисток-скос 30–45°, кромка острая;</text>
+<text x="60" y="222" fill="#8fa6bf" font-size="11">6 отверстий Ø5–7 мм; внутри гладко (шлифануть прутком с песком)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Физика: длина = высота" data-note="Открытая с двух сторон труба: основная частота f ≈ v/2L, где v ≈ 340 м/с (скорость звука в воздухе), L — длина в метрах. Труба 0,5 м → f ≈ 340 Гц (примерно «фа» первой октавы). Каждое открытое отверстие укорачивает L → нота выше. Диаметр вторичен (1,5–2,5 см — норма), но влияет на тембр и «передув»: тонкая труба легче передувается в октаву (вторая гармоника 2f — свистом сильнее). Формула-ориентир: L(см) ≈ 17000 / f(Гц). Точность до мм не нужна — отверстия подгоняются НА МЕСТЕ расточкой (увеличить = повысить ноту).">
+<rect x="660" y="110" width="276" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="676" y="134" fill="#C792EA" font-size="12" font-weight="bold">2 · ФОРМУЛА</text>
+<text x="676" y="156" fill="#D6E3F0" font-size="11">f ≈ v / 2L; v ≈ 340 м/с</text>
+<text x="676" y="172" fill="#D6E3F0" font-size="11">L(см) ≈ 17000 / f(Гц)</text>
+<text x="676" y="194" fill="#D6E3F0" font-size="11">0,5 м → ~340 Гц; 0,34 м → ~500 Гц</text>
+<text x="676" y="216" fill="#8fa6bf" font-size="11">Ø 1,5–2,5 см; передув = октава выше;</text>
+<text x="676" y="232" fill="#8fa6bf" font-size="11">расточка отверстия повышает ноту</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Разметка отверстий: метод половины" data-note="Без таблиц: все 6 закрыты — это основной тон L. Открывая снизу ВВЕРХ по одному, получают гамму. Разметка «на половину-треть»: нижнее (6-е) отверстие ≈ на L/2 от свистка (октавный тон), далее вверх промежутки сокращаются (9/10, 8/9, 4/5 длины от предыдущего — пифагорейские шаги, 11-03). Практический способ: сверлить МАЛЕНЬКИЕ (3 мм) отверстия по прикидке, играть, подтачивать до чистой ноты сверлом/ножом (увеличение понижает? НЕТ: увеличение отверстия повышает ноту — подтачивать осторожно, проверять каждый шаг).">
+<g stroke="#8fa6bf" stroke-width="2" fill="none">
+<path d="M80 300 h520"/>
+</g>
+<g stroke="#C792EA" stroke-width="3">
+<path d="M80 292 v16 M340 292 v16 M600 292 v16"/>
+</g>
+<text x="60" y="336" fill="#C792EA" font-size="11">L/2</text>
+<g stroke="#8fa6bf" stroke-width="1.5" stroke-dasharray="4 3">
+<path d="M210 292 v16 M275 292 v16 M470 292 v16 M535 292 v16"/>
+</g>
+<text x="80" y="284" fill="#8fa6bf" font-size="10.5">свисток</text>
+<text x="320" y="284" fill="#8fa6bf" font-size="10.5">6-е ≈ L/2</text>
+<text x="560" y="284" fill="#8fa6bf" font-size="10.5">конец</text>
+<text x="80" y="368" fill="#8fa6bf" font-size="11">сверлить 3 мм по прикидке → играть → подтачивать до чистой ноты;</text>
+<text x="80" y="384" fill="#8fa6bf" font-size="11">увеличение отверстия ПОВЫШАЕТ ноту; проверить каждый шаг</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Свирель и окарина: альтернативы" data-note="ИВОВАЯ СВИРЕЛЬ за час: свежий побег ивы Ø 1,5–2,5 см, кора снимается «чулком» весной (сокодвижение) целой трубкой — она же свистковый механизм: срез-язычок на коре-трубке, вставляется в ивовую трубку-корпус; 2–4 отверстия снизу; живая свирель пахнет и работает сезон (потом сохнет — делать новую; традиция: каждый пастух режет по весне). ОКАРИНА из глины (08-03): лепится сосуд-«гусёк» со свистком и 4–8 отверстиями, обжиг — вечный инструмент, тон подгоняется размером отверстий ДО обжига (после — только расточкой). ГЛИНЯНАЯ свистулька-«птичка» с водой: заливаешь на четверть — «соловей».">
+<rect x="620" y="280" width="316" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="304" fill="#C792EA" font-size="12" font-weight="bold">4 · АЛЬТЕРНАТИВЫ</text>
+<text x="636" y="326" fill="#D6E3F0" font-size="11">ивовая свирель: кора-чулок = свисток,</text>
+<text x="636" y="342" fill="#D6E3F0" font-size="11">корпус-прут, 2–4 отверстия, за час;</text>
+<text x="636" y="358" fill="#D6E3F0" font-size="11">живёт сезон — традиция: резать каждую весну</text>
+<text x="636" y="380" fill="#D6E3F0" font-size="11">окарина: глиняный сосуд-«гусёк», свисток,</text>
+<text x="636" y="396" fill="#D6E3F0" font-size="11">4–8 отверстий, обжиг (08-03) — вечная;</text>
+<text x="636" y="418" fill="#D6E3F0" font-size="11">свистулька-птичка с водой: «соловей»;</text>
+<text x="636" y="440" fill="#8fa6bf" font-size="11">тон глиняной подгонять ДО обжига</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="420" width="520" height="206" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="444" fill="#FF7B93" font-size="13" font-weight="bold">STOP! МАТЕРИАЛЫ И ЗДОРОВЬЕ</text>
+<text x="76" y="466" fill="#F3D9DD" font-size="11">борщевик и другие ядовитые/полое-хрупкие стебли — НЕ использовать:</text>
+<text x="76" y="482" fill="#F3D9DD" font-size="11">сок борщевика + солнце = ожоги кожи и глаз (только ива/бузина/тростник);</text>
+<text x="76" y="504" fill="#F3D9DD" font-size="11">свинец/латунь неизвестного происхождения на мундштук — не брать</text>
+<text x="76" y="520" fill="#F3D9DD" font-size="11">(свинец токсичен при контакте со слюной);</text>
+<text x="76" y="542" fill="#F3D9DD" font-size="11">чужие дудки без кипячения/спирта — не играть (общая флейта = обмен</text>
+<text x="76" y="558" fill="#F3D9DD" font-size="11">инфекциями: промывать мундштук лично или кипятить после общих);</text>
+<text x="76" y="580" fill="#F3D9DD" font-size="11">сверлить отверстия — трубку в зажиме/упоре, нож от себя;</text>
+<text x="76" y="602" fill="#8fa6bf" font-size="11">11-05 · ПОЗИЦИИ: 1 устройство · 2 формула длины · 3 разметка · 4 альтернативы</text>
+<text x="76" y="618" fill="#8fa6bf" font-size="11">Wikipedia: Flute, Fipple, Ocarina, Willow whistle (практика)</text>
+</g>
+
+<rect x="620" y="480" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawB" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга II: письмо и память</h2>
+  <p class="lead">Железистые чернила на тысячу лет, бумага из тряпья и ступени печати, устная традиция с дворцом памяти и праздник как инфраструктура поселения. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./11-duh-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm06">
+  <div class="asm-head"><span class="asm-title">11-06 · ЖЕЛЕЗИСТЫЕ ЧЕРНИЛА: рецепт на 1000 лет</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwG06" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C792EA"/></marker>
+<pattern id="gridG06" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#241a2e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridG06)"/>
+<text x="24" y="34" fill="#C792EA" font-size="17" font-weight="bold">11-06 · ЖЕЛЕЗИСТЫЕ ЧЕРНИЛА: рецепт на 1000 лет</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">галлы + железный купорос/ржавчина + гуммиарабик = чернила средневековых рукописей · выцветают тысячи лет спустя, а не месяцы</text>
+
+<g class="asm-step" data-n="1" data-name="Компонент 1: галлы (чернильные орешки)" data-note="ГАЛЛЫ — наросты на листьях/ветках дуба (работа орехотворки): шарики Ø 1–3 см, собирать ТВЁРДО-ЗЕЛЁНЫЕ до выхода личинки (осень, до дырок!). Танинов в галлах до 50–70%. Замена: дубовая кора (молодых веток) — танинов меньше (варить дольше/гуще), ольховые шишки, ивовая кора, чай (слабее). Доза: 100 г галлов (или 200–300 г коры) на ~0,5 л воды. Галлы растолочь в ступе (03-09) до горошин.">
+<g fill="#7BC96F" stroke="#4a7a3a" stroke-width="2.5">
+<path d="M90 130 q60 -20 110 6 q-40 8 -60 -2 q-30 12 -50 -4 Z"/>
+</g>
+<g fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5">
+<circle cx="140" cy="150" r="16"/><circle cx="176" cy="140" r="10"/>
+</g>
+<text x="60" y="204" fill="#8fa6bf" font-size="11">галлы дуба: твёрдо-зелёные, без дырок, Ø1–3 см;</text>
+<text x="60" y="220" fill="#8fa6bf" font-size="11">100 г на 0,5 л; замена — кора дуба/ольхи (200–300 г), чай</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Компонент 2: железо" data-note="Железный купорос (сульфат железа) — если найден/есть у кузнеца (08-материалы). Самодельный аналог: ржавое железо (гвозди, стружка) + кислая среда: залить ржавые гвозди уксусом (03-05 квасной/яблочный) или кислым вином/квасом на 3–7 дней до насыщенного рыже-зелёного раствора — это ацетат железа, работает. Доза: ~40–50 г купороса или 100–150 мл ржавчинного настоя на 0,5 л отвара галлов. Реакция мгновенная: раствор чернеет (комплексы танина с железом — то самое «железо-галловое» соединение).">
+<g fill="#5c6a72" stroke="#8a6a44" stroke-width="2.5">
+<path d="M400 130 l60 -6 l8 60 l-60 6 Z" opacity="0.9"/>
+</g>
+<g fill="#E07A5F" opacity="0.55">
+<circle cx="420" cy="150" r="6"/><circle cx="444" cy="168" r="8"/><circle cx="452" cy="140" r="5"/>
+</g>
+<g fill="#4d9fe8" opacity="0.35" stroke="#93B5CF" stroke-width="2.5">
+<path d="M500 130 h80 v70 h-80 Z" rx="8"/>
+</g>
+<g fill="#3d2c1a">
+<rect x="512" y="150" width="56" height="44" rx="4"/>
+</g>
+<path d="M470 165 h26" stroke="#8fa6bf" stroke-width="2.5" marker-end="url(#arwG06)"/>
+<text x="400" y="228" fill="#8fa6bf" font-size="11">ржавые гвозди + уксус/квас 3–7 дней</text>
+<text x="400" y="244" fill="#8fa6bf" font-size="11">= настой; купорос 40–50 г на 0,5 л</text>
+<text x="400" y="260" fill="#8fa6bf" font-size="11">смешал с отваром — почернело</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Компонент 3: связующее и варка" data-note="Гуммиарабик (смола акации — найти/обменять) 10–20 г делает чернила тягучими и держит пигмент на пергаменте/бумаге; замена: вишнёвая/сливовая камедь (тёплые наплывы на стволах, растворить), декстрин (крахмал, заваренный кипятком 1:4), мёд капля (не переборщить — липнет и плесневеет). Порядок: ① галлы варить 30–60 мин в 0,5 л до тёмно-жёлтого, процедить; ② влить железный раствор — чернеет; ③ добавить связующее, размешать до растворения; ④ опционально капля вина/уксуса (не плесневеет). Отстоять сутки, слить с осадка, хранить в стекле/роге с пробкой.">
+<rect x="640" y="90" width="296" height="230" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="114" fill="#C792EA" font-size="12" font-weight="bold">3 · ПОРЯДОК ВАРКИ</text>
+<text x="656" y="136" fill="#D6E3F0" font-size="11">① галлы 30–60 мин в 0,5 л →</text>
+<text x="656" y="152" fill="#D6E3F0" font-size="11">тёмно-жёлтый отвар, процедить</text>
+<text x="656" y="174" fill="#D6E3F0" font-size="11">② влить железо: почернело = пошло</text>
+<text x="656" y="196" fill="#D6E3F0" font-size="11">③ связующее: гуммиарабик 10–20 г,</text>
+<text x="656" y="212" fill="#D6E3F0" font-size="11">камедь вишни, декстрин крахмальный</text>
+<text x="656" y="234" fill="#D6E3F0" font-size="11">④ капля вина/уксуса от плесени</text>
+<text x="656" y="256" fill="#D6E3F0" font-size="11">отстоять сутки → слить → стекло/рог</text>
+<text x="656" y="278" fill="#8fa6bf" font-size="11">проверка: линия на бумаге, 5 мин —</text>
+<text x="656" y="294" fill="#8fa6bf" font-size="11">чёрная, не расплывается, не осыпается</text>
+<text x="656" y="312" fill="#8fa6bf" font-size="11">11-06 · Wikipedia: Iron gall ink</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Письменные принадлежности" data-note="ПЕРО: гусиное/индюшиное маховое (крайнее, изогнутое): очинить ножом — срез под 45°, щель-прорезь посередине кончика (расщепить иглой/ножом), закалить кончик в горячем песке (тверже). Тростниковое перо (калам): срез-лопаточкой, каленое в золе. ПИСАЛО по воску/бересте: костяное/бронзовое шило (береста — процарапывать по внутренней стороне, 11-08). ЧЕРНИЛЬНИЦА: рог с пробкой, глиняный горшочек (08-03) с войлочной прокладкой (перо не тонет, набирает ровно). Точило-песок: мелкий песок в мешочке — обсушить написанное.">
+<g stroke="#e8dcb8" stroke-width="6" stroke-linecap="round" fill="none">
+<path d="M80 320 q80 -40 180 -30"/>
+</g>
+<path d="M258 288 l28 -6 l-6 18 Z" fill="#e8dcb8"/>
+<path d="M262 296 l18 -4" stroke="#0B1B2E" stroke-width="1.5"/>
+<g fill="#5c4f3a" stroke="#8a6a44" stroke-width="2.5">
+<path d="M340 300 q-20 -30 4 -60 q30 10 30 40 q0 20 -16 24 Z"/>
+</g>
+<text x="60" y="372" fill="#8fa6bf" font-size="11">гусиное перо: срез 45°, щель, закалка в горячем песке;</text>
+<text x="60" y="388" fill="#8fa6bf" font-size="11">каламы тростниковые; чернильница-рог с пробкой;</text>
+<text x="60" y="404" fill="#8fa6bf" font-size="11">писало по воску/бересте — костяное шило</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="430" width="876" height="196" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="454" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ЧЕРНИЛА И ДОКУМЕНТЫ</text>
+<text x="76" y="476" fill="#F3D9DD" font-size="11">железо-галловые чернила КИСЛЫЕ: через десятилетия могут протравить бумагу насквозь —</text>
+<text x="76" y="492" fill="#F3D9DD" font-size="11">важные документы писать умеренно насыщенным составом, на хорошей бумаге/пергаменте,</text>
+<text x="76" y="508" fill="#F3D9DD" font-size="11">хранить сухо и в темноте (сырость ускоряет протраву);</text>
+<text x="76" y="530" fill="#F3D9DD" font-size="11">купорос и уксус — не пить, не детям; посуда чернильная НЕ пищевая никогда;</text>
+<text x="76" y="552" fill="#F3D9DD" font-size="11">перья не собирать у больной/павшей птицы (перо — возможный переносчик);</text>
+<text x="76" y="574" fill="#F3D9DD" font-size="11">нож при очинке — от себя, палец за линией реза (09-01 заточка);</text>
+<text x="76" y="596" fill="#F3D9DD" font-size="11">восковая табличка дешевле бумаги: черновики, обучение письму, счета — на воск,</text>
+<text x="76" y="612" fill="#F3D9DD" font-size="11">чистовик — на бумагу/бересту чернилами</text>
+</g>
+
+<rect x="460" y="330" width="476" height="80" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="476" y="354" fill="#C792EA" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="476" y="376" fill="#D6E3F0" font-size="11">1 галлы · 2 железо · 3 варка · 4 перья и чернильницы</text>
+<text x="476" y="396" fill="#8fa6bf" font-size="11">выход: ~0,5 л чернил с партии; срок хранения — годы (под пробкой, в темноте)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm07">
+  <div class="asm-head"><span class="asm-title">11-07 · БУМАГА И ПЕЧАТЬ: от тряпья до тиража</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwG07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C792EA"/></marker>
+<pattern id="gridG07" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#241a2e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridG07)"/>
+<text x="24" y="34" fill="#C792EA" font-size="17" font-weight="bold">11-07 · БУМАГА И ПЕЧАТЬ: от тряпья до тиража</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">бумага = распущенная целлюлоза, перехваченная сетом · печать = зеркальный штамп + давление · путь книги: глина → пергамент → бумага → Гутенберг</text>
+
+<g class="asm-step" data-n="1" data-name="Бумажная масса: тряпичное сырьё" data-note="Сырьё: льняные/хлопковые тряпки (06-02 лён, старая одежда — НЕ шерсть и не синтетика), верёвки, крапивное волокно. Подготовка: выварить с золой 2–4 ч (щёлочь растворяет грязь/жир, 08-11), промыть, избить деревянными колотушками в мокром виде до «каши» (волокна распущены). Вода: бочка/корыто, масса размешана до «молока» (гуще — толще лист). Отбелка: солнце (расстил каши тонким слоем на 2–3 дня) — тряпка белеет.">
+<g fill="#e8dcb8" stroke="#c99b6a" stroke-width="2">
+<path d="M70 130 l100 -14 l10 40 l-104 12 Z" opacity="0.85"/>
+<path d="M90 170 l90 -10 l8 30 l-92 8 Z" opacity="0.6"/>
+</g>
+<g stroke="#8a6a44" stroke-width="8" stroke-linecap="round">
+<path d="M230 120 l40 60"/>
+</g>
+<g fill="#D6E3F0" opacity="0.5">
+<ellipse cx="286" cy="200" rx="40" ry="16"/>
+</g>
+<path d="M250 176 q20 10 40 4" stroke="#8fa6bf" stroke-width="2.5" fill="none" marker-end="url(#arwG07)"/>
+<text x="60" y="240" fill="#8fa6bf" font-size="11">лён/хлопок: выварить с золой 2–4 ч, избить до каши;</text>
+<text x="60" y="256" fill="#8fa6bf" font-size="11">«молоко» в бочке = рабочая масса; отбелка солнцем 2–3 дня</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Отлив листа: сито и пресс" data-note="Сито-форма: рама с сеткой (металлическая сетка, плетёнка из конского волоса/нити, частая ткань на пяльцах). Зачерпнуть массу, равномерно покачивая, дать воде стечь — слой волокна остаётся сетью. Перевернуть на войлок/сукно (лист «отдаётся» на ткань), следующий лист — на новый войлок: стопка лист+войлок. Пресс: доски + груз/домкрат-рычаг (09-11) на 6–12 ч — выдавливает воду и сцепляет волокна. Сушка: развесить листы поодиночке на верёвках в тени/на сквозняке. Размер = размер сита; A4 примерно 21×30 см. Один человек — 30–60 листов в день.">
+<g stroke="#93B5CF" stroke-width="3" fill="none">
+<rect x="380" y="120" width="180" height="120" rx="4"/>
+</g>
+<g stroke="#8fa6bf" stroke-width="1" opacity="0.6">
+<path d="M390 120 v120 M410 120 v120 M430 120 v120 M450 120 v120 M470 120 v120 M490 120 v120 M510 120 v120 M530 120 v120 M550 120 v120 M380 140 h180 M380 160 h180 M380 180 h180 M380 200 h180 M380 220 h180"/>
+</g>
+<g fill="#D6E3F0" opacity="0.35">
+<rect x="380" y="120" width="180" height="120" rx="4"/>
+</g>
+<g stroke="#4d9fe8" stroke-width="2" opacity="0.8">
+<path d="M420 240 v14 M470 240 v18 M520 240 v14"/>
+</g>
+<text x="340" y="282" fill="#8fa6bf" font-size="11">зачерпнуть, покачать, слить: лист на войлок</text>
+<text x="340" y="298" fill="#8fa6bf" font-size="11">пресс 6–12 ч → сушка на верёвках в тени</text>
+<text x="340" y="314" fill="#8fa6bf" font-size="11">30–60 листов в день на человека</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Проклейка: чтобы чернила не плыли" data-note="Непроклеенная бумага — промокашка: чернила плывут. Проклейка: окунуть сухой лист в раствор животного клея (06-08 мездровый/рыбий, слабый 2–3%) или крахмального клейстера, высушить снова. Тест: капля чернил держит край 30 с, не расплывается паутинкой. Писчая бумага проклеивается ОБЯЗАТЕЛЬНО; обёрточная/упаковочная — нет. Пергамент (кожа, 06-08 дубление наоборот — недублёная скоблёная кожа) не требует проклейки, но дороже и трудоёмче — для самых важных документов.">
+<rect x="620" y="100" width="316" height="200" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="124" fill="#C792EA" font-size="12" font-weight="bold">3 · ПРОКЛЕЙКА</text>
+<text x="636" y="146" fill="#D6E3F0" font-size="11">клей животный 2–3% или крахмальный</text>
+<text x="636" y="162" fill="#D6E3F0" font-size="11">клейстер: окунуть лист, высушить</text>
+<text x="636" y="184" fill="#D6E3F0" font-size="11">тест: капля чернил держит край 30 с,</text>
+<text x="636" y="200" fill="#D6E3F0" font-size="11">не расплывается паутинкой</text>
+<text x="636" y="222" fill="#D6E3F0" font-size="11">писчая — проклеивать всегда;</text>
+<text x="636" y="238" fill="#D6E3F0" font-size="11">обёрточная — не надо</text>
+<text x="636" y="260" fill="#8fa6bf" font-size="11">пергамент: скоблёная недублёная кожа,</text>
+<text x="636" y="276" fill="#8fa6bf" font-size="11">без проклейки, для главного;</text>
+<text x="636" y="292" fill="#8fa6bf" font-size="11">береста — бесплатно, на века (11-08)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Печать: от штампа к прессу" data-note="СТУПЕНЬ 1 — штамп: зеркальная резьба на торце дерева (липа/груша; зеркально = резать «наоборот» или перенести рисунок через копоть/проколы), краска масляная (сажа+олифа 09-14) или густые чернила; оттиск вручную. СТУПЕНЬ 2 — набор: отдельные литеры-штампы (вырезать зеркально на торце квадратиков 10–15 мм, хранить в кассе-коробке по алфавиту); собирать строку в верстатке (планка с упором), печатать, разбирать — шрифт многоразовый. СТУПЕНЬ 3 — пресс (по образцу винтового пресса 08/09): рама + винт + платина; тираж 100–300 листов в день. Бумага перед печатью слегка увлажнить (краска ложится ровнее).">
+<g fill="#8a6a44" stroke="#c99b6a" stroke-width="2.5">
+<rect x="80" y="360" width="60" height="40" rx="4"/>
+</g>
+<text x="92" y="388" fill="#0B1B2E" font-size="18" font-weight="bold" transform="scale(-1,1) translate(-204,0)">R</text>
+<path d="M160 380 h40" stroke="#8fa6bf" stroke-width="2.5" marker-end="url(#arwG07)"/>
+<g fill="#e8dcb8" stroke="#c99b6a" stroke-width="2">
+<rect x="210" y="356" width="80" height="48" rx="3"/>
+</g>
+<text x="230" y="386" fill="#0B1B2E" font-size="16" font-weight="bold">R</text>
+<path d="M310 380 h40" stroke="#8fa6bf" stroke-width="2.5" marker-end="url(#arwG07)"/>
+<g stroke="#93B5CF" stroke-width="4" fill="none">
+<path d="M370 340 h120 M430 340 v-20 M370 420 h120 M430 320 a10 10 0 0 1 0 20"/>
+<path d="M430 356 v50"/>
+</g>
+<rect x="380" y="396" width="100" height="14" fill="#5c4f3a"/>
+<text x="60" y="452" fill="#8fa6bf" font-size="11">зеркальный штамп → набор литер в верстатке →</text>
+<text x="60" y="468" fill="#8fa6bf" font-size="11">винтовой пресс: 100–300 листов в день</text>
+</g>
+
+<g class="dim-layer">
+<rect x="520" y="330" width="416" height="296" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="536" y="354" fill="#FF7B93" font-size="13" font-weight="bold">STOP! КНИГА И ОТВЕТСТВЕННОСТЬ</text>
+<text x="536" y="376" fill="#F3D9DD" font-size="11">печатный станок умножает и знания, и ошибки: перед</text>
+<text x="536" y="392" fill="#F3D9DD" font-size="11">тиражом — вычитать строку ВСЛУХ двоим (опечатка в</text>
+<text x="536" y="408" fill="#F3D9DD" font-size="11">рецепте лекарства/дозе = чужие жизни);</text>
+<text x="536" y="430" fill="#F3D9DD" font-size="11">зеркальность проверять пробным оттиском, а не глазом;</text>
+<text x="536" y="452" fill="#F3D9DD" font-size="11">свинцовые литеры (если дойдёте до литья, 08-металл):</text>
+<text x="536" y="468" fill="#F3D9DD" font-size="11">свинец токсичен — перчатки, не есть у набора, руки мыть;</text>
+<text x="536" y="490" fill="#F3D9DD" font-size="11">оллифа/масляная краска — тряпки с маслом самовозгораются:</text>
+<text x="536" y="506" fill="#F3D9DD" font-size="11">сушить расправленными, хранить в воде/жести (09-14);</text>
+<text x="536" y="528" fill="#F3D9DD" font-size="11">винтовой пресс под нагрузкой — руки вне зоны платины;</text>
+<text x="536" y="550" fill="#F3D9DD" font-size="11">книги хранить сухо и высоко (мыши, сырость, плесень —</text>
+<text x="536" y="566" fill="#F3D9DD" font-size="11">главные враги бумаги); библиотека поселения = 2 экземпляра</text>
+<text x="536" y="582" fill="#F3D9DD" font-size="11">главного (медицина 05, агро 04, ремёсла 08/09) в разных домах</text>
+<text x="536" y="606" fill="#8fa6bf" font-size="11">11-07 · ПОЗИЦИИ: 1 масса · 2 отлив · 3 проклейка · 4 печать</text>
+<text x="536" y="622" fill="#8fa6bf" font-size="11">Wikipedia: Papermaking, Printing press, Movable type, Parchment</text>
+</g>
+
+<rect x="60" y="490" width="420" height="136" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="514" fill="#C792EA" font-size="12" font-weight="bold">ДО БУМАГИ: СТУПЕНИ НОСИТЕЛЯ</text>
+<text x="76" y="536" fill="#D6E3F0" font-size="11">глина (сушка/обжиг — вечная, тяжёлая)</text>
+<text x="76" y="552" fill="#D6E3F0" font-size="11">восковая табличка (многоразовая, черновик)</text>
+<text x="76" y="568" fill="#D6E3F0" font-size="11">береста (бесплатно, царапать писало́м, века)</text>
+<text x="76" y="584" fill="#D6E3F0" font-size="11">пергамент (дорого, вечно — для главного)</text>
+<text x="76" y="600" fill="#D6E3F0" font-size="11">бумага (дёшево, много, боится воды и мышей)</text>
+<text x="76" y="620" fill="#8fa6bf" font-size="11">выбор носителя = важность документа (11-08)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm08">
+  <div class="asm-head"><span class="asm-title">11-08 · УСТНАЯ ТРАДИЦИЯ И ПРАЗДНИК: память и клей поселения</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwG08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C792EA"/></marker>
+<pattern id="gridG08" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#241a2e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridG08)"/>
+<text x="24" y="34" fill="#C792EA" font-size="17" font-weight="bold">11-08 · УСТНАЯ ТРАДИЦИЯ И ПРАЗДНИК: память и клей поселения</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">до письменности знания жили в песнях и ритме: Гомер — 25 000 строк наизусть · праздник = синхронизация календаря, обмена и морали</text>
+
+<g class="asm-step" data-n="1" data-name="Мнемоника: рифма, ритм, образ" data-note="Почему песня: рифма+метр фиксируют текст — сбой ритма сразу слышен (искажение ловится само). Приёмы: ① важные знания В СТИХ (дозы, сроки, правила — как считалки); ② метод мест (дворец памяти): маршрут по двору/избе, в каждой точке — образ факта, обход = припоминание (так тренировались ораторы античности); ③ цепочки-истории: абсурдный сюжет связывает список (10 узлов 06-03 — как приключения героя); ④ обучение вслух: «расскажи другому» — удержание ×3 против чтения про себя. Тренировка: одна строфа/факт в день, повтор на 1-й, 7-й, 30-й день (05-медицина дозы, 01-вода нормы — в стихи!).">
+<g fill="#C792EA" opacity="0.25">
+<circle cx="110" cy="150" r="30"/>
+</g>
+<g stroke="#C792EA" stroke-width="2.5" fill="none">
+<path d="M96 142 q14 -12 28 0 q14 12 28 0"/>
+<path d="M100 158 q10 -10 20 0 q10 10 20 0"/>
+</g>
+<text x="160" y="130" fill="#8fa6bf" font-size="11">① знания В СТИХ: рифма ловит искажение</text>
+<text x="160" y="148" fill="#8fa6bf" font-size="11">② дворец памяти: маршрут + образы в точках</text>
+<text x="160" y="166" fill="#8fa6bf" font-size="11">③ цепочки-истории для списков (узлы)</text>
+<text x="160" y="184" fill="#8fa6bf" font-size="11">④ расскажи другому: удержание ×3</text>
+<text x="160" y="202" fill="#C792EA" font-size="11">повтор: 1-й, 7-й, 30-й день</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Хранители знаний: роли" data-note="В поселении назначить хранителей (не «по желанию», а решением схода): ЛЕТОПИСЕЦ — ведёт календарь-хронограф (год, урожай, события, цены обмена) на воске/бересте/бумаге; ХРАНИТЕЛЬ РЕЦЕПТУР — книга медицины (05) и агро (04), проверяет копии раз в год; СКАЗИТЕЛЬ — песни, генеалогии, история основания (дети учатся у него); МЕТИЛЬЩИК — метки на скот/инструмент/межевые знаки. Правило двух копий: каждый критичный текст в ДВУХ домах (11-07): пожар/потоп не убивает память. Преемник: у каждого хранителя — ученик с 10 лет.">
+<rect x="60" y="250" width="520" height="160" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="274" fill="#C792EA" font-size="12" font-weight="bold">2 · РОЛИ ХРАНИТЕЛЕЙ</text>
+<text x="76" y="296" fill="#D6E3F0" font-size="11">летописец: хронограф года (урожай/цены/события)</text>
+<text x="76" y="312" fill="#D6E3F0" font-size="11">хранитель рецептур: книги 04/05, сверка копий раз в год</text>
+<text x="76" y="328" fill="#D6E3F0" font-size="11">сказитель: песни, генеалогии, история основания</text>
+<text x="76" y="344" fill="#D6E3F0" font-size="11">метильщик: скот, инструмент, межи</text>
+<text x="76" y="366" fill="#FF7B93" font-size="11">ПРАВИЛО ДВУХ КОПИЙ: критичное — в двух домах;</text>
+<text x="76" y="382" fill="#FF7B93" font-size="11">у каждого хранителя — ученик с 10 лет</text>
+<text x="76" y="400" fill="#8fa6bf" font-size="11">назначает сход, не «сам вызвался»</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Берестяные грамоты: бесплатный носитель" data-note="Береста — бумага, которая растёт сама: снять с сухостойной берёзы (живое дерево — только узкий лоскут, не кольцом!), внутреннюю сторону скоблить до гладкости, нарезать полосы 10–15 см (свитки) или листы, процарапать писало́м (костяное/железное шило) — линии темнеют со временем; для контраста втереть сажу/уголь. Свиток скатать, перевязать лыком, подпись снаружи. В Новгороде найдены сотни грамот XII–XV вв. — включая детские рисунки и записки крестьян: писали ВСЕ сословия. Срок жизни в сухой земле/сундуке — века. Чернила 11-06 на бересте держатся хуже — для неё именно процарапывание.">
+<g fill="#e8dcb8" stroke="#c99b6a" stroke-width="2.5">
+<path d="M660 120 q60 -16 120 0 l-10 120 q-50 -14 -100 0 Z"/>
+</g>
+<g stroke="#8a6a44" stroke-width="1.5">
+<path d="M680 140 h80 M678 160 h84 M676 180 h86 M674 200 h88 M672 220 h90"/>
+</g>
+<g stroke="#c99b6a" stroke-width="5" stroke-linecap="round">
+<path d="M810 200 l40 -50"/>
+</g>
+<path d="M848 148 l10 -12" stroke="#D6E3F0" stroke-width="3"/>
+<text x="620" y="284" fill="#8fa6bf" font-size="11">полосы 10–15 см, писало́ по внутренней стороне,</text>
+<text x="620" y="300" fill="#8fa6bf" font-size="11">сажа в царапины; свиток + лыко + подпись;</text>
+<text x="620" y="316" fill="#8fa6bf" font-size="11">Новгород: сотни грамот XII–XV вв., писали все</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Праздник как инфраструктура" data-note="Праздник — не «гулянка», а технология: ① КАЛЕНДАРЬ — привязан к работам (посевная/покос/уборка): дата сбора всех = точка синхронизации (сход, обмен, сватовство, суд); ② ОБМЕН — ярмарка: излишки встречаются с дефицитом, цены «оглашаются» (летописец пишет); ③ СОРЕВНОВАНИЯ — турниры по играм (11-01/02), сила (09-12 полиспаст-подъём), песни — статус без насилия; ④ ОБЩАЯ ЕДА — котёл на всех из складчины: проверка запаса и солидарность; ⑤ ОБРЯД ПАМЯТИ — помянуть ушедших, рассказать историю основания (детям — обязательная часть). Периодичность: 4–8 раз в год (солнцестояния/равноденствия + свои даты).">
+<rect x="60" y="440" width="520" height="186" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="464" fill="#C792EA" font-size="12" font-weight="bold">4 · ПЯТЬ ФУНКЦИЙ ПРАЗДНИКА</text>
+<text x="76" y="486" fill="#D6E3F0" font-size="11">① календарь: даты привязаны к работам — точка сбора</text>
+<text x="76" y="502" fill="#D6E3F0" font-size="11">② обмен: ярмарка, оглашение цен (летописец пишет)</text>
+<text x="76" y="518" fill="#D6E3F0" font-size="11">③ соревнование: игры/сила/песни — статус без насилия</text>
+<text x="76" y="534" fill="#D6E3F0" font-size="11">④ общая еда: складчинный котёл — проверка запаса</text>
+<text x="76" y="550" fill="#D6E3F0" font-size="11">⑤ память: помянуть ушедших, история основания детям</text>
+<text x="76" y="572" fill="#8fa6bf" font-size="11">4–8 раз в год: солнцестояния, равноденствия, свои даты;</text>
+<text x="76" y="588" fill="#8fa6bf" font-size="11">расходы складчиной, дежурный-распорядитель назначается;</text>
+<text x="76" y="604" fill="#8fa6bf" font-size="11">в неурожай — отменить пир, оставить обряд и игры (дешёвые)</text>
+<text x="76" y="620" fill="#8fa6bf" font-size="11">11-08 · ПОЗИЦИИ: 1 мнемоника · 2 хранители · 3 береста · 4 праздник</text>
+</g>
+
+<g class="dim-layer">
+<rect x="620" y="360" width="316" height="266" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="636" y="384" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ПРАЗДНИК БЕЗ БЕДЫ</text>
+<text x="636" y="408" fill="#F3D9DD" font-size="11">огонь праздника — по правилам 02: площадка,</text>
+<text x="636" y="424" fill="#F3D9DD" font-size="11">дежурный, тушение до расхождения;</text>
+<text x="636" y="446" fill="#F3D9DD" font-size="11">алкоголь (если есть, 08-перегонка) — мера:</text>
+<text x="636" y="462" fill="#F3D9DD" font-size="11">пьяная драка на празднике = раскол</text>
+<text x="636" y="478" fill="#F3D9DD" font-size="11">поселения на годы; дежурные-миротворцы</text>
+<text x="636" y="494" fill="#F3D9DD" font-size="11">назначаются ДО начала;</text>
+<text x="636" y="516" fill="#F3D9DD" font-size="11">соревнования с топорами/ножами (09) —</text>
+<text x="636" y="532" fill="#F3D9DD" font-size="11">только взрослые, зона за чертой, дети</text>
+<text x="636" y="548" fill="#F3D9DD" font-size="11">за зрительской линией;</text>
+<text x="636" y="570" fill="#F3D9DD" font-size="11">общий котёл: санитария 05-07 — один</text>
+<text x="636" y="586" fill="#F3D9DD" font-size="11">повар здоровый, мясо проварено,</text>
+<text x="636" y="602" fill="#F3D9DD" font-size="11">остатки — не на завтра;</text>
+<text x="636" y="620" fill="#8fa6bf" font-size="11">Wikipedia: Oral tradition, Birch bark manuscript</text>
+</g>
+
+<text x="620" y="344" fill="#8fa6bf" font-size="10.5">береста: с сухостоя; живую берёзу не кольцевать (погибнет)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<script>
+(() => {
+  document.querySelectorAll('.asm').forEach(box => {
+    const svg = box.querySelector('svg');
+    if (!svg) return;
+    const steps = Array.from(svg.querySelectorAll('.asm-step'));
+    const dim = svg.querySelector('.dim-layer');
+    const cap = box.querySelector('.asm-cap');
+    const cnt = box.querySelector('.asm-cnt');
+    if (!steps.length) return;
+    let i = 0;
+    const show = k => {
+      i = Math.max(0, Math.min(steps.length - 1, k));
+      steps.forEach((s, j) => { s.style.opacity = j === i ? '1' : (j < i ? '0.35' : '0'); });
+      const st = steps[i];
+      cap.textContent = (i + 1) + '. ' + (st.dataset.name || '') + ' — ' + (st.dataset.note || '');
+      cnt.textContent = 'деталь ' + (i + 1) + ' из ' + steps.length;
+    };
+    box.querySelector('.asm-prev').addEventListener('click', () => show(i - 1));
+    box.querySelector('.asm-next').addEventListener('click', () => show(i + 1));
+    const db = box.querySelector('.asm-dim');
+    if (db && dim) db.addEventListener('click', () => {
+      dim.style.display = dim.style.display === 'none' ? '' : 'none';
+    });
+    show(0);
+  });
+})();
+</script>
+<!-- ASM-BLOCK-END -->
 <section id="quiz" class="reveal">
   <div class="kicker">Проверка</div>
   <h2>Мини-квиз</h2>

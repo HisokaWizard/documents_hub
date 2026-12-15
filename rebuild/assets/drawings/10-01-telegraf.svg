@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA01" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA01)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-01 · ТЕЛЕГРАФНАЯ ЛИНИЯ: столбы, изоляторы, ключ, батарея</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">однопроводная линия с возвратом через землю · 5–15 км между станциями · питание: вольтов столб (07-09) или аккумулятор (07-11)</text>
+
+<g class="asm-step" data-n="1" data-name="Столбы и провис провода" data-note="Столбы 5–7 м, шаг 40–60 м, глубина заделки 1/6 длины (80–120 см), трамбовка щебнем. Провод вешать с провисом (стрела 2–4% пролёта): зимой натяжение растёт — внатяг порвёт или вырвет столб. Изоляторы — стекло/фарфор (найденные бутылочные горлышки работают!), крепятся на штырь сверху столба.">
+<g stroke="#8a6a44" stroke-width="10" stroke-linecap="round">
+<path d="M100 300 V120 M330 300 V120 M560 300 V120"/>
+</g>
+<g stroke="#93B5CF" stroke-width="6">
+<path d="M86 130 h28 M316 130 h28 M546 130 h28"/>
+</g>
+<path d="M100 122 Q215 150 330 122 Q445 150 560 122" fill="none" stroke="#B8D94F" stroke-width="3"/>
+<path d="M215 136 v14" stroke="#E07A5F" stroke-width="2" marker-end="url(#arwA01)"/>
+<text x="240" y="156" fill="#E07A5F" font-size="11">провис 2–4%</text>
+<text x="60" y="330" fill="#8fa6bf" font-size="11">столб 5–7 м, шаг 40–60 м, заделка 1/6</text>
+<text x="330" y="330" fill="#8fa6bf" font-size="11">изолятор: стекло/фарфор на штыре</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Провод и соединения" data-note="Лучшее: медь/алюминий со свалки (проводка, обмотки). Железо/сталь (проволока, колючка) — сопротивление ×7: дальность падает до 1–2 км. Соединения: скрутка + пропайка (08-14) или плотно на болтах; каждый плохой контакт = потеря сигнала. Диаметр медь ≥1 мм, железо ≥3 мм.">
+<g stroke="#E07A5F" stroke-width="4" fill="none">
+<path d="M700 120 q20 -16 40 0 q20 16 40 0 q20 -16 40 0"/>
+</g>
+<text x="700" y="160" fill="#8fa6bf" font-size="11">скрутка виток к витку 5+ оборотов,</text>
+<text x="700" y="176" fill="#8fa6bf" font-size="11">пропаять/заизолировать смолой+лентой</text>
+<text x="700" y="200" fill="#B8D94F" font-size="11">медь ≥1 мм · железо ≥3 мм</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Заземление — второй провод" data-note="Однопроводная схема: ток идёт по линии и возвращается ЧЕРЕЗ ЗЕМЛЮ. Заземление: медная пластина/кусок жести 30×30 см или метровый штырь в ВЛАЖНЫЙ грунт на 1–2 м; сухой грунт полить солёной водой. Плохая земля = слабый сигнал на обоих концах: земля важнее батареи.">
+<path d="M700 240 v60" stroke="#B8D94F" stroke-width="3"/>
+<path d="M680 300 h40 M686 310 h28 M692 320 h16" stroke="#B8D94F" stroke-width="3"/>
+<rect x="740" y="290" width="30" height="34" fill="#5c6a72" stroke="#93B5CF" stroke-width="2"/>
+<text x="786" y="300" fill="#8fa6bf" font-size="11">штырь/пластина</text>
+<text x="786" y="316" fill="#8fa6bf" font-size="11">1–2 м во влажный грунт,</text>
+<text x="786" y="332" fill="#8fa6bf" font-size="11">сухой — солёная вода</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Батарея: 6–20 В" data-note="Вольтов столб (07-09): 20–40 пар медь-цинк дают 15–30 В — хватает на 5–15 км. Или свинцовый аккумулятор (07-11) 6–12 В. Ток линии 20–60 мА. Ключ включает батарею в линию; полярность не важна для звука, важна для гальванометра-приёмника.">
+<g fill="#3d4a5a" stroke="#93B5CF" stroke-width="2">
+<rect x="80" y="380" width="26" height="60" rx="3"/><rect x="112" y="380" width="26" height="60" rx="3"/><rect x="144" y="380" width="26" height="60" rx="3"/>
+</g>
+<g stroke="#E07A5F" stroke-width="3">
+<rect x="106" y="376" width="8" height="8" fill="#E07A5F"/><rect x="138" y="376" width="8" height="8" fill="#E07A5F"/><rect x="170" y="376" width="8" height="8" fill="#E07A5F"/>
+</g>
+<path d="M196 410 h60" stroke="#B8D94F" stroke-width="3" marker-end="url(#arwA01)"/>
+<text x="80" y="466" fill="#8fa6bf" font-size="11">вольтов столб 20–40 пар = 15–30 В</text>
+<text x="80" y="482" fill="#8fa6bf" font-size="11">или аккумулятор 6–12 В; ток 20–60 мА</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Ключ и приёмник (sounder)" data-note="Ключ: рычаг на пружине, контакт — два медных пятака, ход 3–5 мм (короткий ход = быстрые точки, меньше усталость). Приёмник: электромагнит (200–500 витков на гвозде/болте) стучит якорьком по наковаленке — звук «та-та». Тише вариант: гальванометр из компаса с обмоткой (стрелка качается).">
+<g fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5">
+<rect x="300" y="390" width="90" height="14" rx="4"/>
+<path d="M390 390 q40 -8 60 -26"/>
+</g>
+<circle cx="452" cy="362" r="6" fill="#B39DDB"/>
+<rect x="300" y="404" width="120" height="10" rx="3" fill="#8a6a44"/>
+<rect x="540" y="370" width="30" height="60" fill="#8a6a44" stroke="#c99b6a" stroke-width="2"/>
+<g stroke="#E07A5F" stroke-width="3">
+<path d="M546 380 h18 M546 390 h18 M546 400 h18 M546 410 h18 M546 420 h18"/>
+</g>
+<path d="M570 366 q30 -10 40 10" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<text x="300" y="446" fill="#8fa6bf" font-size="11">ключ: ход 3–5 мм, пружина возврата</text>
+<text x="540" y="452" fill="#8fa6bf" font-size="11">sounder: катушка</text>
+<text x="540" y="468" fill="#8fa6bf" font-size="11">стучит якорьком</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Проверка линии" data-note="До подключения: проверить на обрыв (батарея+sounder напрямую) и на землю (один конец заземлён, звук есть = утечка — искать касание веток/сырых столбов). Гроза — линию отключить и заземлить оба конца (наведённое напряжение бьёт больно). Нумерация столбов и журнал обходов = ремонт за часы, а не дни.">
+<rect x="640" y="380" width="296" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="404" fill="#B39DDB" font-size="12" font-weight="bold">6 · ПРОВЕРКА</text>
+<text x="656" y="426" fill="#D6E3F0" font-size="11">обрыв: батарея+sounder напрямую</text>
+<text x="656" y="444" fill="#D6E3F0" font-size="11">утечка: конец в землю, слушаем щелчки</text>
+<text x="656" y="462" fill="#D6E3F0" font-size="11">журнал: номер столба, дата, дефект</text>
+<text x="656" y="480" fill="#FF7B93" font-size="11">гроза: отключить, заземлить оба конца</text>
+</g>
+
+<g class="dim-layer">
+<rect x="640" y="80" width="296" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="102" fill="#B39DDB" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="656" y="124" fill="#D6E3F0" font-size="11">1 столбы/провис · 2 провод/скрутки</text>
+<text x="656" y="142" fill="#D6E3F0" font-size="11">3 заземление · 4 батарея 6–20 В</text>
+<text x="656" y="160" fill="#D6E3F0" font-size="11">5 ключ/sounder · 6 проверка линии</text>
+<text x="656" y="182" fill="#FF7B93" font-size="11">STOP: гроза, касание силовых линий</text>
+<text x="656" y="198" fill="#FF7B93" font-size="11">(если мир не погиб — не лезь на ЛЭП!)</text>
+</g>
+
+<rect x="640" y="510" width="296" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="532" fill="#B39DDB" font-size="12" font-weight="bold">ДАЛЬНОСТЬ</text>
+<text x="656" y="554" fill="#D6E3F0" font-size="11">медь 1 мм, 30 В: 10–15 км</text>
+<text x="656" y="572" fill="#D6E3F0" font-size="11">железо 3 мм, 30 В: 2–5 км</text>
+<text x="656" y="590" fill="#D6E3F0" font-size="11">релейная станция посередине: ×2</text>
+<text x="656" y="608" fill="#8fa6bf" font-size="11">10-01 · Wikipedia: Electric telegraph, Telegraph key</text>
+</svg>

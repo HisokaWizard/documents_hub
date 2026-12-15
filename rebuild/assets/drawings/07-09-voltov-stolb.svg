@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw709" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid709" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid709)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-09 · ВОЛЬТОВ СТОЛБ (1800): первая батарея человечества</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">медь + ткань в рассоле + цинк = 0,76 В на пару · 30 пар ≈ 23 В</text>
+
+<g class="asm-step" data-n="1" data-name="Основание и направляющие" data-note="Доска-основание и три вертикальных прутка: столб из 30+ пар не должен разъехаться. Прутки НЕ касаются дисков (изолируй тканью), иначе коротыш мимо ячеек.">
+<rect x="180" y="520" width="280" height="24" rx="4" fill="#5c4326" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M210 520 V180 M320 520 V180 M430 520 V180" stroke="#8fa6bf" stroke-width="3" stroke-dasharray="2 6"/>
+<text x="180" y="566" fill="#8fa6bf" font-size="12">основание + 3 прутка (изолированы)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Медный диск (катод, +)" data-note="Медная монета/пластина Ø50–70 мм. Медь не растворяется — на ней идут электроны из цепи.">
+<ellipse cx="320" cy="500" rx="90" ry="12" fill="#b06a3a" stroke="#D6E3F0" stroke-width="2"/>
+<text x="430" y="506" fill="#b06a3a" font-size="12">Cu (+)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Ткань в рассоле (электролит)" data-note="Сукно/картон, пропитанное крепким рассолом (или уксусом). ОТЖАТЬ: капает — ячейки замыкаются мимо цепи, столб течёт и дохнет. Сухая ткань = разомкнутая цепь = 0 В.">
+<ellipse cx="320" cy="484" rx="84" ry="9" fill="#2e5d8a" stroke="#4d9fe8" stroke-width="1.5"/>
+<text x="430" y="490" fill="#4d9fe8" font-size="12">ткань+рассол (отжата!)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Цинковый диск (анод, −)" data-note="Оцинкованная шайба/пластина. Цинк РАСТВОРЯЕТСЯ, отдавая электроны в провод: это и есть источник тока. Расходник — меняй истончившиеся.">
+<ellipse cx="320" cy="468" rx="90" ry="12" fill="#93B5CF" stroke="#D6E3F0" stroke-width="2"/>
+<text x="430" y="474" fill="#93B5CF" font-size="12">Zn (−), растворяется</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Столб: 30 пар" data-note="Повтори тройку Cu-ткань-Zn 30 раз: напряжения СКЛАДЫВАЮТСЯ (последовательное соединение). 30 × 0,76 ≈ 23 В. Ток мал (5–30 мА): светодиод, телеграф, опыты — но не мотор.">
+<g>
+<ellipse cx="320" cy="440" rx="90" ry="11" fill="#b06a3a"/>
+<ellipse cx="320" cy="426" rx="84" ry="8" fill="#2e5d8a"/>
+<ellipse cx="320" cy="412" rx="90" ry="11" fill="#93B5CF"/>
+<ellipse cx="320" cy="384" rx="90" ry="11" fill="#b06a3a"/>
+<ellipse cx="320" cy="370" rx="84" ry="8" fill="#2e5d8a"/>
+<ellipse cx="320" cy="356" rx="90" ry="11" fill="#93B5CF"/>
+<ellipse cx="320" cy="328" rx="90" ry="11" fill="#b06a3a"/>
+<ellipse cx="320" cy="314" rx="84" ry="8" fill="#2e5d8a"/>
+<ellipse cx="320" cy="300" rx="90" ry="11" fill="#93B5CF"/>
+<ellipse cx="320" cy="272" rx="90" ry="11" fill="#b06a3a"/>
+<ellipse cx="320" cy="258" rx="84" ry="8" fill="#2e5d8a"/>
+<ellipse cx="320" cy="244" rx="90" ry="11" fill="#93B5CF"/>
+</g>
+<text x="430" y="360" fill="#D6E3F0" font-size="13">×30 пар</text>
+<text x="430" y="380" fill="#D6E3F0" font-size="12">≈ 23 В, 5–30 мА</text>
+<text x="430" y="400" fill="#8fa6bf" font-size="11">R внутр ≈ 0,5–1 Ом/ячейку</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Выводы и нагрузка" data-note="Провод от НИЖНЕЙ меди (+) и ВЕРХНЕГО цинка (−). Проверка: светодиод загорится уже с 3–4 пар; язык щиплет от 0,5 В (не злоупотребляй). Два одинаковых металла в паре = 0 В.">
+<path d="M230 500 q-60 20 -60 60 h60" stroke="#F5D547" stroke-width="3" fill="none"/>
+<path d="M320 232 q0 -40 60 -40 h40" stroke="#F5D547" stroke-width="3" fill="none"/>
+<circle cx="500" cy="192" r="16" fill="#F5D547"/>
+<path d="M500 176 l-8 -14 M500 176 l8 -14 M500 176 v-18" stroke="#F5D547" stroke-width="2"/>
+<path d="M500 208 v40 h-270 v252" stroke="#F5D547" stroke-width="3" fill="none"/>
+<text x="530" y="196" fill="#F5D547" font-size="12">нагрузка (LED/телеграф)</text>
+<text x="530" y="216" fill="#8fa6bf" font-size="11">+ от нижней Cu, − от верхней Zn</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Узел: одна ячейка" data-note="Химия: цинк окисляется (Zn → Zn²⁺ + 2e⁻), электроны уходят в провод; на меди ионы рассола принимают электроны. Разность металлов = разность «жадности» к электронам = напряжение.">
+<rect x="620" y="300" width="316" height="230" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="324" fill="#F5D547" font-size="12" font-weight="bold">ЯЧЕЙКА, РАЗРЕЗ</text>
+<rect x="660" y="440" width="240" height="16" fill="#b06a3a"/>
+<rect x="668" y="418" width="224" height="14" fill="#2e5d8a"/>
+<rect x="660" y="394" width="240" height="16" fill="#93B5CF"/>
+<text x="640" y="476" fill="#b06a3a" font-size="11">Cu: 2H⁺+2e⁻→H₂ (пузырьки)</text>
+<text x="640" y="386" fill="#93B5CF" font-size="11">Zn→Zn²⁺+2e⁻ (растворяется)</text>
+<path d="M780 394 q30 -30 60 -30" stroke="#F5D547" stroke-width="2" fill="none" marker-end="url(#arw709)"/>
+<text x="700" y="356" fill="#F5D547" font-size="11">e⁻ во внешнюю цепь</text>
+<text x="636" y="510" fill="#D6E3F0" font-size="12">0,76 В (рассол) · 1,1 В (купорос,</text>
+<text x="636" y="526" fill="#D6E3F0" font-size="12">элемент Даниэля, чертёж 07-10)</text>
+</g>
+
+<g class="dim-layer">
+<path d="M150 232 V512" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw709)" marker-end="url(#arw709)"/>
+<text x="60" y="220" fill="#F5D547" font-size="12">высота столба</text>
+<text x="60" y="238" fill="#F5D547" font-size="12">30 пар ≈ 0,5 м</text>
+<text x="60" y="600" fill="#F5D547" font-size="12">U столба = N пар × 0,76 В · ток НЕ растёт с числом пар (последовательно!)</text>
+<text x="60" y="620" fill="#F5D547" font-size="12">нужен ток больше — соединяй столбы ПАРАЛЛЕЛЬНО (+ к +, − к −)</text>
+</g>
+
+<rect x="620" y="60" width="316" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="82" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="634" y="104" fill="#D6E3F0" font-size="12">1 основание + прутки</text>
+<text x="634" y="123" fill="#D6E3F0" font-size="12">2 медный диск (+)</text>
+<text x="634" y="142" fill="#D6E3F0" font-size="12">3 ткань в рассоле (отжата)</text>
+<text x="634" y="161" fill="#D6E3F0" font-size="12">4 цинковый диск (−)</text>
+<text x="634" y="180" fill="#D6E3F0" font-size="12">5 столб ×30 · 6 выводы · 7 ячейка</text>
+
+<rect x="620" y="560" width="316" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="579" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-09</text>
+<text x="634" y="597" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Voltaic pile), PMC11033868</text>
+</svg>

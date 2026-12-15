@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw814" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid814" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid814)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-14 · ПЕРЕГОННЫЙ КУБ: чистая вода, уксус, эфирные масла</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">куб → сухопарник → змеевик в холодильной бочке · принцип: кипятишь одно — конденсируется другое</text>
+
+<g class="asm-step" data-n="1" data-name="Куб (котёл)" data-note="Медный/стальной котёл с крышкой, заполняется на ⅔ не больше (кипящая масса вспенивается). Огонь ровный, умеренный: бешеное кипение гонит муть и брызги в отбор.">
+<path d="M90 300 q0 -60 90 -60 q90 0 90 60 v120 q0 40 -90 40 q-90 0 -90 -40 Z" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3"/>
+<rect x="100" y="240" width="160" height="16" rx="6" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2"/>
+<rect x="100" y="300" width="160" height="100" fill="#4d9fe8" opacity="0.35"/>
+<path d="M130 460 q14 -24 28 0 q14 -24 28 0 q14 -24 28 0" fill="none" stroke="#FF9E42" stroke-width="4"/>
+<text x="80" y="500" fill="#8fa6bf" font-size="12">куб, заполнение ≤⅔</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Уплотнение крышки (замок из теста)" data-note="Стык крышки герметизируется ржаным тестом (мука+вода+соль) — исторический и рабочий герметик, снимается одним движением. Пар найдёт ЛЮБУЮ щель: незагерметизированный куб = потеря продукта и ожог паром.">
+<path d="M100 248 q80 -20 160 0" fill="none" stroke="#c99b6a" stroke-width="7"/>
+<text x="60" y="220" fill="#c99b6a" font-size="12">тестяной замок по стыку</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Сухопарник (опция)" data-note="Промежуточная банка между кубом и змеевиком: тяжёлые брызги и муть оседают здесь, не долетая до продукта. Для чистой воды — можно без него; для уксуса/масел — крайне желателен.">
+<rect x="430" y="180" width="120" height="100" rx="10" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<rect x="436" y="250" width="108" height="24" fill="#4d9fe8" opacity="0.4"/>
+<path d="M270 246 q80 -20 160 20" fill="none" stroke="#93B5CF" stroke-width="8"/>
+<path d="M270 240 q80 -26 158 14" fill="none" stroke="#D6E3F0" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="430" y="306" fill="#93B5CF" font-size="12">сухопарник: ловит брызги</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Змеевик в бочке-холодильнике" data-note="Медная трубка спиралью (5–8 витков, Ø8–12 мм) в бочке с холодной водой. Пар идёт СВЕРХУ ВНИЗ по спирали, вода меняется/протекает: верх бочки горячий — меняй! Тёплый холодильник = пары улетают мимо приёмника.">
+<path d="M550 230 h60 q40 0 40 30 q0 24 -40 24 q-40 0 -40 26 q0 24 40 24 q40 0 40 26 q0 24 -40 24 q-40 0 -40 26 q0 24 40 24 h50" fill="none" stroke="#b06a3a" stroke-width="8"/>
+<rect x="560" y="200" width="240" height="240" rx="14" fill="none" stroke="#4d9fe8" stroke-width="3"/>
+<rect x="563" y="260" width="234" height="177" fill="#4d9fe8" opacity="0.18"/>
+<path d="M810 300 h30 M810 380 h30" stroke="#4d9fe8" stroke-width="3" marker-end="url(#arw814)"/>
+<text x="820" y="286" fill="#4d9fe8" font-size="11">вода в</text>
+<text x="820" y="410" fill="#4d9fe8" font-size="11">горячий слив</text>
+<text x="560" y="462" fill="#8fa6bf" font-size="12">змеевик 5–8 витков, вода ТЕЧЁТ или меняется</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Приёмник и отбор «голов»" data-note="Первые 50–100 мл на каждые 10 л ВЫЛИТЬ («головы»: летучие дряни, включая метанол если в сырье был спирт). Основной отбор — «тело». Когда струя стала водянистой/запах изменился — «хвосты», в отдельную тару (в следующий перегон).">
+<path d="M860 452 v30" stroke="#4FD1C5" stroke-width="4" marker-end="url(#arw814)"/>
+<path d="M836 486 l48 0 l-10 40 h-28 Z" fill="none" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="830" y="506" width="60" height="18" fill="#4FD1C5" opacity="0.5"/>
+<text x="700" y="516" fill="#FF7B93" font-size="12">головы 50–100 мл/10 л — ВЫЛИТЬ</text>
+<text x="700" y="536" fill="#8fa6bf" font-size="12">тело — в чистую тару; хвосты — отдельно</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Производительность по теплу" data-note="Скрытая теплота пара 2260 кДж/кг: 1 кВт непрерывного нагрева ≈ 1,6 л дистиллята в час. Костёр 2–3 кВт → 3–5 л/ч. Хочешь быстрее — не сильнее кипение, а лучше теплообмен (иначе гонишь муть).">
+<rect x="60" y="560" width="500" height="66" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="584" fill="#4FD1C5" font-size="12" font-weight="bold">6 · СКОРОСТЬ</text>
+<text x="76" y="606" fill="#8fa6bf" font-size="12">1 кВт ≈ 1,6 л/ч · вода кипит при 100 °C, уксусная к-та при 118 °C</text>
+<text x="76" y="622" fill="#8fa6bf" font-size="12">масла эфирные — с паром, отбор по запаху/плёнке на воде</text>
+</g>
+
+<g class="dim-layer">
+<rect x="600" y="560" width="336" height="66" fill="#2b0f18" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="616" y="584" fill="#FF7B93" font-size="12" font-weight="bold">STOP · КУБ</text>
+<text x="616" y="604" fill="#FF7B93" font-size="11">никогда не гнать досуха (осадок → прогар)</text>
+<text x="616" y="620" fill="#FF7B93" font-size="11">замкнутая система без выхода пара = БОМБА</text>
+</g>
+
+<rect x="60" y="60" width="380" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="82" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="76" y="104" fill="#D6E3F0" font-size="12">1 куб ≤⅔ · 2 тестяной замок</text>
+<text x="76" y="123" fill="#D6E3F0" font-size="12">3 сухопарник · 4 змеевик+бочка</text>
+<text x="76" y="142" fill="#D6E3F0" font-size="12">5 приёмник, отбор голов · 6 скорость</text>
+<text x="76" y="164" fill="#8fa6bf" font-size="12">медь связывает серу — медный тракт лучше;</text>
+<text x="76" y="182" fill="#8fa6bf" font-size="12">оцинковку и свинец НЕ использовать (яды!)</text>
+<text x="76" y="200" fill="#FF7B93" font-size="12">STOP: метанол в голодах, ожоги паром</text>
+</svg>

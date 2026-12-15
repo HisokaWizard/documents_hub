@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw815" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid815" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid815)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-15 · СТЕКЛО: песок + сода + известь = 1100 °C</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">шихта, варка, выдувание, отжиг · самый капризный материал курса: не отожжёг = всё треснет</text>
+
+<g class="asm-step" data-n="1" data-name="Шихта: 75/15/10" data-note="Чистый белый песок (кварц, промытый от глины) 75%, сода/поташ (08-11) 15%, гашёная известь (08-05) 10%. Сода — флюс: роняет температуру плавления кварца с 1700 до ~1100 °C. Известь — стабилизатор: без неё стекло растворится водой («жидкое стекло»).">
+<rect x="60" y="110" width="420" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#4FD1C5" font-size="13" font-weight="bold">1 · ШИХТА (по массе)</text>
+<rect x="90" y="150" width="180" height="40" fill="#D6E3F0"/>
+<text x="98" y="176" fill="#0B1B2E" font-size="12" font-weight="bold">песок кварц 75%</text>
+<rect x="276" y="150" width="48" height="40" fill="#8fa6bf"/>
+<text x="280" y="176" fill="#0B1B2E" font-size="11">сода 15%</text>
+<rect x="330" y="150" width="36" height="40" fill="#c99b6a"/>
+<text x="332" y="176" fill="#0B1B2E" font-size="10">известь 10%</text>
+<text x="90" y="212" fill="#8fa6bf" font-size="11">бой старого стекла (свой же, того же состава) — до 30%</text>
+<text x="90" y="230" fill="#8fa6bf" font-size="11">шихту просушить и просеять; смешать до однородности</text>
+<text x="90" y="248" fill="#8fa6bf" font-size="11">зелёное стекло = железо в песке; бесцветное — трудно</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Печь и тигель" data-note="Гончарный горн (08-03) не дотянет: нужна печь с принудительным дутьём (мехи!) и глиняный/керамический тигель внутри. Фриттование: сначала 800–900 °C до спекания шихты в комок (меньше пузырей), потом полная варка 1100–1300 °C 6–12 часов.">
+<path d="M120 340 q0 -60 100 -60 q100 0 100 60 v80 h-200 Z" fill="#3d3428" stroke="#D6E3F0" stroke-width="3"/>
+<path d="M170 400 l50 0 l-8 -44 h-34 Z" fill="#2a3b52" stroke="#93B5CF" stroke-width="2.5"/>
+<rect x="176" y="368" width="38" height="28" fill="#FF9E42" opacity="0.85"/>
+<path d="M340 400 h-40" stroke="#4d9fe8" stroke-width="4" marker-end="url(#arw815)"/>
+<circle cx="380" cy="400" r="30" fill="#3d3428" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M380 428 l20 24 l-34 10 l-16 -24 Z" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2"/>
+<text x="100" y="452" fill="#8fa6bf" font-size="12">печь 1100–1300 °C</text>
+<text x="100" y="470" fill="#8fa6bf" font-size="12">тигель в пламени</text>
+<text x="330" y="470" fill="#4d9fe8" font-size="12">мехи — непрерывно</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Набор массы и выдувание" data-note="Набрать комок расплава на железную трубку-понтию, обкатать на гладком камне/плите (марвер), продуть первый пузырь, крутя трубку БЕЗОСТАНОВОЧНО (стекло течёт вниз как мёд — остановился = брак). Формы: выдувание в деревянную мокрую форму, лепка лопатками.">
+<path d="M520 300 h200" stroke="#93B5CF" stroke-width="6"/>
+<ellipse cx="760" cy="300" rx="44" ry="34" fill="#FF9E42" opacity="0.9"/>
+<ellipse cx="760" cy="300" rx="24" ry="18" fill="#0B1B2E" opacity="0.6"/>
+<path d="M540 280 q30 -24 60 0" fill="none" stroke="#8fa6bf" stroke-width="3"/>
+<text x="520" y="350" fill="#8fa6bf" font-size="12">понтия (трубка) · марвер · крутить без остановки</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Отжиг: обязательный финал" data-note="Готовое изделие — в остывающую печь (450–500 °C) и остывать МЕДЛЕННО, сутки-двое, без сквозняков. Быстрое остывание = внутренние напряжения: изделие треснет само, позже, в руках. Проверка готового: между двумя скрещенными поляризаторами (плёнка с LCD-экрана) напряжение светится цветными полосами — брак.">
+<rect x="520" y="400" width="416" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="424" fill="#4FD1C5" font-size="13" font-weight="bold">4 · ОТЖИГ</text>
+<path d="M540 500 L600 492 L660 470 L720 456 L800 450 L880 448" fill="none" stroke="#FF9E42" stroke-width="3"/>
+<path d="M540 500 L600 494 L660 486 L720 480 L800 476 L880 474" fill="none" stroke="#4FD1C5" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="536" y="520" fill="#8fa6bf" font-size="11">рыжая: остыло быстро = напряжения = треснет</text>
+<text x="536" y="536" fill="#8fa6bf" font-size="11">бирюзовая: 450→20 °C за сутки-двое = живёт годами</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="500" fill="#4FD1C5" font-size="12">расход дров/угля огромный:</text>
+<text x="60" y="518" fill="#4FD1C5" font-size="12">стекло — самый дорогой</text>
+<text x="60" y="536" fill="#4FD1C5" font-size="12">«высокий передел» после</text>
+<text x="60" y="554" fill="#4FD1C5" font-size="12">металла. Сначала — посуда</text>
+<text x="60" y="572" fill="#4FD1C5" font-size="12">и окна, потом — линзы.</text>
+<text x="60" y="600" fill="#FF7B93" font-size="12">STOP: 1100 °C светится тускло —</text>
+<text x="60" y="618" fill="#FF7B93" font-size="12">ожог до касания не почувствуешь</text>
+</g>
+
+<rect x="600" y="60" width="336" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="82" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="614" y="104" fill="#D6E3F0" font-size="12">1 шихта 75/15/10 · 2 печь+тигель</text>
+<text x="614" y="123" fill="#D6E3F0" font-size="12">3 понтия, выдувание · 4 отжиг</text>
+<text x="614" y="145" fill="#FF7B93" font-size="12">STOP: тёмное свечение обманчиво,</text>
+<text x="614" y="163" fill="#FF7B93" font-size="12">щипцы/перчатки, глаза беречь от ИК</text>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 08 · лист 08-15</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Soda–lime glass)</text>
+</svg>

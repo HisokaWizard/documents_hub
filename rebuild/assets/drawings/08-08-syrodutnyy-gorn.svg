@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw808" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid808" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid808)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-08 · СЫРОДУТНЫЙ ГОРН (bloomery): железо из руды за один день</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">разрез печи · железо НЕ плавится (1200–1300 &lt; 1538 °C) — получается губка-крица, из которой выковывают шлак</text>
+
+<g class="asm-step" data-n="1" data-name="Фундамент и шахта" data-note="Каменное основание, на нём глиняная/каменная шахта 1–1,5 м высотой, Ø внутри 30–50 см, стенка 15–25 см. Глину месить с песком/шамотом, сушить медленно. Трещина в стенке = потеря температуры = провал плавки.">
+<path d="M240 520 V200 q0 -30 30 -30 h100 q30 0 30 30 V520 Z" fill="#3d3428" stroke="#D6E3F0" stroke-width="3"/>
+<rect x="200" y="520" width="220" height="40" fill="#2a3b52" stroke="#8fa6bf" stroke-width="2.5"/>
+<path d="M270 520 V190 M350 520 V190" stroke="#0B1B2E" stroke-width="60" opacity="0.9"/>
+<path d="M270 190 V520 M350 190 V520" stroke="#5c4f3a" stroke-width="3"/>
+<text x="430" y="200" fill="#8fa6bf" font-size="12">шахта H = 1–1,5 м</text>
+<text x="430" y="218" fill="#8fa6bf" font-size="12">Ø внутр. 30–50 см</text>
+<text x="430" y="236" fill="#8fa6bf" font-size="12">стенка 15–25 см</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Предварительная сушка и прогрев" data-note="Новую печь сушат неделю (тень, потом слабый огонь). Перед плавкой прогреть 2–4 часа углём: мокрая/холодная глина треснет от термоудара, и плавка утечёт через стенку.">
+<g fill="none" stroke="#FF9E42" stroke-width="3">
+<path d="M285 480 q10 -20 20 0 q10 -20 20 0"/>
+<path d="M315 440 v-20 M300 448 v-14 M330 448 v-14"/>
+</g>
+<text x="430" y="280" fill="#FF9E42" font-size="12">прогрев 2–4 ч до загрузки</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Фурма и мехи" data-note="Глиняная/каменная трубка (фурма) входит в шахту у самого пода под углом 15–30° вниз, на глубину 5–10 см. Мехи двойного действия (или два попеременно) дают НЕПРЕРЫВНУЮ струю: прерывистое дутьё рвёт температурный режим. Привод: руки двух людей, нога, вода (07-03).">
+<path d="M420 470 L352 484" stroke="#93B5CF" stroke-width="10"/>
+<path d="M420 470 L352 484" stroke="#0B1B2E" stroke-width="4"/>
+<circle cx="470" cy="452" r="34" fill="#3d3428" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M436 452 h0 M470 452 l0 0" stroke="none"/>
+<path d="M470 420 l30 -20 l22 30 l-30 18 Z" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M440 466 h-16" stroke="#4d9fe8" stroke-width="3" marker-end="url(#arw808)"/>
+<text x="520" y="404" fill="#93B5CF" font-size="12">фурма 15–30° вниз,</text>
+<text x="520" y="420" fill="#93B5CF" font-size="12">вход в шахту 5–10 см</text>
+<text x="520" y="440" fill="#8fa6bf" font-size="12">мехи: непрерывное дутьё,</text>
+<text x="520" y="456" fill="#8fa6bf" font-size="12">~20–40 м³/ч воздуха</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Загрузка: уголь и руда слоями" data-note="Подготовь заранее: руда ОБЖЖЕНА (прокалить в костре — вода и сера уходят, куски разбить до ореха) и уголь. Загружать посменно: слой угля, слой руды (≈1:1 по объёму), и так всю плавку 6–12 часов, не давая столбу опускать ниже фурмы.">
+<g>
+<rect x="276" y="220" width="68" height="26" fill="#1a1a1a"/>
+<rect x="276" y="246" width="68" height="16" fill="#8a5a3a"/>
+<rect x="276" y="262" width="68" height="26" fill="#1a1a1a"/>
+<rect x="276" y="288" width="68" height="16" fill="#8a5a3a"/>
+<rect x="276" y="304" width="68" height="26" fill="#1a1a1a"/>
+<rect x="276" y="330" width="68" height="16" fill="#8a5a3a"/>
+</g>
+<text x="60" y="250" fill="#4FD1C5" font-size="12">слои: уголь (чёрный)</text>
+<text x="60" y="268" fill="#c99b6a" font-size="12">/ руда (рыжий)</text>
+<text x="60" y="292" fill="#8fa6bf" font-size="12">руда обожжена,</text>
+<text x="60" y="308" fill="#8fa6bf" font-size="12">дроблена до ореха</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Шлаковый леток" data-note="Жидкий шлак (2FeO·SiO₂, t пл. ~1180 °C) скапливается на поду и стекает через леток — наклонный жёлоб ниже фурмы. Шлаку надо УХОДИТЬ: утонет крица — железо получится в шлаковой каше. Леток держат приоткрытым глиняной пробкой.">
+<path d="M270 500 L200 528" stroke="#FF9E42" stroke-width="8"/>
+<path d="M200 528 L160 540" stroke="#FF9E42" stroke-width="5" marker-end="url(#arw808)"/>
+<text x="60" y="530" fill="#FF9E42" font-size="12">леток: шлак стекает</text>
+<text x="60" y="548" fill="#FF9E42" font-size="12">ниже фурмы, в яму</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Крица (bloom)" data-note="Через 6–12 ч внизу — раскалённая губка: железо, пропитанное шлаком, 1–10 кг. Доставай ломом/клещами (разобрать переднюю стенку или через леток), бегом на наковальню: пока белая — проковать, ВЫЖИМАЯ шлак. Удары частые, повороты на 90°.">
+<ellipse cx="310" cy="480" rx="34" ry="24" fill="#8a4a2a" stroke="#FF9E42" stroke-width="3"/>
+<g fill="#0B1B2E"><circle cx="300" cy="474" r="4"/><circle cx="318" cy="486" r="3"/><circle cx="308" cy="490" r="2.5"/><circle cx="322" cy="472" r="2"/></g>
+<path d="M348 470 q20 -14 40 -6" fill="none" stroke="#4FD1C5" stroke-width="2.5" marker-end="url(#arw808)"/>
+<text x="430" y="496" fill="#4FD1C5" font-size="12">губка железа+шлак</text>
+<text x="430" y="512" fill="#4FD1C5" font-size="12">→ проковка (08-09)</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Передел в ковкое железо" transform="translate(0,-56)" data-note="Прокованную крицу снова в горн → проковка → в горн (циклы «наваривания»): шлак выжимается, железо уплотняется в ПОЛОСУ. 3–6 циклов. Выход: 30–50% от металла в руде; расход угля 4–8 кг на кг железа. Полученное — сварочное железо (wrought iron): вязкое, не хрупкое, куётся и сваривается.">
+<rect x="560" y="520" width="376" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="544" fill="#4FD1C5" font-size="12" font-weight="bold">7 · ПЕРЕДЕЛ</text>
+<path d="M580 570 h60 M660 570 h60 M740 570 h60 M820 570 h60" stroke="#8fa6bf" stroke-width="2.5"/>
+<path d="M644 570 l10 -6 v12 Z M724 570 l10 -6 v12 Z M804 570 l10 -6 v12 Z M884 570 l10 -6 v12 Z" fill="#8fa6bf"/>
+<text x="576" y="592" fill="#8fa6bf" font-size="11">горн → проковка → горн → … 3–6 циклов → полоса</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="330" width="0" height="0" fill="none"/>
+<rect x="560" y="110" width="376" height="150" fill="#2b0f18" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="576" y="134" fill="#FF7B93" font-size="13" font-weight="bold">STOP · ГОРН</text>
+<text x="576" y="156" fill="#FF7B93" font-size="12">CO у горна — только на открытом воздухе/с тягой</text>
+<text x="576" y="174" fill="#FF7B93" font-size="12">крица 1200+ °C: клещи, фартук, щиток, НИКАКИХ</text>
+<text x="576" y="190" fill="#FF7B93" font-size="12">синтетических одежд; двое работают, третий смотрит</text>
+<text x="576" y="212" fill="#FF7B93" font-size="12">брызги шлака летят при пробивке летка — отойди</text>
+<text x="576" y="234" fill="#FF7B93" font-size="12">плавка 6–12 ч без перерыва: смены мехов заранее</text>
+<text x="60" y="600" fill="#4FD1C5" font-size="12">руда: болотная (дерновая), красная/бурая; магнитом искать на ручьях и пожарищах</text>
+<text x="60" y="620" fill="#4FD1C5" font-size="12">цвет в шахте: вишнёвый 800 · оранжевый 1000 · жёлтый 1150 · ослепительно-белый 1300+</text>
+</g>
+
+<rect x="60" y="80" width="300" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="74" y="102" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="74" y="124" fill="#D6E3F0" font-size="12">1 фундамент+шахта · 2 прогрев</text>
+<text x="74" y="143" fill="#D6E3F0" font-size="12">3 фурма+мехи · 4 слои загрузки</text>
+<text x="74" y="162" fill="#D6E3F0" font-size="12">5 шлаковый леток · 6 крица · 7 передел</text>
+<text x="74" y="181" fill="#FF7B93" font-size="12">STOP: CO, 1300 °C, шлак</text>
+
+<rect x="600" y="606" width="0" height="0" fill="none"/>
+</svg>

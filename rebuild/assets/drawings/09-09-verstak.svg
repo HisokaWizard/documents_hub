@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw909" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#93B5CF"/></marker>
+<pattern id="grid909" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#122a41" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid909)"/>
+<text x="24" y="34" fill="#93B5CF" font-size="17" font-weight="bold">09-09 · ВЕРСТАК И ЗАЖИМЫ: третья рука мастера</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">незакреплённая деталь = брак и травма · высота верстака: кисть на уровне запястья при опущенной руке</text>
+
+<g class="asm-step" data-n="1" data-name="Высота и масса: фундамент работы" data-note="Высота крышки: встань прямо, руки вдоль тела — крышка на уровне запястья (для строгания можно ниже на 5–10 см: работаешь весом). Масса: тяжёлый верстак не «ездит» и гасит удар долбления. Крышка — 60–80 мм клеёного/цельного сухого дерева, ножки с раскосами (диагональ = жёсткость).">
+<rect x="80" y="130" width="340" height="24" rx="4" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<g fill="#8a6a44" stroke="#5c4f3a" stroke-width="2">
+<rect x="96" y="154" width="22" height="120"/><rect x="382" y="154" width="22" height="120"/>
+</g>
+<path d="M118 260 L382 168 M382 260 L118 168" stroke="#8a6a44" stroke-width="10" opacity="0.5"/>
+<path d="M440 120 v154" stroke="#E07A5F" stroke-width="2.5" marker-start="url(#arw909)" marker-end="url(#arw909)"/>
+<text x="452" y="180" fill="#E07A5F" font-size="11">высота = запястье</text>
+<text x="452" y="196" fill="#E07A5F" font-size="11">опущенной руки</text>
+<text x="80" y="300" fill="#8fa6bf" font-size="11">раскосы по диагонали: качания нет</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Передние тиски: деревянные, винтовые" data-note="Губки из твёрдого дерева (накладки из кожи/пробки для мягкой детали), винт из берёзового/дубового стержня с упорной резьбой или простой шпильки со свалки. Зажимает доску вертикально (строгать торец, долбить шипы) и горизонтально. Металлические тиски — сокровище со свалки: переставить на верстак.">
+<rect x="560" y="110" width="30" height="130" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<rect x="610" y="110" width="30" height="130" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<path d="M520 160 h40" stroke="#93B5CF" stroke-width="10"/>
+<circle cx="516" cy="160" r="10" fill="#5c6a72" stroke="#93B5CF" stroke-width="2.5"/>
+<path d="M640 160 h44" stroke="#93B5CF" stroke-width="10"/>
+<circle cx="690" cy="160" r="10" fill="#5c6a72" stroke="#93B5CF" stroke-width="2.5"/>
+<rect x="590" y="120" width="20" height="110" fill="#e8dcb8" opacity="0.8"/>
+<text x="720" y="150" fill="#8fa6bf" font-size="11">винт + подвижная губка;</text>
+<text x="720" y="168" fill="#8fa6bf" font-size="11">кожа/пробка на губках</text>
+<text x="720" y="186" fill="#8fa6bf" font-size="11">для мягкой детали</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Упоры и прижимная планка" data-note="Строгать длинную доску: передний край — в выдвижной упор (dog), задний — прижать планкой-«ласточкой» или крюком. Ряд отверстий вдоль крышки под деревянные упоры-собачки: любое положение детали. Упор ниже плоскости строгания на 1–2 мм, иначе нож его строгает.">
+<rect x="80" y="350" width="420" height="26" rx="4" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<rect x="120" y="336" width="14" height="18" rx="2" fill="#93B5CF"/>
+<rect x="300" y="336" width="14" height="18" rx="2" fill="#93B5CF" opacity="0.4"/>
+<rect x="460" y="330" width="30" height="24" rx="3" fill="#8a6a44" stroke="#c99b6a" stroke-width="2"/>
+<path d="M100 330 h340" stroke="#5c6a72" stroke-width="10" opacity="0.6"/>
+<path d="M140 322 h280" stroke="#E07A5F" stroke-width="2" marker-end="url(#arw909)"/>
+<text x="80" y="410" fill="#8fa6bf" font-size="11">собачки-упоры в отверстиях: деталь лежит,</text>
+<text x="80" y="426" fill="#8fa6bf" font-size="11">строгание идёт В упор, а не «на выскальзывание»</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Задний зажим и длинные детали" data-note="Задняя кромка крышки — прижим длинных досок плашмя (строгать пласти). Для брёвен и рам — козлы (два Х-образных, 07-01 лес) и клинья: деталь лежит в седле и не катится. Правило: усилие инструмента направлено В упор верстака, а не в пустоту.">
+<path d="M560 350 L600 300 M600 350 L560 300 M700 350 L740 300 M740 350 L700 300" stroke="#c99b6a" stroke-width="8"/>
+<path d="M540 296 h220" stroke="#8a6a44" stroke-width="10" stroke-linecap="round"/>
+<path d="M540 290 h220" stroke="#93B5CF" stroke-width="6" stroke-linecap="round"/>
+<text x="540" y="380" fill="#8fa6bf" font-size="11">козлы: длинные детали, валка, раскряжёвка</text>
+<text x="540" y="396" fill="#8fa6bf" font-size="11">клинья под бревно — не катится</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Порядок на крышке и инструментальная стена" data-note="Каждому инструменту — место на стене/в ящике (контурная доска: видно, чего не хватает). Острое — лезвиями от себя и вниз. На крышке только то, что в работе: стамеска под ногой = рана. Раз в неделю: убрать стружку под верстаком (пожар + скользит).">
+<rect x="80" y="460" width="380" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<g stroke="#93B5CF" stroke-width="3" opacity="0.8">
+<path d="M100 480 h40 M100 500 h40 M100 520 h40 M160 480 h26 M160 500 h26 M160 520 h26"/>
+</g>
+<rect x="96" y="476" width="48" height="48" fill="none" stroke="#5c6a72" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="156" y="476" width="34" height="48" fill="none" stroke="#5c6a72" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="220" y="490" fill="#8fa6bf" font-size="11">контурная доска: тень инструмента</text>
+<text x="220" y="508" fill="#8fa6bf" font-size="11">на своём месте — пропажу видно сразу</text>
+<text x="220" y="526" fill="#8fa6bf" font-size="11">острое — лезвиями вниз/от себя</text>
+<text x="220" y="544" fill="#8fa6bf" font-size="11">на крышке — только то, что в работе</text>
+<text x="100" y="576" fill="#FF7B93" font-size="11">стружка под верстаком: пожар и скольжение — убирать еженедельно</text>
+</g>
+
+<g class="dim-layer">
+<rect x="500" y="460" width="436" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="516" y="484" fill="#93B5CF" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="516" y="506" fill="#D6E3F0" font-size="11">1 высота/масса/раскосы · 2 передние тиски</text>
+<text x="516" y="524" fill="#D6E3F0" font-size="11">3 упоры-собачки · 4 задний зажим/козлы</text>
+<text x="516" y="542" fill="#D6E3F0" font-size="11">5 порядок и стена инструмента</text>
+<text x="516" y="564" fill="#FF7B93" font-size="11">STOP: деталь в руке вместо тисков (стамеска</text>
+<text x="516" y="580" fill="#FF7B93" font-size="11">соскользнёт в ладонь); упор «на коленке»</text>
+</g>
+
+<rect x="560" y="200" width="376" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="222" fill="#93B5CF" font-size="12" font-weight="bold">БЕЗ ВЕРСТАКА</text>
+<text x="576" y="242" fill="#D6E3F0" font-size="11">минимум: колода-стул (чурбак 70 см) + клинья + струбцина-«жабка»</text>
+<text x="576" y="260" fill="#D6E3F0" font-size="11">из двух досок и клина + крюк-упор, вбитый в колоду — уже можно строгать</text>
+<text x="576" y="278" fill="#8fa6bf" font-size="11">полноценный верстак — вторым этапом</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw706" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid706" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid706)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-06 · ВАЛ И ПОДШИПНИК: где умирают мельницы</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">вид сбоку + разрез А-А · 90% поломок исторических мельниц — валы и опоры, а не колёса</text>
+
+<g class="asm-step" data-n="1" data-name="Вал (бревно)" data-note="Сухой дуб/лиственница Ø25–35 см, протёсанный до круга в зоне опор. Бьёт (эксцентриситет) >2 мм на метр — вибрация съест подшипник за сезон.">
+<rect x="60" y="280" width="420" height="40" rx="18" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2.5"/>
+<text x="120" y="268" fill="#8fa6bf" font-size="12">вал, сухой дуб Ø25–35 см</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Цапфа (железная шейка)" data-note="Конец вала обжат обручем с приваренной круглой шейкой Ø60–100 мм (или готовая цапфа со свалки). Круглая и гладкая поверхность = единственное место трения.">
+<rect x="480" y="290" width="130" height="20" rx="9" fill="#93B5CF" stroke="#D6E3F0" stroke-width="2"/>
+<text x="470" y="268" fill="#93B5CF" font-size="12">цапфа Ø60–100 мм</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Подушка подшипника" data-note="Брусок дуба/граба (в идеале бакаут) с полукруглым ложем под цапфу. Дерево по железу + сало = подшипник скольжения, который чинится топором.">
+<path d="M470 310 h170 v100 h-170 Z" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M480 310 a60 24 0 0 0 120 0" fill="#0B1B2E" stroke="#D6E3F0" stroke-width="2"/>
+<text x="470" y="436" fill="#8fa6bf" font-size="12">подушка (дуб/бакаут)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Карман смазки (сало)" data-note="Канавка над цапвой с войлочным фитилём в сало. Смазка раз в 1–2 недели; тест рукой: терпишь — нормально, обжигает (>60 °C) — стоп, мажь и ровняй.">
+<path d="M520 282 q20 -14 40 0" fill="none" stroke="#F5D547" stroke-width="4"/>
+<circle cx="540" cy="270" r="7" fill="#F5D547"/>
+<text x="560" y="252" fill="#F5D547" font-size="12">сало + фитиль</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Клинья регулировки" data-note="Подушка стоит на двух клиньях: выбил/забил — поднял/опустил вал. Компенсирует износ ложа и выставляет соосность. Соосность двух опор: ±2 мм на метр, иначе цапфа работает краем.">
+<path d="M470 410 l85 24 l-85 0 Z" fill="#9a6b3f" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M640 410 l-85 24 l85 0 Z" fill="#9a6b3f" stroke="#D6E3F0" stroke-width="2"/>
+<text x="470" y="462" fill="#c99b6a" font-size="12">клинья (износ/соосность)</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Постель (фундамент)" data-note="Массивная балка или каменная плита: опора не должна играть. Играет опора — разбивает ложе за месяцы.">
+<rect x="440" y="434" width="230" height="34" fill="#3d4f63" stroke="#8fa6bf" stroke-width="2"/>
+<rect x="420" y="468" width="270" height="26" fill="#152a44" stroke="#8fa6bf" stroke-width="1.5"/>
+<text x="440" y="520" fill="#8fa6bf" font-size="12">постель: балка/плита, без люфта</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Пыльник" data-note="Кожаный/войлочный чехол над цапвой: пыль + сало = абразивная паста, которая стачивает шейку как наждак.">
+<path d="M486 288 q54 -34 108 0" fill="none" stroke="#c99b6a" stroke-width="5" stroke-dasharray="12 6"/>
+<text x="620" y="240" fill="#c99b6a" font-size="12">пыльник (кожа/войлок)</text>
+</g>
+
+<g class="asm-step" data-n="8" data-name="Разрез А-А" data-note="Смотри сверху по оси вала: цапфа в полукруглом ложе, по бокам зазоры 1–2 мм на тепловое расширение, сверху фитиль с салом.">
+<rect x="700" y="120" width="230" height="230" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="716" y="144" fill="#F5D547" font-size="12" font-weight="bold">РАЗРЕЗ А-А</text>
+<rect x="730" y="200" width="170" height="110" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M760 200 a55 40 0 0 0 110 0" fill="#0B1B2E" stroke="#D6E3F0" stroke-width="2"/>
+<circle cx="815" cy="212" r="26" fill="#93B5CF" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M795 178 q20 -12 40 0" fill="none" stroke="#F5D547" stroke-width="4"/>
+<path d="M760 214 h-14 M870 214 h14" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw706)" marker-end="url(#arw706)"/>
+<text x="716" y="330" fill="#F5D547" font-size="11">зазоры 1–2 мм на тепло</text>
+</g>
+
+<g class="dim-layer">
+<path d="M480 240 H610" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw706)" marker-end="url(#arw706)"/>
+<text x="486" y="230" fill="#F5D547" font-size="12">длина шейки 100–130 мм</text>
+<text x="60" y="580" fill="#F5D547" font-size="12">биение вала ≤2 мм/м · соосность опор ±2 мм/м · смазка раз в 1–2 недели</text>
+<text x="60" y="600" fill="#F5D547" font-size="12">тест рукой: терпишь = &lt;60 °C = норма</text>
+</g>
+
+<rect x="60" y="80" width="300" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="74" y="102" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="74" y="124" fill="#D6E3F0" font-size="12">1 вал (бревно, сухой дуб)</text>
+<text x="74" y="143" fill="#D6E3F0" font-size="12">2 цапфа железная Ø60–100</text>
+<text x="74" y="162" fill="#D6E3F0" font-size="12">3 подушка с ложем</text>
+<text x="74" y="181" fill="#D6E3F0" font-size="12">4 сало+фитиль · 5 клинья</text>
+<text x="74" y="200" fill="#D6E3F0" font-size="12">6 постель · 7 пыльник · 8 разрез</text>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-06</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Journal bearing, Mill machinery)</text>
+</svg>

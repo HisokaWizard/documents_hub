@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw809" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid809" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid809)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-09 · КУЗНЕЧНЫЙ ГОРН: подина, фурма, мехи, цветовая шкала</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">рабочее место кузнеца · уголь/кокс + дутьё = 1300+ °C локально · всё остальное — руки и глаз</text>
+
+<g class="asm-step" data-n="1" data-name="Подина и огневое гнездо" data-note="Очаг из камня/кирпича на глине, в центре — углубление (огневое гнездо) над фурмой: туда ссыпается раскалённый КОКС (спекающийся уголь). Размер гнезда = размер заготовки ×2.">
+<rect x="80" y="380" width="300" height="70" rx="8" fill="#3d3428" stroke="#D6E3F0" stroke-width="3"/>
+<path d="M180 380 q50 -46 100 0 Z" fill="#1a1a1a" stroke="#FF9E42" stroke-width="2"/>
+<g fill="#FF9E42" opacity="0.9">
+<circle cx="212" cy="364" r="5"/><circle cx="238" cy="356" r="6"/><circle cx="262" cy="364" r="5"/>
+</g>
+<text x="80" y="474" fill="#8fa6bf" font-size="12">подина (камень+глина) · огневое гнездо</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Фурма и поддув" data-note="Фурма входит под гнёздом снизу/сбоку. Дутьё ПОСТОЯННОЕ (мехи двойного действия): пауза — температура падает, окалина съедает заготовку. Уголь над гнездом держит «колпак» тепла: заготовка греется со всех сторон.">
+<path d="M230 450 V410" stroke="#93B5CF" stroke-width="8"/>
+<circle cx="230" cy="480" r="26" fill="#3d3428" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M230 506 l24 22 l-30 14 l-20 -26 Z" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M230 440 v-30" stroke="#4d9fe8" stroke-width="3" marker-end="url(#arw809)"/>
+<text x="80" y="560" fill="#93B5CF" font-size="12">фурма снизу · мехи двойного действия:</text>
+<text x="80" y="578" fill="#93B5CF" font-size="12">тяни-толкай, струя без пауз</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Дымоход/колпак" data-note="Над горном — колпак с трубой: тяга уводит CO и сернистый дым угля. Кузница БЕЗ вытяжки = медленное отравление угарным газом: головная боль, тошнота — и это не «устал».">
+<path d="M80 260 q150 -60 300 0 l-30 -40 q-120 -34 -240 0 Z" fill="#2a3b52" stroke="#8fa6bf" stroke-width="2.5"/>
+<path d="M230 220 V140" stroke="#8fa6bf" stroke-width="14"/>
+<path d="M230 140 V96" stroke="#8fa6bf" stroke-width="4" stroke-dasharray="8 8" marker-end="url(#arw809)"/>
+<text x="260" y="120" fill="#8fa6bf" font-size="12">дымоход: CO наружу</text>
+<text x="260" y="140" fill="#FF7B93" font-size="12">STOP: головная боль = выходи на воздух</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Цветовая шкала стали" data-note="Глаз кузнеца — термометр: тёмно-вишнёвый 600 °C (начало ковки), вишнёвый 800, оранжевый 1000, жёлтый 1150, белый 1300 (сварка, искры!). Куй от вишнёвого до оранжевого; ниже 600 бить НЕЛЬЗЯ — сталь трескается (хладноломкость).">
+<rect x="420" y="110" width="516" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="134" fill="#4FD1C5" font-size="13" font-weight="bold">ЦВЕТ → ТЕМПЕРАТУРА</text>
+<rect x="436" y="148" width="90" height="26" fill="#5a0f1e"/><text x="442" y="192" fill="#8fa6bf" font-size="10">600 тёмно-вишн.</text>
+<rect x="536" y="148" width="90" height="26" fill="#a01c2e"/><text x="548" y="192" fill="#8fa6bf" font-size="10">800 вишня</text>
+<rect x="636" y="148" width="90" height="26" fill="#e0682a"/><text x="646" y="192" fill="#8fa6bf" font-size="10">1000 оранжев.</text>
+<rect x="736" y="148" width="90" height="26" fill="#e8c84a"/><text x="750" y="192" fill="#8fa6bf" font-size="10">1150 жёлтый</text>
+<rect x="836" y="148" width="90" height="26" fill="#ffffff"/><text x="838" y="192" fill="#8fa6bf" font-size="10">1300 белый</text>
+<text x="436" y="216" fill="#7BC96F" font-size="11">ковка: вишнёвый → оранжевый (800–1000 °C)</text>
+<text x="436" y="232" fill="#FF7B93" font-size="11">ниже 600 — не бить! белый+искры = сварочный жар</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Операции: вытяжка, осадка, гибка" data-note="Вытяжка: бить по месту, продвигая заготовку (удлиняет). Осадка: бить в торец (утолщает). Гибка: на роге/в вилке, только в оранжевом цвете. Каждый нагрев — слой окалины: счищать щёткой/молотком, она съедает металл.">
+<rect x="420" y="270" width="516" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<path d="M450 330 h120 l20 -14 v28 l-20 -14" stroke="#FF9E42" stroke-width="8" fill="none"/>
+<text x="450" y="362" fill="#8fa6bf" font-size="11">вытяжка</text>
+<rect x="620" y="316" width="70" height="28" fill="#FF9E42"/>
+<path d="M655 300 v-14 M640 308 l-8 -12 M670 308 l8 -12" stroke="#FF9E42" stroke-width="4"/>
+<text x="628" y="362" fill="#8fa6bf" font-size="11">осадка</text>
+<path d="M760 336 q40 -40 80 0" fill="none" stroke="#FF9E42" stroke-width="8"/>
+<text x="770" y="362" fill="#8fa6bf" font-size="11">гибка на роге</text>
+<text x="860" y="300" fill="#8fa6bf" font-size="11">окалину</text>
+<text x="860" y="316" fill="#8fa6bf" font-size="11">счищать!</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Кузнечная сварка + флюс" data-note="Две детали в белом жаре (1300+, летят искры) с флюсом (бура ИЛИ мелкий песок) — ударить вместе: слиток без шва. Флюс растворяет окалину и не даёт металлу окисляться. Это как раз то, чем крица (08-08) становится полосой.">
+<path d="M450 440 h60 l30 -16 M570 440 h-60 l-30 -16" stroke="#D6E3F0" stroke-width="7" fill="none"/>
+<circle cx="510" cy="420" r="10" fill="#ffffff"/>
+<g stroke="#F5D547" stroke-width="2">
+<path d="M510 410 l-10 -18 M510 410 l6 -20 M510 410 l16 -12 M510 410 l-18 -8"/>
+</g>
+<text x="600" y="430" fill="#4FD1C5" font-size="12">белый жар + бура/песок + удар = одно целое</text>
+<text x="600" y="450" fill="#8fa6bf" font-size="12">искры «звёздочкой» — признак сварочной температуры</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Закалка и отпуск" data-note="Инструмент греют до НЕМАГНИТНОГО состояния (проверка: магнит не липнет, ~760–800 °C, вишнёвый) и резко в воду/масло = закалка (твёрдость). Потом ОТПУСК: снова нагрев до 200–300 °C (цвета побежалости: соломенный 220, коричневый 240, синий 300) — снимает хрупкость, оставляет твёрдость.">
+<rect x="420" y="480" width="516" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="504" fill="#4FD1C5" font-size="12" font-weight="bold">ЗАКАЛКА → ОТПУСК</text>
+<path d="M450 540 h70 l14 -10 v20 l-14 -10" stroke="#FF9E42" stroke-width="6" fill="none"/>
+<path d="M544 540 h40" stroke="#4d9fe8" stroke-width="2" marker-end="url(#arw809)"/>
+<rect x="590" y="520" width="40" height="50" fill="none" stroke="#4d9fe8" stroke-width="2.5"/>
+<path d="M594 546 q16 -8 32 0" fill="none" stroke="#4d9fe8" stroke-width="2"/>
+<text x="580" y="586" fill="#4d9fe8" font-size="11">в воду/масло</text>
+<path d="M660 545 h40" stroke="#4FD1C5" stroke-width="2" marker-end="url(#arw809)"/>
+<rect x="710" y="530" width="200" height="20" rx="4" fill="#e8c84a" opacity="0.5"/>
+<rect x="710" y="530" width="66" height="20" rx="4" fill="#c99b6a"/>
+<rect x="776" y="530" width="66" height="20" rx="4" fill="#8a5a3a"/>
+<rect x="842" y="530" width="68" height="20" rx="4" fill="#4d7fe8"/>
+<text x="710" y="568" fill="#8fa6bf" font-size="10">220 солома · 240 коричн. · 300 синий</text>
+<text x="710" y="586" fill="#8fa6bf" font-size="10">отпуск: цвет побежалости на лезвии</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="606" fill="#4FD1C5" font-size="12">вода для закалки — тёплая (не ледяная: трещины); масло для тонкого инструмента;</text>
+<text x="60" y="624" fill="#4FD1C5" font-size="12">закалка без отпуска = стекло, не инструмент: всегда отпуск после</text>
+</g>
+
+<rect x="60" y="110" width="300" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="74" y="132" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="74" y="154" fill="#D6E3F0" font-size="12">1 подина+гнездо · 2 фурма+мехи</text>
+<text x="74" y="173" fill="#D6E3F0" font-size="12">3 колпак · 4 цветовая шкала</text>
+<text x="74" y="192" fill="#D6E3F0" font-size="12">5 операции · 6 сварка · 7 закалка</text>
+<text x="74" y="214" fill="#FF7B93" font-size="12">STOP: CO, искры, окалина, пар закалки</text>
+</svg>

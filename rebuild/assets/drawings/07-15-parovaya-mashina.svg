@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw715" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid715" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid715)"/>
+<text x="24" y="34" fill="#FF7B93" font-size="17" font-weight="bold">07-15 · ПАРОВАЯ МАШИНА НЬЮКОМЕНА: схема + КРАСНЫЕ ЗОНЫ</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">атмосферная машина 1712 г · КПД ~1% · чертёж-предостережение: котёл = бомба</text>
+
+<g class="asm-step" data-n="1" data-name="Топка и котёл" data-note="Огонь греет котёл с водой. Пар НИЗКОГО давления (почти атмосферного) идёт в цилиндр. Котёл — единственный элемент, который может убить всю мастерскую разом.">
+<rect x="80" y="380" width="180" height="140" rx="16" fill="#2a3b52" stroke="#FF7B93" stroke-width="3"/>
+<path d="M120 500 q10 -30 20 0 q10 -30 20 0 q10 -30 20 0 q10 -30 20 0" fill="none" stroke="#FF9E42" stroke-width="4"/>
+<rect x="100" y="400" width="140" height="60" fill="#2e5d8a" opacity="0.7"/>
+<text x="96" y="548" fill="#FF7B93" font-size="12">топка + котёл (КРАСНАЯ ЗОНА)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Паропровод и клапан" data-note="Пар заполняет цилиндр, вытесняя воздух. Клапан ручной (позже — распределение). Стыки — пайка/фланцы с прокладкой: пар найдёт любую щель.">
+<path d="M260 400 H360 V300" stroke="#93B5CF" stroke-width="6" fill="none"/>
+<rect x="344" y="330" width="32" height="20" fill="#0d2038" stroke="#F5D547" stroke-width="2"/>
+<text x="280" y="320" fill="#93B5CF" font-size="12">пар низкого давления</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Цилиндр и поршень" data-note="Цилиндр вертикальный, поршень на штоке. Уплотнение — пенька/кожа с салом (у Ньюкомена — вообще кожа и верёвка). Точность расточки — главная технологическая планка машины.">
+<rect x="340" y="240" width="80" height="180" fill="none" stroke="#D6E3F0" stroke-width="4"/>
+<rect x="348" y="300" width="64" height="24" fill="#8fa6bf" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M380 300 V220" stroke="#D6E3F0" stroke-width="5"/>
+<text x="430" y="330" fill="#8fa6bf" font-size="12">цилиндр, поршень</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Впрыск холодной воды" data-note="Момент истины: в цилиндр впрыскивается холодная вода. Пар КОНДЕНСИРУЕТСЯ в капли → внутри ВАКУУМ.">
+<path d="M460 380 H420" stroke="#4d9fe8" stroke-width="4" marker-end="url(#arw715)"/>
+<circle cx="470" cy="380" r="8" fill="#4d9fe8"/>
+<text x="470" y="404" fill="#4d9fe8" font-size="12">инжектор холодной воды</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Рабочий ход: вакуум тянет" data-note="Атмосфера (1 кг/см²!) давит на поршень СВЕРХУ, а снизу пусто: поршень идёт вниз. Работу делает не пар, а ВОЗДУХ вокруг тебя. Отсюда и КПД ~1%: греешь воду, чтобы её же сконденсировать.">
+<path d="M380 260 v-30" stroke="#F5D547" stroke-width="3" marker-end="url(#arw715)" transform="rotate(180 380 245)"/>
+<text x="300" y="200" fill="#F5D547" font-size="12">атмосфера давит вниз</text>
+<text x="300" y="218" fill="#F5D547" font-size="12">(вакуум под поршнем)</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Балансир (коромысло)" data-note="Качающаяся балка на центральной стойке: поршень вниз — штанга насоса вверх. Цепи вместо жёстких тяг (Ньюкомен): работает только на растяжение.">
+<path d="M240 160 L560 160" stroke="#c99b6a" stroke-width="10"/>
+<circle cx="400" cy="160" r="12" fill="#3d4f63" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M400 172 V240" stroke="#5c4326" stroke-width="8"/>
+<path d="M380 220 h-0 M380 160 V220" stroke="#D6E3F0" stroke-width="3"/>
+<path d="M540 160 V240" stroke="#D6E3F0" stroke-width="3"/>
+<text x="430" y="140" fill="#c99b6a" font-size="12">балансир на стойке</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Штанга насоса" data-note="Второй конец балансира качает штангу водяного насоса: машина Ньюкомена СУТЬ насос для шахт/рудников. Для мельницы не годится (рывковый ход) — отсюда позже машина Уатта.">
+<path d="M540 240 V420" stroke="#93B5CF" stroke-width="6"/>
+<rect x="516" y="420" width="48" height="80" fill="none" stroke="#8fa6bf" stroke-width="3"/>
+<path d="M524 470 h32 M524 486 h32" stroke="#4d9fe8" stroke-width="3"/>
+<text x="580" y="460" fill="#8fa6bf" font-size="12">насос (вода вверх)</text>
+</g>
+
+<g class="asm-step" data-n="8" data-name="КРАСНЫЕ ЗОНЫ безопасности" data-note="Предохранительный ГРУЗОВОЙ клапан (не пружина «на глаз»!), водомерное стекло или пробные краны, манометр. НИКОГДА не подливай холодную воду в раскалённый сухой котёл — мгновенный паровой взрыв. Котельщик трезв и на посту ВСЕГДА.">
+<rect x="620" y="120" width="316" height="220" fill="#2b0f18" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="636" y="146" fill="#FF7B93" font-size="13" font-weight="bold">STOP · КРАСНЫЕ ЗОНЫ</text>
+<text x="636" y="170" fill="#FF7B93" font-size="12">1 котёл: взрыв = осколки на 100 м</text>
+<text x="636" y="190" fill="#FF7B93" font-size="12">2 сухой раскалённый котёл + вода =</text>
+<text x="652" y="206" fill="#FF7B93" font-size="12">паровой взрыв МГНОВЕННО</text>
+<text x="636" y="228" fill="#FF7B93" font-size="12">3 нет водомера/манометра = слепой котёл</text>
+<text x="636" y="248" fill="#FF7B93" font-size="12">4 предохранительный клапан ЗАГЛУШЕН =</text>
+<text x="652" y="264" fill="#FF7B93" font-size="12">бомба с заведённым будильником</text>
+<text x="636" y="286" fill="#FF7B93" font-size="12">5 ожоги паром тяжелее ожогов водой</text>
+<text x="636" y="308" fill="#D6E3F0" font-size="12">грузовой клапан: груз = P·S рычага,</text>
+<text x="636" y="324" fill="#D6E3F0" font-size="12">проверен НА СТЕНДЕ до пуска</text>
+</g>
+
+<g class="asm-step" data-n="9" data-name="Честный вердикт" data-note="Ньюкомен: КПД ~1%, дрова тоннами, но строится медником и литейщиком БЕЗ точной расточки. Уатт: КПД ×3–4, но требует станка Уилкинсона (09). Водяное колесо не взрывается НИКОГДА — начни с него.">
+<rect x="620" y="360" width="316" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="386" fill="#F5D547" font-size="13" font-weight="bold">ЛЕСТНИЦА ПАРА</text>
+<text x="636" y="410" fill="#D6E3F0" font-size="12">эолипил — игрушка (вечер)</text>
+<text x="636" y="430" fill="#D6E3F0" font-size="12">Ньюкомен — насос, КПД ~1%</text>
+<text x="636" y="450" fill="#D6E3F0" font-size="12">Уатт — КПД ×3–4, нужен станок</text>
+<text x="636" y="470" fill="#D6E3F0" font-size="12">высокое давление — только с</text>
+<text x="652" y="486" fill="#D6E3F0" font-size="12">опытным котельщиком</text>
+<text x="636" y="512" fill="#7BC96F" font-size="12">вывод: пар — последняя ступень,</text>
+<text x="636" y="528" fill="#7BC96F" font-size="12">после воды, ветра и электричества</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="600" fill="#F5D547" font-size="12">атмосферное давление ≈ 10 т/м²: поршень Ø50 см даёт тягу ~2 т — сила есть, а КПД нет</text>
+<text x="60" y="620" fill="#F5D547" font-size="12">η Ньюкомена ~0,5–1% · дрова: тонны в день на насос шахты</text>
+</g>
+
+<rect x="60" y="60" width="300" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="74" y="82" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="74" y="104" fill="#D6E3F0" font-size="12">1 топка+котёл · 2 паропровод</text>
+<text x="74" y="123" fill="#D6E3F0" font-size="12">3 цилиндр+поршень · 4 инжектор</text>
+<text x="74" y="142" fill="#D6E3F0" font-size="12">5 вакуум-ход · 6 балансир · 7 насос</text>
+<text x="74" y="161" fill="#D6E3F0" font-size="12">8 красные зоны · 9 вердикт</text>
+
+<rect x="60" y="560" width="0" height="0" fill="none"/>
+</svg>

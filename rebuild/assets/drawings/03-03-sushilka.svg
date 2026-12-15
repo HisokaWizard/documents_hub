@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwD03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8D94F"/></marker>
+<pattern id="gridD03" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#252c12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridD03)"/>
+<text x="24" y="34" fill="#B8D94F" font-size="17" font-weight="bold">03-03 · СУШИЛКА: солнце, воздух, дым — самый дешёвый консервант</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">влажность &lt;15% — ничего не растёт · солнце 2–5 дней · воздух в тени 5–14 дней · тоньше = быстрее = безопаснее</text>
+
+<g class="asm-step" data-n="1" data-name="Физика: почему сушка консервирует" data-note="Бактериям нужна вода (активность воды aw &gt; 0,85): высушенный до 10–15% продукт для них «пустыня» — не размножаются. Плесень терпит меньше (aw 0,7) — поэтому сушим ДО ломкости, а не «почти». Сушка НЕ убивает патогены (они засыпают): грязное сырьё останется грязным — мыть и сортировать до сушки. Мясо перед сушкой солить (03-04) — двойная защита.">
+<g fill="#B8D94F" opacity="0.8">
+<circle cx="120" cy="150" r="16"/><circle cx="160" cy="130" r="12"/><circle cx="170" cy="170" r="10"/>
+</g>
+<path d="M200 150 h60" stroke="#FF7B93" stroke-width="3" marker-end="url(#arwD03)"/>
+<path d="M270 150 h60" stroke="#8fa6bf" stroke-width="3" marker-end="url(#arwD03)"/>
+<g fill="#5c6a72">
+<rect x="336" y="136" width="28" height="28" rx="4"/>
+</g>
+<text x="80" y="210" fill="#8fa6bf" font-size="11">сырое (микробы живут) → сушка до ломкости → хранение</text>
+<text x="80" y="228" fill="#FF7B93" font-size="11">сушка не убивает микробов — моет и сортируй ДО</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Солнечная сушилка: рама с сеткой" data-note="Рама 1×0,6 м (жерди/рейки), дно — сетка (москитная/марля/решето), ножки 40–60 см, НАКЛОН к солнцу 15–30°, сверху марля от мух (мухи = личинки за часы!). Продукт в один слой, не касаясь: ломтики 3–5 мм, ягоды целиком проколоть, зелень пучками. На ночь заносить (роса возвращает влагу). 2–5 ясных дней. Чёрная ткань/камень под рамой добавят +10–15 °C.">
+<path d="M420 260 L700 180 v40 L420 300 Z" fill="none" stroke="#c99b6a" stroke-width="4"/>
+<path d="M420 260 L700 180" stroke="#93B5CF" stroke-width="2" stroke-dasharray="4 5"/>
+<g stroke="#8fa6bf" stroke-width="1.5">
+<path d="M440 268 L440 296 M480 256 L480 286 M520 245 L520 274 M560 233 L560 262 M600 222 L600 250 M640 210 L640 238 M680 199 L680 226"/>
+</g>
+<g fill="#E07A5F" opacity="0.85">
+<circle cx="460" cy="252" r="5"/><circle cx="540" cy="230" r="5"/><circle cx="620" cy="206" r="5"/>
+</g>
+<g stroke="#8a6a44" stroke-width="6">
+<path d="M450 300 v40 M660 226 v40"/>
+</g>
+<path d="M410 254 L690 174" stroke="#D6E3F0" stroke-width="1.5" stroke-dasharray="3 4"/>
+<g stroke="#e8c84a" stroke-width="2.5">
+<path d="M500 140 l-16 -22 M560 124 v-28 M620 140 l16 -22"/>
+</g>
+<circle cx="560" cy="86" r="12" fill="#e8c84a"/>
+<text x="420" y="368" fill="#8fa6bf" font-size="11">наклон 15–30° к солнцу, сетка, марля от мух,</text>
+<text x="420" y="384" fill="#8fa6bf" font-size="11">один слой, на ночь в дом; 2–5 ясных дней</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Теневая/воздушная сушка" data-note="Под навесом на сквозняке (не на солнце!): зелень, грибы, ягоды сохраняют больше витаминов, но 5–14 дней и риск плесени в сырость. Пучки зелени подвесить вниз головой; грибы нанизать на нитку гирляндой; ягоды/ломтики на сетке. Правило: воздух ДВИЖЕТСЯ (сквозняк важнее тепла). В сырость — переносить к печи/в дымоход-сушилку (не коптильню! отдельный ярус над печью 40–50 °C).">
+<path d="M80 430 q40 -30 80 0 M160 430 q40 -30 80 0" fill="none" stroke="#8fa6bf" stroke-width="2" stroke-dasharray="6 5"/>
+<g stroke="#7BC96F" stroke-width="3">
+<path d="M100 460 v60 M140 452 v68 M180 460 v60 M220 452 v68"/>
+</g>
+<path d="M60 440 h220" stroke="#8a6a44" stroke-width="5"/>
+<text x="60" y="556" fill="#8fa6bf" font-size="11">навес+сквозняк: пучки вниз головой,</text>
+<text x="60" y="572" fill="#8fa6bf" font-size="11">грибы гирляндой; 5–14 дней;</text>
+<text x="60" y="600" fill="#8fa6bf" font-size="11">в сырость — досушивать у печи (40–50 °C)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Мясо и рыба: вяление" data-note="Только ПОСЛЕ посола (03-04): полосы 1–2 см толщиной вдоль волокон, подвес на сквозняке в тени 5–10 дней (jerky/бастурма). Готово: ломается, а не гнётся; внутри нет тёмных влажных полос. Рыба: пластом (бабочка) с распоркой, жабры удалить, посол + 3–7 дней на сквозняке, от мух — марля обязательно (опарыш за сутки). Дымок холодной коптильни первые часы — антисептик и отпугиватель мух.">
+<rect x="340" y="430" width="240" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="356" y="454" fill="#B8D94F" font-size="12" font-weight="bold">4 · ВЯЛЕНИЕ</text>
+<text x="356" y="476" fill="#D6E3F0" font-size="11">сначала посол → полосы 1–2 см</text>
+<text x="356" y="494" fill="#D6E3F0" font-size="11">тень+сквозняк: мясо 5–10 дн,</text>
+<text x="356" y="510" fill="#D6E3F0" font-size="11">рыба — 3–7 дн</text>
+<text x="356" y="528" fill="#D6E3F0" font-size="11">готово: ломается, внутри сухое</text>
+<text x="356" y="546" fill="#FF7B93" font-size="11">мухи: опарыш за сутки — марля!</text>
+<text x="356" y="562" fill="#FF7B93" font-size="11">жир прогоркает — срезать</text>
+<text x="356" y="578" fill="#8fa6bf" font-size="11">дымок первых часов: антисептик</text>
+</g>
+
+<g class="dim-layer">
+<rect x="620" y="430" width="316" height="196" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="454" fill="#B8D94F" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="636" y="476" fill="#D6E3F0" font-size="11">1 физика aw · 2 солнечная рама</text>
+<text x="636" y="494" fill="#D6E3F0" font-size="11">3 теневая/воздушная · 4 мясо и рыба</text>
+<text x="636" y="518" fill="#FF7B93" font-size="11">STOP: «почти сухое» не хранить —</text>
+<text x="636" y="534" fill="#FF7B93" font-size="11">плесень изнутри; недосушенное мясо</text>
+<text x="636" y="550" fill="#FF7B93" font-size="11">в герметичной таре = ботулизм-риск;</text>
+<text x="636" y="566" fill="#FF7B93" font-size="11">роса ночью сводит сушку на нет</text>
+<text x="636" y="590" fill="#8fa6bf" font-size="11">хранение: плотно, темно, сухо;</text>
+<text x="636" y="606" fill="#8fa6bf" font-size="11">03-03 · Wikipedia: Drying (food), Jerky</text>
+</g>
+
+<rect x="80" y="260" width="0" height="0" fill="none"/>
+</svg>

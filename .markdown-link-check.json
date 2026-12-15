@@ -1,0 +1,6 @@
+{
+  "retryOn429": true,
+  "retryCount": 4,
+  "fallbackRetryDelay": "3s",
+  "aliveStatusCodes": [200, 203, 206, 302, 0]
+}

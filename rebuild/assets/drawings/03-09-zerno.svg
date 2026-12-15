@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwD09" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8D94F"/></marker>
+<pattern id="gridD09" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#252c12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridD09)"/>
+<text x="24" y="34" fill="#B8D94F" font-size="17" font-weight="bold">03-09 · ЗЕРНО: зернотёрка, жернова, крупорушка — от колоса до каши</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">зерно — калории, которые хранятся годами · три операции: обмолот → обрушивание → помол · всё из камня и дерева</text>
+
+<g class="asm-step" data-n="1" data-name="Обмолот: зерно из колоса" data-note="Сухие снопы бьют цепом (две палки 80 и 50 см, связанные кожей) по току — утоптанной площадке; или трут колосья в ладонях/о корзину. Крупно: снопы волочат по зубатой доске (молотильная доска). Веяние: подбрасывать лопатой на ветру — мякина улетает, зерно падает столбом. Сито из прутьев/кожи с дырами — отсекает солому. Выход: из 1 снопа пшеницы ~0,4–0,6 кг зерна.">
+<g stroke="#c99b6a" stroke-width="5" stroke-linecap="round">
+<path d="M120 180 L180 120"/>
+<path d="M180 120 L230 150"/>
+</g>
+<g stroke="#e8c84a" stroke-width="3" fill="none">
+<path d="M100 200 l16 -8 M112 216 l20 -12"/>
+</g>
+<path d="M260 160 q30 -20 50 -8" stroke="#8fa6bf" stroke-width="2" fill="none" marker-end="url(#arwD09)"/>
+<g stroke="#8fa6bf" stroke-width="1.5" fill="none" opacity="0.8">
+<path d="M330 140 q20 -6 34 -18 M340 156 q24 -4 40 -12 M336 172 q26 0 44 -6"/>
+</g>
+<g fill="#B8D94F">
+<circle cx="326" cy="196" r="3"/><circle cx="338" cy="204" r="3"/><circle cx="322" cy="208" r="3"/>
+</g>
+<text x="60" y="250" fill="#8fa6bf" font-size="11">цеп 80+50 см; ток утоптанный; веяние на ветру:</text>
+<text x="60" y="266" fill="#8fa6bf" font-size="11">мякина летит, зерно столбом; 1 сноп ≈ 0,4–0,6 кг</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Зернотёрка: самый простой помол" data-note="Плоский камень-плита (зернотёрка) 40×30 см + камень-кулачок (пест) длиной под ладонь. Зерно слоем 1 зерно, круговые/возвратные движения с нажимом корпусом. Производительность: 0,5–1 кг муки грубого помола за час работы — тяжело, но работает с неолита. Плиту слегка наклонить/положить на колени, подсыпать по горсти. Мука грубая (крупка) — на кашу и лепёшки годится без отсева.">
+<g fill="#5c6a72" stroke="#93B5CF" stroke-width="2.5">
+<path d="M400 220 L620 170 v30 L400 254 Z"/>
+</g>
+<g fill="#8a8f94" stroke="#D6E3F0" stroke-width="2.5">
+<ellipse cx="470" cy="192" rx="34" ry="16" transform="rotate(-12 470 192)"/>
+</g>
+<g fill="#B8D94F">
+<circle cx="530" cy="200" r="3"/><circle cx="548" cy="194" r="3"/><circle cx="540" cy="206" r="3"/><circle cx="560" cy="200" r="3"/>
+</g>
+<path d="M436 176 q24 -12 48 -6" stroke="#D6E3F0" stroke-width="2.5" fill="none" marker-end="url(#arwD09)"/>
+<text x="400" y="292" fill="#8fa6bf" font-size="11">плита 40×30 + кулачок; слой в одно зерно;</text>
+<text x="400" y="308" fill="#8fa6bf" font-size="11">0,5–1 кг муки/час; крупка — сразу в кашу</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Ручные жернова: два круга" data-note="Два круглых камня Ø 30–45 см: нижний (лежень) неподвижен, верхний (бегун) вращается за рукоять; в центре бегуна — глазок под засыпку. Зазор регулируется подкладками/осевым клином: крупно → мельче. Камень выбирать плотный (базальт/гранит/песчаник), НЕ мягкий известняк (каменная пыль в муке стачивает зубы — археологи видят это на черепах!). Ручка на расстоянии R от центра: чем дальше, тем легче крутить. Выход: 2–4 кг/час при работе вдвоём.">
+<g fill="#5c6a72" stroke="#93B5CF" stroke-width="2.5">
+<ellipse cx="790" cy="220" rx="120" ry="34"/>
+<path d="M670 220 v-30 a120 34 0 0 1 240 0 v30" fill="#6b7885"/>
+</g>
+<g fill="#5c6a72" stroke="#D6E3F0" stroke-width="2.5">
+<ellipse cx="790" cy="188" rx="100" ry="28"/>
+</g>
+<ellipse cx="790" cy="188" rx="22" ry="7" fill="#0B1B2E"/>
+<path d="M860 178 h70" stroke="#c99b6a" stroke-width="7" stroke-linecap="round"/>
+<g fill="#B8D94F">
+<circle cx="784" cy="170" r="3"/><circle cx="796" cy="166" r="3"/><circle cx="790" cy="160" r="3"/>
+</g>
+<path d="M700 200 q-14 24 0 44" stroke="#D6E3F0" stroke-width="2" fill="none" stroke-dasharray="4 3" marker-end="url(#arwD09)"/>
+<text x="660" y="300" fill="#8fa6bf" font-size="11">Ø30–45 см; глазок под засыпку; зазор клином;</text>
+<text x="660" y="316" fill="#8fa6bf" font-size="11">камень плотный (не известняк!); 2–4 кг/час вдвоём</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Крупорушка: обрушить плёнку" data-note="Овёс/просо/полба в плёнке — голыми жерновами не берутся: сначала обрушить. Ступа из колоды (дуб/берёза, выжжена и выдолблена): пест бьёт зерно о стенки, плёнка слетает; затем веяние. Или: жернова с большим зазором (не мелят, а сдирают плёнку). Просо после обрушения — пшено; овёс пропарить 30 мин и подсушить — не прогоркнет (овёс жирный, портится за недели). Гречиха: прожарить 10 мин в печи → обрушить в ступе.">
+<rect x="60" y="340" width="420" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="364" fill="#B8D94F" font-size="12" font-weight="bold">4 · ОБРУШИВАНИЕ</text>
+<text x="76" y="386" fill="#D6E3F0" font-size="11">ступа из колоды + пест: бить, плёнка слетает → веять</text>
+<text x="76" y="404" fill="#D6E3F0" font-size="11">просо → пшено; овёс: пропарить 30 мин + сушка</text>
+<text x="76" y="422" fill="#D6E3F0" font-size="11">гречиха: прожарка 10 мин → ступа; полба: жернова</text>
+<text x="76" y="440" fill="#D6E3F0" font-size="11">с большим зазором — сдирают плёнку</text>
+<text x="76" y="462" fill="#8fa6bf" font-size="11">овёс жирный: без пропарки прогоркнет за 2–3 недели</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Хранение зерна и нормы" data-note="Зерно хранится ГОДАМИ при влажности &lt;14% (зубами: кусок колется, а не жуётся) и защите от мышей/жучка. Тара: глиняные корчаги (08-03) с крышками, ларя на ножках-грибках, мешки прожаренные (зерно прогреть 60 °C 30 мин против жучка). Норма потребления: 300–400 г зерна = ~1100–1400 ккал — половина дневной нормы взрослого; семья 4 чел. на год = ~600 кг зерна = ~0,2 га пшеницы (04-агро).">
+<g fill="#8a6a44" stroke="#c99b6a" stroke-width="2.5">
+<path d="M560 400 h120 v70 a14 14 0 0 1 -14 14 h-92 a14 14 0 0 1 -14 -14 Z"/>
+<path d="M552 386 h136 v16 h-136 Z"/>
+</g>
+<g fill="#B8D94F" opacity="0.85">
+<circle cx="590" cy="430" r="3"/><circle cx="610" cy="444" r="3"/><circle cx="632" cy="428" r="3"/><circle cx="650" cy="446" r="3"/><circle cx="600" cy="458" r="3"/><circle cx="640" cy="462" r="3"/>
+</g>
+<rect x="700" y="400" width="236" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="716" y="424" fill="#B8D94F" font-size="12" font-weight="bold">НОРМЫ</text>
+<text x="716" y="446" fill="#D6E3F0" font-size="11">300–400 г зерна ≈ 1100–1400 ккал/сут</text>
+<text x="716" y="464" fill="#D6E3F0" font-size="11">семья 4 чел. на год ≈ 600 кг ≈ 0,2 га</text>
+<text x="716" y="482" fill="#8fa6bf" font-size="11">влажность &lt;14%: зерно колется на зуб</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="500" width="580" height="126" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="524" fill="#B8D94F" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="76" y="546" fill="#D6E3F0" font-size="11">1 обмолот и веяние · 2 зернотёрка · 3 жернова</text>
+<text x="76" y="564" fill="#D6E3F0" font-size="11">4 обрушивание круп · 5 хранение и нормы</text>
+<text x="76" y="588" fill="#FF7B93" font-size="11">STOP: не молоть на известняке/мягком камне — пыль</text>
+<text x="76" y="604" fill="#FF7B93" font-size="11">стачивает зубы; спорынья в колосьях (чёрные «рожки») —</text>
+<text x="76" y="620" fill="#FF7B93" font-size="11">выбраковывать, яд не разрушается варкой</text>
+</g>
+
+<rect x="660" y="500" width="276" height="126" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="676" y="524" fill="#B8D94F" font-size="12" font-weight="bold">ЦЕПОЧКА</text>
+<text x="676" y="546" fill="#D6E3F0" font-size="11">колос → обмолот (цеп) → веяние</text>
+<text x="676" y="564" fill="#D6E3F0" font-size="11">→ обрушивание (ступа) → помол</text>
+<text x="676" y="582" fill="#D6E3F0" font-size="11">(зернотёрка/жернова) → отсев</text>
+<text x="676" y="600" fill="#D6E3F0" font-size="11">→ каша/лепёшка (08-13 хлеб)</text>
+<text x="676" y="620" fill="#8fa6bf" font-size="11">03-09 · Wikipedia: Quern-stone, Threshing, Winnowing</text>
+</svg>

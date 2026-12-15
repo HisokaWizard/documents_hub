@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw913" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#93B5CF"/></marker>
+<pattern id="grid913" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#122a41" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid913)"/>
+<text x="24" y="34" fill="#93B5CF" font-size="17" font-weight="bold">09-13 · ПРУЖИННЫЙ ТОКАРНЫЙ СТАНОК (pole lathe)</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">нога крутит, шест возвращает: миски, ножки, рукояти, оси — без электричества · резец ВСЕГДА ниже центра</text>
+
+<g class="asm-step" data-n="1" data-name="Схема станка" data-note="Две станины-бабки (бревно с отверстиями), между ними — заготовка на центрах. Шнур обвит вокруг заготовки, идёт вверх к гибкому шесту (жердь, закреплённая комлем) и вниз к педали. Нажал педаль — заготовка крутится ВПЕРЁД (резание); отпустил — шест отпружинил обратно (холостой ход). Ритм: качать как на швейной машинке.">
+<path d="M100 120 h40 v200 h-40 Z" fill="#8a6a44" stroke="#c99b6a" stroke-width="2.5"/>
+<path d="M440 120 h40 v200 h-40 Z" fill="#8a6a44" stroke="#c99b6a" stroke-width="2.5"/>
+<rect x="140" y="200" width="300" height="40" rx="20" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<path d="M290 200 q-20 -70 60 -96 q60 -22 120 -6" fill="none" stroke="#7BC96F" stroke-width="8"/>
+<path d="M290 200 v90" stroke="#B8D94F" stroke-width="3"/>
+<path d="M270 290 h40" stroke="#8fa6bf" stroke-width="8"/>
+<path d="M290 298 v26" stroke="#8fa6bf" stroke-width="4"/>
+<text x="756" y="226" fill="#7BC96F" font-size="11">пружинный шест (жердь):</text>
+<text x="756" y="244" fill="#7BC96F" font-size="11">возвращает шнур обратно</text>
+<text x="756" y="268" fill="#8fa6bf" font-size="11">педаль вниз = рабочий ход,</text>
+<text x="756" y="286" fill="#8fa6bf" font-size="11">пружина вверх = холостой</text>
+<text x="756" y="310" fill="#8fa6bf" font-size="11">заготовка — на центрах бабок</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Шнур и центры" data-note="Шнур — 2–3 витка вокруг заготовки (не узлом: проскальзывание при клине спасает шнур). Центры: в торцах заготовки — углубления под острия (металлические конусы/закалённые шипы). Заготовка предварительно обтёсана в восьмигранник (топор 09-02): круглое бревно бьёт по резцу и трясёт станок.">
+<circle cx="160" cy="220" r="0" fill="none"/>
+<path d="M200 196 q30 12 0 24 q-30 12 0 24" fill="none" stroke="#B8D94F" stroke-width="3"/>
+<path d="M380 196 q30 12 0 24 q-30 12 0 24" fill="none" stroke="#B8D94F" stroke-width="3" opacity="0"/>
+<path d="M120 220 l20 -10 v20 Z M460 220 l-20 -10 v20 Z" fill="#93B5CF"/>
+<text x="80" y="350" fill="#8fa6bf" font-size="11">2–3 витка без узла · центры-острия в торцах</text>
+<text x="80" y="368" fill="#8fa6bf" font-size="11">восьмигранник топором ДО станка: нет биения</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Резец: опора и угол атаки" data-note="Резец лежит НА подружнике (упорный брусок максимально близко к заготовке, 5–10 мм) и прижимается к нему, а не держится в воздухе. Кромка резца ЧУТЬ НИЖЕ центра заготовки: выше — резец закапывается и рвёт из рук (вырывает заготовку). Угол подачи мелкий, ведёшь вдоль, а не вгрызаешься.">
+<rect x="560" y="250" width="180" height="14" rx="4" fill="#5c6a72"/>
+<path d="M600 250 v-60" stroke="#8a6a44" stroke-width="10"/>
+<path d="M620 200 l100 -30" stroke="#93B5CF" stroke-width="8" stroke-linecap="round"/>
+<path d="M720 170 l60 -18" stroke="#c99b6a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="700" cy="130" r="34" fill="none" stroke="#c99b6a" stroke-width="10"/>
+<path d="M700 164 l0 12" stroke="#E07A5F" stroke-width="3" marker-end="url(#arw913)"/>
+<text x="760" y="120" fill="#E07A5F" font-size="11">кромка НИЖЕ центра:</text>
+<text x="760" y="138" fill="#E07A5F" font-size="11">выше = закопается</text>
+<text x="760" y="156" fill="#E07A5F" font-size="11">и вырвет из рук</text>
+<text x="560" y="300" fill="#8fa6bf" font-size="11">подружник: 5–10 мм до заготовки, резец прижат к нему</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Что точат: от миски до оси" data-note="Между центрами: рукояти (топор, нож), ножки, оси, черенки, шканты, колышки. С планшайбой/чашей: миски, чаши, ступки (заготовка зажата в патрон-чашу, резец снаружи и изнутри). Точёная круглая деталь прочнее и красивее тёсаной; станок окупается первыми осями для телеги (09-10).">
+<g fill="#c99b6a" stroke="#8a6a44" stroke-width="2">
+<path d="M80 440 q30 -40 60 0 q-30 20 -60 0"/>
+<rect x="180" y="424" width="120" height="16" rx="8"/>
+<rect x="330" y="420" width="90" height="24" rx="12"/>
+</g>
+<text x="80" y="486" fill="#8fa6bf" font-size="11">миска (чаша) · рукоять · ось/черенок</text>
+<text x="80" y="504" fill="#8fa6bf" font-size="11">между центрами — длинное; на планшайбе — полое</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Скорость и стружка" data-note="Мягкое дерево (липа, ольха): быстрее, крупный съём. Твёрдое (дуб, ясень): медленнее, мелкий съём, резец острее. Признак здоровья: стружка вьётся лентой, звук ровный; пыль и визг — тупой резец или высокий угол. Финиш: скобель/цикля (09-05), потом масло-воск (09-14).">
+<rect x="560" y="360" width="376" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="384" fill="#93B5CF" font-size="12" font-weight="bold">5 · РЕЖИМЫ</text>
+<text x="576" y="406" fill="#D6E3F0" font-size="11">липа/ольха: 60–90 качков/мин, съём крупный</text>
+<text x="576" y="424" fill="#D6E3F0" font-size="11">дуб/ясень: 40–60 качков/мин, мелкий съём</text>
+<text x="576" y="442" fill="#D6E3F0" font-size="11">стружка лентой + ровный звук = хорошо</text>
+<text x="576" y="464" fill="#FF7B93" font-size="11">пыль/визг = тупо или выше центра — стоп, правка</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="530" width="856" height="96" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="96" y="554" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ВРАЩАЮЩАЯСЯ ЗАГОТОВКА</text>
+<text x="96" y="576" fill="#F3D9DD" font-size="11">рукава/шнурки/волосы заправлены; перчатки НЕ носить (намотает на заготовку вместе с пальцем);</text>
+<text x="96" y="594" fill="#F3D9DD" font-size="11">заготовка с трещиной/сучком на оборотах разрывается: трещиноватое — только медленно и в очках;</text>
+<text x="96" y="612" fill="#F3D9DD" font-size="11">проверить крепление центров рывком до разгона; зона вращения пуста — никто не ходит «посмотреть»</text>
+</g>
+
+<rect x="560" y="80" width="0" height="0" fill="none"/>
+</svg>

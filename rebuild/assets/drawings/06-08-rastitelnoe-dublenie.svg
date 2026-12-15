@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw608" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid608" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid608)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-08 · РАСТИТЕЛЬНОЕ ДУБЛЕНИЕ И СЫРОМЯТЬ</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">дубильная яма: кора дуба/ивы/ели · месяцы ожидания → вечная кожа для ремней и обуви · сыромять — быстрый вариант</text>
+
+<g class="asm-step" data-n="1" data-name="Сбор коры (танины)" data-note="Весной (сокодвижение) — кора снимается пластами: дуб (самый крепкий дубитель), ива, ель, ольха. Сушить, дробить. Танин связывает коллаген: кожа перестаёт гнить и становится устойчивой к воде.">
+<path d="M90 100 h40 v120 h-40 Z" fill="#5c4f3a" stroke="#8a6a44" stroke-width="2.5"/>
+<path d="M96 106 q14 30 0 60 q-14 30 0 50" fill="none" stroke="#8a6a44" stroke-width="3"/>
+<path d="M140 120 q30 -20 46 4" fill="none" stroke="#c99b6a" stroke-width="8"/>
+<g stroke="#7BC96F" stroke-width="2.5" fill="none">
+<path d="M200 100 q20 30 0 50 M220 110 q20 26 0 44"/>
+</g>
+<text x="70" y="250" fill="#8fa6bf" font-size="12">дуб/ива/ель: кора весной,</text>
+<text x="70" y="266" fill="#8fa6bf" font-size="12">сушить, дробить в щепу</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Подготовка шкуры" data-note="Отмочка и мездрение как в 06-07, шерсть снять (щёлок/известь или скоблить сухую). Шкура должна быть чистой и обезжиренной — жир блокирует танины. Затем промыть от щёлочи в чистой воде сутки.">
+<path d="M300 130 q60 -24 140 0 q20 8 12 22 q-8 14 -30 8 q-70 -14 -110 4 q-20 6 -24 -10 q-2 -16 12 -24" fill="#c99b6a" stroke="#8a6a44" stroke-width="2.5"/>
+<path d="M330 176 l90 -10" stroke="#93B5CF" stroke-width="4" stroke-linecap="round"/>
+<text x="300" y="212" fill="#8fa6bf" font-size="12">чистая, без шерсти и жира,</text>
+<text x="300" y="228" fill="#8fa6bf" font-size="12">промытая от щёлочи</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Дубильная яма: перекладка" data-note="Яма/бочка: слой коры — слой шкуры — слой коры, залить холодной водой (настой коры = «дубильный сок»). Шкуры перекладывать раз в 2–4 недели в более крепкий раствор (от слабого к сильному — иначе корка снаружи, сырое внутри).">
+<rect x="540" y="90" width="300" height="150" rx="8" fill="#0d2038" stroke="#31506f" stroke-width="2.5"/>
+<g>
+<rect x="556" y="200" width="268" height="16" fill="#5c4f3a"/>
+<rect x="556" y="180" width="268" height="14" fill="#c99b6a" opacity="0.9"/>
+<rect x="556" y="160" width="268" height="16" fill="#5c4f3a"/>
+<rect x="556" y="140" width="268" height="14" fill="#c99b6a" opacity="0.9"/>
+<rect x="556" y="120" width="268" height="16" fill="#5c4f3a"/>
+</g>
+<rect x="556" y="100" width="268" height="16" fill="#12345a" opacity="0.8"/>
+<text x="556" y="262" fill="#8fa6bf" font-size="12">кора-шкура-кора, вода сверху,</text>
+<text x="556" y="278" fill="#8fa6bf" font-size="12">перекладка в крепкий раствор</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Выдержка" data-note="Тонкая шкура (олень, коза): 2–3 месяца. Толстая (бык): 6–12 месяцев. Проверка: срез равномерного коричневого цвета на всю толщину; белая полоса в центре = не продубилась. Держать в тени, +5…+20 °C.">
+<rect x="60" y="310" width="300" height="90" rx="8" fill="#0d2038" stroke="#31506f" stroke-width="1.5"/>
+<rect x="80" y="330" width="260" height="24" fill="#8a5a3a"/>
+<rect x="80" y="354" width="260" height="0" fill="none"/>
+<path d="M80 342 h260" stroke="#e8c8a0" stroke-width="0"/>
+<rect x="80" y="330" width="260" height="6" fill="#a97a4a"/>
+<rect x="80" y="348" width="260" height="6" fill="#a97a4a"/>
+<text x="96" y="386" fill="#7BC96F" font-size="12">✅ срез ровный коричневый = готово</text>
+<text x="380" y="340" fill="#FF7B93" font-size="12">⚠️ белое в центре —</text>
+<text x="380" y="356" fill="#FF7B93" font-size="12">ещё месяц в свежий раствор</text>
+<text x="60" y="428" fill="#8fa6bf" font-size="12">2–3 мес (тонкая) · 6–12 мес (бычья)</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Отделка" data-note="Промыть, отжать, сушить в натяжку (не до костей — слегка влажную), размять через верёвку, прожировать (топлёный жир/масло втереть), при желании коптить (06-07 шаг 6). Получается плотная коричневая кожа для ремней, ножен, обуви.">
+<path d="M520 330 h280 v70 h-280 Z" fill="none" stroke="#c99b6a" stroke-width="0"/>
+<ellipse cx="600" cy="360" rx="46" ry="26" fill="#8a5a3a" stroke="#c99b6a" stroke-width="2.5"/>
+<path d="M680 360 q20 -20 46 -6 q26 14 10 34 q-16 20 -42 8 q-26 -12 -14 -36" fill="#e8c84a" opacity="0.7"/>
+<text x="520" y="428" fill="#8fa6bf" font-size="12">сушка в натяжку → разминка → жировка</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Сыромять: быстрый вариант" data-note="Шкура БЕЗ дубления: отмочить, смездрить, сушить в сильной натяжке на раме (садится как барабан). Получается жёсткая полупрозрачная кожа: ремни, шнурки, обмотки, барабаны. В воде размокает и стягивается — ЭТИМ пользуются: мокрой обмотал, высохла — стянула намертво.">
+<rect x="60" y="470" width="260" height="130" rx="8" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<path d="M84 494 h212 v82 h-212 Z" fill="#e8dcb8" opacity="0.75"/>
+<text x="60" y="624" fill="#93B5CF" font-size="12">рама-пяльцы: сушка в натяжении</text>
+<rect x="380" y="470" width="240" height="130" rx="8" fill="#0d2038" stroke="#31506f" stroke-width="1.5"/>
+<text x="396" y="494" fill="#E07A5F" font-size="12" font-weight="bold">СЫРОМЯТЬ vs ДУБЛЁНАЯ</text>
+<text x="396" y="516" fill="#D6E3F0" font-size="11">сыромять: дни · жёсткая · боится воды</text>
+<text x="396" y="534" fill="#D6E3F0" font-size="11">дублёная: месяцы · гибкая · не гниёт</text>
+<text x="396" y="552" fill="#D6E3F0" font-size="11">brain tan: недели · мягкая замша</text>
+<text x="396" y="574" fill="#8fa6bf" font-size="11">шнурки сыромяти режутся по спирали</text>
+<text x="396" y="590" fill="#8fa6bf" font-size="11">из цельной шкуры — десятки метров</text>
+</g>
+
+<g class="dim-layer">
+<rect x="660" y="470" width="276" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="676" y="494" fill="#E07A5F" font-size="13" font-weight="bold">СТОП И ГИГИЕНА</text>
+<text x="676" y="516" fill="#FF7B93" font-size="11">сырьё гниёт: перчатки, мухи/личинки —</text>
+<text x="676" y="532" fill="#FF7B93" font-size="11">яма вдали от жилья и воды (запах!)</text>
+<text x="676" y="552" fill="#D6E3F0" font-size="11">не дубить шкуры с язвами/нарывами</text>
+<text x="676" y="568" fill="#D6E3F0" font-size="11">(сибирская язва в почве живёт годами —</text>
+<text x="676" y="584" fill="#D6E3F0" font-size="11">подозрительный палёж не брать вообще)</text>
+</g>
+
+<rect x="660" y="80" width="276" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="676" y="102" fill="#E07A5F" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="676" y="124" fill="#D6E3F0" font-size="12">1 кора (танины) · 2 подготовка</text>
+<text x="676" y="142" fill="#D6E3F0" font-size="12">3 яма-перекладка · 4 выдержка+тест среза</text>
+<text x="676" y="160" fill="#D6E3F0" font-size="12">5 отделка (жировка) · 6 сыромять</text>
+<text x="676" y="182" fill="#8fa6bf" font-size="11">дубовая кора: танинов до 15–20%</text>
+</svg>

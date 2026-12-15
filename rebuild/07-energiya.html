@@ -161,6 +161,16 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+.asm{margin:30px 0;padding:16px 16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.asm-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.asm-title{font-family:var(--font-mono);color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.06em}
+.asm-cnt{color:var(--muted);font-family:var(--font-mono);font-size:13px}
+.asm-svg svg{width:100%;height:auto;display:block;border-radius:10px}
+.asm-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.asm-cap{margin:14px 0 0;color:var(--ink);font-size:15.5px;line-height:1.6;min-height:48px}
+.asm-step{transition:opacity .45s ease}
+@media (prefers-reduced-motion: reduce){.asm-step{transition:none}}
 </style>
 </head>
 <body>
@@ -438,6 +448,1534 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   </div>
 </section>
 
+<section id="drawA" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга I: вода крутит</h2>
+  <p class="lead">Запруда создаёт напор, колёса превращают его в момент на валу. Собирай по шагам: каждая деталь появляется по кнопке, подпись объясняет, что и зачем. Печатная версия со всеми размерами и таблицами позиций — в <a href="./07-energiya-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm01">
+  <div class="asm-head"><span class="asm-title">07-01 · Запруда и лоток</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw701" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid701" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+<pattern id="water701" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 q3 -3 6 0 t6 0" fill="none" stroke="#2e5d8a" stroke-width="1.2"/></pattern>
+<pattern id="earth701" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 L10 0" stroke="#3d4f63" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid701)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-01 · ЗАПРУДА И ЛОТОК — создание напора</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">вид сбоку · масштаб: 1 м = 100 px · течение слева направо</text>
+
+<g class="asm-step" data-n="1" data-name="Рельеф и верхний бьеф" data-note="Река запружена: уровень воды перед плотиной поднялся. Разница уровней с нижним бьефом и есть напор H — весь смысл запруды.">
+<path d="M0 500 H260" stroke="#8fa6bf" stroke-width="2.5" fill="none"/>
+<path d="M430 500 H960" stroke="#8fa6bf" stroke-width="2.5" fill="none"/>
+<rect x="0" y="310" width="352" height="190" fill="url(#water701)" opacity="0.8"/>
+<path d="M0 310 H352" stroke="#4d9fe8" stroke-width="2" fill="none"/>
+<rect x="430" y="450" width="530" height="50" fill="url(#water701)" opacity="0.5"/>
+<path d="M430 450 H960" stroke="#4d9fe8" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>
+<rect x="0" y="500" width="960" height="30" fill="url(#earth701)"/>
+<text x="120" y="300" fill="#4d9fe8" font-size="13">верхний бьеф (пруд)</text>
+<text x="620" y="440" fill="#4d9fe8" font-size="13">нижний бьеф</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Плотина (запруда)" data-note="Трапеция из грунта и камня, вершина на 30–50 см выше воды. Низовой откос круче, верховой — положе (1:2…1:3), иначе сползёт.">
+<path d="M260 500 L352 310 L430 310 L430 500 Z" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M352 310 H430" stroke="#F5D547" stroke-width="3"/>
+<text x="300" y="400" fill="#D6E3F0" font-size="13" transform="rotate(-64 300 400)">грунт+камень</text>
+<text x="356" y="298" fill="#F5D547" font-size="12">гребень</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Глиняный замок" data-note="Слой мятой глины 30–50 см перед плотиной по дну. Без него вода найдёт дорогу ПОД плотиной, и она поплывёт вместе с твоим напором.">
+<path d="M180 500 L180 478 H340 L352 500 Z" fill="#7a5c3e" stroke="#c99b6a" stroke-width="2"/>
+<text x="185" y="527" fill="#c99b6a" font-size="12">глина 30–50 см (замок)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Водозабор и решётка" data-note="Прорезь в гребне, закрытая решёткой из прутьев: держит ветки и лёд. Засорённая решётка = мёртвая мельница.">
+<rect x="424" y="318" width="46" height="40" fill="#0B1B2E" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M432 318 V358 M440 318 V358 M448 318 V358 M456 318 V358 M464 318 V358" stroke="#8fa6bf" stroke-width="2"/>
+<text x="410" y="382" fill="#8fa6bf" font-size="12">решётка</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Шлюз-шибер" data-note="Доска-затвор на штоке: поднял — вода пошла в лоток, опустил — колесо стоит на обслуживании. Зазоры промазать смолой.">
+<rect x="452" y="296" width="12" height="62" fill="#9a6b3f" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M458 296 V252" stroke="#D6E3F0" stroke-width="3"/>
+<circle cx="458" cy="248" r="6" fill="#F5D547"/>
+<text x="472" y="262" fill="#F5D547" font-size="12">шток с рукоятью</text>
+<text x="472" y="330" fill="#c99b6a" font-size="12">шибер (затвор)</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Лоток (headrace flume)" data-note="Деревянный жёлоб с уклоном 5–20 мм на 1 м: вода идёт самотёком почти без потерь. Доски внахлёст, швы — смола/береста. Укорачивает путь и бережёт напор.">
+<path d="M470 322 L850 352 L850 384 L470 354 Z" fill="#5c4326" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M472 330 L848 360" stroke="#4d9fe8" stroke-width="2" stroke-dasharray="8 5"/>
+<path d="M560 358 V500 M568 358 V500" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M540 500 H590" stroke="#8fa6bf" stroke-width="2"/>
+<path d="M700 368 V500 M708 368 V500" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M680 500 H730" stroke="#8fa6bf" stroke-width="2"/>
+<path d="M545 440 H585 M685 445 H725" stroke="#8fa6bf" stroke-width="2" transform="rotate(-80 565 440)"/>
+<text x="580" y="410" fill="#8fa6bf" font-size="12">эстакада</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Выпуск к колесу" data-note="Конец лотка нависает над верхнебойным колесом (чертёж 07-03): вода падает в ковши. Срез выпуска — ровный, без брызг мимо колеса.">
+<path d="M850 352 L880 356 L880 392 L850 384 Z" fill="#5c4326" stroke="#F5D547" stroke-width="2"/>
+<path d="M866 396 q6 30 2 52" stroke="#4d9fe8" stroke-width="3" fill="none" marker-end="url(#arw701)"/>
+<path d="M890 400 q8 26 4 46" stroke="#4d9fe8" stroke-width="2" fill="none"/>
+<text x="820" y="480" fill="#F5D547" font-size="12">к колесу (07-03)</text>
+</g>
+
+<g class="dim-layer">
+<path d="M200 310 V500" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw701)" marker-end="url(#arw701)"/>
+<path d="M190 310 H212 M190 500 H212" stroke="#F5D547" stroke-width="1.2"/>
+<text x="118" y="405" fill="#F5D547" font-size="14" font-weight="bold">H = напор, м</text>
+<text x="118" y="422" fill="#F5D547" font-size="11">(цель: 2–4 м)</text>
+<path d="M360 286 H430" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw701)" marker-end="url(#arw701)"/>
+<text x="352" y="278" fill="#F5D547" font-size="12">гребень 0,5–1 м</text>
+<path d="M472 340 H850" stroke="#F5D547" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M850 300 V340" stroke="#F5D547" stroke-width="1"/>
+<text x="540" y="308" fill="#F5D547" font-size="12">уклон лотка i = 5–20 мм/м</text>
+<path d="M260 545 H430" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw701)" marker-end="url(#arw701)"/>
+<text x="268" y="562" fill="#F5D547" font-size="12">основание 1,5–2,5 м</text>
+</g>
+
+<g>
+<rect x="24" y="452" width="150" height="0" fill="none"/>
+</g>
+
+<rect x="600" y="80" width="336" height="176" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="102" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="614" y="124" fill="#D6E3F0" font-size="12">1 рельеф, верхний/нижний бьеф</text>
+<text x="614" y="143" fill="#D6E3F0" font-size="12">2 плотина (трапеция, грунт+камень)</text>
+<text x="614" y="162" fill="#D6E3F0" font-size="12">3 глиняный замок (30–50 см)</text>
+<text x="614" y="181" fill="#D6E3F0" font-size="12">4 водозабор с решёткой</text>
+<text x="614" y="200" fill="#D6E3F0" font-size="12">5 шлюз-шибер со штоком</text>
+<text x="614" y="219" fill="#D6E3F0" font-size="12">6 лоток на эстакаде, i=5–20 мм/м</text>
+<text x="614" y="238" fill="#D6E3F0" font-size="12">7 выпуск к колесу</text>
+
+<rect x="600" y="556" width="336" height="60" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="578" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-01</text>
+<text x="614" y="598" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Sluice, Flume, Micro hydro)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm02">
+  <div class="asm-head"><span class="asm-title">07-02 · Нижнебойное колесо</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw702" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid702" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+<pattern id="water702" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 q3 -3 6 0 t6 0" fill="none" stroke="#2e5d8a" stroke-width="1.2"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid702)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-02 · НИЖНЕБОЙНОЕ КОЛЕСО (Понсле)</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">вид сбоку · масштаб: 1 м = 100 px · для малых напоров ≤1,5 м, КПД 50–70% (изогнутые лопасти)</text>
+
+<g class="asm-step" data-n="1" data-name="Русло и поток" data-note="Река течёт слева. Нижнебойное колесо работает кинетикой потока: скорость воды толкает лопасти. Быстрая узкая протока лучше широкой и ленивой.">
+<rect x="0" y="430" width="960" height="110" fill="url(#water702)" opacity="0.75"/>
+<path d="M0 430 H960" stroke="#4d9fe8" stroke-width="2"/>
+<path d="M60 470 h60 M150 500 h60 M240 465 h60" stroke="#4d9fe8" stroke-width="2" marker-end="url(#arw702)"/>
+<path d="M0 540 H960" stroke="#8fa6bf" stroke-width="2.5"/>
+<rect x="0" y="540" width="960" height="26" fill="#152a44"/>
+<text x="70" y="462" fill="#4d9fe8" font-size="13">v потока 1–2,5 м/с</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Щит-регулятор" data-note="Подъёмный щит перед колесом ускоряет и направляет поток в зону лопастей, а в паводок отводит лишнее. Зазоры — смолой.">
+<path d="M300 430 L330 494" stroke="#9a6b3f" stroke-width="10"/>
+<path d="M300 430 L330 494" stroke="#D6E3F0" stroke-width="2" fill="none"/>
+<path d="M308 400 V436" stroke="#D6E3F0" stroke-width="3"/>
+<circle cx="308" cy="394" r="6" fill="#F5D547"/>
+<text x="252" y="386" fill="#c99b6a" font-size="12">щит (штока нет — рычаг)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Обод и изогнутые лопасти" data-note="Лопасти — дуги, вогнутые к потоку (радиус ≈ R колеса): вода давит на вогнутость, а не скользит по плоскости. Плоские лопасти дают 20–30%, изогнутые — 50–70%. Доски внахлёст, крепление к двум ободам.">
+<circle cx="560" cy="410" r="150" fill="none" stroke="#D6E3F0" stroke-width="4"/>
+<circle cx="560" cy="410" r="132" fill="none" stroke="#8fa6bf" stroke-width="2.5"/>
+<g fill="none" stroke="#c99b6a" stroke-width="7">
+<path d="M560 260 q22 8 30 30"/>
+<path d="M666 304 q12 20 2 40"/>
+<path d="M710 410 q-8 22 -30 30"/>
+<path d="M666 516 q-20 12 -40 2"/>
+<path d="M560 560 q-22 -8 -30 -30"/>
+<path d="M454 516 q-12 -20 -2 -40"/>
+<path d="M410 410 q8 -22 30 -30"/>
+<path d="M454 304 q20 -12 40 -2"/>
+</g>
+<g stroke="#5c4326" stroke-width="5">
+<path d="M560 410 L560 278 M560 410 L653 317 M560 410 L692 410 M560 410 L653 503 M560 410 L560 542 M560 410 L467 503 M560 410 L428 410 M560 410 L467 317"/>
+</g>
+<path d="M600 250 a150 150 0 0 1 90 55" fill="none" stroke="#F5D547" stroke-width="2.5" marker-end="url(#arw702)"/>
+<text x="640" y="240" fill="#F5D547" font-size="12">вращение</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Вал с цапфами" data-note="Вал — прямое бревно твёрдой породы; на концах железные цапфы (обручи+наварка или готовые со свалки). Цапфа круглая и гладкая: она живёт в подшипнике годами.">
+<circle cx="560" cy="410" r="26" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3"/>
+<path d="M560 410 H250 M560 410 H880" stroke="#9a6b3f" stroke-width="0" fill="none"/>
+<rect x="248" y="402" width="624" height="16" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2" rx="6"/>
+<rect x="248" y="402" width="56" height="16" fill="#93B5CF" stroke="#D6E3F0" stroke-width="1.5" rx="4"/>
+<rect x="820" y="402" width="52" height="16" fill="#93B5CF" stroke="#D6E3F0" stroke-width="1.5" rx="4"/>
+<text x="240" y="442" fill="#93B5CF" font-size="12">цапфа (железо)</text>
+<text x="790" y="442" fill="#93B5CF" font-size="12">цапфа → к передаче</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Подшипниковые опоры" data-note="Деревянные подушки (дуб/граб) с салом в ложе. Проверяй рукой раз в день: горячо — мажь чаще, ровняй соосность. 90% поломок мельниц — валы, не колёса.">
+<path d="M232 430 h96 v56 h-96 Z" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M798 430 h96 v56 h-96 Z" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M232 540 h96 M798 540 h96" stroke="#8fa6bf" stroke-width="3"/>
+<text x="228" y="516" fill="#8fa6bf" font-size="12">подушка+сало</text>
+<text x="796" y="516" fill="#8fa6bf" font-size="12">подушка+сало</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Фартук (отводной лоток)" data-note="Доска-фартук огибает колесо снизу с зазором ≤2 см: вода не проскакивает под лопастями впустую. Зазор больше — минус КПД; впритирку — трение при разбухании дерева.">
+<path d="M420 516 A150 150 0 0 0 700 516" fill="none" stroke="#9a6b3f" stroke-width="9"/>
+<path d="M420 516 A150 150 0 0 0 700 516" fill="none" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M706 528 h40" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw702)" marker-end="url(#arw702)"/>
+<text x="640" y="580" fill="#F5D547" font-size="12">зазор ≤2 см</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Отбор мощности" data-note="На валу — цевочное колесо или шкив: дальше шестерни/ремень повышают обороты (чертежи 07-04, 07-05). Колесо даёт 15–30 об/мин, жерновам нужно 90–120.">
+<circle cx="880" cy="410" r="40" fill="none" stroke="#c99b6a" stroke-width="5"/>
+<circle cx="880" cy="410" r="8" fill="#93B5CF"/>
+<text x="836" y="352" fill="#c99b6a" font-size="12">шкив/цевочное колесо</text>
+</g>
+
+<g class="dim-layer">
+<path d="M380 260 H470" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw702)" marker-end="url(#arw702)"/>
+<text x="366" y="250" fill="#F5D547" font-size="14" font-weight="bold">D = 2–3 м</text>
+<path d="M336 430 V540" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw702)" marker-end="url(#arw702)"/>
+<text x="200" y="590" fill="#F5D547" font-size="12">погружение 0,3–0,6 м (⅙–¼ D)</text>
+<path d="M560 170 V120" stroke="#F5D547" stroke-width="1"/>
+<text x="470" y="112" fill="#F5D547" font-size="12">скорость обода v = π·D·n/60 ≈ 1,5–3 м/с</text>
+</g>
+
+<rect x="24" y="80" width="300" height="176" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="38" y="102" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="38" y="124" fill="#D6E3F0" font-size="12">1 русло, поток v=1–2,5 м/с</text>
+<text x="38" y="143" fill="#D6E3F0" font-size="12">2 щит-регулятор потока</text>
+<text x="38" y="162" fill="#D6E3F0" font-size="12">3 обод + изогнутые лопасти (8–12)</text>
+<text x="38" y="181" fill="#D6E3F0" font-size="12">4 вал с железными цапфами</text>
+<text x="38" y="200" fill="#D6E3F0" font-size="12">5 подшипниковые подушки (сало)</text>
+<text x="38" y="219" fill="#D6E3F0" font-size="12">6 фартук, зазор ≤2 см</text>
+<text x="38" y="238" fill="#D6E3F0" font-size="12">7 шкив/цевочное колесо отбора</text>
+
+<rect x="600" y="556" width="336" height="60" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="578" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-02</text>
+<text x="614" y="598" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Water wheel, Micro hydro)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm03">
+  <div class="asm-head"><span class="asm-title">07-03 · Верхнебойное колесо</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw703" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid703" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+<pattern id="water703" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 q3 -3 6 0 t6 0" fill="none" stroke="#2e5d8a" stroke-width="1.2"/></pattern>
+<g id="bkt703"><path d="M620 170 L620 214 L586 194" fill="none" stroke="#c99b6a" stroke-width="7"/></g>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid703)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-03 · ВЕРХНЕБОЙНОЕ КОЛЕСО — чемпион (КПД 80–90%)</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">вид сбоку + сечение ковша · масштаб: 1 м = 100 px · работает ВЕСОМ воды в ковшах</text>
+
+<g class="asm-step" data-n="1" data-name="Подводящий лоток" data-note="Лоток из 07-01 подводит воду к верху колеса. Конец лотка — над колесом, срез ровный: струя льётся в ковши без брызг.">
+<path d="M40 110 L470 152 L470 184 L40 142 Z" fill="#5c4326" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M42 120 L468 162" stroke="#4d9fe8" stroke-width="3" stroke-dasharray="9 5"/>
+<text x="60" y="102" fill="#8fa6bf" font-size="12">лоток (уклон 5–20 мм/м)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Затвор подачи" data-note="Шибер на конце лотка: открывает/перекрывает воду. Полный ход — ковши наполняются на ⅔–¾; больше — вода плещет мимо, меньше — теряешь мощность.">
+<rect x="452" y="132" width="12" height="56" fill="#9a6b3f" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M458 132 V96" stroke="#D6E3F0" stroke-width="3"/>
+<circle cx="458" cy="90" r="6" fill="#F5D547"/>
+<path d="M472 186 q26 22 40 44" stroke="#4d9fe8" stroke-width="4" fill="none" marker-end="url(#arw703)"/>
+<text x="492" y="176" fill="#4d9fe8" font-size="12">струя в ковши</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Ободы и спицы" data-note="Два обода (передний/задний) из дуба или лиственницы, между ними — 10–16 спиц с клиньями. Ободы стянуты поперечинами-ковшами: колесо = единая жёсткая корзина.">
+<circle cx="620" cy="340" r="170" fill="none" stroke="#D6E3F0" stroke-width="4"/>
+<circle cx="620" cy="340" r="150" fill="none" stroke="#8fa6bf" stroke-width="2.5"/>
+<g stroke="#5c4326" stroke-width="6">
+<path d="M620 340 L620 180 M620 340 L733 227 M620 340 L780 340 M620 340 L733 453 M620 340 L620 500 M620 340 L507 453 M620 340 L460 340 M620 340 L507 227"/>
+</g>
+<circle cx="620" cy="340" r="30" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3"/>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Ковши (ведра по ободу)" data-note="Ковши из досок внахлёст, щели — смола/воск/береста. Шаг ковшей 30–40 см по ободу. Вода держится в ковше почти до самого низа: в этом весь секрет 80–90% КПД.">
+<use href="#bkt703"/>
+<use href="#bkt703" transform="rotate(30 620 340)"/>
+<use href="#bkt703" transform="rotate(60 620 340)"/>
+<use href="#bkt703" transform="rotate(90 620 340)"/>
+<use href="#bkt703" transform="rotate(120 620 340)"/>
+<use href="#bkt703" transform="rotate(150 620 340)"/>
+<use href="#bkt703" transform="rotate(180 620 340)"/>
+<use href="#bkt703" transform="rotate(210 620 340)"/>
+<use href="#bkt703" transform="rotate(240 620 340)"/>
+<use href="#bkt703" transform="rotate(270 620 340)"/>
+<use href="#bkt703" transform="rotate(300 620 340)"/>
+<use href="#bkt703" transform="rotate(330 620 340)"/>
+<text x="700" y="140" fill="#c99b6a" font-size="12">ковши, шаг 30–40 см</text>
+<path d="M430 250 a170 170 0 0 0 -14 130" fill="none" stroke="#F5D547" stroke-width="2.5" marker-end="url(#arw703)"/>
+<text x="330" y="230" fill="#F5D547" font-size="12">вращение</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Вал и цапфы" data-note="Вал — бревно Ø25–35 см, сухой дуб; цапфы железные. Со стороны отбора мощности — цевочное колесо или шкив (07-04/07-05).">
+<rect x="200" y="332" width="740" height="16" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2" rx="6"/>
+<rect x="200" y="332" width="60" height="16" fill="#93B5CF" stroke="#D6E3F0" stroke-width="1.5" rx="4"/>
+<text x="196" y="372" fill="#93B5CF" font-size="12">цапфа</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Опоры (подушки)" data-note="Каменные или дубовые подушки по обе стороны. Смазка салом каждые 1–2 недели; пыль+сало=абразив — ставь пыльник из кожи/войлока.">
+<path d="M216 348 h96 v112 h-96 Z" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M820 348 h96 v112 h-96 Z" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<text x="216" y="482" fill="#8fa6bf" font-size="12">камень/дуб + сало</text>
+<text x="820" y="482" fill="#8fa6bf" font-size="12">камень/дуб + сало</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Слив (хвостовой лоток)" data-note="Опустевшие ковши выливают воду НИЖЕ уровня нижнего бьефа: иначе колесо стоит в воде и тормозит само себя. Зазор слива ≥15–20 см.">
+<rect x="460" y="540" width="500" height="30" fill="url(#water703)" opacity="0.6"/>
+<path d="M460 540 H960" stroke="#4d9fe8" stroke-width="1.5"/>
+<path d="M540 508 q6 20 2 30" stroke="#4d9fe8" stroke-width="3" fill="none" marker-end="url(#arw703)"/>
+<text x="600" y="590" fill="#4d9fe8" font-size="12">вода уходит свободно, без подпора</text>
+</g>
+
+<g class="asm-step" data-n="8" data-name="Сечение ковша (узел А)" data-note="Задняя доска — радиально, передняя — под 40–50° к радиусу («губа»). Такая форма держит воду на спуске до низа и легко опорожняется. Глубина ковша ≈ шагу.">
+<rect x="40" y="300" width="250" height="230" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="56" y="324" fill="#F5D547" font-size="12" font-weight="bold">УЗЕЛ А · ковш, сечение</text>
+<path d="M110 360 A120 120 0 0 1 240 360" fill="none" stroke="#8fa6bf" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M120 360 L120 470" stroke="#c99b6a" stroke-width="6"/>
+<path d="M120 470 L225 470" stroke="#c99b6a" stroke-width="6"/>
+<path d="M225 470 L240 368" stroke="#c99b6a" stroke-width="6"/>
+<path d="M170 495 A60 60 0 0 0 238 428" fill="none" stroke="#F5D547" stroke-width="1.2" marker-end="url(#arw703)"/>
+<text x="176" y="514" fill="#F5D547" font-size="11">40–50°</text>
+<text x="96" y="420" fill="#8fa6bf" font-size="11" transform="rotate(-90 96 420)">задняя дс.</text>
+<text x="252" y="420" fill="#8fa6bf" font-size="11" transform="rotate(-90 252 420)">губа</text>
+<path d="M130 452 h80" stroke="#4d9fe8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="132" y="444" fill="#4d9fe8" font-size="11">вода</text>
+</g>
+
+<g class="dim-layer">
+<path d="M410 120 V540" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw703)" marker-end="url(#arw703)"/>
+<path d="M400 120 H420 M400 540 H420" stroke="#F5D547" stroke-width="1.2"/>
+<text x="300" y="102" fill="#F5D547" font-size="12">напор H = 3 м → D ≈ 2,6–2,8 м</text>
+<path d="M810 170 V510" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw703)" marker-end="url(#arw703)"/>
+<text x="820" y="330" fill="#F5D547" font-size="14" font-weight="bold">D = 2,8 м</text>
+<text x="820" y="348" fill="#F5D547" font-size="11">(D = H − 0,3…0,5 м)</text>
+<path d="M540 508 V540" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw703)" marker-end="url(#arw703)"/>
+<text x="470" y="528" fill="#F5D547" font-size="11">≥15–20 см</text>
+<text x="40" y="606" fill="#F5D547" font-size="12">n = 60·v/(π·D); v обода 1–2 м/с → 7–14 об/мин</text>
+</g>
+
+<rect x="40" y="80" width="300" height="196" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="54" y="102" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="54" y="124" fill="#D6E3F0" font-size="12">1 подводящий лоток</text>
+<text x="54" y="143" fill="#D6E3F0" font-size="12">2 затвор (шибер) подачи</text>
+<text x="54" y="162" fill="#D6E3F0" font-size="12">3 ободы + спицы (10–16)</text>
+<text x="54" y="181" fill="#D6E3F0" font-size="12">4 ковши, шаг 30–40 см</text>
+<text x="54" y="200" fill="#D6E3F0" font-size="12">5 вал с цапфами</text>
+<text x="54" y="219" fill="#D6E3F0" font-size="12">6 опоры-подушки (сало)</text>
+<text x="54" y="238" fill="#D6E3F0" font-size="12">7 слив без подпора</text>
+<text x="54" y="257" fill="#D6E3F0" font-size="12">8 узел А: сечение ковша</text>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-03</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Water wheel), Смитон 1752</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawB" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга II: от силы к оборотам</h2>
+  <p class="lead">Колесо даёт силу на малых оборотах, станкам и генератору нужны обороты: шестерни, ремни, подшипники — три кита передачи. Печатная версия со всеми размерами и таблицами позиций — в <a href="./07-energiya-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm04">
+  <div class="asm-head"><span class="asm-title">07-04 · Деревянные шестерни</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw704" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid704" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+<g id="cog704"><rect x="292" y="128" width="16" height="34" rx="4" fill="#c99b6a" stroke="#D6E3F0" stroke-width="1.5"/></g>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid704)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-04 · ДЕРЕВЯННЫЕ ШЕСТЕРНИ: торцевое колесо + цевочная шестерня</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">так передавали мощность 800 лет · съёмные зубья и цевки = дешёвый износ вместо поломки</text>
+
+<g class="asm-step" data-n="1" data-name="Торцевое колесо (обод)" data-note="Обод из дуба/граба на валу колеса (ось горизонтальна). Собирается из сегментов на шипах и клиньях, стянут железными обручами.">
+<circle cx="300" cy="300" r="140" fill="none" stroke="#D6E3F0" stroke-width="14"/>
+<circle cx="300" cy="300" r="26" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3"/>
+<g stroke="#5c4326" stroke-width="6">
+<path d="M300 300 L300 172 M300 300 L390 210 M300 300 L428 300 M300 300 L390 390 M300 300 L300 428 M300 300 L210 390 M300 300 L172 300 M300 300 L210 210"/>
+</g>
+<text x="180" y="470" fill="#8fa6bf" font-size="12">обод на валу колеса (ось ⊥ листу)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Съёмные зубья-кулаки" data-note="Зубья — отдельные бруски твёрдой породы, вставлены в гнёзда обода и заклинены. Стерлись/сломались — выколотил и поставил новый за час, колесо целое. Шаг зуба 80–120 мм.">
+<use href="#cog704"/>
+<use href="#cog704" transform="rotate(30 300 300)"/>
+<use href="#cog704" transform="rotate(60 300 300)"/>
+<use href="#cog704" transform="rotate(90 300 300)"/>
+<use href="#cog704" transform="rotate(120 300 300)"/>
+<use href="#cog704" transform="rotate(150 300 300)"/>
+<use href="#cog704" transform="rotate(180 300 300)"/>
+<use href="#cog704" transform="rotate(210 300 300)"/>
+<use href="#cog704" transform="rotate(240 300 300)"/>
+<use href="#cog704" transform="rotate(270 300 300)"/>
+<use href="#cog704" transform="rotate(300 300 300)"/>
+<use href="#cog704" transform="rotate(330 300 300)"/>
+<text x="120" y="120" fill="#c99b6a" font-size="12">зубья съёмные, шаг 80–120 мм</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Цевочная шестерня (лантерн)" data-note="Два диска, соединённые круглыми стержнями-цевками: зубья колеса входят МЕЖДУ цевками и крутят её. Ось цевочной — вертикальна, вниз к жерновам.">
+<ellipse cx="620" cy="210" rx="70" ry="16" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<ellipse cx="620" cy="390" rx="70" ry="16" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<g stroke="#c99b6a" stroke-width="9">
+<path d="M556 214 V386 M588 220 V382 M620 222 V380 M652 220 V382 M684 214 V386"/>
+</g>
+<text x="700" y="300" fill="#c99b6a" font-size="12">цевки Ø40–60 мм</text>
+<text x="700" y="318" fill="#c99b6a" font-size="12">(граб, дуб)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Зацепление" data-note="Зуб колеса входит в промежуток между цевками. Зазор (люфт) 5–10 мм: впритык — клинит и трёт, много — стучит. Смазка — сало на зубья.">
+<path d="M440 300 H552" stroke="#F5D547" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M470 268 a40 40 0 0 1 0 64" fill="none" stroke="#F5D547" stroke-width="2" marker-end="url(#arw704)"/>
+<text x="452" y="252" fill="#F5D547" font-size="12">зацеп + сало</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Вертикальный вал (веретено)" data-note="От цевочной шестерни вниз — веретено к жерновам. Верхняя цапфа в диске шестерни, нижняя — в подпятнике у пола.">
+<rect x="612" y="398" width="16" height="150" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2"/>
+<text x="640" y="470" fill="#8fa6bf" font-size="12">веретено</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Обручи (стяжки)" data-note="Железные обручи на дисках цевочной и на ободе колеса: дерево сохнет и трескается — обруч держит конструкцию в сборе.">
+<ellipse cx="620" cy="210" rx="70" ry="16" fill="none" stroke="#93B5CF" stroke-width="2" stroke-dasharray="10 6"/>
+<ellipse cx="620" cy="390" rx="70" ry="16" fill="none" stroke="#93B5CF" stroke-width="2" stroke-dasharray="10 6"/>
+<text x="480" y="180" fill="#93B5CF" font-size="12">обручи</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Жернова" data-note="Бегун (верхний, крутится) над лежнем (неподвижный). Зазор — по помолу: мука тоньше = зазор меньше. Веретено входит в бегун железным пальцем.">
+<ellipse cx="620" cy="560" rx="110" ry="22" fill="#3d4f63" stroke="#D6E3F0" stroke-width="2.5"/>
+<ellipse cx="620" cy="588" rx="110" ry="22" fill="#2a3b52" stroke="#8fa6bf" stroke-width="2.5"/>
+<text x="740" y="560" fill="#D6E3F0" font-size="12">бегун</text>
+<text x="740" y="592" fill="#8fa6bf" font-size="12">лежень</text>
+</g>
+
+<g class="dim-layer">
+<path d="M300 128 V100 H620 V194" stroke="#F5D547" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="330" y="92" fill="#F5D547" font-size="13" font-weight="bold">i = Z колеса / N цевок</text>
+<text x="330" y="110" fill="#F5D547" font-size="12">пример: 48 / 11 ≈ 4,4 → вал 10 об/мин → веретено 44 об/мин</text>
+<path d="M140 300 H160" stroke="#F5D547" stroke-width="1.2"/>
+<path d="M150 160 V440" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw704)" marker-end="url(#arw704)"/>
+<text x="60" y="300" fill="#F5D547" font-size="12">Ø колеса 1,2–2 м</text>
+<text x="480" y="620" fill="#F5D547" font-size="12">люфт зацепления 5–10 мм · смазка салом раз в неделю</text>
+</g>
+
+<rect x="40" y="80" width="0" height="0" fill="none"/>
+<rect x="620" y="60" width="316" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="82" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="634" y="104" fill="#D6E3F0" font-size="12">1 обод торцевого колеса</text>
+<text x="634" y="123" fill="#D6E3F0" font-size="12">2 съёмные зубья-кулаки</text>
+<text x="634" y="142" fill="#D6E3F0" font-size="12">3 цевочная шестерня (диски+цевки)</text>
+<text x="634" y="161" fill="#D6E3F0" font-size="12">4 зацепление (люфт 5–10 мм)</text>
+<text x="634" y="180" fill="#D6E3F0" font-size="12">5 веретено · 6 обручи · 7 жернова</text>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-04</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Mill machinery, Lantern gear)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm05">
+  <div class="asm-head"><span class="asm-title">07-05 · Ременная передача</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw705" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid705" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid705)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-05 · РЕМЕННАЯ ПЕРЕДАЧА: две ступени ×10 = ×100 оборотов</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">колесо 10 об/мин → генератор 1000 об/мин · кожа/ткань вместо шестерён — проще и тише</text>
+
+<g class="asm-step" data-n="1" data-name="Ведущий шкив D1" data-note="Деревянный шкив Ø1500 мм на валу колеса: два диска, обод с лёгкой бочкообразностью (ремень держится по центру).">
+<circle cx="150" cy="300" r="100" fill="#2a3b52" stroke="#D6E3F0" stroke-width="4"/>
+<circle cx="150" cy="300" r="12" fill="#93B5CF"/>
+<text x="96" y="430" fill="#8fa6bf" font-size="12">шкив D1=1500, n1=10 об/мин</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Ремень 1 (кожа)" data-note="Кожаный ремень 3–5 мм, сшит в кольцо (шерстью к шкиву — меньше скользит). Натяжение: провис 10–15 мм на метр пролёта, не больше — убьёшь подшипники.">
+<path d="M150 200 H400" stroke="#c99b6a" stroke-width="7"/>
+<path d="M150 400 H400" stroke="#c99b6a" stroke-width="7"/>
+<path d="M150 200 a100 100 0 0 0 0 200" fill="none" stroke="#c99b6a" stroke-width="7"/>
+<path d="M400 280 a20 20 0 0 0 0 40" fill="none" stroke="#c99b6a" stroke-width="7"/>
+<text x="200" y="188" fill="#c99b6a" font-size="12">кожа 3–5 мм, сшита</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Промежуточный вал: D2 + D3" data-note="На одном валу два шкива: малый D2=150 принимает ремень 1 (ступень ×10), большой D3=1000 отдаёт ремень 2. Вал на двух подушках (07-06).">
+<circle cx="400" cy="300" r="20" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3"/>
+<circle cx="500" cy="300" r="66" fill="#2a3b52" stroke="#D6E3F0" stroke-width="4"/>
+<rect x="400" y="294" width="100" height="12" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="1.5"/>
+<path d="M360 340 v60 M540 340 v60" stroke="#8fa6bf" stroke-width="6"/>
+<text x="330" y="430" fill="#8fa6bf" font-size="12">D2=150 · D3=1000 · n2=n3=100 об/мин</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Ремень 2" data-note="Вторая ступень ×10: с D3=1000 на D4=100. Итого ×100: 10 → 1000 об/мин. Скорость ремня v = π·D·n/60 ≤ 15–20 м/с — быстрее кожа греется и тянется.">
+<path d="M500 234 H700" stroke="#c99b6a" stroke-width="6"/>
+<path d="M500 366 H700" stroke="#c99b6a" stroke-width="6"/>
+<path d="M500 234 a66 66 0 0 0 0 132" fill="none" stroke="#c99b6a" stroke-width="6"/>
+<path d="M700 286 a14 14 0 0 0 0 28" fill="none" stroke="#c99b6a" stroke-width="6"/>
+<text x="560" y="222" fill="#c99b6a" font-size="12">ремень 2</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Шкив D4 + генератор" data-note="Малый шкив на валу автогенератора или самодельного аксиального (07-08). Генератор на салазках: сдвинул салазки — натянул ремень.">
+<circle cx="700" cy="300" r="14" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3"/>
+<rect x="740" y="262" width="140" height="76" rx="8" fill="#2a3b52" stroke="#F5D547" stroke-width="2.5"/>
+<text x="760" y="296" fill="#F5D547" font-size="13">генератор</text>
+<text x="760" y="316" fill="#F5D547" font-size="11">n4 ≈ 1000 об/мин</text>
+<rect x="730" y="346" width="160" height="14" fill="#3d4f63" stroke="#8fa6bf" stroke-width="1.5"/>
+<text x="730" y="380" fill="#8fa6bf" font-size="12">салазки (натяжение сдвигом)</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Натяжной ролик" data-note="Если салазок нет — ролик-ленивец давит на холостую ветвь ремня 1. Давит СНАРУЖИ петли, ближе к малому шкиву: увеличивает угол обхвата.">
+<circle cx="300" cy="416" r="18" fill="#3d4f63" stroke="#F5D547" stroke-width="2.5"/>
+<path d="M300 434 v40" stroke="#F5D547" stroke-width="3"/>
+<text x="240" y="496" fill="#F5D547" font-size="12">ролик-ленивец</text>
+</g>
+
+<g class="dim-layer">
+<path d="M150 176 V150 H700 V270" stroke="#F5D547" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="240" y="140" fill="#F5D547" font-size="13" font-weight="bold">i ступени = D большого / D малого</text>
+<text x="240" y="160" fill="#F5D547" font-size="12">i общ = (1500/150)·(1000/100) = 100</text>
+<path d="M60 300 H80" stroke="#F5D547" stroke-width="1.2"/>
+<path d="M70 200 V400" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw705)" marker-end="url(#arw705)"/>
+<text x="40" y="520" fill="#F5D547" font-size="12">угол обхвата ≥150°</text>
+<text x="40" y="540" fill="#F5D547" font-size="12">провис 10–15 мм/м пролёта</text>
+<text x="40" y="560" fill="#F5D547" font-size="12">v ремня ≤ 15–20 м/с</text>
+</g>
+
+<rect x="620" y="60" width="316" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="82" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="634" y="104" fill="#D6E3F0" font-size="12">1 шкив D1=1500 (вал колеса)</text>
+<text x="634" y="123" fill="#D6E3F0" font-size="12">2 ремень 1 (кожа, сшит)</text>
+<text x="634" y="142" fill="#D6E3F0" font-size="12">3 промвал: D2=150 + D3=1000</text>
+<text x="634" y="161" fill="#D6E3F0" font-size="12">4 ремень 2</text>
+<text x="634" y="180" fill="#D6E3F0" font-size="12">5 D4=100 + генератор · 6 ролик</text>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-05</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Belt drive, Mill machinery)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm06">
+  <div class="asm-head"><span class="asm-title">07-06 · Вал и подшипник</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw706" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid706" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid706)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-06 · ВАЛ И ПОДШИПНИК: где умирают мельницы</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">вид сбоку + разрез А-А · 90% поломок исторических мельниц — валы и опоры, а не колёса</text>
+
+<g class="asm-step" data-n="1" data-name="Вал (бревно)" data-note="Сухой дуб/лиственница Ø25–35 см, протёсанный до круга в зоне опор. Бьёт (эксцентриситет) >2 мм на метр — вибрация съест подшипник за сезон.">
+<rect x="60" y="280" width="420" height="40" rx="18" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2.5"/>
+<text x="120" y="268" fill="#8fa6bf" font-size="12">вал, сухой дуб Ø25–35 см</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Цапфа (железная шейка)" data-note="Конец вала обжат обручем с приваренной круглой шейкой Ø60–100 мм (или готовая цапфа со свалки). Круглая и гладкая поверхность = единственное место трения.">
+<rect x="480" y="290" width="130" height="20" rx="9" fill="#93B5CF" stroke="#D6E3F0" stroke-width="2"/>
+<text x="470" y="268" fill="#93B5CF" font-size="12">цапфа Ø60–100 мм</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Подушка подшипника" data-note="Брусок дуба/граба (в идеале бакаут) с полукруглым ложем под цапфу. Дерево по железу + сало = подшипник скольжения, который чинится топором.">
+<path d="M470 310 h170 v100 h-170 Z" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M480 310 a60 24 0 0 0 120 0" fill="#0B1B2E" stroke="#D6E3F0" stroke-width="2"/>
+<text x="470" y="436" fill="#8fa6bf" font-size="12">подушка (дуб/бакаут)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Карман смазки (сало)" data-note="Канавка над цапвой с войлочным фитилём в сало. Смазка раз в 1–2 недели; тест рукой: терпишь — нормально, обжигает (>60 °C) — стоп, мажь и ровняй.">
+<path d="M520 282 q20 -14 40 0" fill="none" stroke="#F5D547" stroke-width="4"/>
+<circle cx="540" cy="270" r="7" fill="#F5D547"/>
+<text x="560" y="252" fill="#F5D547" font-size="12">сало + фитиль</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Клинья регулировки" data-note="Подушка стоит на двух клиньях: выбил/забил — поднял/опустил вал. Компенсирует износ ложа и выставляет соосность. Соосность двух опор: ±2 мм на метр, иначе цапфа работает краем.">
+<path d="M470 410 l85 24 l-85 0 Z" fill="#9a6b3f" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M640 410 l-85 24 l85 0 Z" fill="#9a6b3f" stroke="#D6E3F0" stroke-width="2"/>
+<text x="470" y="462" fill="#c99b6a" font-size="12">клинья (износ/соосность)</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Постель (фундамент)" data-note="Массивная балка или каменная плита: опора не должна играть. Играет опора — разбивает ложе за месяцы.">
+<rect x="440" y="434" width="230" height="34" fill="#3d4f63" stroke="#8fa6bf" stroke-width="2"/>
+<rect x="420" y="468" width="270" height="26" fill="#152a44" stroke="#8fa6bf" stroke-width="1.5"/>
+<text x="440" y="520" fill="#8fa6bf" font-size="12">постель: балка/плита, без люфта</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Пыльник" data-note="Кожаный/войлочный чехол над цапвой: пыль + сало = абразивная паста, которая стачивает шейку как наждак.">
+<path d="M486 288 q54 -34 108 0" fill="none" stroke="#c99b6a" stroke-width="5" stroke-dasharray="12 6"/>
+<text x="620" y="240" fill="#c99b6a" font-size="12">пыльник (кожа/войлок)</text>
+</g>
+
+<g class="asm-step" data-n="8" data-name="Разрез А-А" data-note="Смотри сверху по оси вала: цапфа в полукруглом ложе, по бокам зазоры 1–2 мм на тепловое расширение, сверху фитиль с салом.">
+<rect x="700" y="120" width="230" height="230" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="716" y="144" fill="#F5D547" font-size="12" font-weight="bold">РАЗРЕЗ А-А</text>
+<rect x="730" y="200" width="170" height="110" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M760 200 a55 40 0 0 0 110 0" fill="#0B1B2E" stroke="#D6E3F0" stroke-width="2"/>
+<circle cx="815" cy="212" r="26" fill="#93B5CF" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M795 178 q20 -12 40 0" fill="none" stroke="#F5D547" stroke-width="4"/>
+<path d="M760 214 h-14 M870 214 h14" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw706)" marker-end="url(#arw706)"/>
+<text x="716" y="330" fill="#F5D547" font-size="11">зазоры 1–2 мм на тепло</text>
+</g>
+
+<g class="dim-layer">
+<path d="M480 240 H610" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw706)" marker-end="url(#arw706)"/>
+<text x="486" y="230" fill="#F5D547" font-size="12">длина шейки 100–130 мм</text>
+<text x="60" y="580" fill="#F5D547" font-size="12">биение вала ≤2 мм/м · соосность опор ±2 мм/м · смазка раз в 1–2 недели</text>
+<text x="60" y="600" fill="#F5D547" font-size="12">тест рукой: терпишь = &lt;60 °C = норма</text>
+</g>
+
+<rect x="60" y="80" width="300" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="74" y="102" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="74" y="124" fill="#D6E3F0" font-size="12">1 вал (бревно, сухой дуб)</text>
+<text x="74" y="143" fill="#D6E3F0" font-size="12">2 цапфа железная Ø60–100</text>
+<text x="74" y="162" fill="#D6E3F0" font-size="12">3 подушка с ложем</text>
+<text x="74" y="181" fill="#D6E3F0" font-size="12">4 сало+фитиль · 5 клинья</text>
+<text x="74" y="200" fill="#D6E3F0" font-size="12">6 постель · 7 пыльник · 8 разрез</text>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-06</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Journal bearing, Mill machinery)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawC" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга III: делаем электричество</h2>
+  <p class="lead">Педали и магниты с медью: два пути к первым ваттам поселения. В схемах следи за полярностью и диодом. Печатная версия со всеми размерами и таблицами позиций — в <a href="./07-energiya-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm07">
+  <div class="asm-head"><span class="asm-title">07-07 · Педальная электростанция</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw707" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid707" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid707)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-07 · ПЕДАЛЬНАЯ ЭЛЕКТРОСТАНЦИЯ: 100–150 Вт из велосипеда</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">самая доступная «ТЭС» одного человека · человек устойчиво 75–100 Вт, всплески 300+ Вт</text>
+
+<g class="asm-step" data-n="1" data-name="Велосипед на станке" data-note="Заднее колесо вывешено на станке (рогатины из бруса). Рама привязана, руль зафиксирован. Седло по высоте: нога на нижней педали почти прямая.">
+<circle cx="170" cy="400" r="80" fill="none" stroke="#D6E3F0" stroke-width="4"/>
+<circle cx="170" cy="400" r="6" fill="#93B5CF"/>
+<g stroke="#D6E3F0" stroke-width="8" fill="none"><path d="M170 400 L120 300 L260 300 L170 400 M260 300 L300 400 M120 300 L100 260 M260 300 L280 250"/></g>
+<circle cx="300" cy="400" r="26" fill="none" stroke="#8fa6bf" stroke-width="5"/>
+<path d="M100 480 L140 400 M340 480 L300 400" stroke="#9a6b3f" stroke-width="8"/>
+<path d="M80 480 H360" stroke="#8fa6bf" stroke-width="3"/>
+<text x="80" y="510" fill="#8fa6bf" font-size="12">станок: заднее колесо вывешено</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Привод: ролик или цепь" data-note="Ролик прижат к шине заднего колеса (или звёздочка на спицах). Каденс 60–80 об/мин × передача 2,5–3 = колесо ~200 об/мин.">
+<circle cx="262" cy="452" r="16" fill="#3d4f63" stroke="#F5D547" stroke-width="2.5"/>
+<path d="M262 468 V500" stroke="#F5D547" stroke-width="3"/>
+<text x="200" y="540" fill="#F5D547" font-size="12">ролик прижимной</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Автогенератор" data-note="Генератор со свалки (12 В). Его шкив Ø60 мм против колеса Ø680 мм: передаточное ≈11 → при колесе 200 об/мин генератор ~2200 об/мин — рабочий режим.">
+<rect x="420" y="420" width="120" height="70" rx="10" fill="#2a3b52" stroke="#F5D547" stroke-width="2.5"/>
+<circle cx="420" cy="455" r="18" fill="#3d4f63" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M278 452 H402" stroke="#c99b6a" stroke-width="6"/>
+<text x="430" y="450" fill="#F5D547" font-size="12">генератор</text>
+<text x="430" y="468" fill="#F5D547" font-size="11">12 В, шкив Ø60</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Диод / контроллер заряда" data-note="Генератор даёт переменку: мост из 4 диодов (или готовый регулятор генератора). Без диода батарея ночью разрядится обратно в обмотки.">
+<rect x="600" y="430" width="90" height="50" rx="6" fill="#0d2038" stroke="#93B5CF" stroke-width="2.5"/>
+<path d="M622 455 l14 -10 v20 Z M652 455 l14 -10 v20 Z" fill="#93B5CF"/>
+<path d="M540 455 H600" stroke="#F5D547" stroke-width="3"/>
+<text x="596" y="502" fill="#93B5CF" font-size="12">диодный мост</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Аккумулятор 12 В" data-note="Буфер: педали отдыхают, свет горит. Свинцовый авто-АКБ (07-11). Не разряжать ниже 10,5 В.">
+<rect x="730" y="425" width="80" height="60" rx="6" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M745 425 v-10 M795 425 v-10" stroke="#D6E3F0" stroke-width="4"/>
+<text x="742" y="462" fill="#D6E3F0" font-size="13">АКБ 12В</text>
+<path d="M690 455 H730" stroke="#F5D547" stroke-width="3"/>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Предохранитель" data-note="Между батареей и нагрузкой — всегда. Коротыш педали не почувствуют, а провод раскалится.">
+<rect x="840" y="440" width="40" height="14" rx="4" fill="#0d2038" stroke="#FF7B93" stroke-width="2"/>
+<path d="M846 447 h28" stroke="#FF7B93" stroke-width="2"/>
+<path d="M810 455 H840 M880 447 H910" stroke="#F5D547" stroke-width="3"/>
+<text x="826" y="430" fill="#FF7B93" font-size="12">предохранитель</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Нагрузки 12 В" data-note="LED-лампы, зарядка телефона, радио — весь автопарк 12 В со свалок. LED: 5 Вт = свет как 40-ваттная лампа накаливания.">
+<circle cx="920" cy="447" r="14" fill="#F5D547" opacity="0.9"/>
+<path d="M920 433 l-6 -12 M920 433 l6 -12 M920 433 v-16" stroke="#F5D547" stroke-width="2"/>
+<text x="880" y="500" fill="#F5D547" font-size="12">LED и пр.</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="120" fill="#F5D547" font-size="13" font-weight="bold">РАСЧЁТ ОБОРОТОВ</text>
+<text x="60" y="144" fill="#F5D547" font-size="12">каденс 70 об/мин × передача 2,8 ≈ 200 об/мин колеса</text>
+<text x="60" y="164" fill="#F5D547" font-size="12">× (Ø колеса 680 / Ø шкива 60 ≈ 11) ≈ 2200 об/мин ген.</text>
+<text x="60" y="184" fill="#F5D547" font-size="12">мощность на педалях 100–150 Вт → в АКБ ~80–120 Вт</text>
+<text x="60" y="204" fill="#F5D547" font-size="12">час педалей ≈ 0,1 кВт·ч ≈ 20 ч света на LED 5 Вт</text>
+</g>
+
+<rect x="600" y="80" width="336" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="102" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="614" y="124" fill="#D6E3F0" font-size="12">1 велосипед на станке</text>
+<text x="614" y="143" fill="#D6E3F0" font-size="12">2 прижимной ролик привода</text>
+<text x="614" y="162" fill="#D6E3F0" font-size="12">3 автогенератор (шкив Ø60)</text>
+<text x="614" y="181" fill="#D6E3F0" font-size="12">4 диодный мост / регулятор</text>
+<text x="614" y="200" fill="#D6E3F0" font-size="12">5 АКБ 12 В · 6 предохранитель · 7 нагрузки</text>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-07</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Alternator, Pedal power→Bicycle lighting)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm08">
+  <div class="asm-head"><span class="asm-title">07-08 · Аксиальный генератор</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw708" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid708" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+<g id="mag708"><rect x="168" y="212" width="24" height="12" rx="2" fill="#FF7B93" stroke="#D6E3F0" stroke-width="1"/></g>
+<g id="coil708"><circle cx="480" cy="222" r="20" fill="none" stroke="#F5D547" stroke-width="5"/><circle cx="480" cy="222" r="8" fill="none" stroke="#F5D547" stroke-width="2"/></g>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid708)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-08 · АКСИАЛЬНЫЙ ГЕНЕРАТОР: магниты + медь = ток</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">разнесённый вид · принцип Фарадея: движение магнита мимо катушки рождает ЭДС</text>
+
+<g class="asm-step" data-n="1" data-name="Ротор-диск 1 (сталь)" data-note="Стальной диск 8–10 мм Ø300 мм на валу. Сталь замыкает магнитное поле катушки — без неё магниты работают вхолостую.">
+<circle cx="180" cy="300" r="90" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3"/>
+<circle cx="180" cy="300" r="10" fill="#93B5CF"/>
+<text x="120" y="420" fill="#8fa6bf" font-size="12">ротор 1: сталь 8–10 мм</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Магниты 12 шт, чередуя полюса" data-note="Неодимовые 20×10×5 по окружности, полюса строго ЧЕРЕЗ ОДИН (N-S-N-S). Проверка компасом перед склейкой! Магниты из динамиков и HDD слабее — витков добавь.">
+<use href="#mag708"/>
+<use href="#mag708" transform="rotate(30 180 300)"/>
+<use href="#mag708" transform="rotate(60 180 300)"/>
+<use href="#mag708" transform="rotate(90 180 300)"/>
+<use href="#mag708" transform="rotate(120 180 300)"/>
+<use href="#mag708" transform="rotate(150 180 300)"/>
+<use href="#mag708" transform="rotate(180 180 300)"/>
+<use href="#mag708" transform="rotate(210 180 300)"/>
+<use href="#mag708" transform="rotate(240 180 300)"/>
+<use href="#mag708" transform="rotate(270 180 300)"/>
+<use href="#mag708" transform="rotate(300 180 300)"/>
+<use href="#mag708" transform="rotate(330 180 300)"/>
+<text x="120" y="180" fill="#FF7B93" font-size="12">12 магнитов, N-S-N-S</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Статор: 9 катушек, 3 фазы" data-note="9 катушек по 200–400 витков эмалированного провода 0,5 мм, залиты эпоксидкой в диск. Катушки группами по 3 = фазы A, B, C. Направление намотки чередовать по фазам.">
+<use href="#coil708"/>
+<use href="#coil708" transform="rotate(40 480 300)"/>
+<use href="#coil708" transform="rotate(80 480 300)"/>
+<use href="#coil708" transform="rotate(120 480 300)"/>
+<use href="#coil708" transform="rotate(160 480 300)"/>
+<use href="#coil708" transform="rotate(200 480 300)"/>
+<use href="#coil708" transform="rotate(240 480 300)"/>
+<use href="#coil708" transform="rotate(280 480 300)"/>
+<use href="#coil708" transform="rotate(320 480 300)"/>
+<text x="420" y="420" fill="#F5D547" font-size="12">статор: 9 катушек = 3 фазы</text>
+<text x="420" y="438" fill="#8fa6bf" font-size="11">зазор магнит-катушка ≤2–3 мм</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Ротор-диск 2" data-note="Второй диск с магнитами с обратной стороны катушек: поле идёт сквозь катушку, а не мимо. Полюса диска 2 — напротив противоположных полюсов диска 1.">
+<circle cx="760" cy="300" r="90" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3"/>
+<circle cx="760" cy="300" r="10" fill="#93B5CF"/>
+<use href="#mag708" transform="translate(580 0)"/>
+<use href="#mag708" transform="translate(580 0) rotate(60 180 300)"/>
+<use href="#mag708" transform="translate(580 0) rotate(120 180 300)"/>
+<use href="#mag708" transform="translate(580 0) rotate(180 180 300)"/>
+<use href="#mag708" transform="translate(580 0) rotate(240 180 300)"/>
+<use href="#mag708" transform="translate(580 0) rotate(300 180 300)"/>
+<text x="700" y="420" fill="#8fa6bf" font-size="12">ротор 2 (полюса напротив)</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Вал и подшипники" data-note="Вал Ø12–16 мм, два подшипника со свалки (ступичные). Биение роторов >1 мм убьёт зазор и мощность.">
+<rect x="150" y="294" width="640" height="12" rx="5" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="1.5"/>
+<rect x="90" y="284" width="30" height="32" fill="#3d4f63" stroke="#93B5CF" stroke-width="2"/>
+<rect x="860" y="284" width="30" height="32" fill="#3d4f63" stroke="#93B5CF" stroke-width="2"/>
+<text x="60" y="340" fill="#93B5CF" font-size="12">подшипник</text>
+<text x="840" y="340" fill="#93B5CF" font-size="12">подшипник</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Схема: звезда → мост → АКБ" data-note="Три фазы соединены ЗВЕЗДОЙ (общая точка), затем мост из 6 диодов выпрямляет переменку, дальше контроллер/диод и батарея. Прозвонка: между любыми двумя фазами 3–10 Ом и ОДИНАКОВО.">
+<rect x="600" y="440" width="336" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="462" fill="#F5D547" font-size="12" font-weight="bold">ЭЛЕКТРИЧЕСКАЯ ЧАСТЬ</text>
+<g stroke="#F5D547" stroke-width="2" fill="none">
+<path d="M630 500 h30 M630 530 h30 M630 560 h30"/>
+<path d="M660 500 q20 0 20 30 M660 560 q20 0 20 -30 M680 530 h20"/>
+<path d="M700 530 l16 -12 v24 Z M730 530 l16 -12 v24 Z"/>
+<path d="M700 512 v-14 h60 v14 M700 548 v14 h60 v-14"/>
+<path d="M760 500 h40 M760 560 h40"/>
+<path d="M800 500 v-16 M800 560 v16"/>
+</g>
+<rect x="810" y="506" width="60" height="48" rx="4" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2"/>
+<text x="818" y="534" fill="#D6E3F0" font-size="11">АКБ 12В</text>
+<text x="614" y="580" fill="#8fa6bf" font-size="11">звезда → мост 6 диодов → АКБ</text>
+</g>
+
+<g class="dim-layer">
+<path d="M180 190 V160 H760 V190" stroke="#F5D547" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="330" y="150" fill="#F5D547" font-size="13" font-weight="bold">ЭДС фазы ≈ 4,44 · f · N · Φ</text>
+<text x="330" y="170" fill="#F5D547" font-size="12">f = обороты·пары полюсов/60 · N витков · Φ поток магнита</text>
+<text x="60" y="600" fill="#F5D547" font-size="12">больше витков / сильнее магнит / выше обороты → больше вольт; больше сечение провода → больше ампер</text>
+<text x="60" y="620" fill="#F5D547" font-size="12">практика: лак с концов провода ОБЖЕЧЬ и залудить, иначе контакта нет</text>
+</g>
+
+<rect x="40" y="80" width="270" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="54" y="102" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="54" y="124" fill="#D6E3F0" font-size="12">1 ротор-диск 1 (сталь)</text>
+<text x="54" y="143" fill="#D6E3F0" font-size="12">2 магниты 12 шт N-S-N-S</text>
+<text x="54" y="162" fill="#D6E3F0" font-size="12">3 статор 9 катушек (3 фазы)</text>
+<text x="54" y="181" fill="#D6E3F0" font-size="12">4 ротор-диск 2</text>
+<text x="54" y="200" fill="#D6E3F0" font-size="12">5 вал+подшипники · 6 схема</text>
+
+<rect x="40" y="560" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawD" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга IV: храним электричество</h2>
+  <p class="lead">Три батареи разной сложности: от стопки монет за вечер до свинцового банка на годы. Химия честная: что растворяется, то и работает. Печатная версия со всеми размерами и таблицами позиций — в <a href="./07-energiya-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm09">
+  <div class="asm-head"><span class="asm-title">07-09 · Вольтов столб</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw709" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid709" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid709)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-09 · ВОЛЬТОВ СТОЛБ (1800): первая батарея человечества</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">медь + ткань в рассоле + цинк = 0,76 В на пару · 30 пар ≈ 23 В</text>
+
+<g class="asm-step" data-n="1" data-name="Основание и направляющие" data-note="Доска-основание и три вертикальных прутка: столб из 30+ пар не должен разъехаться. Прутки НЕ касаются дисков (изолируй тканью), иначе коротыш мимо ячеек.">
+<rect x="180" y="520" width="280" height="24" rx="4" fill="#5c4326" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M210 520 V180 M320 520 V180 M430 520 V180" stroke="#8fa6bf" stroke-width="3" stroke-dasharray="2 6"/>
+<text x="180" y="566" fill="#8fa6bf" font-size="12">основание + 3 прутка (изолированы)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Медный диск (катод, +)" data-note="Медная монета/пластина Ø50–70 мм. Медь не растворяется — на ней идут электроны из цепи.">
+<ellipse cx="320" cy="500" rx="90" ry="12" fill="#b06a3a" stroke="#D6E3F0" stroke-width="2"/>
+<text x="430" y="506" fill="#b06a3a" font-size="12">Cu (+)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Ткань в рассоле (электролит)" data-note="Сукно/картон, пропитанное крепким рассолом (или уксусом). ОТЖАТЬ: капает — ячейки замыкаются мимо цепи, столб течёт и дохнет. Сухая ткань = разомкнутая цепь = 0 В.">
+<ellipse cx="320" cy="484" rx="84" ry="9" fill="#2e5d8a" stroke="#4d9fe8" stroke-width="1.5"/>
+<text x="430" y="490" fill="#4d9fe8" font-size="12">ткань+рассол (отжата!)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Цинковый диск (анод, −)" data-note="Оцинкованная шайба/пластина. Цинк РАСТВОРЯЕТСЯ, отдавая электроны в провод: это и есть источник тока. Расходник — меняй истончившиеся.">
+<ellipse cx="320" cy="468" rx="90" ry="12" fill="#93B5CF" stroke="#D6E3F0" stroke-width="2"/>
+<text x="430" y="474" fill="#93B5CF" font-size="12">Zn (−), растворяется</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Столб: 30 пар" data-note="Повтори тройку Cu-ткань-Zn 30 раз: напряжения СКЛАДЫВАЮТСЯ (последовательное соединение). 30 × 0,76 ≈ 23 В. Ток мал (5–30 мА): светодиод, телеграф, опыты — но не мотор.">
+<g>
+<ellipse cx="320" cy="440" rx="90" ry="11" fill="#b06a3a"/>
+<ellipse cx="320" cy="426" rx="84" ry="8" fill="#2e5d8a"/>
+<ellipse cx="320" cy="412" rx="90" ry="11" fill="#93B5CF"/>
+<ellipse cx="320" cy="384" rx="90" ry="11" fill="#b06a3a"/>
+<ellipse cx="320" cy="370" rx="84" ry="8" fill="#2e5d8a"/>
+<ellipse cx="320" cy="356" rx="90" ry="11" fill="#93B5CF"/>
+<ellipse cx="320" cy="328" rx="90" ry="11" fill="#b06a3a"/>
+<ellipse cx="320" cy="314" rx="84" ry="8" fill="#2e5d8a"/>
+<ellipse cx="320" cy="300" rx="90" ry="11" fill="#93B5CF"/>
+<ellipse cx="320" cy="272" rx="90" ry="11" fill="#b06a3a"/>
+<ellipse cx="320" cy="258" rx="84" ry="8" fill="#2e5d8a"/>
+<ellipse cx="320" cy="244" rx="90" ry="11" fill="#93B5CF"/>
+</g>
+<text x="430" y="360" fill="#D6E3F0" font-size="13">×30 пар</text>
+<text x="430" y="380" fill="#D6E3F0" font-size="12">≈ 23 В, 5–30 мА</text>
+<text x="430" y="400" fill="#8fa6bf" font-size="11">R внутр ≈ 0,5–1 Ом/ячейку</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Выводы и нагрузка" data-note="Провод от НИЖНЕЙ меди (+) и ВЕРХНЕГО цинка (−). Проверка: светодиод загорится уже с 3–4 пар; язык щиплет от 0,5 В (не злоупотребляй). Два одинаковых металла в паре = 0 В.">
+<path d="M230 500 q-60 20 -60 60 h60" stroke="#F5D547" stroke-width="3" fill="none"/>
+<path d="M320 232 q0 -40 60 -40 h40" stroke="#F5D547" stroke-width="3" fill="none"/>
+<circle cx="500" cy="192" r="16" fill="#F5D547"/>
+<path d="M500 176 l-8 -14 M500 176 l8 -14 M500 176 v-18" stroke="#F5D547" stroke-width="2"/>
+<path d="M500 208 v40 h-270 v252" stroke="#F5D547" stroke-width="3" fill="none"/>
+<text x="530" y="196" fill="#F5D547" font-size="12">нагрузка (LED/телеграф)</text>
+<text x="530" y="216" fill="#8fa6bf" font-size="11">+ от нижней Cu, − от верхней Zn</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Узел: одна ячейка" data-note="Химия: цинк окисляется (Zn → Zn²⁺ + 2e⁻), электроны уходят в провод; на меди ионы рассола принимают электроны. Разность металлов = разность «жадности» к электронам = напряжение.">
+<rect x="620" y="300" width="316" height="230" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="324" fill="#F5D547" font-size="12" font-weight="bold">ЯЧЕЙКА, РАЗРЕЗ</text>
+<rect x="660" y="440" width="240" height="16" fill="#b06a3a"/>
+<rect x="668" y="418" width="224" height="14" fill="#2e5d8a"/>
+<rect x="660" y="394" width="240" height="16" fill="#93B5CF"/>
+<text x="640" y="476" fill="#b06a3a" font-size="11">Cu: 2H⁺+2e⁻→H₂ (пузырьки)</text>
+<text x="640" y="386" fill="#93B5CF" font-size="11">Zn→Zn²⁺+2e⁻ (растворяется)</text>
+<path d="M780 394 q30 -30 60 -30" stroke="#F5D547" stroke-width="2" fill="none" marker-end="url(#arw709)"/>
+<text x="700" y="356" fill="#F5D547" font-size="11">e⁻ во внешнюю цепь</text>
+<text x="636" y="510" fill="#D6E3F0" font-size="12">0,76 В (рассол) · 1,1 В (купорос,</text>
+<text x="636" y="526" fill="#D6E3F0" font-size="12">элемент Даниэля, чертёж 07-10)</text>
+</g>
+
+<g class="dim-layer">
+<path d="M150 232 V512" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw709)" marker-end="url(#arw709)"/>
+<text x="60" y="220" fill="#F5D547" font-size="12">высота столба</text>
+<text x="60" y="238" fill="#F5D547" font-size="12">30 пар ≈ 0,5 м</text>
+<text x="60" y="600" fill="#F5D547" font-size="12">U столба = N пар × 0,76 В · ток НЕ растёт с числом пар (последовательно!)</text>
+<text x="60" y="620" fill="#F5D547" font-size="12">нужен ток больше — соединяй столбы ПАРАЛЛЕЛЬНО (+ к +, − к −)</text>
+</g>
+
+<rect x="620" y="60" width="316" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="82" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="634" y="104" fill="#D6E3F0" font-size="12">1 основание + прутки</text>
+<text x="634" y="123" fill="#D6E3F0" font-size="12">2 медный диск (+)</text>
+<text x="634" y="142" fill="#D6E3F0" font-size="12">3 ткань в рассоле (отжата)</text>
+<text x="634" y="161" fill="#D6E3F0" font-size="12">4 цинковый диск (−)</text>
+<text x="634" y="180" fill="#D6E3F0" font-size="12">5 столб ×30 · 6 выводы · 7 ячейка</text>
+
+<rect x="620" y="560" width="316" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="579" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-09</text>
+<text x="634" y="597" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Voltaic pile), PMC11033868</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm10">
+  <div class="asm-head"><span class="asm-title">07-10 · Элемент Даниэля</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw710" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid710" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+<pattern id="cuso4" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 h10" stroke="#1f6fb2" stroke-width="1.4"/></pattern>
+<pattern id="znso4" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 h10" stroke="#5b7d99" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid710)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-10 · ЭЛЕМЕНТ ДАНИЭЛЯ: ровные 1,1 В часами</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">разрез · питание телеграфа (модуль 10) · стабильнее вольтова столба: растворы разделены</text>
+
+<g class="asm-step" data-n="1" data-name="Банка (сосуд)" data-note="Стекло или керамика с глазурью, 2–5 л. Металл нельзя: замкнёшь ячейку через стенку.">
+<rect x="280" y="200" width="260" height="320" fill="none" stroke="#D6E3F0" stroke-width="4"/>
+<text x="280" y="548" fill="#8fa6bf" font-size="12">банка стекло/керамика</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Медный купорос (раствор)" data-note="Синий раствор CuSO₄ вокруг меди. Кристаллы купороса на дне — «запас»: растворяются по мере расхода. ЯДОВИТ: не пить, руки мыть.">
+<rect x="286" y="260" width="248" height="254" fill="url(#cuso4)" opacity="0.85"/>
+<path d="M286 260 H534" stroke="#4d9fe8" stroke-width="2"/>
+<text x="430" y="300" fill="#4d9fe8" font-size="12">CuSO₄ (синий)</text>
+<path d="M300 500 l14 -10 l10 12 l12 -12 l10 10" stroke="#4d9fe8" stroke-width="3" fill="none"/>
+<text x="350" y="506" fill="#4d9fe8" font-size="11">кристаллы-запас</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Медный электрод (+)" data-note="Медная пластина/труба в купоросе. На ней оседает свежая медь из раствора: Cu²⁺ + 2e⁻ → Cu. Плюс батареи.">
+<rect x="480" y="180" width="18" height="320" fill="#b06a3a" stroke="#D6E3F0" stroke-width="2"/>
+<text x="506" y="220" fill="#b06a3a" font-size="13">Cu (+)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Пористая перегородка" data-note="Обожжённая глиняная труба (горшок без глазури) или плотная бумага/холст: ионы проходят, растворы НЕ смешиваются. Смешались — напряжение плавает и падает.">
+<rect x="340" y="160" width="90" height="340" fill="none" stroke="#c99b6a" stroke-width="4" stroke-dasharray="8 5"/>
+<text x="240" y="150" fill="#c99b6a" font-size="12">пористая перегородка</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Цинковый раствор" data-note="Внутри перегородки — слабый раствор ZnSO₄ или рассол 10%. Цинк растворяется: Zn → Zn²⁺ + 2e⁻.">
+<rect x="346" y="260" width="78" height="240" fill="url(#znso4)" opacity="0.8"/>
+<text x="346" y="250" fill="#8fa6bf" font-size="11">ZnSO₄ / рассол</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Цинковый электрод (−)" data-note="Цинковая пластина/стержень в своём растворе. Минус батареи. Истончился — заменил, элемент как новый.">
+<rect x="372" y="180" width="16" height="300" fill="#93B5CF" stroke="#D6E3F0" stroke-width="2"/>
+<text x="300" y="220" fill="#93B5CF" font-size="13">Zn (−)</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Крышка и клеммы" data-note="Крышка с двумя отверстиями под электроды: меньше испарение, меньше пыль. Клеммы — зажимы сверху, провода к телеграфу.">
+<rect x="270" y="188" width="280" height="14" fill="#5c4326" stroke="#D6E3F0" stroke-width="1.5"/>
+<path d="M380 188 v-28 M489 188 v-28" stroke="#F5D547" stroke-width="4"/>
+<circle cx="380" cy="152" r="7" fill="#F5D547"/>
+<circle cx="489" cy="152" r="7" fill="#F5D547"/>
+<path d="M380 145 h-80 M489 145 h80" stroke="#F5D547" stroke-width="3"/>
+<text x="240" y="132" fill="#F5D547" font-size="12">− к ключу</text>
+<text x="560" y="132" fill="#F5D547" font-size="12">+ к линии</text>
+</g>
+
+<g class="asm-step" data-n="8" data-name="Уход и цифры" data-note="1,1 В на элемент, ровный ток часами. Держи уровни растворов, подсыпай купорос, меняй цинк. Телеграфу на 3–5 км линии хватит 2–4 элементов последовательно.">
+<rect x="640" y="200" width="296" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="226" fill="#F5D547" font-size="13" font-weight="bold">ЦИФРЫ</text>
+<text x="656" y="250" fill="#D6E3F0" font-size="12">U = 1,1 В (стабильно часами)</text>
+<text x="656" y="270" fill="#D6E3F0" font-size="12">ток: десятки мА — телеграф, звонок</text>
+<text x="656" y="290" fill="#D6E3F0" font-size="12">N элементов последовательно: U×N</text>
+<text x="656" y="310" fill="#FF7B93" font-size="12">STOP: CuSO₄ ядовит, не в еду/воду</text>
+<text x="656" y="330" fill="#FF7B93" font-size="12">STOP: растворы не смешивать</text>
+<text x="656" y="350" fill="#8fa6bf" font-size="12">цинк — расходник, меняй истончившийся</text>
+</g>
+
+<g class="dim-layer">
+<path d="M250 260 V514" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw710)" marker-end="url(#arw710)"/>
+<text x="150" y="300" fill="#F5D547" font-size="12">уровень растворов</text>
+<text x="150" y="318" fill="#F5D547" font-size="12">на 3–4 см ниже края</text>
+<path d="M340 560 H430" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw710)" marker-end="url(#arw710)"/>
+<text x="330" y="580" fill="#F5D547" font-size="12">перегородка Ø8–10 см</text>
+<text x="60" y="620" fill="#F5D547" font-size="12">электроды не касаются дна и стенок (осадок = коротыш через раствор)</text>
+</g>
+
+<rect x="640" y="420" width="296" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="444" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="656" y="466" fill="#D6E3F0" font-size="12">1 банка · 2 CuSO₄ · 3 Cu(+)</text>
+<text x="656" y="485" fill="#D6E3F0" font-size="12">4 перегородка · 5 ZnSO₄ · 6 Zn(−)</text>
+<text x="656" y="504" fill="#D6E3F0" font-size="12">7 крышка+клеммы · 8 уход</text>
+
+<rect x="640" y="560" width="296" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="654" y="579" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-10</text>
+<text x="654" y="597" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Daniell cell)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm11">
+  <div class="asm-head"><span class="asm-title">07-11 · Свинцово-кислотный аккумулятор</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw711" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid711" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+<pattern id="acid711" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 h10" stroke="#3a6b4f" stroke-width="1.2"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid711)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-11 · СВИНЦОВО-КИСЛОТНЫЙ АККУМУЛЯТОР: 2,1 В на банку</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">разрез банки + схема заряда · 6 банок = 12,6 В · главный накопитель поселения</text>
+
+<g class="asm-step" data-n="1" data-name="Банка" data-note="Стекло, керамика или пластик (ПВХ/ПП). Металл и дерево — нет: кислота съест/замкнёт. Банка с крышкой, но с вентиляцией.">
+<rect x="220" y="180" width="300" height="340" fill="none" stroke="#D6E3F0" stroke-width="4"/>
+<text x="220" y="548" fill="#8fa6bf" font-size="12">банка: стекло/керамика/ПВХ</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Отрицательные пластины" data-note="Губчатый свинец (серый). Их на одну больше, чем положительных: крайние — всегда отрицательные (иначе коробит пакет).">
+<g fill="#8fa6bf" stroke="#D6E3F0" stroke-width="1.5">
+<rect x="250" y="230" width="22" height="260" rx="3"/>
+<rect x="330" y="230" width="22" height="260" rx="3"/>
+<rect x="410" y="230" width="22" height="260" rx="3"/>
+<rect x="470" y="230" width="22" height="260" rx="3"/>
+</g>
+<text x="240" y="220" fill="#8fa6bf" font-size="12">− губчатый Pb</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Положительные пластины" data-note="Диоксид свинца PbO₂ (тёмно-коричневый). Хрупкие: не гнуть, не ронять пакет.">
+<g fill="#7a4a3a" stroke="#D6E3F0" stroke-width="1.5">
+<rect x="290" y="230" width="22" height="260" rx="3"/>
+<rect x="370" y="230" width="22" height="260" rx="3"/>
+<rect x="440" y="230" width="22" height="260" rx="3"/>
+</g>
+<text x="360" y="220" fill="#c98a6a" font-size="12">+ PbO₂</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Сепараторы" data-note="Прокладки между + и −: дерево (кислостойкое), стекловолокно, войлок. Без них пластины соприкоснутся = банка мертва (коротыш внутри).">
+<g stroke="#c99b6a" stroke-width="2" stroke-dasharray="5 4">
+<path d="M280 235 V485 M320 235 V485 M360 235 V485 M400 235 V485 M432 235 V485 M462 235 V485"/>
+</g>
+<text x="440" y="510" fill="#c99b6a" font-size="11">сепараторы</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Электролит H₂SO₄" data-note="Серная кислота 1,26–1,28 г/см³ (полный заряд). ГОТОВИШЬ: КИСЛОТУ В ВОДУ тонкой струйкой, NEVER наоборот (вскипает и брызжет в лицо). Уровень на 10–15 мм выше пластин.">
+<rect x="226" y="250" width="288" height="264" fill="url(#acid711)" opacity="0.55"/>
+<path d="M226 250 H514" stroke="#7BC96F" stroke-width="2"/>
+<text x="232" y="244" fill="#7BC96F" font-size="12">уровень +10–15 мм над пластинами</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Баретки и выводы" data-note="Пластины одной полярности сварены/скручены бареткой, вывод через стенку/крышку. Клеммы мажь салом/вазелином от окислов.">
+<path d="M250 230 h-14 v-40 M481 230 h14 v-40" stroke="#93B5CF" stroke-width="6" fill="none"/>
+<rect x="228" y="176" width="16" height="16" fill="#93B5CF"/>
+<rect x="487" y="176" width="16" height="16" fill="#b06a3a"/>
+<text x="200" y="166" fill="#93B5CF" font-size="14">−</text>
+<text x="500" y="166" fill="#b06a3a" font-size="14">+</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Пробка-вентиляция" data-note="При заряде идёт ВОДОРОД: пробка с отверстием/клапаном обязательна, искра рядом = хлопок банки. Проветривание помещения заряда.">
+<rect x="350" y="168" width="40" height="14" rx="4" fill="#5c4326" stroke="#D6E3F0" stroke-width="1.5"/>
+<path d="M370 168 v-14" stroke="#F5D547" stroke-width="2" marker-end="url(#arw711)"/>
+<text x="386" y="152" fill="#F5D547" font-size="11">H₂ наружу!</text>
+</g>
+
+<g class="asm-step" data-n="8" data-name="Схема заряда и ареометр" data-note="Генератор → диод/контроллер → АКБ, вольтметр на клеммах: заряд ≤14,4 В, хранение 12,6–12,8. Ареометр (поплавок в трубке): 1,28 = 100%, 1,20 = ~50%, 1,10 = разряжен, заряжай.">
+<rect x="600" y="180" width="336" height="200" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="616" y="204" fill="#F5D547" font-size="13" font-weight="bold">ЗАРЯД + КОНТРОЛЬ</text>
+<g stroke="#F5D547" stroke-width="2.5" fill="none">
+<path d="M630 260 h40 M710 260 h40 M790 260 h40 M870 260 h30 v60 h-270 v-60"/>
+<path d="M680 248 l14 -10 v20 Z"/>
+</g>
+<rect x="630" y="244" width="40" height="32" rx="4" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2"/>
+<text x="634" y="264" fill="#D6E3F0" font-size="10">генер.</text>
+<rect x="750" y="244" width="40" height="32" rx="4" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2"/>
+<text x="756" y="264" fill="#D6E3F0" font-size="10">АКБ</text>
+<circle cx="850" cy="260" r="14" fill="none" stroke="#93B5CF" stroke-width="2"/>
+<text x="844" y="265" fill="#93B5CF" font-size="11">V</text>
+<rect x="630" y="300" width="26" height="60" rx="6" fill="none" stroke="#7BC96F" stroke-width="2"/>
+<ellipse cx="643" cy="330" rx="8" ry="14" fill="#7BC96F"/>
+<text x="666" y="322" fill="#7BC96F" font-size="11">ареометр:</text>
+<text x="666" y="338" fill="#7BC96F" font-size="11">1,28=100% · 1,20=50%</text>
+<text x="666" y="354" fill="#7BC96F" font-size="11">1,10=разряжен</text>
+</g>
+
+<g class="dim-layer">
+<text x="600" y="420" fill="#F5D547" font-size="13" font-weight="bold">ЦИФРЫ ЖИЗНИ</text>
+<text x="600" y="444" fill="#F5D547" font-size="12">банка = 2,1 В · 6 банок = 12,6 В</text>
+<text x="600" y="464" fill="#F5D547" font-size="12">заряд ≤14,4 В · хранение 12,6–12,8 В</text>
+<text x="600" y="484" fill="#FF7B93" font-size="12">ниже 10,5 В = сульфатация = смерть</text>
+<text x="600" y="504" fill="#FF7B93" font-size="12">STOP: кислота в ВОДУ, не наоборот</text>
+<text x="600" y="524" fill="#FF7B93" font-size="12">STOP: H₂ + искра = взрыв банки</text>
+<text x="600" y="544" fill="#FF7B93" font-size="12">STOP: свинец токсичен, не в почву</text>
+<text x="600" y="564" fill="#8fa6bf" font-size="12">доливай ТОЛЬКО дистиллят (не кислоту!)</text>
+</g>
+
+<rect x="40" y="80" width="300" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="54" y="102" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="54" y="124" fill="#D6E3F0" font-size="12">1 банка · 2 − пластины Pb</text>
+<text x="54" y="143" fill="#D6E3F0" font-size="12">3 + пластины PbO₂ · 4 сепараторы</text>
+<text x="54" y="162" fill="#D6E3F0" font-size="12">5 электролит 1,26–1,28</text>
+<text x="54" y="181" fill="#D6E3F0" font-size="12">6 выводы · 7 пробка · 8 заряд</text>
+
+<rect x="40" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="54" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-11</text>
+<text x="54" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Lead–acid battery)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawE" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга V: сеть, ветер, пар</h2>
+  <p class="lead">Финал лестницы: проводка с расчётом, общая сеть поселения, всенаправленный ветряк и честное предостережение про пар. Печатная версия со всеми размерами и таблицами позиций — в <a href="./07-energiya-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm12">
+  <div class="asm-head"><span class="asm-title">07-12 · Провод и падение напряжения</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw712" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid712" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid712)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-12 · ПРОВОД: сечение, падение напряжения, контакты</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">тонкий провод на длинной линии = потери и пожар · считай ДО того, как натянул</text>
+
+<g class="asm-step" data-n="1" data-name="Сечения и токи" data-note="Медь. Токи — консервативно, для коротких линий в постройках: 1,5 мм² → ~15 А, 2,5 → ~21 А, 4 → ~27 А, 6 → ~34 А. Алюминий со свалки — ток ×0,75 и контакты окисляются быстрее.">
+<circle cx="110" cy="220" r="14" fill="#b06a3a" stroke="#D6E3F0" stroke-width="2"/>
+<circle cx="170" cy="220" r="18" fill="#b06a3a" stroke="#D6E3F0" stroke-width="2"/>
+<circle cx="240" cy="220" r="23" fill="#b06a3a" stroke="#D6E3F0" stroke-width="2"/>
+<circle cx="320" cy="220" r="28" fill="#b06a3a" stroke="#D6E3F0" stroke-width="2"/>
+<text x="92" y="262" fill="#D6E3F0" font-size="11">1,5/15А</text>
+<text x="150" y="262" fill="#D6E3F0" font-size="11">2,5/21А</text>
+<text x="222" y="262" fill="#D6E3F0" font-size="11">4/27А</text>
+<text x="300" y="262" fill="#D6E3F0" font-size="11">6/34А</text>
+<text x="90" y="180" fill="#8fa6bf" font-size="12">медь, мм² / допустимый ток</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Изоляция" data-note="Эмаль (обмоточный), резина со свалки, ткань+воск/смола. Голая медь — только на изоляторах воздушных линий (07-13). Проверяй изоляцию на сгибах: трещины = будущий коротыш.">
+<circle cx="110" cy="340" r="20" fill="#b06a3a" stroke="#7BC96F" stroke-width="6"/>
+<text x="150" y="336" fill="#7BC96F" font-size="12">изоляция: эмаль / резина /</text>
+<text x="150" y="354" fill="#7BC96F" font-size="12">ткань+воск · трещин быть не должно</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Линия: источник → нагрузка" data-note="Любая линия = два провода (туда и обратно): длина в формуле УДВОЕНА. Это ошибка №1 самодельщиков: считают 20 м, а ток идёт 40 м.">
+<rect x="60" y="430" width="70" height="50" rx="6" fill="#2a3b52" stroke="#F5D547" stroke-width="2"/>
+<text x="70" y="460" fill="#F5D547" font-size="11">источник</text>
+<path d="M130 442 H400 M130 468 H400" stroke="#b06a3a" stroke-width="5"/>
+<rect x="400" y="430" width="70" height="50" rx="6" fill="#2a3b52" stroke="#F5D547" stroke-width="2"/>
+<text x="410" y="460" fill="#F5D547" font-size="11">нагрузка</text>
+<text x="200" y="420" fill="#8fa6bf" font-size="12">L = 20 м (туда) → в формуле 2·L = 40 м</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Формула падения напряжения" data-note="ΔV = 2·I·ρ·L/S. ρ меди = 0,0175 Ом·мм²/м. Пример: I=10 А, L=20 м, S=1,5 мм²: R=0,0175·40/1,5=0,47 Ом → ΔV=4,7 В из 12! Лампа тусклая, провод тёплый. Возьми S=6 мм²: ΔV=1,2 В — норма (≤5–10% U).">
+<rect x="520" y="120" width="416" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="540" y="150" fill="#F5D547" font-size="16" font-weight="bold">ΔV = 2 · I · ρ · L / S</text>
+<text x="540" y="176" fill="#D6E3F0" font-size="12">I — ток нагрузки, А · L — длина линии, м</text>
+<text x="540" y="194" fill="#D6E3F0" font-size="12">S — сечение, мм² · ρ(Cu) = 0,0175 Ом·мм²/м</text>
+<text x="540" y="218" fill="#FF7B93" font-size="12">10 А · 20 м · 1,5 мм² → ΔV = 4,7 В (39%!)</text>
+<text x="540" y="238" fill="#7BC96F" font-size="12">10 А · 20 м · 6 мм² → ΔV = 1,2 В (норма)</text>
+<text x="540" y="258" fill="#8fa6bf" font-size="11">цель: ΔV ≤ 5–10% напряжения системы</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Хороший контакт" data-note="Скрутка плотно + пайка ИЛИ болт с шайбами-гроверами. Сухо, сверху жир/вазелин от окисления. Плохой контакт греется по I²·R — причина №1 самодельных пожаров.">
+<circle cx="600" cy="360" r="26" fill="none" stroke="#7BC96F" stroke-width="3"/>
+<path d="M586 360 q14 -10 28 0 M586 366 q14 -10 28 0 M586 354 q14 -10 28 0" stroke="#7BC96F" stroke-width="2.5" fill="none"/>
+<text x="640" y="352" fill="#7BC96F" font-size="12">плотно + пайка/болт,</text>
+<text x="640" y="370" fill="#7BC96F" font-size="12">сухо, смазано</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Плохой контакт" data-note="Слабая скрутка, окисел, влага: сопротивление растёт, точка греется, греет изоляцию, искрит. Нашёл тёплый контакт — переделывай немедленно, это тлеющий пожар.">
+<circle cx="600" cy="460" r="26" fill="none" stroke="#FF7B93" stroke-width="3"/>
+<path d="M586 460 q10 -14 14 0 q4 14 14 0" stroke="#FF7B93" stroke-width="2.5" fill="none"/>
+<path d="M600 428 l-6 -12 M612 430 l6 -12" stroke="#FF7B93" stroke-width="2"/>
+<text x="640" y="452" fill="#FF7B93" font-size="12">слабо/окислено =</text>
+<text x="640" y="470" fill="#FF7B93" font-size="12">нагрев I²·R = пожар</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Предохранитель" data-note="Слабое звено НАМЕРЕННО: тонкая проволока в керамике/стекле сгорает раньше проводки. Подбор: плавится при ~1,3–1,5× тока линии; проверь на стенде ДО установки. Без предохранителя защита = твой сарай.">
+<rect x="790" y="340" width="90" height="26" rx="6" fill="#0d2038" stroke="#FF7B93" stroke-width="2.5"/>
+<path d="M800 353 h70" stroke="#FF7B93" stroke-width="2"/>
+<circle cx="800" cy="353" r="4" fill="#FF7B93"/>
+<circle cx="870" cy="353" r="4" fill="#FF7B93"/>
+<text x="780" y="392" fill="#FF7B93" font-size="12">плавкая вставка в держателе</text>
+<text x="780" y="410" fill="#8fa6bf" font-size="11">I плавления ≈ 1,3–1,5 × I линии</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="560" fill="#F5D547" font-size="12">мощность потерь в линии: P = I²·R = I²·2ρL/S — удвой сечение = урежь потери вдвое</text>
+<text x="60" y="580" fill="#F5D547" font-size="12">12 В система чувствительнее 220 В в 18 раз: при тех же ваттах ток ×18, потери ×324</text>
+<text x="60" y="600" fill="#F5D547" font-size="12">поэтому в 12 В: короткие толстые линии, нагрузки ближе к батарее</text>
+</g>
+
+<rect x="60" y="60" width="300" height="100" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="74" y="82" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="74" y="104" fill="#D6E3F0" font-size="12">1 сечения/токи · 2 изоляция</text>
+<text x="74" y="123" fill="#D6E3F0" font-size="12">3 линия 2·L · 4 формула ΔV</text>
+<text x="74" y="142" fill="#D6E3F0" font-size="12">5 хороший контакт · 6 плохой · 7 предохранитель</text>
+
+<rect x="600" y="560" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="579" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-12</text>
+<text x="614" y="597" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Voltage drop, AWG, Fuse)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm13">
+  <div class="asm-head"><span class="asm-title">07-13 · Мини-сеть 12 В</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw713" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid713" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid713)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-13 · МИНИ-ЭЛЕКТРОСЕТЬ ПОСЕЛЕНИЯ 12 В: однолинейная схема</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">колесо → диод → АКБ → шина → ветки · каждая ветка со СВОИМ предохранителем</text>
+
+<g class="asm-step" data-n="1" data-name="Генератор (колесо/ветряк)" data-note="Источник у реки или на мачте. Воздушная линия до дома — на изоляторах (стеклянные бутылки/керамика), не по сгораемым стенам.">
+<circle cx="90" cy="200" r="34" fill="#2a3b52" stroke="#F5D547" stroke-width="3"/>
+<text x="80" y="206" fill="#F5D547" font-size="16">G</text>
+<path d="M90 234 V300" stroke="#b06a3a" stroke-width="4"/>
+<text x="40" y="160" fill="#8fa6bf" font-size="12">генератор у реки</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Разрядник на вводе" data-note="Мачта и длинная линия ловят молнию и статику: искровой промежуток 1–2 мм на вводе в дом, второй конец — в землю. Дешевле сгоревшего генератора и дома.">
+<path d="M90 300 h30 M120 300 l10 8 M120 308 h30" stroke="#FF7B93" stroke-width="3" fill="none"/>
+<path d="M125 308 v40" stroke="#7BC96F" stroke-width="3"/>
+<text x="140" y="330" fill="#FF7B93" font-size="12">разрядник → земля</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Запирающий диод / контроллер" data-note="Между генератором и АКБ ОБЯЗАТЕЛЬНО: иначе ночью батарея крутит генератор как мотор и разряжается в реку. Готовый контроллер лучше: ещё и не перезарядит.">
+<rect x="200" y="280" width="90" height="44" rx="6" fill="#0d2038" stroke="#93B5CF" stroke-width="2.5"/>
+<path d="M222 302 l16 -11 v22 Z M252 302 l16 -11 v22 Z" fill="#93B5CF"/>
+<path d="M120 300 H200 M290 302 H340" stroke="#b06a3a" stroke-width="4"/>
+<text x="196" y="348" fill="#93B5CF" font-size="12">диод/контроллер</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Банка аккумуляторов" data-note="2–4 АКБ 12 В параллельно (+ к +, − к −) = ёмкость ×N. Стоят на доске в проветриваемом ящике ВНЕ жилья (водород + кислота). Клеммы смазаны.">
+<rect x="340" y="270" width="80" height="64" rx="6" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<rect x="430" y="270" width="80" height="64" rx="6" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<path d="M360 270 v-12 M490 270 v-12 M420 282 h10 M420 322 h10" stroke="#D6E3F0" stroke-width="3"/>
+<text x="350" y="360" fill="#D6E3F0" font-size="12">АКБ ×2–4 (параллельно)</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Главный предохранитель + рубильник" data-note="Между банкой и шиной: рубильник (обслуживание без искр) и главный предохранитель на ПОЛНЫЙ ток системы. Это защита всей проводки.">
+<rect x="560" y="286" width="60" height="30" rx="4" fill="#0d2038" stroke="#FF7B93" stroke-width="2.5"/>
+<path d="M568 301 h44" stroke="#FF7B93" stroke-width="2"/>
+<path d="M640 286 l24 -18" stroke="#D6E3F0" stroke-width="4"/>
+<circle cx="640" cy="290" r="4" fill="#D6E3F0"/>
+<path d="M510 302 H560 M620 301 H700" stroke="#b06a3a" stroke-width="5"/>
+<text x="548" y="340" fill="#FF7B93" font-size="12">главный предохранитель</text>
+<text x="636" y="262" fill="#D6E3F0" font-size="12">рубильник</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Шина (толстая медь)" data-note="Плюсовая шина сечением на ПОЛНЫЙ ток (падение &lt;0,5 В на всю длину). Минус — вторая шина или корпус-шина. Все ветки берут с шин, не «друг от дружки» гирляндой.">
+<rect x="700" y="296" width="220" height="10" fill="#b06a3a" stroke="#D6E3F0" stroke-width="1"/>
+<rect x="700" y="380" width="220" height="10" fill="#8fa6bf" stroke="#D6E3F0" stroke-width="1"/>
+<path d="M700 301 H700 M470 334 h230 v-33 M470 302 v80 h230" stroke="#b06a3a" stroke-width="4" fill="none"/>
+<text x="760" y="286" fill="#b06a3a" font-size="12">шина +</text>
+<text x="760" y="410" fill="#8fa6bf" font-size="12">шина −</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Ветки со своими предохранителями" data-note="Свет / радио-связь / мастерская: каждая ветка = свой предохранитель на СВОЙ ток (1,25–1,5× тока ветки). Сгорела лампа-коротыш — гаснет ветка, а не всё поселение.">
+<g stroke="#F5D547" stroke-width="3" fill="none">
+<path d="M740 296 v-40 M810 296 v-40 M880 296 v-40"/>
+</g>
+<g fill="#0d2038" stroke="#FF7B93" stroke-width="2">
+<rect x="726" y="236" width="28" height="14" rx="3"/>
+<rect x="796" y="236" width="28" height="14" rx="3"/>
+<rect x="866" y="236" width="28" height="14" rx="3"/>
+</g>
+<circle cx="740" cy="200" r="12" fill="#F5D547"/>
+<rect x="798" y="188" width="24" height="24" rx="3" fill="none" stroke="#93B5CF" stroke-width="2.5"/>
+<rect x="866" y="188" width="28" height="24" rx="3" fill="none" stroke="#c99b6a" stroke-width="2.5"/>
+<text x="700" y="170" fill="#F5D547" font-size="11">свет</text>
+<text x="780" y="170" fill="#93B5CF" font-size="11">связь</text>
+<text x="856" y="170" fill="#c99b6a" font-size="11">мастерская</text>
+<path d="M740 212 v24 M810 212 v24 M880 212 v24" stroke="#F5D547" stroke-width="2" fill="none"/>
+</g>
+
+<g class="asm-step" data-n="8" data-name="Заземление" data-note="Стержень 1,5–2 м (труба/уголок) во влажный грунт у банки АКБ и у мачты, провод ≥6 мм². Молния и статика уходят в землю, а не через тебя.">
+<path d="M470 384 v60 M90 300 v0" stroke="#7BC96F" stroke-width="4" fill="none"/>
+<path d="M450 444 h40 M456 456 h28 M462 468 h16" stroke="#7BC96F" stroke-width="3"/>
+<text x="500" y="452" fill="#7BC96F" font-size="12">заземлитель 1,5–2 м,</text>
+<text x="500" y="470" fill="#7BC96F" font-size="12">влажный грунт, R &lt; 25–50 Ом</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="520" fill="#F5D547" font-size="13" font-weight="bold">ПРАВИЛА МОНТАЖА</text>
+<text x="60" y="544" fill="#F5D547" font-size="12">предохранитель ВСЕГДА в плюсе, у источника</text>
+<text x="60" y="564" fill="#F5D547" font-size="12">сечения по 07-12: ΔV ≤ 5–10% на ветку</text>
+<text x="60" y="584" fill="#F5D547" font-size="12">контакты: плотно, сухо, смазано (жир/вазелин)</text>
+<text x="60" y="604" fill="#F5D547" font-size="12">проводка на изоляторах, не голой по дереву</text>
+</g>
+
+<rect x="620" y="60" width="316" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="82" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="634" y="104" fill="#D6E3F0" font-size="12">1 генератор · 2 разрядник · 3 диод</text>
+<text x="634" y="123" fill="#D6E3F0" font-size="12">4 банка АКБ · 5 гл. предохранитель+рубильник</text>
+<text x="634" y="142" fill="#D6E3F0" font-size="12">6 шины · 7 ветки · 8 заземление</text>
+
+<rect x="620" y="560" width="316" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="579" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-13</text>
+<text x="634" y="597" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Earthing system, Lightning rod)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm14">
+  <div class="asm-head"><span class="asm-title">07-14 · Ветряк Савониуса</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw714" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid714" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid714)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-14 · ВЕТРЯК САВОНИУСА: примитивный, но всенаправленный</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">вид сверху + вид сбоку · КПД мал (~15%), зато стартует с 3–4 м/с и не боится шквалов</text>
+
+<g class="asm-step" data-n="1" data-name="Две полубочки (вид сверху)" data-note="Бочку 200 л режешь вдоль на две половины. Ветер давит в ВОГНУТУЮ половину сильнее, чем в выпуклую соседнюю — разница давлений и крутит ротор.">
+<path d="M240 260 a90 90 0 0 1 0 -180 Z" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3" transform="translate(0 60)"/>
+<path d="M240 80 a90 90 0 0 0 0 180 Z" fill="#3d4f63" stroke="#D6E3F0" stroke-width="3" transform="translate(60 60)"/>
+<text x="150" y="380" fill="#8fa6bf" font-size="12">вид сверху: S-форма</text>
+<path d="M120 200 h60" stroke="#4d9fe8" stroke-width="3" marker-end="url(#arw714)"/>
+<text x="96" y="188" fill="#4d9fe8" font-size="12">ветер</text>
+<path d="M270 130 a70 70 0 0 1 60 40" fill="none" stroke="#F5D547" stroke-width="2.5" marker-end="url(#arw714)"/>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Перекрытие (overlap)" data-note="Половины смещены с зазором-перекрытием e ≈ 0,1–0,2·D: воздух проходит через щель и «подталкивает» возвращающуюся лопасть. Без перекрытия ротор тормозит сам себя.">
+<path d="M240 200 h60" stroke="#F5D547" stroke-width="1.5" marker-start="url(#arw714)" marker-end="url(#arw714)"/>
+<text x="230" y="188" fill="#F5D547" font-size="12">e = 0,1–0,2·D</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Ротор сбоку: H ≈ 1,5·D" data-note="Высота ротора в полтора диаметра: пропорция Савониуса. Кромки половин скрепи планками сверху и снизу (крестовины) — жёсткость.">
+<rect x="560" y="140" width="120" height="180" rx="40" fill="none" stroke="#D6E3F0" stroke-width="3"/>
+<path d="M560 140 h120 M560 320 h120" stroke="#8fa6bf" stroke-width="4"/>
+<path d="M620 140 V90" stroke="#D6E3F0" stroke-width="4"/>
+<text x="700" y="230" fill="#8fa6bf" font-size="12">H = 1,5 м</text>
+<text x="560" y="350" fill="#8fa6bf" font-size="12">крестовины сверху/снизу</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Вал и подшипники" data-note="Вертикальный вал Ø25–40 мм (труба/пруток): верхний подшипник на выносе мачты, нижний — у основания. Смазка регулярная (07-06).">
+<path d="M620 320 V470" stroke="#93B5CF" stroke-width="6"/>
+<rect x="606" y="120" width="28" height="20" fill="#3d4f63" stroke="#93B5CF" stroke-width="2"/>
+<rect x="606" y="470" width="28" height="20" fill="#3d4f63" stroke="#93B5CF" stroke-width="2"/>
+<text x="650" y="130" fill="#93B5CF" font-size="12">верхний подшипник</text>
+<text x="650" y="486" fill="#93B5CF" font-size="12">нижний подшипник</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Мачта и растяжки" data-note="Мачта 6–10 м (ветер выше — сильнее и ровнее). Растяжки 3–4 шт, якоря на радиусе ≈1,5× высоты мачты, талрепы/деревянные натяжки. Фундамент якорей — камень/бетон.">
+<path d="M620 490 V560" stroke="#5c4326" stroke-width="10"/>
+<path d="M620 500 L460 580 M620 500 L780 580 M620 520 L520 590 M620 520 L720 590" stroke="#8fa6bf" stroke-width="2"/>
+<rect x="446" y="576" width="28" height="18" fill="#3d4f63" stroke="#8fa6bf" stroke-width="1.5"/>
+<rect x="766" y="576" width="28" height="18" fill="#3d4f63" stroke="#8fa6bf" stroke-width="1.5"/>
+<text x="790" y="560" fill="#8fa6bf" font-size="12">растяжки, якоря ≈1,5·H мачты</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Отбор: шкив/ремень вниз" data-note="Обороты малы (60–150 об/мин): повышай ремнём/шестернями (07-05) к генератору или насосу. Насос качает воду даже в слабый ветер — ветряк-водокачка окупается первой.">
+<circle cx="620" cy="470" r="26" fill="none" stroke="#c99b6a" stroke-width="5"/>
+<path d="M646 470 H760" stroke="#c99b6a" stroke-width="5"/>
+<circle cx="780" cy="470" r="14" fill="none" stroke="#c99b6a" stroke-width="4"/>
+<rect x="800" y="450" width="80" height="44" rx="6" fill="#2a3b52" stroke="#F5D547" stroke-width="2"/>
+<text x="810" y="478" fill="#F5D547" font-size="11">ген/насос</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="420" width="420" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="446" fill="#F5D547" font-size="14" font-weight="bold">P = ½ · ρ · A · v³ · Cp</text>
+<text x="76" y="470" fill="#D6E3F0" font-size="12">ρ = 1,225 кг/м³ (воздух) · A = D·H (м²)</text>
+<text x="76" y="488" fill="#D6E3F0" font-size="12">v — ветер, м/с · Cp ≈ 0,15 (Савониус)</text>
+<text x="76" y="512" fill="#F5D547" font-size="12">пример: D=1 м, H=1,5 м, v=8 м/с:</text>
+<text x="76" y="530" fill="#F5D547" font-size="12">P = 0,5·1,225·1,5·512·0,15 ≈ 70 Вт</text>
+<text x="76" y="554" fill="#FF7B93" font-size="12">v ×2 = мощность ×8 (куб!): 4 м/с → 9 Вт</text>
+<text x="76" y="576" fill="#8fa6bf" font-size="12">старт 3–4 м/с · рабочий 6–8 м/с · шквал терпит</text>
+</g>
+
+<rect x="620" y="60" width="316" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="82" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="634" y="104" fill="#D6E3F0" font-size="12">1 полубочки (S-ротор)</text>
+<text x="634" y="123" fill="#D6E3F0" font-size="12">2 перекрытие e=0,1–0,2·D</text>
+<text x="634" y="142" fill="#D6E3F0" font-size="12">3 ротор H=1,5·D · 4 вал+подшипники</text>
+<text x="634" y="161" fill="#D6E3F0" font-size="12">5 мачта+растяжки · 6 отбор</text>
+
+<rect x="620" y="560" width="316" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="579" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-14</text>
+<text x="634" y="597" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Savonius wind turbine)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm15">
+  <div class="asm-head"><span class="asm-title">07-15 · Паровая машина</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw715" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid715" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid715)"/>
+<text x="24" y="34" fill="#FF7B93" font-size="17" font-weight="bold">07-15 · ПАРОВАЯ МАШИНА НЬЮКОМЕНА: схема + КРАСНЫЕ ЗОНЫ</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">атмосферная машина 1712 г · КПД ~1% · чертёж-предостережение: котёл = бомба</text>
+
+<g class="asm-step" data-n="1" data-name="Топка и котёл" data-note="Огонь греет котёл с водой. Пар НИЗКОГО давления (почти атмосферного) идёт в цилиндр. Котёл — единственный элемент, который может убить всю мастерскую разом.">
+<rect x="80" y="380" width="180" height="140" rx="16" fill="#2a3b52" stroke="#FF7B93" stroke-width="3"/>
+<path d="M120 500 q10 -30 20 0 q10 -30 20 0 q10 -30 20 0 q10 -30 20 0" fill="none" stroke="#FF9E42" stroke-width="4"/>
+<rect x="100" y="400" width="140" height="60" fill="#2e5d8a" opacity="0.7"/>
+<text x="96" y="548" fill="#FF7B93" font-size="12">топка + котёл (КРАСНАЯ ЗОНА)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Паропровод и клапан" data-note="Пар заполняет цилиндр, вытесняя воздух. Клапан ручной (позже — распределение). Стыки — пайка/фланцы с прокладкой: пар найдёт любую щель.">
+<path d="M260 400 H360 V300" stroke="#93B5CF" stroke-width="6" fill="none"/>
+<rect x="344" y="330" width="32" height="20" fill="#0d2038" stroke="#F5D547" stroke-width="2"/>
+<text x="280" y="320" fill="#93B5CF" font-size="12">пар низкого давления</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Цилиндр и поршень" data-note="Цилиндр вертикальный, поршень на штоке. Уплотнение — пенька/кожа с салом (у Ньюкомена — вообще кожа и верёвка). Точность расточки — главная технологическая планка машины.">
+<rect x="340" y="240" width="80" height="180" fill="none" stroke="#D6E3F0" stroke-width="4"/>
+<rect x="348" y="300" width="64" height="24" fill="#8fa6bf" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M380 300 V220" stroke="#D6E3F0" stroke-width="5"/>
+<text x="430" y="330" fill="#8fa6bf" font-size="12">цилиндр, поршень</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Впрыск холодной воды" data-note="Момент истины: в цилиндр впрыскивается холодная вода. Пар КОНДЕНСИРУЕТСЯ в капли → внутри ВАКУУМ.">
+<path d="M460 380 H420" stroke="#4d9fe8" stroke-width="4" marker-end="url(#arw715)"/>
+<circle cx="470" cy="380" r="8" fill="#4d9fe8"/>
+<text x="470" y="404" fill="#4d9fe8" font-size="12">инжектор холодной воды</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Рабочий ход: вакуум тянет" data-note="Атмосфера (1 кг/см²!) давит на поршень СВЕРХУ, а снизу пусто: поршень идёт вниз. Работу делает не пар, а ВОЗДУХ вокруг тебя. Отсюда и КПД ~1%: греешь воду, чтобы её же сконденсировать.">
+<path d="M380 260 v-30" stroke="#F5D547" stroke-width="3" marker-end="url(#arw715)" transform="rotate(180 380 245)"/>
+<text x="300" y="200" fill="#F5D547" font-size="12">атмосфера давит вниз</text>
+<text x="300" y="218" fill="#F5D547" font-size="12">(вакуум под поршнем)</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Балансир (коромысло)" data-note="Качающаяся балка на центральной стойке: поршень вниз — штанга насоса вверх. Цепи вместо жёстких тяг (Ньюкомен): работает только на растяжение.">
+<path d="M240 160 L560 160" stroke="#c99b6a" stroke-width="10"/>
+<circle cx="400" cy="160" r="12" fill="#3d4f63" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M400 172 V240" stroke="#5c4326" stroke-width="8"/>
+<path d="M380 220 h-0 M380 160 V220" stroke="#D6E3F0" stroke-width="3"/>
+<path d="M540 160 V240" stroke="#D6E3F0" stroke-width="3"/>
+<text x="430" y="140" fill="#c99b6a" font-size="12">балансир на стойке</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Штанга насоса" data-note="Второй конец балансира качает штангу водяного насоса: машина Ньюкомена СУТЬ насос для шахт/рудников. Для мельницы не годится (рывковый ход) — отсюда позже машина Уатта.">
+<path d="M540 240 V420" stroke="#93B5CF" stroke-width="6"/>
+<rect x="516" y="420" width="48" height="80" fill="none" stroke="#8fa6bf" stroke-width="3"/>
+<path d="M524 470 h32 M524 486 h32" stroke="#4d9fe8" stroke-width="3"/>
+<text x="580" y="460" fill="#8fa6bf" font-size="12">насос (вода вверх)</text>
+</g>
+
+<g class="asm-step" data-n="8" data-name="КРАСНЫЕ ЗОНЫ безопасности" data-note="Предохранительный ГРУЗОВОЙ клапан (не пружина «на глаз»!), водомерное стекло или пробные краны, манометр. НИКОГДА не подливай холодную воду в раскалённый сухой котёл — мгновенный паровой взрыв. Котельщик трезв и на посту ВСЕГДА.">
+<rect x="620" y="120" width="316" height="220" fill="#2b0f18" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="636" y="146" fill="#FF7B93" font-size="13" font-weight="bold">STOP · КРАСНЫЕ ЗОНЫ</text>
+<text x="636" y="170" fill="#FF7B93" font-size="12">1 котёл: взрыв = осколки на 100 м</text>
+<text x="636" y="190" fill="#FF7B93" font-size="12">2 сухой раскалённый котёл + вода =</text>
+<text x="652" y="206" fill="#FF7B93" font-size="12">паровой взрыв МГНОВЕННО</text>
+<text x="636" y="228" fill="#FF7B93" font-size="12">3 нет водомера/манометра = слепой котёл</text>
+<text x="636" y="248" fill="#FF7B93" font-size="12">4 предохранительный клапан ЗАГЛУШЕН =</text>
+<text x="652" y="264" fill="#FF7B93" font-size="12">бомба с заведённым будильником</text>
+<text x="636" y="286" fill="#FF7B93" font-size="12">5 ожоги паром тяжелее ожогов водой</text>
+<text x="636" y="308" fill="#D6E3F0" font-size="12">грузовой клапан: груз = P·S рычага,</text>
+<text x="636" y="324" fill="#D6E3F0" font-size="12">проверен НА СТЕНДЕ до пуска</text>
+</g>
+
+<g class="asm-step" data-n="9" data-name="Честный вердикт" data-note="Ньюкомен: КПД ~1%, дрова тоннами, но строится медником и литейщиком БЕЗ точной расточки. Уатт: КПД ×3–4, но требует станка Уилкинсона (09). Водяное колесо не взрывается НИКОГДА — начни с него.">
+<rect x="620" y="360" width="316" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="386" fill="#F5D547" font-size="13" font-weight="bold">ЛЕСТНИЦА ПАРА</text>
+<text x="636" y="410" fill="#D6E3F0" font-size="12">эолипил — игрушка (вечер)</text>
+<text x="636" y="430" fill="#D6E3F0" font-size="12">Ньюкомен — насос, КПД ~1%</text>
+<text x="636" y="450" fill="#D6E3F0" font-size="12">Уатт — КПД ×3–4, нужен станок</text>
+<text x="636" y="470" fill="#D6E3F0" font-size="12">высокое давление — только с</text>
+<text x="652" y="486" fill="#D6E3F0" font-size="12">опытным котельщиком</text>
+<text x="636" y="512" fill="#7BC96F" font-size="12">вывод: пар — последняя ступень,</text>
+<text x="636" y="528" fill="#7BC96F" font-size="12">после воды, ветра и электричества</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="600" fill="#F5D547" font-size="12">атмосферное давление ≈ 10 т/м²: поршень Ø50 см даёт тягу ~2 т — сила есть, а КПД нет</text>
+<text x="60" y="620" fill="#F5D547" font-size="12">η Ньюкомена ~0,5–1% · дрова: тонны в день на насос шахты</text>
+</g>
+
+<rect x="60" y="60" width="300" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="74" y="82" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="74" y="104" fill="#D6E3F0" font-size="12">1 топка+котёл · 2 паропровод</text>
+<text x="74" y="123" fill="#D6E3F0" font-size="12">3 цилиндр+поршень · 4 инжектор</text>
+<text x="74" y="142" fill="#D6E3F0" font-size="12">5 вакуум-ход · 6 балансир · 7 насос</text>
+<text x="74" y="161" fill="#D6E3F0" font-size="12">8 красные зоны · 9 вердикт</text>
+
+<rect x="60" y="560" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<script>
+(() => {
+  document.querySelectorAll('.asm').forEach(box => {
+    const svg = box.querySelector('svg');
+    if (!svg) return;
+    const steps = Array.from(svg.querySelectorAll('.asm-step'));
+    const dim = svg.querySelector('.dim-layer');
+    const cap = box.querySelector('.asm-cap');
+    const cnt = box.querySelector('.asm-cnt');
+    if (!steps.length) return;
+    let i = 0;
+    const show = k => {
+      i = Math.max(0, Math.min(steps.length - 1, k));
+      steps.forEach((s, j) => { s.style.opacity = j === i ? '1' : (j < i ? '0.35' : '0'); });
+      const st = steps[i];
+      cap.textContent = (i + 1) + '. ' + (st.dataset.name || '') + ' — ' + (st.dataset.note || '');
+      cnt.textContent = 'деталь ' + (i + 1) + ' из ' + steps.length;
+    };
+    box.querySelector('.asm-prev').addEventListener('click', () => show(i - 1));
+    box.querySelector('.asm-next').addEventListener('click', () => show(i + 1));
+    const db = box.querySelector('.asm-dim');
+    if (db && dim) db.addEventListener('click', () => {
+      dim.style.display = dim.style.display === 'none' ? '' : 'none';
+    });
+    show(0);
+  });
+})();
+</script>
 <section id="quiz" class="reveal">
   <div class="kicker">Проверка</div>
   <h2>Мини-квиз</h2>
@@ -462,7 +2000,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
       <li>Rechargeable voltaic battery via Cu anodes — PMC (практика сборки Cu/Zn ячейки): <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11033868/">ссылка</a></li>
     </ul>
   </div>
-  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / rebuild · модуль 07 · статус: draft</p>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:30px;font-family:var(--font-mono)">documents_hub / rebuild · модуль 07 · статус: final (чертёжная книга утверждена)</p>
 </footer>
 
 </main>

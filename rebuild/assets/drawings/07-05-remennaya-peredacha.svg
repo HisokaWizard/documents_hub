@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw705" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid705" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid705)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-05 · РЕМЕННАЯ ПЕРЕДАЧА: две ступени ×10 = ×100 оборотов</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">колесо 10 об/мин → генератор 1000 об/мин · кожа/ткань вместо шестерён — проще и тише</text>
+
+<g class="asm-step" data-n="1" data-name="Ведущий шкив D1" data-note="Деревянный шкив Ø1500 мм на валу колеса: два диска, обод с лёгкой бочкообразностью (ремень держится по центру).">
+<circle cx="150" cy="300" r="100" fill="#2a3b52" stroke="#D6E3F0" stroke-width="4"/>
+<circle cx="150" cy="300" r="12" fill="#93B5CF"/>
+<text x="96" y="430" fill="#8fa6bf" font-size="12">шкив D1=1500, n1=10 об/мин</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Ремень 1 (кожа)" data-note="Кожаный ремень 3–5 мм, сшит в кольцо (шерстью к шкиву — меньше скользит). Натяжение: провис 10–15 мм на метр пролёта, не больше — убьёшь подшипники.">
+<path d="M150 200 H400" stroke="#c99b6a" stroke-width="7"/>
+<path d="M150 400 H400" stroke="#c99b6a" stroke-width="7"/>
+<path d="M150 200 a100 100 0 0 0 0 200" fill="none" stroke="#c99b6a" stroke-width="7"/>
+<path d="M400 280 a20 20 0 0 0 0 40" fill="none" stroke="#c99b6a" stroke-width="7"/>
+<text x="200" y="188" fill="#c99b6a" font-size="12">кожа 3–5 мм, сшита</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Промежуточный вал: D2 + D3" data-note="На одном валу два шкива: малый D2=150 принимает ремень 1 (ступень ×10), большой D3=1000 отдаёт ремень 2. Вал на двух подушках (07-06).">
+<circle cx="400" cy="300" r="20" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3"/>
+<circle cx="500" cy="300" r="66" fill="#2a3b52" stroke="#D6E3F0" stroke-width="4"/>
+<rect x="400" y="294" width="100" height="12" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="1.5"/>
+<path d="M360 340 v60 M540 340 v60" stroke="#8fa6bf" stroke-width="6"/>
+<text x="330" y="430" fill="#8fa6bf" font-size="12">D2=150 · D3=1000 · n2=n3=100 об/мин</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Ремень 2" data-note="Вторая ступень ×10: с D3=1000 на D4=100. Итого ×100: 10 → 1000 об/мин. Скорость ремня v = π·D·n/60 ≤ 15–20 м/с — быстрее кожа греется и тянется.">
+<path d="M500 234 H700" stroke="#c99b6a" stroke-width="6"/>
+<path d="M500 366 H700" stroke="#c99b6a" stroke-width="6"/>
+<path d="M500 234 a66 66 0 0 0 0 132" fill="none" stroke="#c99b6a" stroke-width="6"/>
+<path d="M700 286 a14 14 0 0 0 0 28" fill="none" stroke="#c99b6a" stroke-width="6"/>
+<text x="560" y="222" fill="#c99b6a" font-size="12">ремень 2</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Шкив D4 + генератор" data-note="Малый шкив на валу автогенератора или самодельного аксиального (07-08). Генератор на салазках: сдвинул салазки — натянул ремень.">
+<circle cx="700" cy="300" r="14" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3"/>
+<rect x="740" y="262" width="140" height="76" rx="8" fill="#2a3b52" stroke="#F5D547" stroke-width="2.5"/>
+<text x="760" y="296" fill="#F5D547" font-size="13">генератор</text>
+<text x="760" y="316" fill="#F5D547" font-size="11">n4 ≈ 1000 об/мин</text>
+<rect x="730" y="346" width="160" height="14" fill="#3d4f63" stroke="#8fa6bf" stroke-width="1.5"/>
+<text x="730" y="380" fill="#8fa6bf" font-size="12">салазки (натяжение сдвигом)</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Натяжной ролик" data-note="Если салазок нет — ролик-ленивец давит на холостую ветвь ремня 1. Давит СНАРУЖИ петли, ближе к малому шкиву: увеличивает угол обхвата.">
+<circle cx="300" cy="416" r="18" fill="#3d4f63" stroke="#F5D547" stroke-width="2.5"/>
+<path d="M300 434 v40" stroke="#F5D547" stroke-width="3"/>
+<text x="240" y="496" fill="#F5D547" font-size="12">ролик-ленивец</text>
+</g>
+
+<g class="dim-layer">
+<path d="M150 176 V150 H700 V270" stroke="#F5D547" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="240" y="140" fill="#F5D547" font-size="13" font-weight="bold">i ступени = D большого / D малого</text>
+<text x="240" y="160" fill="#F5D547" font-size="12">i общ = (1500/150)·(1000/100) = 100</text>
+<path d="M60 300 H80" stroke="#F5D547" stroke-width="1.2"/>
+<path d="M70 200 V400" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw705)" marker-end="url(#arw705)"/>
+<text x="40" y="520" fill="#F5D547" font-size="12">угол обхвата ≥150°</text>
+<text x="40" y="540" fill="#F5D547" font-size="12">провис 10–15 мм/м пролёта</text>
+<text x="40" y="560" fill="#F5D547" font-size="12">v ремня ≤ 15–20 м/с</text>
+</g>
+
+<rect x="620" y="60" width="316" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="82" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="634" y="104" fill="#D6E3F0" font-size="12">1 шкив D1=1500 (вал колеса)</text>
+<text x="634" y="123" fill="#D6E3F0" font-size="12">2 ремень 1 (кожа, сшит)</text>
+<text x="634" y="142" fill="#D6E3F0" font-size="12">3 промвал: D2=150 + D3=1000</text>
+<text x="634" y="161" fill="#D6E3F0" font-size="12">4 ремень 2</text>
+<text x="634" y="180" fill="#D6E3F0" font-size="12">5 D4=100 + генератор · 6 ролик</text>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-05</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Belt drive, Mill machinery)</text>
+</svg>

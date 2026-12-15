@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwD01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8D94F"/></marker>
+<pattern id="gridD01" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#252c12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridD01)"/>
+<text x="24" y="34" fill="#B8D94F" font-size="17" font-weight="bold">03-01 · УНИВЕРСАЛЬНЫЙ ТЕСТ СЪЕДОБНОСТИ: 8 шагов, сутки времени</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">только для НЕИЗВЕСТНЫХ растений и только когда нет выбора · тест НЕ защищает от грибов и бактерий!</text>
+
+<g class="asm-step" data-n="1" data-name="Шаги 1–2: разбор и контакт с кожей" data-note="① Разделить растение на части (лист/стебель/корень/плод — каждое отдельно!). ② Мятый кусок прижать к внутренней стороне запястья/локтя на 15 мин: жжение, зуд, сыпь, онемение — ВЫБРОСИТЬ. Млечный сок, миндальный/химический запах — сразу брак. Тест занимает ДО 24 часов: начинать заранее, а не когда прижало.">
+<path d="M80 130 l60 -20 M140 110 q30 -10 40 16 M80 150 q40 20 100 0" fill="none" stroke="#7BC96F" stroke-width="5"/>
+<circle cx="210" cy="150" r="30" fill="#e8c8a0" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M190 142 q20 -8 40 0" stroke="#B8D94F" stroke-width="4" fill="none"/>
+<text x="60" y="212" fill="#8fa6bf" font-size="11">① разобрать на части · ② 15 мин на коже:</text>
+<text x="60" y="228" fill="#FF7B93" font-size="11">жжение/зуд/сыпь/млечный сок = выбросить</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Шаги 3–4: губы и язык" data-note="③ Кусочек у губы 3 мин: жжение/онемение — стоп. ④ На язык кончиком на 15 мин: горечь, мыльность, жжение — выплюнуть, прополоскать. Между шагами — чистая вода и пауза. Каждый шаг — новая порция, не та же самая (накопление контакта).">
+<circle cx="420" cy="150" r="26" fill="#e8c8a0" stroke="#D6E3F0" stroke-width="2"/>
+<path d="M408 162 q12 10 24 0" stroke="#FF7B93" stroke-width="3" fill="none"/>
+<circle cx="420" cy="150" r="5" fill="#B8D94F" transform="translate(34 8)"/>
+<path d="M454 158 h40" stroke="#B8D94F" stroke-width="2.5" marker-end="url(#arwD01)"/>
+<text x="510" y="140" fill="#8fa6bf" font-size="11">③ губы 3 мин →</text>
+<text x="510" y="158" fill="#8fa6bf" font-size="11">④ язык кончиком 15 мин:</text>
+<text x="510" y="176" fill="#FF7B93" font-size="11">горечь/мыло/жжение = выплюнуть</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Шаги 5–6: глоток и ожидание" data-note="⑤ Проглотить 1 чайную ложку приготовленной порции (варёная лучше сырой). ⑥ НИЧЕГО не есть и не пить 8 часов, кроме чистой воды: отслеживать тошноту, боли, потливость, расширение зрачков, головокружение. Любой симптом — рвота (пальцы на корень языка), вода, уголь (08-07), покой.">
+<g fill="#B8D94F" opacity="0.8">
+<path d="M100 320 q20 -30 40 0 l-6 26 h-28 Z"/>
+</g>
+<path d="M160 336 h50" stroke="#8fa6bf" stroke-width="2.5" marker-end="url(#arwD01)"/>
+<g stroke="#8fa6bf" stroke-width="2" fill="none">
+<circle cx="240" cy="330" r="24"/>
+<path d="M240 312 v18 l12 8"/>
+</g>
+<text x="280" y="324" fill="#8fa6bf" font-size="11">⑤ 1 ч.л. → ⑥ 8 часов наблюдения,</text>
+<text x="280" y="340" fill="#8fa6bf" font-size="11">только вода; симптом — рвота и уголь</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Шаги 7–8: порция и сутки" data-note="⑦ Нет симптомов за 8 ч — съесть 30–50 г (горсть) той же части растения. ⑧ Ещё 8–16 часов ожидания. Итого ~24 часа на ЧАСТЬ растения: корень прошёл — листья тестируются заново. Растение, прошедшее тест, не делает съедобными похожие виды!">
+<rect x="60" y="380" width="420" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="404" fill="#B8D94F" font-size="12" font-weight="bold">5 · ФИНАЛ</text>
+<text x="76" y="426" fill="#D6E3F0" font-size="11">⑦ горсть 30–50 г → ⑧ ещё 8–16 ч без другой еды</text>
+<text x="76" y="444" fill="#D6E3F0" font-size="11">итог: ~24 ч на каждую ЧАСТЬ растения отдельно</text>
+<text x="76" y="462" fill="#8fa6bf" font-size="11">прошло одно растение ≠ прошли все похожие</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Что тест НЕ покрывает" data-note="ГРИБЫ: тест неприменим ВООБЩЕ (аматоксины не дают ни вкуса, ни быстрого симптома — убивают через 2–3 суток, когда поздно). Рыба/мясо с душком, моллюски в тёплой воде, растения у дорог/стоков (тяжёлые металлы, пестициды — ни вкус, ни тест не покажут). Зонтичные (борщевик, цикута) — семейство смертельно опасное: незнакомый зонтик не есть НИКАК.">
+<rect x="540" y="230" width="396" height="240" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="556" y="254" fill="#FF7B93" font-size="13" font-weight="bold">6 · СМЕРТЕЛЬНЫЕ ИСКЛЮЧЕНИЯ</text>
+<text x="556" y="278" fill="#F3D9DD" font-size="11.5">ГРИБЫ: тест ЗАПРЕЩЁН — аматоксины без вкуса,</text>
+<text x="556" y="294" fill="#F3D9DD" font-size="11.5">симптомы через 2–3 суток, печень не восстанавливается;</text>
+<text x="556" y="310" fill="#F3D9DD" font-size="11.5">есть только 100% известные виды</text>
+<text x="556" y="334" fill="#F3D9DD" font-size="11.5">ЗОНТИЧНЫЕ незнакомые: цикута/болиголов —</text>
+<text x="556" y="350" fill="#F3D9DD" font-size="11.5">смертельны малой дозой, тест не спасает</text>
+<text x="556" y="374" fill="#F3D9DD" font-size="11.5">ЯГОДЫ белые/жёлтые незнакомые — 90% ядовиты</text>
+<text x="556" y="398" fill="#F3D9DD" font-size="11.5">Моллюски в тёплой воде, рыба с душком —</text>
+<text x="556" y="414" fill="#F3D9DD" font-size="11.5">токсины бактерий тестом не ловятся</text>
+<text x="556" y="438" fill="#F3D9DD" font-size="11.5">Растения у дорог/полей/стоков — тяжёлые металлы</text>
+<text x="556" y="456" fill="#8fa6bf" font-size="11">правило: сомневаешься — не ешь. Голод терпим 3 недели,</text>
+<text x="556" y="468" fill="#8fa6bf" font-size="11">яд — нет</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="490" width="420" height="136" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="514" fill="#B8D94F" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="76" y="536" fill="#D6E3F0" font-size="11">1 разбор+кожа 15 мин · 2 губы 3 мин</text>
+<text x="76" y="554" fill="#D6E3F0" font-size="11">3 язык 15 мин · 4 ч.л. + 8 ч наблюдения</text>
+<text x="76" y="572" fill="#D6E3F0" font-size="11">5 горсть + 16 ч · 6 исключения (грибы!)</text>
+<text x="76" y="594" fill="#8fa6bf" font-size="11">03-01 · Wikipedia: Foraging, Edible plant;</text>
+<text x="76" y="610" fill="#8fa6bf" font-size="11">SAS Survival Handbook (оригинал протокола)</text>
+</g>
+
+<rect x="540" y="100" width="0" height="0" fill="none"/>
+</svg>

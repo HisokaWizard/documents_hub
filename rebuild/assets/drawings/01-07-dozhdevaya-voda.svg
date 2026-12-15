@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwB07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58A6FF"/></marker>
+<pattern id="gridB07" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#12233c" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridB07)"/>
+<text x="24" y="34" fill="#58A6FF" font-size="17" font-weight="bold">01-07 · ДОЖДЕВАЯ ВОДА: крыша как водосбор</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">1 мм дождя × 1 м² крыши = 1 литр · первый смыв слить · питьевая только после обеззараживания (01-02/03)</text>
+
+<g class="asm-step" data-n="1" data-name="Сколько воды даст крыша" data-note="V = S × P × k: площадь проекции крыши (м²) × осадки (мм) × коэфф. стока (0,7–0,9). Пример: крыша 50 м², дождь 10 мм, k=0,8 → 400 л с одного дождя. Годовой сбор: 50 м² × 600 мм × 0,8 = 24 м³ — семья из 3 человек живёт на дождевой воде при запасе 2–3 м³.">
+<rect x="60" y="100" width="440" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="126" fill="#58A6FF" font-size="13" font-weight="bold">РАСЧЁТ СБОРА</text>
+<text x="76" y="152" fill="#D6E3F0" font-size="13">V(л) = S(м²) × P(мм) × k(0,7–0,9)</text>
+<g font-size="12" fill="#8fa6bf">
+<text x="76" y="178">S — площадь проекции крыши (не ската!)</text>
+<text x="76" y="196">P — осадки мм; k — потери (свесы, впитывание)</text>
+<text x="76" y="218" fill="#D6E3F0">50 м² × 10 мм × 0,8 = 400 л за дождь</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Первый смыв: слить 1 мм" data-note="Первый дождь после сухой погоды смывает с крыши ПТИЦЫ, ПЫЛЬ, ЛИСТЬЯ и всё накопленное: слить первые 0,5–1 мм (на 50 м² — 25–50 л) через отвод-перехватчик. Простейший: вертикальный патрубок-тройник перед бочкой (глухой тупик 20–30 л), который заполняется первым и отсекается поплавком/вручную. Крыша из асбеста/свинца/битума — воду не пить (химия!).">
+<path d="M120 300 L240 260 L360 300" fill="none" stroke="#8a6a44" stroke-width="6"/>
+<path d="M360 300 v60" stroke="#93B5CF" stroke-width="6"/>
+<path d="M360 330 q40 0 40 30" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<rect x="380" y="360" width="36" height="70" rx="6" fill="#12345a" stroke="#4d9fe8" stroke-width="2.5"/>
+<path d="M360 360 v80 h-40" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<rect x="270" y="420" width="60" height="70" rx="8" fill="#12345a" stroke="#58A6FF" stroke-width="3"/>
+<text x="430" y="392" fill="#FF7B93" font-size="11">тупик-перехватчик:</text>
+<text x="430" y="408" fill="#FF7B93" font-size="11">первые 25–50 л (пыль,</text>
+<text x="430" y="424" fill="#FF7B93" font-size="11">птичий помёт) — слив/вылив</text>
+<text x="120" y="520" fill="#8fa6bf" font-size="11">чистая вода идёт в бочку только ПОСЛЕ заполнения тупика</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Жёлоб и сетка" data-note="Жёлоб: разрезанная вдоль труба/доски со смолой/жесть (06-15), уклон 1–2% к водостоку. Сетка на входе (москитная/марля): листья, насекомые, птичий мусор. Сетка = меньше гнили в бочке = дольше хранится. Жёлоб чистить дважды в сезон.">
+<path d="M560 280 q120 30 240 -10 v26 q-120 40 -240 10 Z" fill="#5c6a72" stroke="#93B5CF" stroke-width="2"/>
+<g stroke="#93B5CF" stroke-width="1.5">
+<path d="M580 284 v22 M620 292 v22 M660 298 v22 M700 300 v22 M740 298 v22 M780 292 v22"/>
+</g>
+<path d="M800 306 v40" stroke="#4d9fe8" stroke-width="3" marker-end="url(#arwB07)"/>
+<text x="560" y="340" fill="#8fa6bf" font-size="11">уклон 1–2%, сетка на входе,</text>
+<text x="560" y="356" fill="#8fa6bf" font-size="11">чистка 2 раза в сезон</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Бочка: тёмная, закрытая, с зазором" data-note="Тара: пищевая (была под пищевым — не под химией!), ТЁМНАЯ или в тени (свет = водоросли), плотно закрытая (комары-малярия/мусор), с сетчатым дыхательным отверстием или герметичная с сифоном. Отбор воды краником в 5–10 см от дна (осадок не тревожится) или чистой кружкой-черпаком на привязи.">
+<rect x="560" y="390" width="140" height="160" rx="16" fill="#12345a" stroke="#58A6FF" stroke-width="3"/>
+<rect x="556" y="382" width="148" height="16" rx="6" fill="#5c6a72"/>
+<path d="M560 500 h-40" stroke="#93B5CF" stroke-width="4"/>
+<circle cx="516" cy="500" r="6" fill="#93B5CF"/>
+<text x="720" y="430" fill="#8fa6bf" font-size="11">тёмная/в тени: нет водорослей</text>
+<text x="720" y="448" fill="#8fa6bf" font-size="11">крышка плотная + сетка-дыхание</text>
+<text x="720" y="466" fill="#8fa6bf" font-size="11">кран в 5–10 см от дна:</text>
+<text x="720" y="482" fill="#8fa6bf" font-size="11">осадок не поднимается</text>
+<text x="720" y="504" fill="#8fa6bf" font-size="11">тара только пищевая!</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="560" width="876" height="66" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="584" fill="#58A6FF" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="76" y="604" fill="#D6E3F0" font-size="11">1 расчёт V=S×P×k · 2 первый смыв · 3 жёлоб+сетка · 4 бочка тёмная закрытая</text>
+<text x="76" y="620" fill="#FF7B93" font-size="11">STOP: крыши из асбеста/свинца/смоляного рубероида — вода только техническая; после 3+ сухих недель первый дождь целиком мимо бочки</text>
+</g>
+
+<rect x="560" y="100" width="376" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="124" fill="#58A6FF" font-size="12" font-weight="bold">ПОЧЕМУ ДОЖДЕВАЯ ЛУЧШЕ РЕЧНОЙ</text>
+<text x="576" y="148" fill="#D6E3F0" font-size="11">дистиллят природы: без солей, без фекальной</text>
+<text x="576" y="166" fill="#D6E3F0" font-size="11">органики рек и полей. Загрязняется только крышей</text>
+<text x="576" y="184" fill="#D6E3F0" font-size="11">и воздухом: первый смыв решает 90% проблем.</text>
+<text x="576" y="206" fill="#8fa6bf" font-size="11">всё равно обеззараживать (птицы на крыше,</text>
+<text x="576" y="222" fill="#8fa6bf" font-size="11">хранение) — кипячение или хлор 01-02/03</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw904" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#93B5CF"/></marker>
+<pattern id="grid904" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#122a41" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid904)"/>
+<text x="24" y="34" fill="#93B5CF" font-size="17" font-weight="bold">09-04 · ПИЛЫ: развод, заточка, двуручная работа</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">пила режет рядом ножей: зуб = резец · развод шире полотна — пропил не защемляет</text>
+
+<g class="asm-step" data-n="1" data-name="Зуб: резец, а не скребок" data-note="Каждый зуб — маленький резец: передняя грань снимает стружку, задняя выходит. Тупой зуб не режет, а ПЫЛИТ и жжёт дерево. Заточка трёхгранным надфилем: 2–3 прохода на зуб, одинаковый нажим, по одному движению на грань.">
+<path d="M80 150 L120 110 L160 150 L200 110 L240 150 L280 110 L320 150" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<path d="M80 150 h240 v20 h-240 Z" fill="#3d4a5a" opacity="0.6"/>
+<text x="360" y="130" fill="#8fa6bf" font-size="11">передняя грань режет,</text>
+<text x="360" y="146" fill="#8fa6bf" font-size="11">стружка — не пыль</text>
+<text x="360" y="166" fill="#8fa6bf" font-size="11">надфиль: 2–3 прохода/зуб</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Развод: 0,2–0,5 мм на сторону" data-note="Зубья отгибаются поочерёдно влево/вправо на 0,2–0,5 мм (треть высоты зуба): пропил становится шире полотна, пилу не зажимает. Развод больше — пилит быстрее, но грубее и «гуляет»; меньше — защемляет и греется. Разводка: плоскогубцы с разметкой или молоток по зубу на бруске. После развода — правка надфилем (грани выравниваются).">
+<g stroke="#E07A5F" stroke-width="3">
+<path d="M100 250 l-10 -22 M130 250 l10 -22 M160 250 l-10 -22 M190 250 l10 -22 M220 250 l-10 -22"/>
+</g>
+<rect x="80" y="250" width="180" height="14" fill="#3d4a5a"/>
+<path d="M290 240 h80" stroke="#8fa6bf" stroke-width="2"/>
+<text x="290" y="230" fill="#8fa6bf" font-size="11">пропил = полотно + 2×0,2–0,5 мм</text>
+<text x="290" y="270" fill="#8fa6bf" font-size="11">чередование: влево-вправо-влево…</text>
+<text x="290" y="290" fill="#FF7B93" font-size="11">без развода: клинит, горит, рвётся</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Поперечная vs продольная" data-note="Попёк волокон (crosscut): зубья-скребки, 8–12 зубьев на 10 см, режут волокна как ножи. Вдоль волокон (rip): зубья-долота, 4–5 на 10 см, выкалывают стружку. Не тем пилой — в 3 раза медленнее и рваный пропил. Универсальный компромисс: 6–7 зубьев.">
+<rect x="80" y="330" width="300" height="60" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<g stroke="#93B5CF" stroke-width="3">
+<path d="M100 360 l14 -18 l14 18 M130 360 l14 -18 l14 18 M160 360 l14 -18 l14 18 M190 360 l14 -18 l14 18 M220 360 l14 -18 l14 18 M250 360 l14 -18 l14 18 M280 360 l14 -18 l14 18 M310 360 l14 -18 l14 18 M340 360 l14 -18 l14 18"/>
+</g>
+<text x="96" y="408" fill="#8fa6bf" font-size="11">поперёк: частый мелкий зуб (скребки)</text>
+<rect x="420" y="330" width="300" height="60" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<g stroke="#E07A5F" stroke-width="3">
+<path d="M440 360 l26 -22 l26 22 M496 360 l26 -22 l26 22 M552 360 l26 -22 l26 22 M608 360 l26 -22 l26 22 M664 360 l26 -22 l26 22"/>
+</g>
+<text x="436" y="408" fill="#8fa6bf" font-size="11">вдоль: редкий крупный зуб (долота)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Двуручная пила: ритм и роль" data-note="Работает ТЯНУЩИЙ: толкающий только ведёт полотно без давления (иначе изгиб и заклинивание). Ритм: тяга-возврат, без рывков, полной длиной полотна (средняя треть изнашивается быстрее всех). Команды голосом: «стоп» выполняется мгновенно. В клин — деревянный клин в пропил, не стальной.">
+<g stroke="#93B5CF" stroke-width="4" fill="none">
+<path d="M760 200 q60 30 120 0 M760 240 q60 30 120 0"/>
+</g>
+<path d="M820 180 q-30 40 0 80" stroke="#E07A5F" stroke-width="3" fill="none" marker-end="url(#arw904)"/>
+<text x="760" y="290" fill="#8fa6bf" font-size="11">тянет один, второй ведёт:</text>
+<text x="760" y="306" fill="#8fa6bf" font-size="11">толкать под нагрузкой = изгиб полотна</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Запил: точность начинается с ногтя" data-note="Старт поперёк волокна скользит: начать большим пальцем (НОГТЕМ как направляющей, подушечка ниже!), или надрезать ножом линию, или три коротких обратных движения. Пропил ведёт не глаз, а полотно: смотреть на линию ВПЕРЕДИ пропила, а не в него.">
+<path d="M100 470 h220" stroke="#c99b6a" stroke-width="14"/>
+<path d="M160 440 v-34" stroke="#93B5CF" stroke-width="4"/>
+<circle cx="160" cy="452" r="10" fill="#e8c8a0" stroke="#D6E3F0" stroke-width="1.5"/>
+<path d="M170 462 l40 -6" stroke="#93B5CF" stroke-width="4" stroke-linecap="round"/>
+<text x="340" y="450" fill="#8fa6bf" font-size="11">ноготь-упор, три обратных движения,</text>
+<text x="340" y="466" fill="#8fa6bf" font-size="11">потом длинный ход; взгляд — впереди линии</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Уход: ржавчина и хранение" data-note="Пила ржавеет от пота рук за ночь: протереть маслом/воском после работы. Хранить подвешенной (не в куче — зубья бьются). Полотно с «волной» (перегрев/изгиб) — правится молотком на наковальне, но лучше не доводить. Тупую не бросать «до лучших времён»: надфиль + 20 минут = снова рабочий инструмент.">
+<rect x="640" y="420" width="296" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="444" fill="#93B5CF" font-size="12" font-weight="bold">6 · УХОД</text>
+<text x="656" y="466" fill="#D6E3F0" font-size="11">масло/воск после каждой работы</text>
+<text x="656" y="484" fill="#D6E3F0" font-size="11">хранить подвешенной, зубья в чехле</text>
+<text x="656" y="502" fill="#D6E3F0" font-size="11">заточка+развод раз в сезон</text>
+<text x="656" y="524" fill="#8fa6bf" font-size="11">смола с хвойных: спирт/зола+масло</text>
+</g>
+
+<g class="dim-layer">
+<rect x="640" y="80" width="296" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="102" fill="#93B5CF" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="656" y="124" fill="#D6E3F0" font-size="11">1 зуб-резец · 2 развод 0,2–0,5 мм</text>
+<text x="656" y="142" fill="#D6E3F0" font-size="11">3 поперёк vs вдоль · 4 двуручная ритм</text>
+<text x="656" y="160" fill="#D6E3F0" font-size="11">5 запил ногтем · 6 уход/хранение</text>
+<text x="656" y="182" fill="#FF7B93" font-size="11">STOP: пальцы на линии полотна,</text>
+<text x="656" y="196" fill="#FF7B93" font-size="11">пиление закрепления на весу</text>
+</svg>

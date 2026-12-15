@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA03" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA03)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-03 · ДЕТЕКТОРНЫЙ ПРИЁМНИК: радио без батареек</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">энергию даёт сама радиоволна · антенна 20–40 м + хорошая земля = 80% успеха · слышно 10–50 км днём</text>
+
+<g class="asm-step" data-n="1" data-name="Схема: 5 деталей" data-note="Антенна → катушка с отводами (контура) → диод (детектор) → конденсатор/наушник параллельно → земля. Конденсатор можно убрать (чуть хуже избирательность). Наушник — только высокоомный (кристаллический/телефонная капсула 1–2 кОм): низкоомный (8–32 Ом) не заиграет никогда — энергии волны не хватит.">
+<g stroke="#B8D94F" stroke-width="3" fill="none">
+<path d="M80 130 h80"/>
+<path d="M200 130 h60"/>
+<path d="M260 130 h80 M340 130 h80 M420 130 h60"/>
+<path d="M480 130 h100 M580 130 v40"/>
+<path d="M80 130 v80 M80 210 h40"/>
+</g>
+<g stroke="#B39DDB" stroke-width="4" fill="none">
+<path d="M160 110 v40 M170 114 v32 M180 110 v40 M190 114 v32 M200 110 v40"/>
+</g>
+<path d="M260 116 l28 28 M288 116 l-28 28" stroke="#93B5CF" stroke-width="3"/>
+<path d="M252 130 h56" stroke="#93B5CF" stroke-width="3"/>
+<path d="M430 118 v24 M450 118 v24" stroke="#93B5CF" stroke-width="4"/>
+<circle cx="580" cy="196" r="24" fill="#3d4a5a" stroke="#B39DDB" stroke-width="3"/>
+<path d="M580 172 v-42 M480 130 v0" stroke="#B8D94F" stroke-width="3" fill="none"/>
+<path d="M80 210 l14 8 l-14 8 l14 8 l-14 8" stroke="#B8D94F" stroke-width="3" fill="none"/>
+<path d="M120 210 v20 h-20 M100 230 h40" stroke="#B8D94F" stroke-width="3"/>
+<text x="60" y="270" fill="#8fa6bf" font-size="11">антенна → катушка → диод → (конденсатор ∥ наушник) → земля</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Катушка: 80–120 витков с отводами" data-note="Каркас: труба/бутылка Ø5–10 см, провод в лаковой изоляции (со свалки: обмотки трансформаторов, реле) 0,3–0,5 мм, виток к витку в один слой. Отводы каждые 10 витков — подбор под станцию. Чем больше катушка и антенна — тем громче; настройка — крокодилом/зажимом по отводам.">
+<rect x="700" y="100" width="120" height="150" rx="12" fill="#3d4a5a" stroke="#93B5CF" stroke-width="3"/>
+<g stroke="#E07A5F" stroke-width="2">
+<path d="M700 116 h120 M700 132 h120 M700 148 h120 M700 164 h120 M700 180 h120 M700 196 h120 M700 212 h120 M700 228 h120"/>
+</g>
+<g fill="#B8D94F">
+<circle cx="700" cy="132" r="4"/><circle cx="700" cy="164" r="4"/><circle cx="700" cy="196" r="4"/><circle cx="700" cy="228" r="4"/>
+</g>
+<text x="640" y="280" fill="#8fa6bf" font-size="11">отводы каждые 10 витков:</text>
+<text x="640" y="296" fill="#8fa6bf" font-size="11">зажимом ищем станцию</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Детектор: диод или «кошачий ус»" data-note="Лучшее: германиевый диод (1N34, Д9, Д2 — со свалки/из старой аппаратуры). Своими руками: «кошачий ус» — пружинка из тонкой проволоки касается кристалла галенита (свинцовый блеск, PbS — найти можно), точка контакта ищется на слух. Пирит-детектор (ржавый пирит + лезвие) — работает, тихо.">
+<path d="M80 340 l40 40 l-40 40 Z" fill="#93B5CF" opacity="0.8"/>
+<path d="M120 340 v80" stroke="#93B5CF" stroke-width="3"/>
+<path d="M60 380 h20 M120 380 h40" stroke="#B8D94F" stroke-width="3"/>
+<text x="56" y="440" fill="#8fa6bf" font-size="11">диод: треугольник к «усу» (анод)</text>
+<circle cx="260" cy="380" r="26" fill="#3d4a5a" stroke="#B39DDB" stroke-width="3"/>
+<path d="M240 360 q26 26 -8 34" stroke="#E07A5F" stroke-width="2" fill="none"/>
+<text x="220" y="430" fill="#8fa6bf" font-size="11">«кошачий ус» по галениту:</text>
+<text x="220" y="446" fill="#8fa6bf" font-size="11">точку контакта ищем на слух</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Антенна и земля: 80% громкости" data-note="Антенна: провод 20–40 м как можно ВЫШЕ (дерево/мачта 5–10 м) и длиннее, изолированный от опор (верёвка+бутылочное горлышко = изолятор). Земля: штырь/труба 1–2 м во влажный грунт, к водопроводу/арматуре — ещё лучше. Без земли — не работает НИЧЕГО, даже с идеальной схемой.">
+<path d="M420 330 v90" stroke="#8a6a44" stroke-width="8"/>
+<path d="M420 330 q80 -16 170 0" fill="none" stroke="#B8D94F" stroke-width="3"/>
+<path d="M590 330 v-16" stroke="#B8D94F" stroke-width="3"/>
+<rect x="580" y="300" width="20" height="14" rx="4" fill="#93B5CF"/>
+<path d="M500 420 v40 M486 460 h28 M492 470 h16" stroke="#B8D94F" stroke-width="3"/>
+<text x="620" y="360" fill="#8fa6bf" font-size="11">антенна 20–40 м, высота 5–10 м,</text>
+<text x="620" y="376" fill="#8fa6bf" font-size="11">изолятор на каждой опоре</text>
+<text x="620" y="400" fill="#FF7B93" font-size="11">земля обязательна: штырь 1–2 м</text>
+<text x="620" y="416" fill="#FF7B93" font-size="11">во влажный грунт/водопровод</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Наушник и громкость" data-note="Телефонная капсула/кристаллический наушник 1–2 кОм (из старых телефонов — сокровище). Громкость = микроватты: слушать в тишине, одной капсулой. Усиление без питания невозможно: детекторный — приёмник для мощных близких станций. Слышно 10–50 км днём, ночью дальше (распространение волн лучше).">
+<circle cx="820" cy="360" r="30" fill="#3d4a5a" stroke="#B39DDB" stroke-width="4"/>
+<circle cx="820" cy="360" r="12" fill="#5c6a72"/>
+<path d="M820 330 v-14 h-40" stroke="#B8D94F" stroke-width="3" fill="none"/>
+<text x="700" y="420" fill="#8fa6bf" font-size="11">высокоомный 1–2 кОм:</text>
+<text x="700" y="436" fill="#8fa6bf" font-size="11">низкоомный не сыграет</text>
+<text x="700" y="456" fill="#8fa6bf" font-size="11">мощность — микроватты:</text>
+<text x="700" y="472" fill="#8fa6bf" font-size="11">тишина + одно ухо</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="480" width="856" height="146" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="504" fill="#B39DDB" font-size="12" font-weight="bold">СБОРКА И STOP</text>
+<text x="96" y="526" fill="#D6E3F0" font-size="11">① земля (штырь) ② антенна высоко и изолированно ③ катушка с отводами ④ диод ⑤ наушник — порядок важен:</text>
+<text x="96" y="544" fill="#D6E3F0" font-size="11">сначала земля+антенна, потом схема; 90% «не работает» = плохая земля или низкоомный наушник</text>
+<text x="96" y="566" fill="#D6E3F0" font-size="11">проверка: антенна + диод + наушник + земля (без катушки) = уже слышно самую мощную станцию (широкополосно)</text>
+<text x="96" y="592" fill="#FF7B93" font-size="11">STOP: антенну НЕ вешать вблизи/над линиями электропередачи и не под грозовым небом — наведённое</text>
+<text x="96" y="610" fill="#FF7B93" font-size="11">напряжение убивает; во время грозы антенна отключена и заземлена; изоляторы сухие, руки сухие</text>
+</g>
+
+<rect x="420" y="60" width="0" height="0" fill="none"/>
+</svg>

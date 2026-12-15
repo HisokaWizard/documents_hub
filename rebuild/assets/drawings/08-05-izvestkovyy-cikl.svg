@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw805" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4FD1C5"/></marker>
+<pattern id="grid805" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#10292b" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid805)"/>
+<text x="24" y="34" fill="#4FD1C5" font-size="17" font-weight="bold">08-05 · ИЗВЕСТКОВЫЙ ЦИКЛ: камень → известь → снова камень</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">CaCO₃ →(900 °C)→ CaO →(+H₂O)→ Ca(OH)₂ →(CO₂ из воздуха)→ CaCO₃ · основа раствора, побелки и щёлочи</text>
+
+<g class="asm-step" data-n="1" data-name="Сырьё: известняк/мел" data-note="Чистый известняк, мел, ракушечник. Проверка каплей уксуса: шипит и пузырится = карбонат, годится. Кремнистые и глинистые камни дают «тощую» гидравлическую известь — для растворов тоже сойдёт.">
+<rect x="60" y="110" width="270" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">1 · СЫРЬЁ</text>
+<g fill="#8fa6bf" stroke="#D6E3F0" stroke-width="1.5">
+<path d="M90 200 l30 -40 l34 40 Z"/><path d="M160 200 l26 -34 l30 34 Z"/><path d="M230 200 l32 -44 l30 44 Z"/>
+</g>
+<path d="M120 168 q6 -10 16 -8" fill="none" stroke="#7BC96F" stroke-width="2.5"/>
+<g fill="#7BC96F"><circle cx="128" cy="152" r="2.5"/><circle cx="134" cy="158" r="2"/><circle cx="122" cy="158" r="2"/></g>
+<text x="76" y="228" fill="#7BC96F" font-size="11">уксус: шипит = карбонат ✓</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Обжиг: известковая печь" data-note="Каменная/глиняная башня 1–2 м: вниз дрова, сверху слоями камень (куски с кулак). 900–1000 °C сутки-двое. Не дожёг = середина камнем; ПЕРЕЖЁГ (1200+) = «мёртвая» известь, гаситься не будет.">
+<path d="M120 320 q0 -50 70 -50 q70 0 70 50 v90 h-140 Z" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3"/>
+<g stroke="#8fa6bf" stroke-width="2">
+<path d="M130 400 h120 M130 380 h120 M130 360 h120 M134 340 h112"/>
+</g>
+<g fill="#b06a3a" stroke="#D6E3F0" stroke-width="1">
+<circle cx="150" cy="330" r="7"/><circle cx="180" cy="336" r="6"/><circle cx="212" cy="330" r="7"/><circle cx="240" cy="338" r="6"/>
+<circle cx="160" cy="370" r="6"/><circle cx="200" cy="366" r="7"/><circle cx="235" cy="372" r="6"/>
+</g>
+<path d="M140 410 q10 -18 20 0 q10 -18 20 0 q10 -18 20 0 q10 -18 20 0" fill="none" stroke="#FF9E42" stroke-width="4"/>
+<text x="270" y="300" fill="#8fa6bf" font-size="12">слои: камень/топливо</text>
+<text x="270" y="318" fill="#8fa6bf" font-size="12">900–1000 °C · 24–48 ч</text>
+<text x="120" y="440" fill="#FF9E42" font-size="11">топка</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Негашёная известь CaO (кипелка)" data-note="Белые лёгкие комки, шипят от воды. Хранить СУХОЙ (впитывает влагу и CO₂ из воздуха, теряет силу). Проверка качества: кусок в воду — распадается в пыль с шипением и нагревом за минуты = живая.">
+<rect x="420" y="110" width="230" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="436" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">3 · КИПЕЛКА (CaO)</text>
+<g fill="#D6E3F0" opacity="0.9">
+<circle cx="470" cy="190" r="16"/><circle cx="512" cy="200" r="12"/><circle cx="556" cy="186" r="17"/><circle cx="596" cy="198" r="11"/>
+</g>
+<path d="M436 224 h180" stroke="#8fa6bf" stroke-width="1"/>
+<text x="436" y="240" fill="#8fa6bf" font-size="11">шипение+нагрев в воде = живая</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Гашение: CaO + H₂O → Ca(OH)₂" data-note="Кипелку в яму/бак, залить водой (на 1 часть извести 2–3 части воды). БУРНАЯ реакция: кипение, пар до 150+ °C, брызги щёлочи. Стоит отойти и надеть очки. Результат — известковое тесто/молоко.">
+<rect x="700" y="110" width="236" height="140" fill="#2b0f18" stroke="#FF7B93" stroke-width="2" rx="6"/>
+<text x="716" y="134" fill="#FF7B93" font-size="12" font-weight="bold">4 · ГАШЕНИЕ — STOP!</text>
+<path d="M730 200 q16 -30 32 0 q16 -30 32 0 q16 -30 32 0 q16 -30 32 0" fill="none" stroke="#D6E3F0" stroke-width="3"/>
+<path d="M760 168 q8 -20 4 -34 M800 164 q10 -18 6 -32 M840 168 q8 -20 4 -34" fill="none" stroke="#FF7B93" stroke-width="2.5"/>
+<text x="716" y="222" fill="#FF7B93" font-size="11">пар 150 °C, брызги щёлочи:</text>
+<text x="716" y="238" fill="#FF7B93" font-size="11">очки, дистанция, не дышать паром</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Выдержка известкового теста" data-note="Тесто в яме под водой — месяцы (в идеале годы): чем дольше, тем пластичнее и жирнее раствор. «Мёртвая» (пережжённая) известь выдерживают дольше и размалывают. Яму огородить: щёлочь выжигает кожу и убивает скотину.">
+<rect x="420" y="300" width="516" height="80" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<rect x="440" y="320" width="476" height="40" fill="#D6E3F0" opacity="0.85" rx="4"/>
+<rect x="440" y="312" width="476" height="8" fill="#2e5d8a" opacity="0.8"/>
+<text x="440" y="308" fill="#8fa6bf" font-size="11">тесто под слоем воды — месяцы/годы</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Применения" data-note="Раствор 1:3 (тесто:песок) для кладки и штукатурки; молоко (1:10 с водой) — побелка (дезинфицирует!); тесто + зола = каустизация щёлочи (08-11); известковая вода — индикатор CO₂ (мутнеет).">
+<g stroke="#4FD1C5" stroke-width="2" fill="none">
+<path d="M420 440 h100 v70 h-100 Z M440 510 v30 M460 510 v30 M480 510 v30 M500 510 v30"/>
+<path d="M560 440 h100 v70 h-100 Z"/>
+<path d="M700 440 h100 v70 h-100 Z"/>
+<path d="M840 440 h96 v70 h-96 Z"/>
+</g>
+<text x="430" y="430" fill="#8fa6bf" font-size="11">кладка 1:3</text>
+<text x="570" y="430" fill="#8fa6bf" font-size="11">побелка 1:10</text>
+<text x="710" y="430" fill="#8fa6bf" font-size="11">каустизация</text>
+<text x="850" y="430" fill="#8fa6bf" font-size="11">CO₂-индикатор</text>
+<path d="M470 460 v30 M580 460 q20 20 0 40 M730 460 l30 30 M880 470 q10 10 -10 24" stroke="#4FD1C5" stroke-width="2" fill="none" marker-end="url(#arw805)"/>
+</g>
+
+<g class="dim-layer">
+<path d="M60 270 h300 v250" stroke="#4FD1C5" stroke-width="1.5" fill="none" stroke-dasharray="6 5" marker-end="url(#arw805)"/>
+<text x="60" y="560" fill="#4FD1C5" font-size="12">цикл замкнут: раствор твердеет, забирая CO₂ из воздуха и</text>
+<text x="60" y="578" fill="#4FD1C5" font-size="12">превращаясь обратно в камень (карбонизация — годы, слой за слоем)</text>
+<text x="60" y="606" fill="#4FD1C5" font-size="12">1 м³ известкового теста ≈ 2,5 м³ раствора 1:3 · расход дров ≈ 1:1 по объёму камня</text>
+</g>
+
+<rect x="600" y="560" width="336" height="60" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="582" fill="#8fa6bf" font-size="12">Rebuild · Модуль 08 · лист 08-05</text>
+<text x="614" y="602" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Lime kiln, Lime material)</text>
+</svg>

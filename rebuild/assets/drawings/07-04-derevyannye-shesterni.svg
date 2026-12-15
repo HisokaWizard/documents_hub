@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw704" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F5D547"/></marker>
+<pattern id="grid704" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#13263e" stroke-width="1"/></pattern>
+<g id="cog704"><rect x="292" y="128" width="16" height="34" rx="4" fill="#c99b6a" stroke="#D6E3F0" stroke-width="1.5"/></g>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid704)"/>
+<text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-04 · ДЕРЕВЯННЫЕ ШЕСТЕРНИ: торцевое колесо + цевочная шестерня</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">так передавали мощность 800 лет · съёмные зубья и цевки = дешёвый износ вместо поломки</text>
+
+<g class="asm-step" data-n="1" data-name="Торцевое колесо (обод)" data-note="Обод из дуба/граба на валу колеса (ось горизонтальна). Собирается из сегментов на шипах и клиньях, стянут железными обручами.">
+<circle cx="300" cy="300" r="140" fill="none" stroke="#D6E3F0" stroke-width="14"/>
+<circle cx="300" cy="300" r="26" fill="#2a3b52" stroke="#D6E3F0" stroke-width="3"/>
+<g stroke="#5c4326" stroke-width="6">
+<path d="M300 300 L300 172 M300 300 L390 210 M300 300 L428 300 M300 300 L390 390 M300 300 L300 428 M300 300 L210 390 M300 300 L172 300 M300 300 L210 210"/>
+</g>
+<text x="180" y="470" fill="#8fa6bf" font-size="12">обод на валу колеса (ось ⊥ листу)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Съёмные зубья-кулаки" data-note="Зубья — отдельные бруски твёрдой породы, вставлены в гнёзда обода и заклинены. Стерлись/сломались — выколотил и поставил новый за час, колесо целое. Шаг зуба 80–120 мм.">
+<use href="#cog704"/>
+<use href="#cog704" transform="rotate(30 300 300)"/>
+<use href="#cog704" transform="rotate(60 300 300)"/>
+<use href="#cog704" transform="rotate(90 300 300)"/>
+<use href="#cog704" transform="rotate(120 300 300)"/>
+<use href="#cog704" transform="rotate(150 300 300)"/>
+<use href="#cog704" transform="rotate(180 300 300)"/>
+<use href="#cog704" transform="rotate(210 300 300)"/>
+<use href="#cog704" transform="rotate(240 300 300)"/>
+<use href="#cog704" transform="rotate(270 300 300)"/>
+<use href="#cog704" transform="rotate(300 300 300)"/>
+<use href="#cog704" transform="rotate(330 300 300)"/>
+<text x="120" y="120" fill="#c99b6a" font-size="12">зубья съёмные, шаг 80–120 мм</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Цевочная шестерня (лантерн)" data-note="Два диска, соединённые круглыми стержнями-цевками: зубья колеса входят МЕЖДУ цевками и крутят её. Ось цевочной — вертикальна, вниз к жерновам.">
+<ellipse cx="620" cy="210" rx="70" ry="16" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<ellipse cx="620" cy="390" rx="70" ry="16" fill="#2a3b52" stroke="#D6E3F0" stroke-width="2.5"/>
+<g stroke="#c99b6a" stroke-width="9">
+<path d="M556 214 V386 M588 220 V382 M620 222 V380 M652 220 V382 M684 214 V386"/>
+</g>
+<text x="700" y="300" fill="#c99b6a" font-size="12">цевки Ø40–60 мм</text>
+<text x="700" y="318" fill="#c99b6a" font-size="12">(граб, дуб)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Зацепление" data-note="Зуб колеса входит в промежуток между цевками. Зазор (люфт) 5–10 мм: впритык — клинит и трёт, много — стучит. Смазка — сало на зубья.">
+<path d="M440 300 H552" stroke="#F5D547" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M470 268 a40 40 0 0 1 0 64" fill="none" stroke="#F5D547" stroke-width="2" marker-end="url(#arw704)"/>
+<text x="452" y="252" fill="#F5D547" font-size="12">зацеп + сало</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Вертикальный вал (веретено)" data-note="От цевочной шестерни вниз — веретено к жерновам. Верхняя цапфа в диске шестерни, нижняя — в подпятнике у пола.">
+<rect x="612" y="398" width="16" height="150" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2"/>
+<text x="640" y="470" fill="#8fa6bf" font-size="12">веретено</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Обручи (стяжки)" data-note="Железные обручи на дисках цевочной и на ободе колеса: дерево сохнет и трескается — обруч держит конструкцию в сборе.">
+<ellipse cx="620" cy="210" rx="70" ry="16" fill="none" stroke="#93B5CF" stroke-width="2" stroke-dasharray="10 6"/>
+<ellipse cx="620" cy="390" rx="70" ry="16" fill="none" stroke="#93B5CF" stroke-width="2" stroke-dasharray="10 6"/>
+<text x="480" y="180" fill="#93B5CF" font-size="12">обручи</text>
+</g>
+
+<g class="asm-step" data-n="7" data-name="Жернова" data-note="Бегун (верхний, крутится) над лежнем (неподвижный). Зазор — по помолу: мука тоньше = зазор меньше. Веретено входит в бегун железным пальцем.">
+<ellipse cx="620" cy="560" rx="110" ry="22" fill="#3d4f63" stroke="#D6E3F0" stroke-width="2.5"/>
+<ellipse cx="620" cy="588" rx="110" ry="22" fill="#2a3b52" stroke="#8fa6bf" stroke-width="2.5"/>
+<text x="740" y="560" fill="#D6E3F0" font-size="12">бегун</text>
+<text x="740" y="592" fill="#8fa6bf" font-size="12">лежень</text>
+</g>
+
+<g class="dim-layer">
+<path d="M300 128 V100 H620 V194" stroke="#F5D547" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="330" y="92" fill="#F5D547" font-size="13" font-weight="bold">i = Z колеса / N цевок</text>
+<text x="330" y="110" fill="#F5D547" font-size="12">пример: 48 / 11 ≈ 4,4 → вал 10 об/мин → веретено 44 об/мин</text>
+<path d="M140 300 H160" stroke="#F5D547" stroke-width="1.2"/>
+<path d="M150 160 V440" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw704)" marker-end="url(#arw704)"/>
+<text x="60" y="300" fill="#F5D547" font-size="12">Ø колеса 1,2–2 м</text>
+<text x="480" y="620" fill="#F5D547" font-size="12">люфт зацепления 5–10 мм · смазка салом раз в неделю</text>
+</g>
+
+<rect x="40" y="80" width="0" height="0" fill="none"/>
+<rect x="620" y="60" width="316" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="634" y="82" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="634" y="104" fill="#D6E3F0" font-size="12">1 обод торцевого колеса</text>
+<text x="634" y="123" fill="#D6E3F0" font-size="12">2 съёмные зубья-кулаки</text>
+<text x="634" y="142" fill="#D6E3F0" font-size="12">3 цевочная шестерня (диски+цевки)</text>
+<text x="634" y="161" fill="#D6E3F0" font-size="12">4 зацепление (люфт 5–10 мм)</text>
+<text x="634" y="180" fill="#D6E3F0" font-size="12">5 веретено · 6 обручи · 7 жернова</text>
+
+<rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-04</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Mill machinery, Lantern gear)</text>
+</svg>

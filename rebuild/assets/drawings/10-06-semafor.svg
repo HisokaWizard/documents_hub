@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwA06" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/></marker>
+<pattern id="gridA06" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#231a38" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridA06)"/>
+<text x="24" y="34" fill="#B39DDB" font-size="17" font-weight="bold">10-06 · ФЛАЖКОВЫЙ СЕМАФОР: буквы углом рук</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">8 позиций по 45° · 1–2 знака/с · виден 1–3 км в бинокль · тишина: работает без огня и электроники</text>
+
+<g class="asm-step" data-n="1" data-name="Флаги и стойка" data-note="Два флага 40×40 см на древках 50–60 см; контрастные к фону: яркие (красный/жёлтый) на зелёном/сером фоне, тёмные на снегу/небе. Положение «внимание»: флаги скрещены внизу перед собой. Каждая буква — две позиции (циферблат 1–7 + 0), положение держится секунду.">
+<g stroke="#8a6a44" stroke-width="5" stroke-linecap="round">
+<path d="M120 280 L80 200 M120 280 L160 200"/>
+</g>
+<rect x="60" y="176" width="36" height="36" fill="#FF7B93" transform="rotate(-20 78 194)"/>
+<rect x="144" y="176" width="36" height="36" fill="#FF7B93" transform="rotate(20 162 194)"/>
+<circle cx="120" cy="290" r="14" fill="#e8c8a0"/>
+<text x="60" y="340" fill="#8fa6bf" font-size="11">флаг 40×40, древко 50–60 см,</text>
+<text x="60" y="356" fill="#8fa6bf" font-size="11">контраст к фону важнее цвета</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Циферблат позиций 1–7" data-note="Круг делится на 7 позиций по 45° вокруг головы сигнальщика (позиция 1 — вниз-влево, 7 — вниз-вправо). Первый флаг буквы = младшая цифра, второй = старшая. Пример: А = 1+1 (оба вниз), Б = 1+2, В = 1+3... Таблицу выучить как азбуку: 30 знаков, час тренировки.">
+<circle cx="420" cy="240" r="110" fill="none" stroke="#31506f" stroke-width="2" stroke-dasharray="6 6"/>
+<g stroke="#B39DDB" stroke-width="3">
+<path d="M420 240 L342 318 M420 240 L312 262 M420 240 L322 190 M420 240 L370 145 M420 240 L470 145 M420 240 L518 190 M420 240 L528 262"/>
+</g>
+<g fill="#e8c84a" font-size="12" font-weight="bold">
+<text x="330" y="340">1</text><text x="292" y="270">2</text><text x="300" y="184">3</text><text x="362" y="136">4</text><text x="466" y="136">5</text><text x="530" y="184">6</text><text x="536" y="270">7</text>
+</g>
+<circle cx="420" cy="240" r="8" fill="#93B5CF"/>
+<text x="300" y="404" fill="#8fa6bf" font-size="11">7 позиций × 45° вокруг головы;</text>
+<text x="300" y="420" fill="#8fa6bf" font-size="11">буква = пара позиций (младшая + старшая)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Позиция «внимание» и паузы" data-note="Перед передачей: флаги скрещены внизу (позиция 0) — «внимание, начинаю». Между буквами — флаги вниз; между словами — пауза 2 с + круговое движение флагами. Ошибка принята: вращение флага над головой = «повтори последнее». Конец передачи: скрещивание над головой.">
+<g stroke="#8a6a44" stroke-width="5" stroke-linecap="round">
+<path d="M700 260 L660 330 M700 260 L740 330"/>
+</g>
+<rect x="640" y="320" width="34" height="34" fill="#FF7B93" transform="rotate(30 657 337)"/>
+<rect x="726" y="320" width="34" height="34" fill="#FF7B93" transform="rotate(-30 743 337)"/>
+<circle cx="700" cy="250" r="13" fill="#e8c8a0"/>
+<text x="790" y="290" fill="#8fa6bf" font-size="11">скрещены внизу =</text>
+<text x="790" y="306" fill="#8fa6bf" font-size="11">«внимание» / ошибка</text>
+<text x="790" y="322" fill="#8fa6bf" font-size="11">круг над головой =</text>
+<text x="790" y="338" fill="#8fa6bf" font-size="11">«повтори»</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Дальность и оптика" data-note="Глазом: 0,5–1,5 км (различимы позиции рук). В бинокль/подзорную трубу: 2–3 км. Против солнца и на пёстром фоне — не читается: выбирать позицию на ОДНОТОННОМ фоне (небо, поле, стена) и так, чтобы солнце было ЗА спиной сигнальщика. Ночью — два фонаря вместо флагов (тот же код).">
+<rect x="80" y="400" width="440" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="424" fill="#B39DDB" font-size="12" font-weight="bold">4 · ВИДИМОСТЬ</text>
+<text x="96" y="446" fill="#D6E3F0" font-size="11">глаз 0,5–1,5 км · бинокль 2–3 км · ночь: фонари</text>
+<text x="96" y="464" fill="#D6E3F0" font-size="11">однотонный фон + солнце за спиной сигнальщика</text>
+<text x="96" y="482" fill="#FF7B93" font-size="11">пёстрый лес/контрсвет = нечитаемо</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Скорость и тренировка" data-note="Нормальный темп: 8–12 букв/мин (позиция держится 1 с). Новичок: 3–4 буквы/мин — и это уже рабочая связь на километры. Тренировка: пара на 200 м, диктант словами, потом фразами; ошибка — сразу «повтори». Через неделю пара держит 8 букв/мин без усталости рук.">
+<rect x="560" y="400" width="376" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="424" fill="#B39DDB" font-size="12" font-weight="bold">5 · ТЕМП</text>
+<text x="576" y="446" fill="#D6E3F0" font-size="11">позиция 1 с = 8–12 букв/мин рабочая скорость</text>
+<text x="576" y="464" fill="#D6E3F0" font-size="11">пара на 200 м, диктант, «повтори» на ошибку</text>
+<text x="576" y="482" fill="#8fa6bf" font-size="11">неделя практики = устойчивые 8 букв/мин</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="520" width="856" height="106" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="544" fill="#B39DDB" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="96" y="566" fill="#D6E3F0" font-size="11">1 флаги/контраст · 2 циферблат 1–7 · 3 «внимание»/«повтори» · 4 видимость · 5 темп и тренировка</text>
+<text x="96" y="592" fill="#FF7B93" font-size="11">STOP: семафор читает ЛЮБОЙ, кто видит сигнальщика — открытый канал: только кодовые слова/шифр (10-10);</text>
+<text x="96" y="610" fill="#FF7B93" font-size="11">не сигнализировать незнакомцам; позиция сигнальщика демаскируется — менять после сеансов</text>
+</g>
+
+<rect x="700" y="100" width="236" height="100" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="716" y="124" fill="#B39DDB" font-size="12" font-weight="bold">КОМУ НУЖЕН</text>
+<text x="716" y="146" fill="#D6E3F0" font-size="11">поля/реки/склоны в 1–3 км,</text>
+<text x="716" y="164" fill="#D6E3F0" font-size="11">где нет провода, тихо для звука</text>
+<text x="716" y="182" fill="#D6E3F0" font-size="11">и нет батарей для рации —</text>
+</svg>

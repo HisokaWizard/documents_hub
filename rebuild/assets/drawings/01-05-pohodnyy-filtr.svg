@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwB05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58A6FF"/></marker>
+<pattern id="gridB05" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#12233c" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridB05)"/>
+<text x="24" y="34" fill="#58A6FF" font-size="17" font-weight="bold">01-05 · ПОХОДНЫЙ МНОГОСЛОЙНЫЙ ФИЛЬТР: бутылка и ведро</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">осветляет муть и ловит часть микробов · ОБЕЗЗАРАЖИВАНИЕ ПОСЛЕ НЕГО ОБЯЗАТЕЛЬНО (01-02/03)</text>
+
+<g class="asm-step" data-n="1" data-name="Схема слоёв (бутылка 1,5–5 л)" data-note="Сверху вниз по ходу воды: ткань/вата (грубый мусор) 3–5 см → древесный уголь (08-07) толчёный 3–5 см (сорбция запаха/органики) → мелкий песок 8–10 см (механика+биоплёнка при постоянстве) → гравий/камешки 3–5 см (подпор песка) → ткань-затычка у горлышка. Уголь между двумя слоями ткани — не смешивается.">
+<path d="M120 90 l30 40 v180 l-14 40 h-32 l-14 -40 v-180 l30 -40 Z" fill="none" stroke="#93B5CF" stroke-width="0"/>
+<path d="M110 96 l26 34 v186 l-12 34 h-28 l-12 -34 v-186 l26 -34 Z" fill="#0d2038" stroke="#93B5CF" stroke-width="3"/>
+<rect x="84" y="130" width="52" height="18" fill="#e8dcb8"/>
+<rect x="84" y="148" width="52" height="30" fill="#241a10"/>
+<rect x="84" y="178" width="52" height="8" fill="#e8dcb8"/>
+<rect x="84" y="186" width="52" height="60" fill="#c9b87a"/>
+<rect x="84" y="246" width="52" height="34" fill="#8a8f94"/>
+<rect x="88" y="280" width="44" height="10" fill="#e8dcb8"/>
+<g stroke="#4d9fe8" stroke-width="2.5" fill="none">
+<path d="M110 76 v14" marker-end="url(#arwB05)"/>
+<path d="M110 300 v24" marker-end="url(#arwB05)"/>
+</g>
+<g font-size="11" fill="#D6E3F0">
+<text x="160" y="142">ткань/вата: мусор</text>
+<text x="160" y="168">уголь 3–5 см: запах,</text>
+<text x="160" y="182">органика (сорбция)</text>
+<text x="160" y="216">мелкий песок 8–10 см:</text>
+<text x="160" y="230">взвесь, часть бактерий</text>
+<text x="160" y="262">гравий 3–5 см: подпор</text>
+<text x="160" y="290">ткань у горлышка</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Уголь: активировать прогревом" data-note="Древесный уголь (08-07) растолочь до горошины/крупки (НЕ в пыль — забьёт слой). Лучший — активированный: прокаливание с паром сложно, но даже обычный уголь сорбирует запах, гумус и часть органики. Менять уголь каждые 2–4 недели (сорбция насыщается). Уголь от костра хвойных/крашеного дерева — не брать (смолы/химия).">
+<g fill="#241a10" stroke="#5c6a72" stroke-width="2">
+<rect x="330" y="120" width="40" height="30" rx="4"/><rect x="380" y="112" width="34" height="38" rx="4"/><rect x="424" y="122" width="38" height="28" rx="4"/>
+</g>
+<text x="330" y="182" fill="#8fa6bf" font-size="11">крупка угля (не пыль):</text>
+<text x="330" y="198" fill="#8fa6bf" font-size="11">замена каждые 2–4 недели,</text>
+<text x="330" y="214" fill="#8fa6bf" font-size="11">только от чистого дерева</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Первый промыв" data-note="Новый фильтр прогнать 3–5 объёмами воды и ВЫЛИТЬ: первые литры идут мутные (пыль песка/угля) и содержат всё, что было в слоях. Признак готовности: выход прозрачный, без чёрных крупинок. Промывать также после каждой замены угля/песка.">
+<path d="M330 260 h200" stroke="#4d9fe8" stroke-width="3" fill="none"/>
+<path d="M330 260 q100 20 200 0" fill="#12345a" stroke="#4d9fe8" stroke-width="2"/>
+<g fill="#8a8f94" opacity="0.7">
+<circle cx="380" cy="268" r="4"/><circle cx="420" cy="272" r="3"/><circle cx="460" cy="266" r="4"/>
+</g>
+<text x="330" y="308" fill="#8fa6bf" font-size="11">3–5 объёмов промыть и вылить:</text>
+<text x="330" y="324" fill="#8fa6bf" font-size="11">готовность — выход прозрачный</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Ведро-отстойник: предварительная ступень" data-note="Сильно мутную воду сначала в ведро на 1–2 часа отстояться (основная муть осядет), слить верхние ⅔ в фильтр, осадок выкинуть. Это экономит ресурс фильтра ×5. Для быстрой коагуляции — щепотка измельчённых семян моринги/опунции (тропики) или квасцы (если найдены): 1 г на 10 л, взболтать, отстой 30 мин.">
+<path d="M560 100 h200 v130 q0 20 -20 20 h-160 q-20 0 -20 -20 Z" fill="#12345a" stroke="#4d9fe8" stroke-width="3"/>
+<rect x="562" y="200" width="196" height="46" fill="#8a6a44" opacity="0.7"/>
+<path d="M770 140 h50" stroke="#58A6FF" stroke-width="3" marker-end="url(#arwB05)"/>
+<text x="560" y="276" fill="#8fa6bf" font-size="11">отстой 1–2 ч: слить верх ⅔ в фильтр,</text>
+<text x="560" y="292" fill="#8fa6bf" font-size="11">осадок — в землю; ресурс фильтра ×5</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Что этот фильтр НЕ делает" data-note="Походный фильтр ОСВЕТЛЯЕТ и снижает микробную нагрузку в 10–100 раз (механика + сорбция). Он НЕ гарантирует обеззараживание: вирусы проходят сквозь песок свободно, цисты лямблий — частично. Выход фильтра всё равно кипятить (01-02) или хлорировать (01-03) — хлор в прозрачной воде работает надёжно, вот зачем нужна ступень осветления.">
+<rect x="560" y="330" width="376" height="120" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="576" y="354" fill="#FF7B93" font-size="12" font-weight="bold">5 · ГРАНИЦЫ ЧЕСТНОСТИ</text>
+<text x="576" y="378" fill="#F3D9DD" font-size="11">убирает: муть, запах, часть бактерий/простейших</text>
+<text x="576" y="396" fill="#F3D9DD" font-size="11">НЕ убирает: вирусы (почти), химию частично,</text>
+<text x="576" y="414" fill="#F3D9DD" font-size="11">токсины цветения, соли</text>
+<text x="576" y="438" fill="#F3D9DD" font-size="11">выход = полуфабрикат: кипятить/хлорировать ОБЯЗАТЕЛЬНО</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="360" width="420" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="384" fill="#58A6FF" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="96" y="406" fill="#D6E3F0" font-size="11">1 слои бутылки (ткань-уголь-песок-гравий)</text>
+<text x="96" y="424" fill="#D6E3F0" font-size="11">2 уголь-крупка, замена 2–4 нед · 3 промыв</text>
+<text x="96" y="442" fill="#D6E3F0" font-size="11">4 ведро-отстойник · 5 границы (не замена обеззараживанию)</text>
+<text x="96" y="466" fill="#8fa6bf" font-size="11">производительность бутылки 1,5 л: 0,5–1 л/ч самотёком —</text>
+<text x="96" y="482" fill="#8fa6bf" font-size="11">фильтровать заранее, а не когда пить захотелось</text>
+<text x="96" y="500" fill="#FF7B93" font-size="11">STOP: «чистая на вид» после фильтра ≠ безопасная</text>
+</g>
+
+<rect x="60" y="540" width="876" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="564" fill="#58A6FF" font-size="12" font-weight="bold">ЦЕПОЧКА ПОЛНОЙ ОЧИСТКИ (запомнить)</text>
+<text x="76" y="588" fill="#D6E3F0" font-size="12">① отстой/фильтр (этот лист) → ② кипячение 1 мин ИЛИ хлор 2 капли/л + 30 мин → ③ чистая тара с крышкой → ④ расход за 24 ч</text>
+<text x="76" y="610" fill="#8fa6bf" font-size="11">каждый шаг обязателен: пропуск любого возвращает риск диареи/гепатита/лямблий — главных убийц в автономии</text>
+</svg>

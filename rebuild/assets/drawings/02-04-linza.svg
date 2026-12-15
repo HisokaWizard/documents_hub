@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwC04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF9E42"/></marker>
+<pattern id="gridC04" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#3a2a12" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridC04)"/>
+<text x="24" y="34" fill="#FF9E42" font-size="17" font-weight="bold">02-04 · ЛИНЗА И ОТРАЖЕНИЕ: огонь от солнца за секунды</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">работает только с ярким солнцем · тёмный трут греется быстрее белого · фокус — размером с булавочную головку</text>
+
+<g class="asm-step" data-n="1" data-name="Что может быть линзой" data-note="Лупа, очки (ТОЛЬКО дальнозоркие «плюс»), объектив фотоаппарата/бинокля/подзорной трубы, стеклянная бутылка/шар с водой, ПЭТ-бутылка с водой (сжатая в «линзу»), отполированная капля смолы на плёнке, ЛЁД (отполированная руками линза из прозрачного льда — реально работает). Чем больше диаметр — тем быстрее.">
+<g stroke="#93B5CF" stroke-width="3" fill="#4d9fe8" fill-opacity="0.25">
+<circle cx="110" cy="150" r="34"/>
+</g>
+<path d="M160 130 h40 v40 h-40" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<circle cx="250" cy="150" r="26" fill="#4d9fe8" fill-opacity="0.25" stroke="#93B5CF" stroke-width="3"/>
+<path d="M310 130 q16 20 0 40 M340 126 q20 24 0 48" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<text x="70" y="216" fill="#8fa6bf" font-size="11">лупа · очки «плюс» · объектив ·</text>
+<text x="70" y="232" fill="#8fa6bf" font-size="11">бутылка с водой · лёд-линза</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Фокус: ловля точки" data-note="Держать линзу на расстоянии ~фокусного (для лупы 10–20 см до трута), наклонять до минимального размера пятна. Пятно размером с булавочную головку = максимум плотности энергии (500+ °C в точке). Держать точку на труте НЕПРЕРЫВНО 5–30 секунд: дым → тлеющее пятно → раздувание. Вести точку медленно по сухой части трута.">
+<g stroke="#e8c84a" stroke-width="2.5" fill="none">
+<path d="M420 110 L560 170 M420 190 L560 170 M440 90 L560 170 M440 210 L560 170"/>
+</g>
+<circle cx="420" cy="150" r="40" fill="#4d9fe8" fill-opacity="0.2" stroke="#93B5CF" stroke-width="3"/>
+<circle cx="562" cy="170" r="4" fill="#FF7B93"/>
+<rect x="540" y="176" width="90" height="16" rx="4" fill="#8a5a3a"/>
+<text x="420" y="250" fill="#8fa6bf" font-size="11">пятно = булавочная головка,</text>
+<text x="420" y="266" fill="#8fa6bf" font-size="11">держать 5–30 с до дыма и угля,</text>
+<text x="420" y="282" fill="#8fa6bf" font-size="11">тёмный трут (char cloth!) идеален</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Отражение и вогнутые поверхности" data-note="Вогнутое зеркало (фары, полированный котелок/миска) фокусирует солнце так же: трут в фокусе зеркала. Параболическая миска + солнце = огонь за секунды, но фокус надо ловить. Солнечные часы наоборот: тень подсказывает направление. Полировка: зола + жир + кожа до зеркала.">
+<path d="M680 120 a60 60 0 0 0 0 120" fill="none" stroke="#93B5CF" stroke-width="6"/>
+<g stroke="#e8c84a" stroke-width="2" fill="none">
+<path d="M760 140 L712 176 M760 180 L710 180 M760 220 L712 184"/>
+</g>
+<circle cx="710" cy="180" r="5" fill="#FF7B93"/>
+<path d="M710 180 h-40" stroke="#FF7B93" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arwC04)"/>
+<text x="640" y="270" fill="#8fa6bf" font-size="11">вогнутое зеркало: фокус перед центром;</text>
+<text x="640" y="286" fill="#8fa6bf" font-size="11">трут на точке схождения лучей</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Когда не работает" data-note="Тонкая облачность, низкое солнце (утро/вечер), тень — энергии недостаточно, не мучиться: переходить на огниво/трение. Мокрый трут не загорится даже от линзы — сушить у тела. Линза из бутыли с мутной водой рассеивает луч — только прозрачная. Не оставлять линзы/бутылки на солнце в сухом лесу (лесной пожар от бутылки — реальность).">
+<rect x="80" y="320" width="440" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="344" fill="#FF9E42" font-size="12" font-weight="bold">4 · ОГРАНИЧЕНИЯ</text>
+<text x="96" y="366" fill="#D6E3F0" font-size="11">облака/низкое солнце → огниво или трение</text>
+<text x="96" y="384" fill="#D6E3F0" font-size="11">мокрый трут → сушка у тела, запас сухого</text>
+<text x="96" y="402" fill="#D6E3F0" font-size="11">мутная вода в бутыли → луч рассеивается</text>
+<text x="96" y="424" fill="#FF7B93" font-size="11">бутылки/стекло не бросать в лесу: пожар</text>
+</g>
+
+<g class="dim-layer">
+<rect x="560" y="320" width="376" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="344" fill="#FF9E42" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="576" y="366" fill="#D6E3F0" font-size="11">1 что может быть линзой · 2 фокус-точка</text>
+<text x="576" y="384" fill="#D6E3F0" font-size="11">3 вогнутое зеркало · 4 ограничения</text>
+<text x="576" y="406" fill="#FF7B93" font-size="11">STOP: не смотреть на солнце через оптику —</text>
+<text x="576" y="422" fill="#FF7B93" font-size="11">ожог сетчатки мгновенный (как гелиограф 10-05);</text>
+<text x="576" y="438" fill="#FF7B93" font-size="11">линзу хранить в чехле — случайный фокус = пожар</text>
+</g>
+
+<rect x="80" y="480" width="856" height="146" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="504" fill="#FF9E42" font-size="12" font-weight="bold">ФИЗИКА: ПЛОТНОСТЬ ЭНЕРГИИ</text>
+<text x="96" y="528" fill="#D6E3F0" font-size="11">Солнце даёт ~1000 Вт/м². Линза Ø6 см собирает ~3 Вт и сжимает их в пятно 1 мм² = плотность ×36 000.</text>
+<text x="96" y="548" fill="#D6E3F0" font-size="11">Отсюда 500+ °C в точке — температура воспламенения дерева (250–300 °C) превышается вдвое: уголь рождается за секунды.</text>
+<text x="96" y="572" fill="#8fa6bf" font-size="11">Чёрное поглощает, белое отражает: тёмный трут (char cloth, трут-гриб, обугленная вата) загорается в разы быстрее белого.</text>
+<text x="96" y="596" fill="#8fa6bf" font-size="11">Практика: сначала подготовить ГНЕЗДО (02-05) и только потом ловить точку — уголь живёт секунды, а не минуты.</text>
+<text x="96" y="618" fill="#8fa6bf" font-size="11">02-04 · Wikipedia: Burning glass, Solar furnace</text>
+</svg>

@@ -150,6 +150,16 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+.asm{margin:30px 0;padding:16px 16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.asm-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.asm-title{font-family:var(--font-mono);color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.06em}
+.asm-cnt{color:var(--muted);font-family:var(--font-mono);font-size:13px}
+.asm-svg svg{width:100%;height:auto;display:block;border-radius:10px}
+.asm-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.asm-cap{margin:14px 0 0;color:var(--ink);font-size:15.5px;line-height:1.6;min-height:48px}
+.asm-step{transition:opacity .45s ease}
+@media (prefers-reduced-motion: reduce){.asm-step{transition:none}}
 </style>
 </head>
 <body>
@@ -390,6 +400,835 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:44px 0 70px}
   <div class="note"><b>Норма на человека:</b> 2–4 литра питья в день (в жару больше) + 2–5 литров на гигиену и готовку. Планируя лагерь/поселение, сначала считают воду: 20 литров на человека в день — скромный, но реалистичный минимум цивилизации.</div>
 </section>
 
+<!-- ASM-BLOCK-START -->
+<section id="drawA" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга I: добыча и очистка</h2>
+  <p class="lead">Источники, кипячение и SODIS, точные дозы хлора, биопесочный и походный фильтры. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./01-voda-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm01">
+  <div class="asm-head"><span class="asm-title">01-01 · ИСТОЧНИКИ ВОДЫ: приоритеты и признаки опасности</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwB01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58A6FF"/></marker>
+<pattern id="gridB01" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#12233c" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridB01)"/>
+<text x="24" y="34" fill="#58A6FF" font-size="17" font-weight="bold">01-01 · ИСТОЧНИКИ ВОДЫ: приоритеты и признаки опасности</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">правило выше по течению · родник &gt; подземная &gt; проточная &gt; стоячая · любая вода проходит обеззараживание (01-02/03)</text>
+
+<g class="asm-step" data-n="1" data-name="Приоритет источников" data-note="По убыванию безопасности: 1) родник/ключ (вода прошла грунт-фильтр, брать у выхода, не ниже), 2) скважина/колодец (01-06), 3) дождевая (01-07), 4) быстрая река выше поселений, 5) озеро/пруд (стоячая — максимум риска), 6) лёд/снег (топить: чище воды из-под него), 7) лужи/болото — только через перегонку (01-08). Любая вода из природы считается заражённой, пока не обеззаражена.">
+<rect x="60" y="100" width="400" height="190" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="124" fill="#58A6FF" font-size="12" font-weight="bold">1 · ЛЕСТНИЦА ПРИОРИТЕТОВ</text>
+<g font-size="12" fill="#D6E3F0">
+<text x="76" y="148">① родник/ключ — у самого выхода</text>
+<text x="76" y="168">② колодец/скважина — защищён от верховодки</text>
+<text x="76" y="188">③ дождевая — с чистой крыши, первый смыв слит</text>
+<text x="76" y="208">④ река — быстрая, ВЫШЕ людей и скота</text>
+<text x="76" y="228">⑤ озеро/пруд — только фильтр+обеззараживание ×2</text>
+<text x="76" y="248">⑥ снег/лёд — топить (лёд старше снега — чище)</text>
+<text x="76" y="270" fill="#FF7B93">⑦ лужи/болото — только дистиллят (01-08)</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Читать воду: мутность, цвет, запах" data-note="Мутность (взвесь) — главный враг: под частицами прячутся бактерии, хлор не пробивает муть, кипячение работает хуже. Норма питьевой: &lt;5 NTU, идеально &lt;1. Мутную воду СНАЧАЛА осветлить (отстой 1–2 ч + фильтр 01-04/05), потом обеззараживать. Цвет чая = гумус (торф) — относительно безопасно; молочно-белый = глина; радужная плёнка = нефтепродукты (НЕ брать). Запах тухлых яиц = сероводород/бактерии.">
+<g fill="#12345a" stroke="#4d9fe8" stroke-width="2.5">
+<rect x="520" y="110" width="70" height="90" rx="6"/><rect x="610" y="110" width="70" height="90" rx="6"/><rect x="700" y="110" width="70" height="90" rx="6"/><rect x="790" y="110" width="70" height="90" rx="6"/>
+</g>
+<rect x="524" y="130" width="62" height="66" fill="#4d9fe8" opacity="0.35"/>
+<rect x="614" y="130" width="62" height="66" fill="#8a6a44" opacity="0.5"/>
+<rect x="704" y="130" width="62" height="66" fill="#e8c84a" opacity="0.4"/>
+<rect x="794" y="130" width="62" height="66" fill="#2a1214" opacity="0.6"/>
+<text x="510" y="222" fill="#7BC96F" font-size="10.5">прозрачная: норма</text>
+<text x="600" y="222" fill="#E07A5F" font-size="10.5">мутная: сначала</text>
+<text x="600" y="236" fill="#E07A5F" font-size="10.5">осветлить!</text>
+<text x="700" y="222" fill="#8fa6bf" font-size="10.5">чайная: гумус,</text>
+<text x="700" y="236" fill="#8fa6bf" font-size="10.5">фильтр решает</text>
+<text x="786" y="222" fill="#FF7B93" font-size="10.5">плёнка/цвет:</text>
+<text x="786" y="236" fill="#FF7B93" font-size="10.5">не брать</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Признаки заражения берега" data-note="Осматривать не воду, а берег выше по течению: трупы животных, следы водопоя и навоз, стоки от жилья/фермы, пена и слизь на камнях, отсутствие жизни (нет насекомых/лягушек/водорослей — подозрительно), цветение сине-зелёных (плёнка-«гороховый суп» — токсины, кипячением НЕ разрушаются!). Водозабор — выше всех этих признаков на 100+ м.">
+<path d="M80 380 q120 -30 240 0 q120 30 240 0 v60 q-120 30 -240 0 q-120 -30 -240 0 Z" fill="#12345a" stroke="#4d9fe8" stroke-width="2.5"/>
+<g fill="#B8D94F">
+<circle cx="140" cy="392" r="5"/><circle cx="240" cy="404" r="5"/><circle cx="420" cy="392" r="5"/>
+</g>
+<path d="M560 380 h40" stroke="#58A6FF" stroke-width="3" marker-end="url(#arwB01)"/>
+<text x="600" y="376" fill="#8fa6bf" font-size="11">течение</text>
+<g fill="#7BC96F" opacity="0.8">
+<circle cx="180" cy="420" r="12"/><circle cx="200" cy="414" r="9"/><circle cx="205" cy="428" r="8"/>
+</g>
+<text x="120" y="470" fill="#FF7B93" font-size="11">«гороховый суп» цветения — токсины, кипячение не спасает</text>
+<text x="120" y="490" fill="#7BC96F" font-size="11">жизнь есть (личинки/водоросли) — вода не мёртвая химически</text>
+<text x="120" y="510" fill="#8fa6bf" font-size="11">забор: на 100+ м выше водопоя, стоков, трупов</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Где копать/искать: признаки воды" data-note="Зелень в засуху полосой, комары роем в одном месте, роса обильнее, муравьи не строят (сухо), туман утром в низине. Рельеф: подножие склонов, излучины рек с наружной стороны, сухие русла — копать в самой нижней точке изгиба (вода под песком). Глубина пробного шурфа 0,5–1 м: влажный песок = вода рядом.">
+<path d="M640 330 q100 -50 200 -10 v140 q-100 -40 -200 10 Z" fill="#3d3428" stroke="#8a6a44" stroke-width="2.5"/>
+<g stroke="#7BC96F" stroke-width="3" fill="none">
+<path d="M700 360 q6 -24 14 -30 M740 356 q6 -24 14 -30 M780 358 q6 -24 14 -30"/>
+</g>
+<path d="M660 420 q80 -20 160 0 q60 16 100 8" fill="none" stroke="#4d9fe8" stroke-width="2.5" stroke-dasharray="6 5"/>
+<circle cx="760" cy="440" r="6" fill="#58A6FF"/>
+<text x="640" y="486" fill="#8fa6bf" font-size="11">зелень-полоса, рои комаров, роса:</text>
+<text x="640" y="502" fill="#8fa6bf" font-size="11">подземная вода близко — шурф 0,5–1 м</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="530" width="876" height="96" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="554" fill="#58A6FF" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="76" y="576" fill="#D6E3F0" font-size="11">1 лестница приоритетов · 2 чтение воды (мутность/цвет/плёнка) · 3 осмотр берега · 4 признаки подземной воды</text>
+<text x="76" y="598" fill="#FF7B93" font-size="11">STOP: вода с радужной плёнкой/химическим запахом — не брать вообще (нефтепродукты и пестициды не убираются</text>
+<text x="76" y="614" fill="#FF7B93" font-size="11">ни кипячением, ни хлором); цветение сине-зелёных — токсины; любая природная вода = обеззараживание обязательно</text>
+</g>
+
+<rect x="520" y="250" width="416" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="536" y="272" fill="#58A6FF" font-size="12" font-weight="bold">ДВА РАЗНЫХ ДЕЛА</text>
+<text x="536" y="294" fill="#D6E3F0" font-size="11">ОСВЕТЛЕНИЕ (фильтр/отстой) — убирает муть и часть микробов</text>
+<text x="536" y="312" fill="#D6E3F0" font-size="11">ОБЕЗЗАРАЖИВАНИЕ (кипячение/хлор) — убивает патогены</text>
+<text x="536" y="330" fill="#8fa6bf" font-size="11">порядок: сначала осветление, потом обеззараживание — всегда</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm02">
+  <div class="asm-head"><span class="asm-title">01-02 · КИПЯЧЕНИЕ, ПАСТЕРИЗАЦИЯ, SODIS: тепло убивает</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwB02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58A6FF"/></marker>
+<pattern id="gridB02" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#12233c" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridB02)"/>
+<text x="24" y="34" fill="#58A6FF" font-size="17" font-weight="bold">01-02 · КИПЯЧЕНИЕ, ПАСТЕРИЗАЦИЯ, SODIS: тепло убивает</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">кипячение 1 мин (3 мин на высоте &gt;2000 м) убивает всё живое · пастеризация 65–75 °C дешевле топлива · SODIS — солнце за 6 ч</text>
+
+<g class="asm-step" data-n="1" data-name="Кипячение: 1 минута бурления" data-note="Довести до БУРНОГО кипения и держать 1 минуту (на высоте выше 2000 м — 3 минуты: вода кипит при более низкой температуре). Уже при 60–70 °C гибнут почти все патогены — кипение просто видимый маркер. Химические загрязнения кипячение НЕ убирает (токсины цветения, нитраты, нефтепродукты — только дистилляция/не брать).">
+<g fill="#3d4a5a" stroke="#93B5CF" stroke-width="3">
+<path d="M100 130 h160 v90 q0 16 -16 16 h-128 q-16 0 -16 -16 Z"/>
+</g>
+<g stroke="#FF7B93" stroke-width="3" fill="none">
+<path d="M120 110 q-8 -16 4 -26 q10 12 4 20 q14 -8 8 -24 q16 14 6 30 Z"/>
+<path d="M180 108 q-8 -16 4 -26 q10 12 4 20 q14 -8 8 -24 q16 14 6 30 Z"/>
+<path d="M230 110 q-8 -16 4 -26 q10 12 4 20 q14 -8 8 -24 q16 14 6 30 Z"/>
+</g>
+<g fill="#4d9fe8" opacity="0.7">
+<circle cx="130" cy="170" r="5"/><circle cx="160" cy="184" r="4"/><circle cx="200" cy="172" r="5"/><circle cx="225" cy="186" r="4"/>
+</g>
+<path d="M280 150 h60" stroke="#FF7B93" stroke-width="3" marker-end="url(#arwB02)"/>
+<text x="280" y="130" fill="#8fa6bf" font-size="11">бурное кипение</text>
+<text x="280" y="180" fill="#8fa6bf" font-size="11">1 мин (&gt;2000 м: 3 мин)</text>
+<text x="280" y="196" fill="#8fa6bf" font-size="11">остудить БЕЗ открытого верха</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Пастеризация 65–75 °C: топливо экономится" data-note="Патогены гибнут не только при 100 °C: 65 °C × 6 мин = тот же результат (таблица времени-температуры). Без термометра: появление первых цепочек пузырьков со дна (~70–75 °C, «белый ключ») — снять и дать постоять 5 мин под крышкой. Расход топлива втрое меньше кипячения. Не путать: для мутной/сомнительной воды — полное кипячение надёжнее.">
+<rect x="480" y="100" width="456" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="496" y="124" fill="#58A6FF" font-size="12" font-weight="bold">ВРЕМЯ–ТЕМПЕРАТУРА (гибель бактерий)</text>
+<g font-size="12" fill="#D6E3F0">
+<text x="496" y="148">60 °C — 30 мин · 65 °C — 6 мин · 70 °C — 2 мин</text>
+<text x="496" y="166">80 °C — мгновенно · 100 °C — 1 мин гарантированно</text>
+<text x="496" y="188">вирус гепатита А устойчивее: 85 °C × 1 мин — кипение</text>
+<text x="496" y="210" fill="#8fa6bf">термометра нет: «белый ключ» (первые пузырьки) ≈ 70–75 °C</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="3" data-name="SODIS: солнце в бутылке" data-note="Прозрачная ПЭТ-бутылка 0,3–2 л (не стекло толще 3 мм, не зелёные бутылки), вода прозрачная (&lt;30 NTU), лёжа на солнце/жести 6 ч в ясный день, 2 дня в пасмурный. УФ-А + нагрев инактивируют бактерии и вирусы. Не работает против химии и очень мутной воды. Официальный метод ВОЗ для бытового обеззараживания.">
+<g transform="rotate(-12 200 380)">
+<rect x="110" y="350" width="180" height="56" rx="20" fill="#12345a" stroke="#4d9fe8" stroke-width="3"/>
+<rect x="120" y="358" width="160" height="40" rx="14" fill="#4d9fe8" opacity="0.4"/>
+<rect x="288" y="364" width="26" height="28" rx="4" fill="#93B5CF"/>
+</g>
+<g stroke="#e8c84a" stroke-width="3">
+<path d="M130 300 l16 26 M180 292 v30 M230 300 l-16 26"/>
+</g>
+<circle cx="180" cy="280" r="14" fill="#e8c84a"/>
+<rect x="90" y="430" width="220" height="14" rx="4" fill="#5c6a72"/>
+<text x="60" y="476" fill="#8fa6bf" font-size="11">ПЭТ на металле/камне: 6 ч ясно, 2 дня пасмурно;</text>
+<text x="60" y="492" fill="#8fa6bf" font-size="11">вода прозрачная, бутылка не старше 6 мес (мутнеет)</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Что тепло НЕ убивает" data-note="Кипячение убивает ЖИВОЕ (бактерии, вирусы, паразиты, цисты). Не убивает: токсины сине-зелёного цветения, ботулотоксин-споры выдерживают кипячение 5+ часов (03-пища, консервы!), соли/нитраты/тяжёлые металлы/нефтепродукты остаются и концентрируются при выкипании. От химии — только не брать источник или дистилляция (01-08).">
+<rect x="420" y="280" width="516" height="130" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="436" y="304" fill="#FF7B93" font-size="12" font-weight="bold">4 · КИПЯЧЕНИЕ БЕССИЛЬНО ПРОТИВ</text>
+<text x="436" y="328" fill="#F3D9DD" font-size="12">токсины цветения сине-зелёных (микроцистины) — источник не брать</text>
+<text x="436" y="348" fill="#F3D9DD" font-size="12">споры ботулизма (кипятятся часами) — см. консервирование 03-пища</text>
+<text x="436" y="368" fill="#F3D9DD" font-size="12">нитраты/соли/тяжёлые металлы — при выпаривании только хуже</text>
+<text x="436" y="388" fill="#F3D9DD" font-size="12">нефтепродукты/пестициды — только дистиллят или другой источник</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Охлаждение и хранение после кипячения" data-note="Остужать под крышкой (открытая = повторное заражение пылью/мухами/руками). Переливать только в чистую тару продезинфицированной кружкой. Срок хранения кипячёной: 24 ч открытая, 3–5 суток закрытая в прохладе. Вкус «плоский» — норма (ушёл воздух): взболтать или перелить из ёмкости в ёмкость.">
+<path d="M420 460 h160 v70 q0 14 -14 14 h-132 q-14 0 -14 -14 Z" fill="#12345a" stroke="#4d9fe8" stroke-width="2.5"/>
+<path d="M430 456 q60 -20 140 0" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<text x="600" y="480" fill="#8fa6bf" font-size="11">крышка на остывании:</text>
+<text x="600" y="496" fill="#8fa6bf" font-size="11">открытая вода заражается снова</text>
+<text x="600" y="518" fill="#8fa6bf" font-size="11">хранение: 24 ч открытая,</text>
+<text x="600" y="534" fill="#8fa6bf" font-size="11">3–5 сут закрытая в прохладе</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="540" width="876" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="564" fill="#58A6FF" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="76" y="586" fill="#D6E3F0" font-size="11">1 кипячение 1/3 мин · 2 пастеризация 65–75 °C · 3 SODIS 6 ч · 4 что тепло не убивает · 5 остужение под крышкой</text>
+<text x="76" y="608" fill="#FF7B93" font-size="11">STOP: горячая вода на морозе в стекле = трещина; пар обжигает лицо — крышку открывать от себя;</text>
+<text x="76" y="622" fill="#FF7B93" font-size="11">мутную воду кипятить бессмысленно до осветления (01-04/05) — муть защищает микробы от тепла и хлора</text>
+</g>
+
+<rect x="480" y="240" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm03">
+  <div class="asm-head"><span class="asm-title">01-03 · ХЛОРИРОВАНИЕ: дозировки без «на глазок»</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwB03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58A6FF"/></marker>
+<pattern id="gridB03" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#12233c" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridB03)"/>
+<text x="24" y="34" fill="#58A6FF" font-size="17" font-weight="bold">01-03 · ХЛОРИРОВАНИЕ: дозировки без «на глазок»</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">хлор работает только в ПРОЗРАЧНОЙ воде · экспозиция 30 мин · запас: всегда считать от известного % действующего вещества</text>
+
+<g class="asm-step" data-n="1" data-name="Главная формула" data-note="Объём белизны на объём воды. Базовая доза бытового отбеливателя 5% (50 г/л активного хлора): 2 капли на 1 литр прозрачной воды, 4 капли на 1 литр мутной/холодной. 1 мл ≈ 20 капель. Перемешать, ждать 30 минут, проверить ЛЁГКИЙ запах хлора: нет запаха — повторить дозу и ещё 15 минут.">
+<rect x="60" y="100" width="440" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="126" fill="#58A6FF" font-size="13" font-weight="bold">ДОЗИРОВКА (отбеливатель 5% NaOCl)</text>
+<g font-size="13" fill="#D6E3F0">
+<text x="76" y="152">1 л прозрачной — 2 капли · мутной — 4 капли</text>
+<text x="76" y="172">10 л — 20 / 40 капель (1–2 мл)</text>
+<text x="76" y="192">20 л (ведро) — 40 / 80 капель (2–4 мл)</text>
+<text x="76" y="214" fill="#8fa6bf">экспозиция 30 мин, затем лёгкий запах хлора = норма</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Считать от процента: разные средства" data-note="«Белизна» бывает 4–7% — доза меняется. Пересчёт: капли = 2 × (5% / ваш%). Пример: отбеливатель 2,5% — вдвое больше капель (4 на литр). Гипохлорит кальция (сухой, 65–70%): 1 г на 100 л — сначала сделать маточный раствор (10 г на 1 л), потом 100 мл раствора на 100 л воды. Таблетки (акватабс и т.п.): строго по инструкции на упаковке.">
+<rect x="540" y="100" width="396" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="556" y="126" fill="#58A6FF" font-size="13" font-weight="bold">ПЕРЕСЧЁТ ДОЗЫ</text>
+<g font-size="12.5" fill="#D6E3F0">
+<text x="556" y="150">капли = 2 × 5% ÷ %средства (на 1 л прозрачной)</text>
+<text x="556" y="170">2,5% белизна → 4 капли/л · 7% → ~1,5 капли/л</text>
+<text x="556" y="190">гипохлорит Ca 65%: маточник 10 г/л → 100 мл на 100 л</text>
+<text x="556" y="212" fill="#FF7B93">ароматизированный/с мылом/кислородный — НЕЛЬЗЯ</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Порядок действий" data-note="① Осветлить мутную воду (отстой 1–2 ч, слить с осадка, или фильтр 01-04/05) — хлор не пробивает взвесь. ② Внести дозу, перемешать 1 мин. ③ Ждать 30 мин (холодная/мутная вода — 60 мин). ④ Понюхать: лёгкий хлорный запах есть — вода готова; нет — повторить дозу, ещё 15 мин, нет снова — НЕ ПИТЬ, кипятить. ⑤ Хранить закрытой: остаточный хлор улетучивается за сутки.">
+<g stroke="#58A6FF" stroke-width="3" fill="none">
+<path d="M60 300 q40 -24 80 0 M180 300 q40 -24 80 0 M300 300 q40 -24 80 0 M420 300 q40 -24 80 0"/>
+</g>
+<g fill="#D6E3F0" font-size="12">
+<text x="66" y="340">① осветлить</text><text x="186" y="340">② доза+перемешать</text>
+<text x="306" y="340">③ ждать 30 мин</text><text x="426" y="340">④ запах-тест → ⑤ хранить закрытой</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Шок-хлорирование колодца/тары" data-note="Дезинфекция колодца (01-06) после паводка/постройки: 50–100 мг/л (в 25–50 раз питьевая доза!) — влить маточный раствор по стенкам, прокачать по всей глубине, оставить 12–24 ч, ОТКАЧАТЬ до исчезновения запаха. Тара для хранения: слабый раствор (1 ст.л. белизны на 5 л), поболтать, слить, сушить вверх дном. Пить воду шок-дозировки НЕЛЬЗЯ — это дезинфекция поверхностей.">
+<rect x="60" y="380" width="440" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="404" fill="#58A6FF" font-size="12" font-weight="bold">4 · ШОК-ДОЗА (не пить!)</text>
+<text x="76" y="428" fill="#D6E3F0" font-size="11">колодец: ~200 мл белизны 5% на 1 м³ воды, 12–24 ч,</text>
+<text x="76" y="446" fill="#D6E3F0" font-size="11">прокачать, откачивать до исчезновения запаха</text>
+<text x="76" y="468" fill="#D6E3F0" font-size="11">бочки/канистры: 1 ст.л. на 5 л, взболтать, слить, сушить</text>
+<text x="76" y="490" fill="#8fa6bf" font-size="11">после шок-дозы питьевую дозу не применять — вода уже чиста</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Альтернативы хлору" data-note="Йод (настойка 5%): 3–5 капель на литр, 30 мин; НЕ для беременных, щитовидников и дольше 2 недель. Зола+солнце (щелочение)? — ненадёжно, не применять как основной метод. Кипячение (01-02) — универсальный эталон, когда есть топливо. Марганцовка (KMnO4) до бледно-розового, 30 мин — слабое обеззараживание, лучше как индикатор органики.">
+<rect x="540" y="380" width="396" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="556" y="404" fill="#58A6FF" font-size="12" font-weight="bold">5 · ЗАМЕНЫ</text>
+<text x="556" y="428" fill="#D6E3F0" font-size="11">йод 5%: 3–5 капель/л, 30 мин (не беременным!)</text>
+<text x="556" y="446" fill="#D6E3F0" font-size="11">кипячение: эталон, но топливо и время</text>
+<text x="556" y="464" fill="#D6E3F0" font-size="11">марганцовка до бледно-розового: слабое, индикатор</text>
+<text x="556" y="486" fill="#FF7B93" font-size="11">«серебряная монета в кувшине» — фольклор, не метод</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="530" width="876" height="96" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="554" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ХЛОР</text>
+<text x="76" y="576" fill="#F3D9DD" font-size="11">белизна + кислота (уксус, лимонная) или + нашатырь = ХЛОР-ГАЗ/ХЛОРАМИНЫ (боевое ОВ, см. 08-13) — смешивать НИКОГДА;</text>
+<text x="76" y="594" fill="#F3D9DD" font-size="11">работать в проветривании, не вдыхать пары; на кожу/в глаза — промыть 15–20 мин водой; детям не дозировать;</text>
+<text x="76" y="612" fill="#F3D9DD" font-size="11">хлор НЕ убивает криптоспоридию надёжно и не убирает химию; сомневаешься — кипячение (01-02) или дистиллят (01-08)</text>
+</g>
+
+<rect x="60" y="240" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm04">
+  <div class="asm-head"><span class="asm-title">01-04 · БИОПЕСОЧНЫЙ ФИЛЬТР: 99% бактерий без химии</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwB04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58A6FF"/></marker>
+<pattern id="gridB04" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#12233c" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridB04)"/>
+<text x="24" y="34" fill="#58A6FF" font-size="17" font-weight="bold">01-04 · БИОПЕСОЧНЫЙ ФИЛЬТР: 99% бактерий без химии</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">биоплёнка (schmutzdecke) ест патогены · 0,4 м/ч скорость · работает 10+ лет · выход 12–40 л/сутки</text>
+
+<g class="asm-step" data-n="1" data-name="Корпус и слои: полный разрез" data-note="Бочка/бетонный короб 60–200 л, высота слоя песка 50–70 см. Слои СВЕРХУ ВНИЗ: стоячая вода 5 см → мелкий песок 0,15–0,35 мм (главный слой, 40–60 см) → разделитель (ткань/мелкий гравий 4 см) → гравий 6–12 мм (8 см) → гравий 12–25 мм (8 см) → дренажная труба у дна. Диффузор на входе (пластина/тарелка), чтобы струя не размывала песок.">
+<rect x="80" y="90" width="240" height="380" rx="10" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<rect x="84" y="120" width="232" height="24" fill="#12345a"/>
+<rect x="84" y="144" width="232" height="150" fill="#c9b87a"/>
+<rect x="84" y="294" width="232" height="10" fill="#5c4f3a"/>
+<rect x="84" y="304" width="232" height="40" fill="#8a8f94"/>
+<rect x="84" y="344" width="232" height="50" fill="#5c6a72"/>
+<g stroke="#4d9fe8" stroke-width="3">
+<path d="M190 70 v50" marker-end="url(#arwB04)"/>
+<path d="M320 400 h60" marker-end="url(#arwB04)"/>
+</g>
+<path d="M84 400 h232" stroke="#93B5CF" stroke-width="4"/>
+<path d="M300 400 v-16 h20 v16" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<g font-size="11.5" fill="#D6E3F0">
+<text x="360" y="118">стоячая вода 5 см</text>
+<text x="360" y="150">мелкий песок 0,15–0,35 мм</text>
+<text x="360" y="166">(40–60 см) — главный слой</text>
+<text x="360" y="200">на поверхности — биоплёнка</text>
+<text x="360" y="300">разделитель (ткань/мелкий гравий)</text>
+<text x="360" y="326">гравий 6–12 мм</text>
+<text x="360" y="370">гравий 12–25 мм</text>
+<text x="360" y="412">дренаж + выход чистой воды</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Биоплёнка: сердце фильтра" data-note="Через 1–3 недели постоянной подачи воды на песке вырастает schmutzdecke — живой слой бактерий и простейших, который СЪЕДАЕТ патогены. Пока плёнка зреет, фильтр даёт лишь ~30–60% очистки — не пить сырым! Зрелая плёнка + механика песка = 99–99,9% бактерий, 90–99% вирусов, простейшие почти все. Плёнку не трогать, песок не ворошить.">
+<g fill="#241a10" stroke="#7BC96F" stroke-width="2">
+<rect x="60" y="490" width="180" height="14" rx="4"/>
+</g>
+<g fill="#7BC96F">
+<circle cx="80" cy="490" r="3"/><circle cx="100" cy="488" r="3"/><circle cx="120" cy="490" r="3"/><circle cx="140" cy="488" r="3"/><circle cx="160" cy="490" r="3"/><circle cx="180" cy="488" r="3"/><circle cx="200" cy="490" r="3"/><circle cx="220" cy="488" r="3"/>
+</g>
+<path d="M150 470 v-16" stroke="#FF7B93" stroke-width="2.5" marker-end="url(#arwB04)"/>
+<circle cx="150" cy="446" r="6" fill="#FF7B93"/>
+<text x="270" y="460" fill="#7BC96F" font-size="11">schmutzdecke: живой слой поедает патогены;</text>
+<text x="270" y="476" fill="#7BC96F" font-size="11">зреет 1–3 недели постоянной подачи</text>
+<text x="270" y="500" fill="#FF7B93" font-size="11">не ворошить песок, не давать пересохнуть!</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Скорость потока: 0,4 м/ч" data-note="Вода должна ПРОСАЧИВАТЬСЯ, а не литься: ~0,4 м/ч (для слоя 50 см — 40–60 мин на прохождение). Быстро = мутная вода на выходе и плёнка не успевает. Медленно = песок заилился (см. обслуживание). Реально: бочка 100 л даёт 12–24 л/сутки питьевой воды — планировать суточную норму (01-09).">
+<path d="M560 90 q40 -20 80 0" fill="none" stroke="#4d9fe8" stroke-width="3"/>
+<path d="M600 100 v40" stroke="#4d9fe8" stroke-width="2.5" stroke-dasharray="4 4" marker-end="url(#arwB04)"/>
+<rect x="540" y="150" width="120" height="60" rx="6" fill="#0d2038" stroke="#31506f" stroke-width="1.5"/>
+<text x="556" y="176" fill="#58A6FF" font-size="11">0,4 м/ч:</text>
+<text x="556" y="194" fill="#D6E3F0" font-size="11">100 л бочка → 12–24 л/сут</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Подготовка песка" data-note="Речной/карьерный мелкий песок ПРОМЫТЬ: залить водой, взболтать, слить муть 5–10 раз, пока вода не станет чистой. Просеять через москитную сетку/ткань (фракция 0,15–0,35 мм — как мелкий сахар). Строительный «мытый» песок часто слишком крупный — плёнка не сядет, очистка упадёт. Гравий тоже промыть.">
+<rect x="700" y="130" width="236" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="716" y="154" fill="#58A6FF" font-size="12" font-weight="bold">4 · ПЕСОК</text>
+<text x="716" y="176" fill="#D6E3F0" font-size="11">промывка 5–10 раз до чистой воды</text>
+<text x="716" y="194" fill="#D6E3F0" font-size="11">просев: фракция как мелкий сахар</text>
+<text x="716" y="212" fill="#D6E3F0" font-size="11">0,15–0,35 мм, без глины и пыли</text>
+<text x="716" y="234" fill="#8fa6bf" font-size="11">проверка: горсть в воде — вода прозрачная</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Эксплуатация: пауза и ведра" data-note="Рабочий цикл: залить ведро (5–10 л), дождаться просачивания, ПАУЗА 1–2 ч (плёнка дышит кислородом стоячей воды и переваривает пойманное). 2–4 ведра в сутки-цикл оптимально. Постоянный поток без пауз убивает биоплёнку (анаэроб) — вода воняет и хуже чистит. Крышка обязательна: комары и мусор.">
+<g stroke="#4d9fe8" stroke-width="3" fill="none">
+<path d="M560 300 h80 v-16 M660 284 v16 h80"/>
+</g>
+<g fill="#D6E3F0" font-size="11.5">
+<text x="560" y="326">залить → просочилось → пауза 1–2 ч → снова</text>
+</g>
+<rect x="700" y="280" width="236" height="80" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="716" y="304" fill="#58A6FF" font-size="12" font-weight="bold">5 · РИТМ</text>
+<text x="716" y="326" fill="#D6E3F0" font-size="11">2–4 ведра/сутки циклами с паузами</text>
+<text x="716" y="344" fill="#D6E3F0" font-size="11">крышка + чистое ведро только для залива</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Обслуживание: помутнение выхода" data-note="Выход стал мутным/медленным — песок заилился: снять верхние 2–3 см песка с илом (аккуратно, плёнка вырастет заново за 1–2 недели), промыть снятый или заменить. Полный сброс: раз в 1–2 года. После паузы в работе &gt;3 дней (плёнка погибла) — снова ждать созревания 1–3 недели + контрольное кипячение/хлор первых партий.">
+<rect x="560" y="390" width="376" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="414" fill="#58A6FF" font-size="12" font-weight="bold">6 · ОБСЛУЖИВАНИЕ</text>
+<text x="576" y="436" fill="#D6E3F0" font-size="11">мутно/медленно: снять верхние 2–3 см песка</text>
+<text x="576" y="454" fill="#D6E3F0" font-size="11">плёнка восстановится за 1–2 недели</text>
+<text x="576" y="472" fill="#D6E3F0" font-size="11">простой &gt;3 дней: кипячение/хлор первых партий</text>
+<text x="576" y="490" fill="#D6E3F0" font-size="11">полная замена песка: раз в 1–2 года</text>
+<text x="576" y="512" fill="#8fa6bf" font-size="11">выходная ёмкость — только чистая, с крышкой</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="540" width="876" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="564" fill="#58A6FF" font-size="12" font-weight="bold">ПОЗИЦИИ И ГРАНИЦЫ</text>
+<text x="76" y="586" fill="#D6E3F0" font-size="11">1 разрез слоёв · 2 биоплёнка · 3 скорость 0,4 м/ч · 4 промывка песка · 5 ритм с паузами · 6 обслуживание</text>
+<text x="76" y="608" fill="#FF7B93" font-size="11">Границы: химию (нитраты/нефть) НЕ убирает; вирусы на 90–99% — при вспышке гепатита/полиомила добавляй</text>
+<text x="76" y="622" fill="#FF7B93" font-size="11">хлорирование после фильтра (остаточный хлор 0,2–0,5 мг/л защищает воду при хранении)</text>
+</g>
+
+<rect x="560" y="230" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm05">
+  <div class="asm-head"><span class="asm-title">01-05 · ПОХОДНЫЙ МНОГОСЛОЙНЫЙ ФИЛЬТР: бутылка и ведро</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwB05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58A6FF"/></marker>
+<pattern id="gridB05" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#12233c" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridB05)"/>
+<text x="24" y="34" fill="#58A6FF" font-size="17" font-weight="bold">01-05 · ПОХОДНЫЙ МНОГОСЛОЙНЫЙ ФИЛЬТР: бутылка и ведро</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">осветляет муть и ловит часть микробов · ОБЕЗЗАРАЖИВАНИЕ ПОСЛЕ НЕГО ОБЯЗАТЕЛЬНО (01-02/03)</text>
+
+<g class="asm-step" data-n="1" data-name="Схема слоёв (бутылка 1,5–5 л)" data-note="Сверху вниз по ходу воды: ткань/вата (грубый мусор) 3–5 см → древесный уголь (08-07) толчёный 3–5 см (сорбция запаха/органики) → мелкий песок 8–10 см (механика+биоплёнка при постоянстве) → гравий/камешки 3–5 см (подпор песка) → ткань-затычка у горлышка. Уголь между двумя слоями ткани — не смешивается.">
+<path d="M120 90 l30 40 v180 l-14 40 h-32 l-14 -40 v-180 l30 -40 Z" fill="none" stroke="#93B5CF" stroke-width="0"/>
+<path d="M110 96 l26 34 v186 l-12 34 h-28 l-12 -34 v-186 l26 -34 Z" fill="#0d2038" stroke="#93B5CF" stroke-width="3"/>
+<rect x="84" y="130" width="52" height="18" fill="#e8dcb8"/>
+<rect x="84" y="148" width="52" height="30" fill="#241a10"/>
+<rect x="84" y="178" width="52" height="8" fill="#e8dcb8"/>
+<rect x="84" y="186" width="52" height="60" fill="#c9b87a"/>
+<rect x="84" y="246" width="52" height="34" fill="#8a8f94"/>
+<rect x="88" y="280" width="44" height="10" fill="#e8dcb8"/>
+<g stroke="#4d9fe8" stroke-width="2.5" fill="none">
+<path d="M110 76 v14" marker-end="url(#arwB05)"/>
+<path d="M110 300 v24" marker-end="url(#arwB05)"/>
+</g>
+<g font-size="11" fill="#D6E3F0">
+<text x="160" y="142">ткань/вата: мусор</text>
+<text x="160" y="168">уголь 3–5 см: запах,</text>
+<text x="160" y="182">органика (сорбция)</text>
+<text x="160" y="216">мелкий песок 8–10 см:</text>
+<text x="160" y="230">взвесь, часть бактерий</text>
+<text x="160" y="262">гравий 3–5 см: подпор</text>
+<text x="160" y="290">ткань у горлышка</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Уголь: активировать прогревом" data-note="Древесный уголь (08-07) растолочь до горошины/крупки (НЕ в пыль — забьёт слой). Лучший — активированный: прокаливание с паром сложно, но даже обычный уголь сорбирует запах, гумус и часть органики. Менять уголь каждые 2–4 недели (сорбция насыщается). Уголь от костра хвойных/крашеного дерева — не брать (смолы/химия).">
+<g fill="#241a10" stroke="#5c6a72" stroke-width="2">
+<rect x="330" y="120" width="40" height="30" rx="4"/><rect x="380" y="112" width="34" height="38" rx="4"/><rect x="424" y="122" width="38" height="28" rx="4"/>
+</g>
+<text x="330" y="182" fill="#8fa6bf" font-size="11">крупка угля (не пыль):</text>
+<text x="330" y="198" fill="#8fa6bf" font-size="11">замена каждые 2–4 недели,</text>
+<text x="330" y="214" fill="#8fa6bf" font-size="11">только от чистого дерева</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Первый промыв" data-note="Новый фильтр прогнать 3–5 объёмами воды и ВЫЛИТЬ: первые литры идут мутные (пыль песка/угля) и содержат всё, что было в слоях. Признак готовности: выход прозрачный, без чёрных крупинок. Промывать также после каждой замены угля/песка.">
+<path d="M330 260 h200" stroke="#4d9fe8" stroke-width="3" fill="none"/>
+<path d="M330 260 q100 20 200 0" fill="#12345a" stroke="#4d9fe8" stroke-width="2"/>
+<g fill="#8a8f94" opacity="0.7">
+<circle cx="380" cy="268" r="4"/><circle cx="420" cy="272" r="3"/><circle cx="460" cy="266" r="4"/>
+</g>
+<text x="330" y="308" fill="#8fa6bf" font-size="11">3–5 объёмов промыть и вылить:</text>
+<text x="330" y="324" fill="#8fa6bf" font-size="11">готовность — выход прозрачный</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Ведро-отстойник: предварительная ступень" data-note="Сильно мутную воду сначала в ведро на 1–2 часа отстояться (основная муть осядет), слить верхние ⅔ в фильтр, осадок выкинуть. Это экономит ресурс фильтра ×5. Для быстрой коагуляции — щепотка измельчённых семян моринги/опунции (тропики) или квасцы (если найдены): 1 г на 10 л, взболтать, отстой 30 мин.">
+<path d="M560 100 h200 v130 q0 20 -20 20 h-160 q-20 0 -20 -20 Z" fill="#12345a" stroke="#4d9fe8" stroke-width="3"/>
+<rect x="562" y="200" width="196" height="46" fill="#8a6a44" opacity="0.7"/>
+<path d="M770 140 h50" stroke="#58A6FF" stroke-width="3" marker-end="url(#arwB05)"/>
+<text x="560" y="276" fill="#8fa6bf" font-size="11">отстой 1–2 ч: слить верх ⅔ в фильтр,</text>
+<text x="560" y="292" fill="#8fa6bf" font-size="11">осадок — в землю; ресурс фильтра ×5</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Что этот фильтр НЕ делает" data-note="Походный фильтр ОСВЕТЛЯЕТ и снижает микробную нагрузку в 10–100 раз (механика + сорбция). Он НЕ гарантирует обеззараживание: вирусы проходят сквозь песок свободно, цисты лямблий — частично. Выход фильтра всё равно кипятить (01-02) или хлорировать (01-03) — хлор в прозрачной воде работает надёжно, вот зачем нужна ступень осветления.">
+<rect x="560" y="330" width="376" height="120" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="576" y="354" fill="#FF7B93" font-size="12" font-weight="bold">5 · ГРАНИЦЫ ЧЕСТНОСТИ</text>
+<text x="576" y="378" fill="#F3D9DD" font-size="11">убирает: муть, запах, часть бактерий/простейших</text>
+<text x="576" y="396" fill="#F3D9DD" font-size="11">НЕ убирает: вирусы (почти), химию частично,</text>
+<text x="576" y="414" fill="#F3D9DD" font-size="11">токсины цветения, соли</text>
+<text x="576" y="438" fill="#F3D9DD" font-size="11">выход = полуфабрикат: кипятить/хлорировать ОБЯЗАТЕЛЬНО</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="360" width="420" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="384" fill="#58A6FF" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="96" y="406" fill="#D6E3F0" font-size="11">1 слои бутылки (ткань-уголь-песок-гравий)</text>
+<text x="96" y="424" fill="#D6E3F0" font-size="11">2 уголь-крупка, замена 2–4 нед · 3 промыв</text>
+<text x="96" y="442" fill="#D6E3F0" font-size="11">4 ведро-отстойник · 5 границы (не замена обеззараживанию)</text>
+<text x="96" y="466" fill="#8fa6bf" font-size="11">производительность бутылки 1,5 л: 0,5–1 л/ч самотёком —</text>
+<text x="96" y="482" fill="#8fa6bf" font-size="11">фильтровать заранее, а не когда пить захотелось</text>
+<text x="96" y="500" fill="#FF7B93" font-size="11">STOP: «чистая на вид» после фильтра ≠ безопасная</text>
+</g>
+
+<rect x="60" y="540" width="876" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="564" fill="#58A6FF" font-size="12" font-weight="bold">ЦЕПОЧКА ПОЛНОЙ ОЧИСТКИ (запомнить)</text>
+<text x="76" y="588" fill="#D6E3F0" font-size="12">① отстой/фильтр (этот лист) → ② кипячение 1 мин ИЛИ хлор 2 капли/л + 30 мин → ③ чистая тара с крышкой → ④ расход за 24 ч</text>
+<text x="76" y="610" fill="#8fa6bf" font-size="11">каждый шаг обязателен: пропуск любого возвращает риск диареи/гепатита/лямблий — главных убийц в автономии</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<section id="drawB" class="reveal">
+  <div class="kicker">Чертёжная книга</div>
+  <h2>📐 Чертёжная книга II: источник и запас</h2>
+  <p class="lead">Колодец с правилом двух человек, дождевая крыша, дистилляция и хранение по нормам. Печатная версия со всеми размерами, таблицами позиций и STOP-блоками — в <a href="./01-voda-drawings.md">чертёжной книге</a>.</p>
+<div class="asm" id="asm06">
+  <div class="asm-head"><span class="asm-title">01-06 · КОЛОДЕЦ: копка, крепление, STOP-газы и обрушение</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwB06" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58A6FF"/></marker>
+<pattern id="gridB06" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#12233c" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridB06)"/>
+<text x="24" y="34" fill="#58A6FF" font-size="17" font-weight="bold">01-06 · КОЛОДЕЦ: копка, крепление, STOP-газы и обрушение</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">глубина 4–12 м до водоносного песка · крепление стенок СРАЗУ за выемкой · правило двух человек + верёвка-страховка</text>
+
+<g class="asm-step" data-n="1" data-name="Место: 25+ м от заразы" data-note="Выше по рельефу и НЕ МЕНЕЕ 25 м от: выгребных ям, туалетов, скотных дворов, могильников, свалок, стоков. Ниже уровня их расположения. Признаки воды: 01-01 шаг 4 (зелень, комары, пробный шурф). Диаметр шахты 0,9–1,2 м (проходит человек с лопатой), форма — круг (прочнее на обвал).">
+<circle cx="160" cy="180" r="80" fill="none" stroke="#7BC96F" stroke-width="2.5" stroke-dasharray="8 6"/>
+<circle cx="160" cy="180" r="26" fill="#12345a" stroke="#58A6FF" stroke-width="3"/>
+<circle cx="330" cy="120" r="12" fill="#8a5a3a"/>
+<text x="300" y="100" fill="#FF7B93" font-size="10.5">туалет/двор</text>
+<path d="M250 140 L310 126" stroke="#FF7B93" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="196" y="184" fill="#58A6FF" font-size="10.5">шахта</text>
+<text x="80" y="290" fill="#8fa6bf" font-size="11">≥25 м от туалетов/дворов/ямы, выше по рельефу;</text>
+<text x="80" y="306" fill="#8fa6bf" font-size="11">круг Ø0,9–1,2 м — стенка держит себя сама</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Копка: цикл «вынул 30 см — закрепил»" data-note="Порядок НЕ нарушать: вынуть грунт на 30–40 см → опустить/поставить крепление (сруб-квадрат, кольца, бочка без дна, частокол жердей+плетень) → закрепить → копать дальше. Спуск грунта — бадья на верёвке через треногу (09-11), никогда не «выбрасывание лопатой вверх». На плывуне (жидкий песок) — только с опережающим креплением и откачкой.">
+<g stroke="#c99b6a" stroke-width="6" fill="none">
+<path d="M420 120 v140 M560 120 v140"/>
+</g>
+<g stroke="#8a6a44" stroke-width="4">
+<path d="M420 150 h140 M420 190 h140 M420 230 h140"/>
+</g>
+<rect x="400" y="260" width="180" height="30" fill="#3d3428" stroke="#5c4f3a" stroke-width="2"/>
+<path d="M470 90 v30" stroke="#B8D94F" stroke-width="3" marker-end="url(#arwB06)"/>
+<path d="M510 120 v-30" stroke="#B8D94F" stroke-width="3" marker-end="url(#arwB06)"/>
+<text x="600" y="150" fill="#8fa6bf" font-size="11">крепление (сруб/кольца/бочка)</text>
+<text x="600" y="166" fill="#8fa6bf" font-size="11">опускается ЗА каждым проходом</text>
+<text x="600" y="190" fill="#B8D94F" font-size="11">бадья вверх / порожняк вниз:</text>
+<text x="600" y="206" fill="#B8D94F" font-size="11">тренога + ворот (09-11)</text>
+<text x="420" y="316" fill="#8fa6bf" font-size="11">цикл: 30–40 см грунта → крепление → дальше</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Водоносный слой и донный фильтр" data-note="Признак горизонта: песок становится мокрым и «плывёт», вода проступает и прибывает. Дать приток, откачать муть до чистой. Донный фильтр: 30–50 см — крупный гравий снизу, мелкий сверху (или обратный порядок на плывуне); гасит взмучивание при заборе. Обсадная труба/сруб должна НЕ ДОХОДИТЬ до водоноса — вода входит через дно.">
+<rect x="80" y="360" width="180" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<rect x="96" y="440" width="148" height="18" fill="#8a8f94"/>
+<rect x="96" y="458" width="148" height="18" fill="#5c6a72"/>
+<rect x="96" y="404" width="148" height="36" fill="#12345a"/>
+<g stroke="#4d9fe8" stroke-width="2" stroke-dasharray="3 4">
+<path d="M96 420 h148 M96 430 h148"/>
+</g>
+<text x="280" y="392" fill="#8fa6bf" font-size="11">донный фильтр: гравий 30–50 см</text>
+<text x="280" y="408" fill="#8fa6bf" font-size="11">(крупный вниз, мелкий вверх;</text>
+<text x="280" y="424" fill="#8fa6bf" font-size="11">на плывуне — наоборот)</text>
+<text x="280" y="448" fill="#8fa6bf" font-size="11">вода входит через дно:</text>
+<text x="280" y="464" fill="#8fa6bf" font-size="11">стенки до водоноса не доходят</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Надземная часть: оголовок, глиняный замок, крышка" data-note="Оголовок 0,7–0,9 м над землёй (паводок/сток не попадают внутрь). Глиняный замок: 50 см мятой глины вокруг ствола на глубину 1 м с уклоном ОТ колодца + отмостка. Крышка плотная, всегда закрыта; ведро — на цепи/вороту, своё, не «общее». Вокруг — ровик-отвод верховодки.">
+<rect x="560" y="360" width="60" height="90" fill="#8a6a44" stroke="#c99b6a" stroke-width="2.5"/>
+<path d="M548 356 h84 v10 h-84 Z" fill="#5c6a72"/>
+<g fill="#B8D94F" opacity="0.7">
+<path d="M520 450 q40 -20 40 0 q0 20 -40 20 h-40 q40 0 40 -20 Z"/>
+<path d="M660 450 q-40 -20 -40 0 q0 20 40 20 h40 q-40 0 -40 -20 Z"/>
+</g>
+<path d="M500 430 q-30 16 -60 20 M680 430 q30 16 60 20" stroke="#4d9fe8" stroke-width="2.5" fill="none" marker-end="url(#arwB06)"/>
+<text x="700" y="392" fill="#8fa6bf" font-size="11">оголовок 0,7–0,9 м,</text>
+<text x="700" y="408" fill="#8fa6bf" font-size="11">глиняный замок 50 см/1 м,</text>
+<text x="700" y="424" fill="#8fa6bf" font-size="11">уклон отмостки от ствола,</text>
+<text x="700" y="440" fill="#8fa6bf" font-size="11">крышка ВСЕГДА закрыта</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Первый запуск: шок-хлорирование" data-note="Новый колодец (и после любого паводка/ремонта): откачать строительную воду, шок-доза хлора (01-03 шаг 4: ~200 мл белизны 5% на 1 м³), прокачать по стенкам, 12–24 ч, откачивать до исчезновения запаха. Первую неделю — контрольное кипячение питьевой воды. Дебит измерить: за сколько минут ведро набирается.">
+<rect x="560" y="480" width="376" height="90" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="504" fill="#58A6FF" font-size="12" font-weight="bold">5 · ЗАПУСК</text>
+<text x="576" y="526" fill="#D6E3F0" font-size="11">шок-хлор → 12–24 ч → откачка до отсутствия запаха</text>
+<text x="576" y="544" fill="#D6E3F0" font-size="11">первая неделя: питьевое кипячение; дебит: сек/ведро</text>
+<text x="576" y="562" fill="#8fa6bf" font-size="11">после паводка — шок-хлорирование обязательно снова</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="520" width="440" height="106" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="76" y="544" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ЯМА — ЗОНА СМЕРТИ</text>
+<text x="76" y="566" fill="#F3D9DD" font-size="11">обрушение: крепление сразу, одному внизу не копать;</text>
+<text x="76" y="582" fill="#F3D9DD" font-size="11">газы: CO₂/метан скапливаются внизу — перед спуском свеча/фонарь</text>
+<text x="76" y="598" fill="#F3D9DD" font-size="11">на верёвке: мигает/гаснет — НЕ СПУСКАТЬСЯ, проветривание;</text>
+<text x="76" y="614" fill="#F3D9DD" font-size="11">страховочная верёвка + второй снаружи, связь голосом каждые 2 мин</text>
+</g>
+
+<rect x="620" y="80" width="316" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="102" fill="#58A6FF" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="636" y="124" fill="#D6E3F0" font-size="11">1 место ≥25 м от заразы · 2 цикл копки</text>
+<text x="636" y="142" fill="#D6E3F0" font-size="11">3 водонос+донный фильтр</text>
+<text x="636" y="160" fill="#D6E3F0" font-size="11">4 оголовок/замок/крышка · 5 запуск</text>
+<text x="636" y="182" fill="#8fa6bf" font-size="11">01-06 · Wikipedia: Water well; WHO — Санитарная</text>
+<text x="636" y="196" fill="#8fa6bf" font-size="11">защита источников (санитарные разрывы)</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm07">
+  <div class="asm-head"><span class="asm-title">01-07 · ДОЖДЕВАЯ ВОДА: крыша как водосбор</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwB07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58A6FF"/></marker>
+<pattern id="gridB07" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#12233c" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridB07)"/>
+<text x="24" y="34" fill="#58A6FF" font-size="17" font-weight="bold">01-07 · ДОЖДЕВАЯ ВОДА: крыша как водосбор</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">1 мм дождя × 1 м² крыши = 1 литр · первый смыв слить · питьевая только после обеззараживания (01-02/03)</text>
+
+<g class="asm-step" data-n="1" data-name="Сколько воды даст крыша" data-note="V = S × P × k: площадь проекции крыши (м²) × осадки (мм) × коэфф. стока (0,7–0,9). Пример: крыша 50 м², дождь 10 мм, k=0,8 → 400 л с одного дождя. Годовой сбор: 50 м² × 600 мм × 0,8 = 24 м³ — семья из 3 человек живёт на дождевой воде при запасе 2–3 м³.">
+<rect x="60" y="100" width="440" height="130" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="126" fill="#58A6FF" font-size="13" font-weight="bold">РАСЧЁТ СБОРА</text>
+<text x="76" y="152" fill="#D6E3F0" font-size="13">V(л) = S(м²) × P(мм) × k(0,7–0,9)</text>
+<g font-size="12" fill="#8fa6bf">
+<text x="76" y="178">S — площадь проекции крыши (не ската!)</text>
+<text x="76" y="196">P — осадки мм; k — потери (свесы, впитывание)</text>
+<text x="76" y="218" fill="#D6E3F0">50 м² × 10 мм × 0,8 = 400 л за дождь</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Первый смыв: слить 1 мм" data-note="Первый дождь после сухой погоды смывает с крыши ПТИЦЫ, ПЫЛЬ, ЛИСТЬЯ и всё накопленное: слить первые 0,5–1 мм (на 50 м² — 25–50 л) через отвод-перехватчик. Простейший: вертикальный патрубок-тройник перед бочкой (глухой тупик 20–30 л), который заполняется первым и отсекается поплавком/вручную. Крыша из асбеста/свинца/битума — воду не пить (химия!).">
+<path d="M120 300 L240 260 L360 300" fill="none" stroke="#8a6a44" stroke-width="6"/>
+<path d="M360 300 v60" stroke="#93B5CF" stroke-width="6"/>
+<path d="M360 330 q40 0 40 30" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<rect x="380" y="360" width="36" height="70" rx="6" fill="#12345a" stroke="#4d9fe8" stroke-width="2.5"/>
+<path d="M360 360 v80 h-40" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<rect x="270" y="420" width="60" height="70" rx="8" fill="#12345a" stroke="#58A6FF" stroke-width="3"/>
+<text x="430" y="392" fill="#FF7B93" font-size="11">тупик-перехватчик:</text>
+<text x="430" y="408" fill="#FF7B93" font-size="11">первые 25–50 л (пыль,</text>
+<text x="430" y="424" fill="#FF7B93" font-size="11">птичий помёт) — слив/вылив</text>
+<text x="120" y="520" fill="#8fa6bf" font-size="11">чистая вода идёт в бочку только ПОСЛЕ заполнения тупика</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Жёлоб и сетка" data-note="Жёлоб: разрезанная вдоль труба/доски со смолой/жесть (06-15), уклон 1–2% к водостоку. Сетка на входе (москитная/марля): листья, насекомые, птичий мусор. Сетка = меньше гнили в бочке = дольше хранится. Жёлоб чистить дважды в сезон.">
+<path d="M560 280 q120 30 240 -10 v26 q-120 40 -240 10 Z" fill="#5c6a72" stroke="#93B5CF" stroke-width="2"/>
+<g stroke="#93B5CF" stroke-width="1.5">
+<path d="M580 284 v22 M620 292 v22 M660 298 v22 M700 300 v22 M740 298 v22 M780 292 v22"/>
+</g>
+<path d="M800 306 v40" stroke="#4d9fe8" stroke-width="3" marker-end="url(#arwB07)"/>
+<text x="560" y="340" fill="#8fa6bf" font-size="11">уклон 1–2%, сетка на входе,</text>
+<text x="560" y="356" fill="#8fa6bf" font-size="11">чистка 2 раза в сезон</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Бочка: тёмная, закрытая, с зазором" data-note="Тара: пищевая (была под пищевым — не под химией!), ТЁМНАЯ или в тени (свет = водоросли), плотно закрытая (комары-малярия/мусор), с сетчатым дыхательным отверстием или герметичная с сифоном. Отбор воды краником в 5–10 см от дна (осадок не тревожится) или чистой кружкой-черпаком на привязи.">
+<rect x="560" y="390" width="140" height="160" rx="16" fill="#12345a" stroke="#58A6FF" stroke-width="3"/>
+<rect x="556" y="382" width="148" height="16" rx="6" fill="#5c6a72"/>
+<path d="M560 500 h-40" stroke="#93B5CF" stroke-width="4"/>
+<circle cx="516" cy="500" r="6" fill="#93B5CF"/>
+<text x="720" y="430" fill="#8fa6bf" font-size="11">тёмная/в тени: нет водорослей</text>
+<text x="720" y="448" fill="#8fa6bf" font-size="11">крышка плотная + сетка-дыхание</text>
+<text x="720" y="466" fill="#8fa6bf" font-size="11">кран в 5–10 см от дна:</text>
+<text x="720" y="482" fill="#8fa6bf" font-size="11">осадок не поднимается</text>
+<text x="720" y="504" fill="#8fa6bf" font-size="11">тара только пищевая!</text>
+</g>
+
+<g class="dim-layer">
+<rect x="60" y="560" width="876" height="66" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="584" fill="#58A6FF" font-size="12" font-weight="bold">ПОЗИЦИИ И STOP</text>
+<text x="76" y="604" fill="#D6E3F0" font-size="11">1 расчёт V=S×P×k · 2 первый смыв · 3 жёлоб+сетка · 4 бочка тёмная закрытая</text>
+<text x="76" y="620" fill="#FF7B93" font-size="11">STOP: крыши из асбеста/свинца/смоляного рубероида — вода только техническая; после 3+ сухих недель первый дождь целиком мимо бочки</text>
+</g>
+
+<rect x="560" y="100" width="376" height="140" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="124" fill="#58A6FF" font-size="12" font-weight="bold">ПОЧЕМУ ДОЖДЕВАЯ ЛУЧШЕ РЕЧНОЙ</text>
+<text x="576" y="148" fill="#D6E3F0" font-size="11">дистиллят природы: без солей, без фекальной</text>
+<text x="576" y="166" fill="#D6E3F0" font-size="11">органики рек и полей. Загрязняется только крышей</text>
+<text x="576" y="184" fill="#D6E3F0" font-size="11">и воздухом: первый смыв решает 90% проблем.</text>
+<text x="576" y="206" fill="#8fa6bf" font-size="11">всё равно обеззараживать (птицы на крыше,</text>
+<text x="576" y="222" fill="#8fa6bf" font-size="11">хранение) — кипячение или хлор 01-02/03</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm08">
+  <div class="asm-head"><span class="asm-title">01-08 · ДИСТИЛЛЯЦИЯ: вода из того, что пить нельзя</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwB08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58A6FF"/></marker>
+<pattern id="gridB08" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#12233c" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridB08)"/>
+<text x="24" y="34" fill="#58A6FF" font-size="17" font-weight="bold">01-08 · ДИСТИЛЛЯЦИЯ: вода из того, что пить нельзя</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">пар = чистая вода: соли, тяжёлые металлы, большинство токсинов остаются в кубе · солнечный дистиллятор: 0,5–1,5 л/сут</text>
+
+<g class="asm-step" data-n="1" data-name="Солнечный грунтовый дистиллятор" data-note="Яма 1 м × 1 м × 0,5–0,6 м, на дне посреди — приёмная ёмкость, вокруг влажный грунт/листва/даже моча и грязная вода (НЕ в приёмник!). Сверху — плёнка, края прижаты землёй/камнями, в центр плёнки камешек — конус над ёмкостью. Солнце греет яму → испарение → конденсат на плёнке → стекает в конус → капает в ёмкость. Выход: 0,5–1,5 л/сут в жару.">
+<path d="M80 300 L420 300" stroke="#8a6a44" stroke-width="4"/>
+<path d="M80 300 l60 90 h220 l60 -90" fill="#3d3428" stroke="#8a6a44" stroke-width="3"/>
+<path d="M60 296 L250 250 L440 296" fill="none" stroke="#D6E3F0" stroke-width="2.5" opacity="0.8"/>
+<circle cx="250" cy="250" r="8" fill="#5c6a72"/>
+<rect x="220" y="350" width="60" height="38" rx="6" fill="#12345a" stroke="#58A6FF" stroke-width="2.5"/>
+<g fill="#4d9fe8" opacity="0.7">
+<circle cx="246" cy="290" r="3"/><circle cx="252" cy="316" r="3"/><circle cx="248" cy="340" r="3"/>
+</g>
+<g fill="#5c4f3a" stroke="#8a6a44" stroke-width="1.5">
+<rect x="110" y="372" width="90" height="16" rx="4"/><rect x="300" y="372" width="90" height="16" rx="4"/>
+</g>
+<text x="460" y="270" fill="#8fa6bf" font-size="11">плёнка, конус камешком,</text>
+<text x="460" y="286" fill="#8fa6bf" font-size="11">края прижаты герметично</text>
+<text x="460" y="310" fill="#4d9fe8" font-size="11">капли → в приёмник</text>
+<text x="460" y="340" fill="#8fa6bf" font-size="11">вокруг — влажный грунт/листва,</text>
+<text x="460" y="356" fill="#8fa6bf" font-size="11">грязная вода — НЕ в приёмник</text>
+<text x="460" y="380" fill="#58A6FF" font-size="11">выход 0,5–1,5 л/сут, пик в полдень</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Огневой дистиллятор (перегонный куб 08-14)" data-note="Кипячение грязной/солёной/мочевой воды в закрытом кубе, пар по трубке-змеевику в холодную ёмкость — конденсат и есть дистиллят. Производительность: 1–3 л/ч (зависит от огня и охлаждения). Для морской воды: 4 л морской = ~3 л дистиллята (остаток — рапа, вылить). Первые 50–100 мл слить (летучая гадость).">
+<path d="M80 460 q0 -60 60 -60 h60 q60 0 60 60 Z" fill="#3d4a5a" stroke="#93B5CF" stroke-width="3"/>
+<path d="M230 400 q40 -40 90 -10 q50 30 90 -10 q40 -40 90 0" fill="none" stroke="#93B5CF" stroke-width="4"/>
+<rect x="500" y="400" width="70" height="80" rx="8" fill="#12345a" stroke="#58A6FF" stroke-width="2.5"/>
+<path d="M520 396 v-10" stroke="#93B5CF" stroke-width="3"/>
+<g stroke="#FF7B93" stroke-width="3" fill="none">
+<path d="M140 480 q-8 -14 4 -22 q10 10 4 18 q12 -8 6 -20 q14 12 4 24 Z"/>
+</g>
+<text x="80" y="530" fill="#8fa6bf" font-size="11">куб + змеевик в холодной воде: 1–3 л/ч</text>
+<text x="80" y="548" fill="#8fa6bf" font-size="11">первые 50–100 мл слить; рапу морской — вылить</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Что дистилляция убирает и не убирает" data-note="Убирает: соли (морская вода), тяжёлые металлы, бактерии/вирусы (остаются в кубе), нитраты, большинство токсинов. НЕ убирает: летучие органические соединения (спирты, бензин, растворители — идут вместе с паром!) — потому первые фракции сливать и источники с химическим запахом не перегонять. Дистиллят «пустой» на вкус (нет солей) и при долгом питье только дистиллята вымывает электролиты — щепотка соли/зола-электролит (05).">
+<rect x="620" y="110" width="316" height="180" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="134" fill="#58A6FF" font-size="12" font-weight="bold">3 · ЧЕСТНАЯ ТАБЛИЦА</text>
+<g font-size="11.5" fill="#D6E3F0">
+<text x="636" y="158">✅ соль морская · ✅ металлы · ✅ нитраты</text>
+<text x="636" y="176">✅ микробы (остаются в кубе)</text>
+<text x="636" y="194">✅ токсины нелетучие (цветение)</text>
+<text x="636" y="216" fill="#FF7B93">❌ спирты/бензин/растворители (летучие —</text>
+<text x="636" y="232" fill="#FF7B93">идут с паром; химзапах = не перегонять)</text>
+<text x="636" y="254" fill="#8fa6bf">минус: «пустая» вода — щепотка соли</text>
+<text x="636" y="270" fill="#8fa6bf">или минерализация золой/камнями</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Экстренные источники дистиллята" data-note="Моча/морская вода/болотная жижа — только через дистилляцию. Растения: транспирация — пакет на ветке лиственного дерева (завязать герметично, угол вниз) даёт 0,3–1 л/сутки чистой воды силой дерева. Кактусы/берёзовый сок — жевать/цедить, не «пить из ствола» напрямую (смолы, щёлочи). Роса: промокнуть ткань утром и отжать — до 0,5 л с поляны.">
+<rect x="620" y="310" width="316" height="170" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="334" fill="#58A6FF" font-size="12" font-weight="bold">4 · КОГДА БОЛЬШЕ НЕЧЕГО</text>
+<text x="636" y="358" fill="#D6E3F0" font-size="11">моча/морская/болото → ТОЛЬКО дистиллят</text>
+<text x="636" y="376" fill="#D6E3F0" font-size="11">пакет на ветке (транспирация): 0,3–1 л/сут</text>
+<text x="636" y="394" fill="#D6E3F0" font-size="11">роса с травы тканью: до 0,5 л с поляны</text>
+<text x="636" y="412" fill="#D6E3F0" font-size="11">лёд топить: старше снега, выход выше</text>
+<text x="636" y="434" fill="#FF7B93" font-size="11">пить мочу/морскую НАПРЯМУЮ нельзя:</text>
+<text x="636" y="450" fill="#FF7B93" font-size="11">почки добьёшь быстрее, чем жажду утолишь</text>
+<text x="636" y="470" fill="#8fa6bf">хвойные пакеты — смола, воду не пить</text>
+</g>
+
+<g class="dim-layer">
+<rect x="80" y="570" width="876" height="56" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="96" y="592" fill="#58A6FF" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="96" y="612" fill="#D6E3F0" font-size="11">1 солнечный грунтовый · 2 куб 08-14 · 3 убирает/не убирает · 4 экстренные источники · 01-08 · Wikipedia: Solar still, Distillation</text>
+</g>
+
+<rect x="620" y="500" width="316" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="636" y="524" fill="#58A6FF" font-size="12" font-weight="bold">СКОРОСТЬ И ЭНЕРГИЯ</text>
+<text x="636" y="546" fill="#D6E3F0" font-size="11">огневая: ~2,5 МДж на литр (дрова 0,3–0,5 кг)</text>
+<text x="636" y="564" fill="#D6E3F0" font-size="11">солнечная: бесплатно, но 0,5–1,5 л/сут/м² плёнки</text>
+<text x="636" y="586" fill="#8fa6bf" font-size="11">вывод: дистилляция — резерв и спецзадача</text>
+<text x="636" y="602" fill="#8fa6bf" font-size="11">(морская вода, химия), а не ежедневный источник</text>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+<div class="asm" id="asm09">
+  <div class="asm-head"><span class="asm-title">01-09 · ХРАНЕНИЕ И НОРМЫ: вода живёт в чистой таре</span><span class="asm-cnt"></span></div>
+  <div class="asm-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arwB09" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58A6FF"/></marker>
+<pattern id="gridB09" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#12233c" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#gridB09)"/>
+<text x="24" y="34" fill="#58A6FF" font-size="17" font-weight="bold">01-09 · ХРАНЕНИЕ И НОРМЫ: вода живёт в чистой таре</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">питьё 3 л/чел/сут + готовка 2–4 л + гигиена · запас минимум 3 суток · главная причина болезней — грязная ТАРА, а не источник</text>
+
+<g class="asm-step" data-n="1" data-name="Нормы: считать в литрах на человека" data-note="Минимум выживания: 3 л питья + 2–4 л готовка/мытьё = 5–7 л/чел/сут. Жара/болезнь/беременность: ×1,5–2. Запас дома: 3 суток × всех членов семьи (на семью 3 чел — 50–60 л). Переносимый НЗ: 1–2 л на человеке ВСЕГДА при выходе из лагеря.">
+<rect x="60" y="100" width="440" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="76" y="124" fill="#58A6FF" font-size="12" font-weight="bold">НОРМЫ (л/чел/сут)</text>
+<g font-size="12" fill="#D6E3F0">
+<text x="76" y="148">питьё: 3 (жара/работа: 4–6)</text>
+<text x="76" y="168">готовка+мытьё посуды: 2–4</text>
+<text x="76" y="188">гигиена минимальная: 1–2</text>
+<text x="76" y="210" fill="#8fa6bf">итого планировать 5–7, запас 3 суток на всех,</text>
+<text x="76" y="228" fill="#8fa6bf">НЗ 1–2 л на человеке при любом выходе</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Тара: какая годится" data-note="Правила: ① только из-под пищевых продуктов (маркировка/запах: химическая тара не отмывается — яд диффундирует в пластик); ② тёмная или хранится в темноте (свет = водоросли); ③ с плотной крышкой; ④ узкое горло лучше широкого (меньше контакта с руками/воздухом). Бочки 30–200 л для дома, канистры 5–20 л для переноски, бурдюк/фляга для НЗ.">
+<g stroke="#93B5CF" stroke-width="3" fill="#12345a">
+<rect x="80" y="300" width="90" height="130" rx="10"/><rect x="200" y="330" width="70" height="100" rx="8"/><path d="M310 360 q30 -30 60 0 v60 q-30 20 -60 0 Z"/>
+</g>
+<text x="70" y="462" fill="#8fa6bf" font-size="11">бочка 30–200 л · канистра 5–20 л · бурдюк/фляга НЗ</text>
+<text x="70" y="480" fill="#FF7B93" font-size="11">тара из-под химии — ЗАПРЕЩЕНА (не отмывается)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Санитария тары: мытьё и обеззараживание" data-note="Перед каждым наполнением: вымыть горячей водой с золой (08-11, щёлочь) или мылом (08-12), прополоскать; обеззаразить слабым раствором хлора (1 ст.л. белизны на 5 л, поболтать, слить, просушить вверх дном). Грязная тара заражает чистую воду за часы: 90% «отравились водой» — это «отравились ведром/кружкой». Личная кружка у каждого — золотое правило.">
+<rect x="560" y="100" width="376" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="576" y="124" fill="#58A6FF" font-size="12" font-weight="bold">3 · ОБРАБОТКА ТАРЫ</text>
+<g font-size="11.5" fill="#D6E3F0">
+<text x="576" y="148">① горячая вода + зола/мыло, ёршик</text>
+<text x="576" y="166">② хлор: 1 ст.л. белизны / 5 л, взболтать, слить</text>
+<text x="576" y="184">③ сушка вверх дном, хранение закрытой</text>
+<text x="576" y="206" fill="#8fa6bf">перед каждым наполнением; кружка — личная,</text>
+<text x="576" y="222" fill="#8fa6bf">не «пить из общей тары горлом»</text>
+</g>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Долгое хранение: остаточный хлор и ротация" data-note="Обеззараженная кипячением вода живёт 3–5 суток (закрытая, тёмная); хлорированная с остатком 0,2–0,5 мг/л (лёгкий запах) — до 6 месяцев. Ротация запаса: раз в 3–6 месяцев обновить (старую — на технические нужды/полив). Маркировка даты на каждой ёмкости. Вода «задохнулась» (плоский вкус) — аэрация: перелить струёй между ёмкостями.">
+<g fill="#12345a" stroke="#58A6FF" stroke-width="2.5">
+<rect x="560" y="290" width="60" height="90" rx="8"/><rect x="640" y="290" width="60" height="90" rx="8"/><rect x="720" y="290" width="60" height="90" rx="8"/>
+</g>
+<g font-size="10" fill="#8fa6bf">
+<text x="566" y="312">12.03</text><text x="646" y="312">20.03</text><text x="726" y="312">01.04</text>
+</g>
+<path d="M800 335 q40 -18 80 0" fill="none" stroke="#B8D94F" stroke-width="3" marker-end="url(#arwB09)"/>
+<path d="M880 360 q-40 18 -80 0" fill="none" stroke="#93B5CF" stroke-width="3" marker-end="url(#arwB09)"/>
+<text x="560" y="410" fill="#8fa6bf" font-size="11">даты на таре, ротация 3–6 мес,</text>
+<text x="560" y="426" fill="#8fa6bf" font-size="11">«задохнулась» — перелить струёй (аэрация)</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Переноска: бурдюк, ведро, коромысло" data-note="Кожа/брезент промасленный (бурдюк) — исторический стандарт; береста (туес, 08-16 смола на швы); пластиковая канистра со свалки — сокровище. Вес: 1 л = 1 кг, два ведра по 10 л на коромысле = 20 кг (спина!). Правило похода: вода — первый груз, пить по глоткам часто, а не залпом редко.">
+<path d="M80 560 q30 -40 70 -10 q10 30 -20 40 q-40 10 -50 -30" fill="#8a6a44" stroke="#c99b6a" stroke-width="2.5"/>
+<path d="M200 540 h60 v50 h-60 Z" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5"/>
+<path d="M230 530 q40 -40 80 0" fill="none" stroke="#8a6a44" stroke-width="5"/>
+<rect x="290" y="540" width="24" height="50" rx="4" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2"/>
+<text x="360" y="560" fill="#8fa6bf" font-size="11">бурдюк/туес · ведро-канистра ·</text>
+<text x="360" y="576" fill="#8fa6bf" font-size="11">коромысло: 20 кг = предел дальнего похода</text>
+<text x="360" y="596" fill="#58A6FF" font-size="11">пить часто по глоткам, НЗ не трогать до решения</text>
+</g>
+
+<g class="dim-layer">
+<rect x="560" y="450" width="376" height="176" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<text x="576" y="474" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ТРИ СМЕРТЕЛЬНЫХ ОШИБКИ</text>
+<text x="576" y="498" fill="#F3D9DD" font-size="11">① пить из общей тары горлом/одной кружкой —</text>
+<text x="576" y="514" fill="#F3D9DD" font-size="11">один больной заражает весь запас поселения</text>
+<text x="576" y="536" fill="#F3D9DD" font-size="11">② «прозрачная = чистая»: патогены невидимы —</text>
+<text x="576" y="552" fill="#F3D9DD" font-size="11">обеззараживание обязательно всегда (01-02/03)</text>
+<text x="576" y="574" fill="#F3D9DD" font-size="11">③ расход НЗ без решения старшего: на жаре</text>
+<text x="576" y="590" fill="#F3D9DD" font-size="11">без воды человек теряет работоспособность за часы</text>
+<text x="576" y="612" fill="#8fa6bf" font-size="11">признаки обезвоживания: тёмная моча, головокружение —</text>
+<text x="576" y="628" fill="#8fa6bf" font-size="11">стоп-работа, вода, тень (05-medicina)</text>
+</g>
+
+<rect x="560" y="100" width="0" height="0" fill="none"/>
+</svg></div>
+  <div class="asm-bar"><button class="btn asm-prev" type="button">◀ Деталь</button><button class="btn asm-next" type="button">Деталь ▶</button><button class="btn asm-dim" type="button">Размеры вкл/выкл</button></div>
+  <p class="asm-cap"></p>
+</div>
+</section>
+
+<script>
+(() => {
+  document.querySelectorAll('.asm').forEach(box => {
+    const svg = box.querySelector('svg');
+    if (!svg) return;
+    const steps = Array.from(svg.querySelectorAll('.asm-step'));
+    const dim = svg.querySelector('.dim-layer');
+    const cap = box.querySelector('.asm-cap');
+    const cnt = box.querySelector('.asm-cnt');
+    if (!steps.length) return;
+    let i = 0;
+    const show = k => {
+      i = Math.max(0, Math.min(steps.length - 1, k));
+      steps.forEach((s, j) => { s.style.opacity = j === i ? '1' : (j < i ? '0.35' : '0'); });
+      const st = steps[i];
+      cap.textContent = (i + 1) + '. ' + (st.dataset.name || '') + ' — ' + (st.dataset.note || '');
+      cnt.textContent = 'деталь ' + (i + 1) + ' из ' + steps.length;
+    };
+    box.querySelector('.asm-prev').addEventListener('click', () => show(i - 1));
+    box.querySelector('.asm-next').addEventListener('click', () => show(i + 1));
+    const db = box.querySelector('.asm-dim');
+    if (db && dim) db.addEventListener('click', () => {
+      dim.style.display = dim.style.display === 'none' ? '' : 'none';
+    });
+    show(0);
+  });
+})();
+</script>
+<!-- ASM-BLOCK-END -->
 <section id="quiz" class="reveal">
   <div class="kicker">Проверка</div>
   <h2>Мини-квиз</h2>

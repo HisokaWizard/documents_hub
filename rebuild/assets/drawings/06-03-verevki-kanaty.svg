@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="JetBrains Mono, monospace">
+<defs>
+<marker id="arw603" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A5F"/></marker>
+<pattern id="grid603" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2b1712" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="640" fill="#0B1B2E"/>
+<rect width="960" height="640" fill="url(#grid603)"/>
+<text x="24" y="34" fill="#E07A5F" font-size="17" font-weight="bold">06-03 · ВЕРЁВКИ И КАНАТЫ: крути правильно — не порвётся</text>
+<text x="24" y="54" fill="#8fa6bf" font-size="12">волокно → нить → прядь → канат · скрутки ЧЕРЕДУЮТСЯ (Z-S-Z), иначе всё распускается</text>
+
+<g class="asm-step" data-n="1" data-name="Волокно → нить" data-note="Пучок волокон (лён 06-02, крапива, липовое лыко, солома, сухожилия, найденный шпагат) скручивается в нить. Скрутка — одна и та же у всех нитей партии: иначе канат поведёт.">
+<g stroke="#B8D94F" stroke-width="2">
+<path d="M80 180 q30 -12 60 0 q30 12 60 0 M80 196 q30 -12 60 0 q30 12 60 0 M80 212 q30 -12 60 0 q30 12 60 0"/>
+</g>
+<path d="M210 196 h60" stroke="#E07A5F" stroke-width="3" marker-end="url(#arw603)"/>
+<path d="M280 180 q20 16 0 32 M288 178 q26 18 0 36" stroke="#E07A5F" stroke-width="3" fill="none"/>
+<text x="80" y="248" fill="#8fa6bf" font-size="12">Z-скрутка (по часовой, как буква Z наклон)</text>
+</g>
+
+<g class="asm-step" data-n="2" data-name="Правило чередования скруток" data-note="Нити (Z) скручивают в прядь ПРОТИВ — (S), пряди скручивают в канат снова ПРОТИВ — (Z). Каждая скрутка держит предыдущую: канат не распускается сам и равномерен под нагрузкой.">
+<g stroke="#E07A5F" stroke-width="3" fill="none">
+<path d="M380 160 q-24 20 0 40 q24 20 0 40"/>
+<path d="M396 160 q-24 20 0 40 q24 20 0 40"/>
+</g>
+<path d="M430 200 h50" stroke="#8fa6bf" stroke-width="2" marker-end="url(#arw603)"/>
+<g stroke="#93B5CF" stroke-width="3" fill="none">
+<path d="M500 160 q24 20 0 40 q-24 20 0 40"/>
+<path d="M516 160 q24 20 0 40 q-24 20 0 40"/>
+</g>
+<path d="M550 200 h50" stroke="#8fa6bf" stroke-width="2" marker-end="url(#arw603)"/>
+<g stroke="#7BC96F" stroke-width="4" fill="none">
+<path d="M620 155 q-28 22 0 45 q28 22 0 45"/>
+<path d="M638 155 q-28 22 0 45 q28 22 0 45"/>
+<path d="M656 155 q-28 22 0 45 q28 22 0 45"/>
+</g>
+<text x="356" y="270" fill="#E07A5F" font-size="12">нить Z</text>
+<text x="476" y="270" fill="#93B5CF" font-size="12">прядь S</text>
+<text x="600" y="270" fill="#7BC96F" font-size="12">канат Z (3 пряди)</text>
+</g>
+
+<g class="asm-step" data-n="3" data-name="Свивка трёх прядей" data-note="Классика: три пряди на крючьях, скрутить каждую отдельно до упора, свести вместе под натяжением — они сами обвиваются в канат. Один держит середину (вертлюг), двое крутят. Равное натяжение = ровный канат.">
+<g stroke="#7BC96F" stroke-width="5" fill="none">
+<path d="M720 130 q30 34 -6 44 q-36 10 -6 44 q30 34 -6 44"/>
+<path d="M760 130 q30 34 -6 44 q-36 10 -6 44 q30 34 -6 44"/>
+<path d="M800 130 q30 34 -6 44 q-36 10 -6 44 q30 34 -6 44"/>
+</g>
+<circle cx="760" cy="106" r="14" fill="none" stroke="#93B5CF" stroke-width="3"/>
+<text x="700" y="290" fill="#8fa6bf" font-size="12">крючья/вертлюг:</text>
+<text x="700" y="306" fill="#8fa6bf" font-size="12">скрутка под натяжением</text>
+</g>
+
+<g class="asm-step" data-n="4" data-name="Толщина и прочность" data-note="Прочность ≈ площади сечения: канат вдвое толще — вчетверо прочнее. Ориентиры для льняного/крапивного: Ø4 мм ~200 кг · Ø8 мм ~800 кг · Ø12 мм ~1800 кг (НОСИТЬ человека: только с запасом ×10, т.е. Ø12+ и только страховка груза).">
+<circle cx="120" cy="380" r="8" fill="none" stroke="#B8D94F" stroke-width="4"/>
+<circle cx="170" cy="380" r="14" fill="none" stroke="#B8D94F" stroke-width="5"/>
+<circle cx="236" cy="380" r="20" fill="none" stroke="#B8D94F" stroke-width="6"/>
+<text x="96" y="430" fill="#8fa6bf" font-size="11">4 мм</text>
+<text x="146" y="430" fill="#8fa6bf" font-size="11">8 мм</text>
+<text x="208" y="430" fill="#8fa6bf" font-size="11">12 мм</text>
+<text x="280" y="368" fill="#8fa6bf" font-size="12">~200 кг</text>
+<text x="280" y="386" fill="#8fa6bf" font-size="12">~800 кг</text>
+<text x="280" y="404" fill="#8fa6bf" font-size="12">~1800 кг</text>
+<text x="96" y="452" fill="#FF7B93" font-size="12">людей не вешать: ×10 запас,</text>
+<text x="96" y="468" fill="#FF7B93" font-size="12">мокрый −30%, узел −40%!</text>
+</g>
+
+<g class="asm-step" data-n="5" data-name="Марка (бандаж) и огон" data-note="Концы обматывают ниткой (марка) и пропитывают воском/дёгтем — иначе распустится. Петля-огон вплётается (пробивка прядей) и служит вечно; петля узлом теряет 40% прочности — где можно, плети, а не вяжи.">
+<g stroke="#E07A5F" stroke-width="5" fill="none">
+<path d="M420 380 h120 q40 0 40 30 q0 30 -40 30 h-120"/>
+</g>
+<g stroke="#B8D94F" stroke-width="2">
+<path d="M520 376 v10 M530 376 v10 M540 376 v10"/>
+</g>
+<text x="420" y="466" fill="#8fa6bf" font-size="12">марка + воск/дёготь · огон вместо узла</text>
+</g>
+
+<g class="asm-step" data-n="6" data-name="Тест и хранение" data-note="Каждую партию — на разрыв с грузом ×1,5 от рабочего (не над собой!). Хранить в сухости, от солнца и грызунов; дёготь/воск продлевают жизнь. Гниль, плесень, жёсткость на изгибе — в утиль, не в дело.">
+<rect x="640" y="350" width="296" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="374" fill="#E07A5F" font-size="12" font-weight="bold">6 · КОНТРОЛЬ</text>
+<text x="656" y="398" fill="#D6E3F0" font-size="12">разрыв-тест ×1,5 рабочего груза</text>
+<text x="656" y="418" fill="#D6E3F0" font-size="12">осмотр перед каждым использованием</text>
+<text x="656" y="438" fill="#D6E3F0" font-size="12">сухо, тень, дёготь · гниль = утиль</text>
+</g>
+
+<g class="dim-layer">
+<text x="60" y="530" fill="#E07A5F" font-size="13" font-weight="bold">ЗАПАС ПРОЧНОСТИ</text>
+<text x="60" y="554" fill="#D6E3F0" font-size="12">груз: ×5 · подъём людей (не в курсе, но если жизнь зависит): ×10–15</text>
+<text x="60" y="574" fill="#D6E3F0" font-size="12">узел съедает до 40–50% прочности — выбирай «мягкие» (восьмёрка, булинь)</text>
+<text x="60" y="594" fill="#D6E3F0" font-size="12">мокрая верёвка −20–30% (кроме нейлона со свалки: он воду любит меньше)</text>
+<text x="60" y="614" fill="#D6E3F0" font-size="12">cинтетика со свалки (буксировочные тросы, альпинизм) — сокровище: ×3–5 прочнее</text>
+</g>
+
+<rect x="640" y="80" width="296" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<text x="656" y="102" fill="#E07A5F" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
+<text x="656" y="124" fill="#D6E3F0" font-size="12">1 нить Z · 2 чередование Z-S-Z</text>
+<text x="656" y="143" fill="#D6E3F0" font-size="12">3 свивка трёх прядей</text>
+<text x="656" y="162" fill="#D6E3F0" font-size="12">4 толщины/прочность · 5 марка+огон</text>
+<text x="656" y="180" fill="#D6E3F0" font-size="12">6 тест и хранение</text>
+</svg>
