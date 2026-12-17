@@ -31,7 +31,7 @@
 <path d="M680 290 v-60 h160" fill="none" stroke="#B8D94F" stroke-width="3"/>
 <path d="M680 360 v40 q80 20 160 0" fill="none" stroke="#93B5CF" stroke-width="3" stroke-dasharray="8 5"/>
 <text x="850" y="230" fill="#8fa6bf" font-size="11">антенна</text>
-<text x="850" y="404" fill="#8fa6bf" font-size="11">противовес 5–20 м</text>
+<text x="850" y="404" fill="#8fa6bf" font-size="10.5">противовес 5–20 м</text>
 <text x="620" y="440" fill="#8fa6bf" font-size="11">изолированный, горизонтально;</text>
 <text x="620" y="456" fill="#8fa6bf" font-size="11">заменяет штырь в грунт</text>
 </g>
@@ -40,7 +40,7 @@
 <path d="M80 560 q200 -220 400 0" fill="none" stroke="#B39DDB" stroke-width="2.5" stroke-dasharray="6 5"/>
 <path d="M80 560 q120 -60 240 0 q120 60 240 0" fill="none" stroke="#93B5CF" stroke-width="2.5"/>
 <path d="M80 420 q400 -80 800 0" fill="none" stroke="#5c6a72" stroke-width="14" opacity="0.35"/>
-<text x="500" y="410" fill="#8fa6bf" font-size="11">ионосфера: ночью слой D исчезает — отражение от F, дальность ×5–10</text>
+<text x="500" y="410" fill="#8fa6bf" font-size="8.7">ионосфера: ночью слой D исчезает — отражение от F, дальность ×5–10</text>
 <text x="80" y="590" fill="#8fa6bf" font-size="11">земная волна (день, 10–100 км)</text>
 <text x="320" y="470" fill="#B39DDB" font-size="11">небесная волна (ночь)</text>
 </g>

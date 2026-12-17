@@ -49,7 +49,7 @@
 <circle cx="260" cy="380" r="26" fill="#3d4a5a" stroke="#B39DDB" stroke-width="3"/>
 <path d="M240 360 q26 26 -8 34" stroke="#E07A5F" stroke-width="2" fill="none"/>
 <text x="220" y="430" fill="#8fa6bf" font-size="11">«кошачий ус» по галениту:</text>
-<text x="220" y="446" fill="#8fa6bf" font-size="11">точку контакта ищем на слух</text>
+<text x="220" y="456" fill="#8fa6bf" font-size="11">точку контакта ищем на слух</text>
 </g>
 
 <g class="asm-step" data-n="4" data-name="Антенна и земля: 80% громкости" data-note="Антенна: провод 20–40 м как можно ВЫШЕ (дерево/мачта 5–10 м) и длиннее, изолированный от опор (верёвка+бутылочное горлышко = изолятор). Земля: штырь/труба 1–2 м во влажный грунт, к водопроводу/арматуре — ещё лучше. Без земли — не работает НИЧЕГО, даже с идеальной схемой.">
@@ -68,10 +68,10 @@
 <circle cx="820" cy="360" r="30" fill="#3d4a5a" stroke="#B39DDB" stroke-width="4"/>
 <circle cx="820" cy="360" r="12" fill="#5c6a72"/>
 <path d="M820 330 v-14 h-40" stroke="#B8D94F" stroke-width="3" fill="none"/>
-<text x="700" y="420" fill="#8fa6bf" font-size="11">высокоомный 1–2 кОм:</text>
-<text x="700" y="436" fill="#8fa6bf" font-size="11">низкоомный не сыграет</text>
-<text x="700" y="456" fill="#8fa6bf" font-size="11">мощность — микроватты:</text>
-<text x="700" y="472" fill="#8fa6bf" font-size="11">тишина + одно ухо</text>
+<text x="700" y="432" fill="#8fa6bf" font-size="11">высокоомный 1–2 кОм:</text>
+<text x="700" y="448" fill="#8fa6bf" font-size="11">низкоомный не сыграет</text>
+<text x="700" y="464" fill="#8fa6bf" font-size="11">мощность — микроватты:</text>
+<text x="700" y="484" fill="#8fa6bf" font-size="11">тишина + одно ухо</text>
 </g>
 
 <g class="dim-layer">

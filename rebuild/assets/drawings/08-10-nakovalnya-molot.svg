@@ -45,7 +45,7 @@
 <path d="M480 250 v-36" stroke="#7BC96F" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arw810)"/>
 <rect x="460" y="250" width="40" height="8" fill="#6b6b78"/>
 <text x="500" y="200" fill="#7BC96F" font-size="12">отскок ≥70% ✓</text>
-<text x="500" y="220" fill="#FF7B93" font-size="12">&lt;40% = мнётся ✗</text>
+<text x="500" y="220" fill="#FF7B93" font-size="10.4">&lt;40% = мнётся ✗</text>
 </g>
 
 <g class="asm-step" data-n="5" data-name="Молот: голова и посадка" data-note="Кованая голова 0,8–1,5 кг (кузнечный), рукоять из ясеня/граба/гикори: волокна ВДОЛЬ, клинья — металлический поперёк + деревянный вдоль. Люфт головы = молоток-убийца, летающий по кузне.">
@@ -60,7 +60,7 @@
 <path d="M760 330 l-80 40 M760 350 l-80 30" stroke="#93B5CF" stroke-width="6" stroke-linecap="round"/>
 <circle cx="762" cy="340" r="10" fill="none" stroke="#93B5CF" stroke-width="4"/>
 <rect x="780" y="320" width="70" height="30" rx="4" fill="#6b6b78" stroke="#D6E3F0" stroke-width="2"/>
-<text x="770" y="386" fill="#8fa6bf" font-size="12">клещи: кольцо на рукоятках</text>
+<text x="770" y="386" fill="#8fa6bf" font-size="11.9">клещи: кольцо на рукоятках</text>
 <text x="770" y="404" fill="#8fa6bf" font-size="12">(не вырвет из рук)</text>
 </g>
 
@@ -70,7 +70,7 @@
 <text x="480" y="526" fill="#4FD1C5" font-size="12">масса наковальни ≥ 50× массы молота:</text>
 <text x="480" y="544" fill="#4FD1C5" font-size="12">лёгкая наковальня «прыгает» и крадёт удар</text>
 <text x="480" y="576" fill="#FF7B93" font-size="12">STOP: закалённая сталь колется — очки всегда;</text>
-<text x="480" y="594" fill="#FF7B93" font-size="12">не бить молотком по молотку (сталь на сталь)</text>
+<text x="480" y="594" fill="#FF7B93" font-size="12">не бить</text><text x="480" y="611" fill="#FF7B93" font-size="12">молотком по</text><text x="480" y="628" fill="#FF7B93" font-size="12">молотку (сталь</text><text x="480" y="636.5" fill="#FF7B93" font-size="10.1">на сталь)</text>
 </g>
 
 <rect x="600" y="110" width="336" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>

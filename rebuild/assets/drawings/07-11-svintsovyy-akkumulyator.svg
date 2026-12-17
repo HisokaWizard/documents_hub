@@ -95,7 +95,7 @@
 <text x="54" y="102" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
 <text x="54" y="124" fill="#D6E3F0" font-size="12">1 банка · 2 − пластины Pb</text>
 <text x="54" y="143" fill="#D6E3F0" font-size="12">3 + пластины PbO₂ · 4 сепараторы</text>
-<text x="54" y="162" fill="#D6E3F0" font-size="12">5 электролит 1,26–1,28</text>
+<text x="54" y="162" fill="#D6E3F0" font-size="10.7">5 электролит 1,26–1,28</text>
 <text x="54" y="181" fill="#D6E3F0" font-size="12">6 выводы · 7 пробка · 8 заряд</text>
 
 <rect x="40" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>

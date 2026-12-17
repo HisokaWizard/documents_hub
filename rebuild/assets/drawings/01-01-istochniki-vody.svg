@@ -30,10 +30,10 @@
 <rect x="614" y="130" width="62" height="66" fill="#8a6a44" opacity="0.5"/>
 <rect x="704" y="130" width="62" height="66" fill="#e8c84a" opacity="0.4"/>
 <rect x="794" y="130" width="62" height="66" fill="#2a1214" opacity="0.6"/>
-<text x="510" y="222" fill="#7BC96F" font-size="10.5">прозрачная: норма</text>
+<text x="510" y="222" fill="#7BC96F" font-size="8.4">прозрачная: норма</text>
 <text x="600" y="222" fill="#E07A5F" font-size="10.5">мутная: сначала</text>
 <text x="600" y="236" fill="#E07A5F" font-size="10.5">осветлить!</text>
-<text x="700" y="222" fill="#8fa6bf" font-size="10.5">чайная: гумус,</text>
+<text x="700" y="222" fill="#8fa6bf" font-size="9.7">чайная: гумус,</text>
 <text x="700" y="236" fill="#8fa6bf" font-size="10.5">фильтр решает</text>
 <text x="786" y="222" fill="#FF7B93" font-size="10.5">плёнка/цвет:</text>
 <text x="786" y="236" fill="#FF7B93" font-size="10.5">не брать</text>

@@ -18,7 +18,7 @@
 <text x="600" y="246" fill="#7BC96F" font-size="13">15–30° дерн</text>
 </g>
 
-<g class="asm-step" data-n="2" data-name="Стропила и обрешётка: считаем нагрузку" data-note="Нагрузка = вес кровли + снег (100–200 кг/м² в снежных районах). Дёрн 15 см = ~200 кг/м² ВЕЧНО: стропило Ø18–22 см шаг 60–80 см, обрешётка сплошная. Солома лёгкая (30–50 кг/м²): стропило Ø12–14 см шаг 80–100 см. Пролёт >4 м — промежуточная опора/затяжка.">
+<g class="asm-step" data-n="2" data-name="Стропила и обрешётка: считаем нагрузку" data-note="Нагрузка = вес кровли + снег (100–200 кг/м² в снежных районах). Дёрн 15 см = ~200 кг/м² ВЕЧНО: стропило Ø18–22 см шаг 60–80 см, обрешётка сплошная. Солома лёгкая (30–50 кг/м²): стропило Ø12–14 см шаг 80–100 см. Пролёт &gt;4 м — промежуточная опора/затяжка.">
 <path d="M80 400 L280 300 L480 400" fill="none" stroke="#c99b6a" stroke-width="8"/>
 <g stroke="#c99b6a" stroke-width="5">
 <path d="M120 380 v20 M180 350 v50 M240 320 v80 M320 320 v80 M380 350 v50 M440 380 v20"/>
@@ -59,23 +59,23 @@
 <rect x="700" y="540" width="46" height="14" rx="2"/><rect x="740" y="524" width="46" height="14" rx="2"/><rect x="780" y="508" width="46" height="14" rx="2"/><rect x="820" y="492" width="46" height="14" rx="2"/>
 <rect x="720" y="556" width="46" height="14" rx="2"/><rect x="760" y="540" width="46" height="14" rx="2"/><rect x="800" y="524" width="46" height="14" rx="2"/>
 </g>
-<text x="700" y="600" fill="#8fa6bf" font-size="12">колотая, 2–3 слоя вразбежку, шкант</text>
+<text x="700" y="617" fill="#8fa6bf" font-size="12">колотая, 2–3 слоя вразбежку, шкант</text>
 </g>
 
 <g class="dim-layer">
 <rect x="60" y="60" width="280" height="62" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
 <text x="76" y="80" fill="#FF7B93" font-size="12" font-weight="bold">STOP! СОЛОМА + ОГОНЬ</text>
-<text x="76" y="98" fill="#F3D9DD" font-size="11">труба с искрогасителем, 1,5 м от конька,</text>
+<text x="76" y="98" fill="#F3D9DD" font-size="10.7">труба с искрогасителем, 1,5 м от конька,</text>
 <text x="76" y="114" fill="#F3D9DD" font-size="11">глиняная обмазка у трубы — обязательно</text>
 <rect x="360" y="60" width="576" height="56" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="376" y="82" fill="#E07A5F" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
-<text x="376" y="102" fill="#D6E3F0" font-size="11">1 уклоны · 2 нагрузки/стропила · 3 береста · 4 солома · 5 дранка · дерн-крыша = 2+3+решётка от сползания</text>
+<text x="376" y="102" fill="#D6E3F0" font-size="8.8">1 уклоны · 2 нагрузки/стропила · 3 береста · 4 солома · 5 дранка · дерн-крыша = 2+3+решётка от сползания</text>
 </g>
 
 <rect x="60" y="270" width="0" height="0" fill="none"/>
 <rect x="740" y="140" width="196" height="80" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="756" y="162" fill="#E07A5F" font-size="12" font-weight="bold">СРОК СЛУЖБЫ</text>
-<text x="756" y="184" fill="#D6E3F0" font-size="11">дёрн: 30+ лет (чинить точечно)</text>
-<text x="756" y="200" fill="#D6E3F0" font-size="11">солома: 15–30 · дранка: 15–25</text>
-<text x="756" y="216" fill="#8fa6bf" font-size="11">ремонт дешевле полной замены: чинить сразу</text>
+<text x="756" y="184" fill="#D6E3F0" font-size="9.6">дёрн: 30+ лет (чинить точечно)</text>
+<text x="756" y="200" fill="#D6E3F0" font-size="10">солома: 15–30 · дранка: 15–25</text>
+<text x="756" y="216" fill="#8fa6bf" font-size="10">ремонт дешевле полной замены:</text><text x="756" y="232" fill="#8fa6bf" font-size="11">чинить сразу</text>
 </svg>

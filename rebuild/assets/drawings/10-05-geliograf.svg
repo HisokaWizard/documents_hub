@@ -36,7 +36,7 @@
 <circle cx="180" cy="410" r="8"/>
 </g>
 <rect x="200" y="396" width="16" height="28" fill="#5c6a72"/>
-<text x="230" y="416" fill="#8fa6bf" font-size="11">заслонка: та-ти-та... ритм 1:3</text>
+<text x="230" y="416" fill="#8fa6bf" font-size="10.2">заслонка: та-ти-та... ритм 1:3</text>
 <text x="80" y="456" fill="#8fa6bf" font-size="11">0,2 с точка · 0,6 с тире · паузы как в 10-02</text>
 </g>
 
@@ -68,7 +68,7 @@
 
 <rect x="700" y="100" width="236" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="716" y="124" fill="#B39DDB" font-size="12" font-weight="bold">НОЧНОЙ ВАРИАНТ</text>
-<text x="716" y="146" fill="#D6E3F0" font-size="11">фонарь за щитом (открыл/закрыл) —</text>
+<text x="716" y="146" fill="#D6E3F0" font-size="10.8">фонарь за щитом (открыл/закрыл) —</text>
 <text x="716" y="164" fill="#D6E3F0" font-size="11">тот же Морзе, дальность 1–5 км;</text>
 <text x="716" y="182" fill="#D6E3F0" font-size="11">красный фильтр/слабый огонь —</text>
 <text x="716" y="200" fill="#D6E3F0" font-size="11">меньше демаскирует позицию</text>

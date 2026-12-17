@@ -68,18 +68,18 @@
 <g class="asm-step" data-n="6" data-name="Угарный газ: правила жизни" data-note="CO — без цвета и запаха, убивает во сне; симптомы: головная боль → тошнота → слабость → обморок. ПРАВИЛА: вьюшку закрывать только ПОСЛЕ полного потухания углей (синие язычки = рано!); приток воздуха в дом всегда; трещины в печи замазывать глиной; головная боль у всей семьи = ВСЕ наружу, проветрить.">
 <rect x="60" y="400" width="230" height="158" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
 <text x="76" y="424" fill="#FF7B93" font-size="13" font-weight="bold">6 · CO — ТИХИЙ УБИЙЦА</text>
-<text x="76" y="446" fill="#F3D9DD" font-size="11">вьюшка: только после потухания углей</text>
-<text x="76" y="463" fill="#F3D9DD" font-size="11">синие язычки пламени = ЗАКРЫВАТЬ РАНО</text>
+<text x="76" y="446" fill="#F3D9DD" font-size="9.6">вьюшка: только после потухания углей</text>
+<text x="76" y="463" fill="#F3D9DD" font-size="9.3">синие язычки пламени = ЗАКРЫВАТЬ РАНО</text>
 <text x="76" y="480" fill="#F3D9DD" font-size="11">приток воздуха всегда открыт</text>
 <text x="76" y="497" fill="#F3D9DD" font-size="11">головная боль/тошнота у всех —</text>
 <text x="76" y="514" fill="#F3D9DD" font-size="11">НАРУЖУ, проветривание, осмотр</text>
-<text x="76" y="536" fill="#FF7B93" font-size="11">никогда не спать с тлеющими углями</text>
+<text x="76" y="536" fill="#FF7B93" font-size="10.2">никогда не спать с тлеющими углями</text>
 <text x="76" y="550" fill="#FF7B93" font-size="11">и закрытой вьюшкой</text>
 </g>
 
 <g class="dim-layer">
 <rect x="600" y="588" width="336" height="44" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
-<text x="616" y="615" fill="#8fa6bf" font-size="11">06-14 · Источники: Wikipedia (Chimney, Wood-burning stove, Rocket mass heater, Creosote)</text>
+<text x="616" y="615" fill="#8fa6bf" font-size="10.2">06-14 · Источники: Wikipedia (Chimney, Wood-burning</text><text x="616" y="626.5" fill="#8fa6bf" font-size="11">stove, Rocket mass heater, Creosote)</text>
 </g>
 
 <rect x="380" y="80" width="0" height="0" fill="none"/>

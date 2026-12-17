@@ -26,7 +26,7 @@
 <path d="M600 330 v-70 M640 330 v-100 M690 330 v-116 M740 330 v-100 M780 330 v-70"/>
 </g>
 <rect x="682" y="200" width="16" height="130" fill="#0B1B2E" stroke="#8fa6bf" stroke-width="2"/>
-<text x="706" y="220" fill="#8fa6bf" font-size="12">центральный дымоход</text>
+<text x="690" y="250" fill="#8fa6bf" font-size="11">центральный дымоход</text>
 <path d="M560 330 H820" stroke="#8fa6bf" stroke-width="2.5"/>
 </g>
 
@@ -42,13 +42,13 @@
 <g stroke-width="4" fill="none">
 <path d="M676 130 q8 -14 14 0 q6 -16 14 -2" stroke="#D6E3F0"/>
 </g>
-<rect x="420" y="110" width="240" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<rect x="420" y="110" width="516" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="436" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">4 · ШКАЛА ДЫМА</text>
 <text x="436" y="156" fill="#D6E3F0" font-size="11">белый густой — сушка (начало)</text>
 <text x="436" y="174" fill="#FF9E42" font-size="11">жёлтый/бурый — пиролиз (работа)</text>
 <text x="436" y="192" fill="#7BC96F" font-size="11">тонкий голубой — готово, глуши</text>
 <text x="436" y="214" fill="#FF7B93" font-size="11">STOP: CO! не спать у кучи,</text>
-<text x="436" y="228" fill="#FF7B93" font-size="11">ветер в спину не подставлять</text>
+<text x="436" y="224.5" fill="#FF7B93" font-size="11">ветер в спину не подставлять</text>
 </g>
 
 <g class="asm-step" data-n="5" data-name="Глушение и выдержка" data-note="Голубой дым → закрыть все отверстия землёй наглухо. Остывает 1–2 суток БЕЗ доступа воздуха: открыл горячим — уголь вспыхнет и сгорит. Не терпелось многим — вместо угля зола.">
@@ -56,7 +56,7 @@
 <g stroke="#FF7B93" stroke-width="2.5" fill="none">
 <path d="M620 300 l-14 -14 M690 300 l-14 -14 M760 300 l-14 -14"/>
 </g>
-<text x="580" y="366" fill="#8fa6bf" font-size="12">всё закрыто · остывание 24–48 ч · не вскрывать горячим</text>
+<text x="580" y="366" fill="#8fa6bf" font-size="11.6">всё закрыто · остывание 24–48 ч · не вскрывать горячим</text>
 </g>
 
 <g class="asm-step" data-n="6" data-name="Реторта: бочка в бочке" data-note="Внутренняя железная бочка с дровами, герметичная кроме газоотводной трубки; снаружи обкладывается огнём. Газы уходят по трубке (горят — поджигай факел на выходе!) и не дают углю сгореть. Побочка в конденсаторе: древесный уксус + дёготь (08-16). Выход выше, дыма меньше.">
@@ -91,10 +91,9 @@
 <text x="420" y="600" fill="#4FD1C5" font-size="12">уголь — стратегический ресурс, жги постоянно и много</text>
 </g>
 
-<rect x="600" y="110" width="336" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
-<text x="614" y="134" fill="#4FD1C5" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
-<text x="614" y="156" fill="#D6E3F0" font-size="12">1 сырьё · 2 стог с дымоходом</text>
-<text x="614" y="175" fill="#D6E3F0" font-size="12">3 укрытие · 4 поджиг+шкала дыма</text>
-<text x="614" y="194" fill="#D6E3F0" font-size="12">5 глушение · 6 реторта · 7 проверка</text>
-<text x="614" y="216" fill="#FF7B93" font-size="12">STOP: CO, горячее вскрытие, ретортный газ</text>
+<text x="664" y="134" fill="#4FD1C5" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
+<text x="664" y="156" fill="#D6E3F0" font-size="11">1 сырьё · 2 стог с дымоходом</text>
+<text x="664" y="175" fill="#D6E3F0" font-size="11">3 укрытие · 4 поджиг+шкала дыма</text>
+<text x="664" y="194" fill="#D6E3F0" font-size="11">5 глушение · 6 реторта · 7 проверка</text>
+<text x="664" y="216" fill="#FF7B93" font-size="11">STOP: CO, горячее вскрытие, ретортный газ</text>
 </svg>

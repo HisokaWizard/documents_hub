@@ -68,13 +68,13 @@
 <path d="M420 516 A150 150 0 0 0 700 516" fill="none" stroke="#9a6b3f" stroke-width="9"/>
 <path d="M420 516 A150 150 0 0 0 700 516" fill="none" stroke="#D6E3F0" stroke-width="2"/>
 <path d="M706 528 h40" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw702)" marker-end="url(#arw702)"/>
-<text x="640" y="580" fill="#F5D547" font-size="12">зазор ≤2 см</text>
+<text x="640" y="608" fill="#F5D547" font-size="11">зазор ≤2 см</text>
 </g>
 
 <g class="asm-step" data-n="7" data-name="Отбор мощности" data-note="На валу — цевочное колесо или шкив: дальше шестерни/ремень повышают обороты (чертежи 07-04, 07-05). Колесо даёт 15–30 об/мин, жерновам нужно 90–120.">
 <circle cx="880" cy="410" r="40" fill="none" stroke="#c99b6a" stroke-width="5"/>
 <circle cx="880" cy="410" r="8" fill="#93B5CF"/>
-<text x="836" y="352" fill="#c99b6a" font-size="12">шкив/цевочное колесо</text>
+<text x="836" y="352" fill="#c99b6a" font-size="10">шкив/цевочное колесо</text>
 </g>
 
 <g class="dim-layer">
@@ -98,5 +98,5 @@
 
 <rect x="600" y="556" width="336" height="60" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="614" y="578" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-02</text>
-<text x="614" y="598" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Water wheel, Micro hydro)</text>
+<text x="614" y="598" fill="#8fa6bf" font-size="11.2">Источники: Wikipedia (Water wheel, Micro hydro)</text>
 </svg>

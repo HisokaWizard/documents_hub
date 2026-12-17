@@ -48,7 +48,7 @@
 <path d="M540 500 L600 492 L660 470 L720 456 L800 450 L880 448" fill="none" stroke="#FF9E42" stroke-width="3"/>
 <path d="M540 500 L600 494 L660 486 L720 480 L800 476 L880 474" fill="none" stroke="#4FD1C5" stroke-width="3" stroke-dasharray="6 4"/>
 <text x="536" y="520" fill="#8fa6bf" font-size="11">рыжая: остыло быстро = напряжения = треснет</text>
-<text x="536" y="536" fill="#8fa6bf" font-size="11">бирюзовая: 450→20 °C за сутки-двое = живёт годами</text>
+<text x="536" y="546" fill="#8fa6bf" font-size="11">бирюзовая: 450→20 °C за сутки-двое = живёт годами</text>
 </g>
 
 <g class="dim-layer">

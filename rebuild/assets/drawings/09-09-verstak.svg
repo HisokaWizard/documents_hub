@@ -60,10 +60,10 @@
 <rect x="96" y="476" width="48" height="48" fill="none" stroke="#5c6a72" stroke-width="1.5" stroke-dasharray="4 3"/>
 <rect x="156" y="476" width="34" height="48" fill="none" stroke="#5c6a72" stroke-width="1.5" stroke-dasharray="4 3"/>
 <text x="220" y="490" fill="#8fa6bf" font-size="11">контурная доска: тень инструмента</text>
-<text x="220" y="508" fill="#8fa6bf" font-size="11">на своём месте — пропажу видно сразу</text>
+<text x="220" y="508" fill="#8fa6bf" font-size="10.8">на своём месте — пропажу видно сразу</text>
 <text x="220" y="526" fill="#8fa6bf" font-size="11">острое — лезвиями вниз/от себя</text>
 <text x="220" y="544" fill="#8fa6bf" font-size="11">на крышке — только то, что в работе</text>
-<text x="100" y="576" fill="#FF7B93" font-size="11">стружка под верстаком: пожар и скольжение — убирать еженедельно</text>
+<text x="100" y="576" fill="#FF7B93" font-size="9.3">стружка под верстаком: пожар и скольжение — убирать еженедельно</text>
 </g>
 
 <g class="dim-layer">
@@ -78,7 +78,7 @@
 
 <rect x="560" y="200" width="376" height="86" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="576" y="222" fill="#93B5CF" font-size="12" font-weight="bold">БЕЗ ВЕРСТАКА</text>
-<text x="576" y="242" fill="#D6E3F0" font-size="11">минимум: колода-стул (чурбак 70 см) + клинья + струбцина-«жабка»</text>
-<text x="576" y="260" fill="#D6E3F0" font-size="11">из двух досок и клина + крюк-упор, вбитый в колоду — уже можно строгать</text>
+<text x="576" y="242" fill="#D6E3F0" font-size="9.2">минимум: колода-стул (чурбак 70 см) + клинья + струбцина-«жабка»</text>
+<text x="576" y="260" fill="#D6E3F0" font-size="8.3">из двух досок и клина + крюк-упор, вбитый в колоду — уже можно строгать</text>
 <text x="576" y="278" fill="#8fa6bf" font-size="11">полноценный верстак — вторым этапом</text>
 </svg>

@@ -80,6 +80,6 @@
 <text x="656" y="504" fill="#D6E3F0" font-size="12">7 крышка+клеммы · 8 уход</text>
 
 <rect x="640" y="560" width="296" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
-<text x="654" y="579" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-10</text>
+<text x="654" y="579" fill="#8fa6bf" font-size="11.5">Rebuild · Модуль 07 Энергия · лист 07-10</text>
 <text x="654" y="597" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Daniell cell)</text>
 </svg>

@@ -21,8 +21,8 @@
 <path d="M360 156 q30 -14 60 0"/>
 <g fill="#c96a7a"><circle cx="380" cy="176" r="3"/><circle cx="396" cy="180" r="3"/><circle cx="372" cy="184" r="3"/></g>
 </g>
-<text x="70" y="230" fill="#FF7B93" font-size="11">артериальное: алая, фонтаном</text>
-<text x="220" y="230" fill="#8fa6bf" font-size="11">венозное: тёмная, струёй</text>
+<text x="70" y="230" fill="#FF7B93" font-size="8.7">артериальное: алая, фонтаном</text>
+<text x="220" y="230" fill="#8fa6bf" font-size="9.4">венозное: тёмная, струёй</text>
 <text x="360" y="230" fill="#8fa6bf" font-size="11">капиллярное: сочится</text>
 </g>
 
@@ -76,13 +76,13 @@
 </g>
 
 <g class="dim-layer">
-<rect x="400" y="510" width="536" height="116" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
+<rect x="400" y="510" width="536" height="128" fill="#2a1214" stroke="#FF7B93" stroke-width="2.5" rx="6"/>
 <text x="416" y="534" fill="#FF7B93" font-size="13" font-weight="bold">STOP! ОШИБКИ, КОТОРЫЕ УБИВАЮТ</text>
 <text x="416" y="556" fill="#F3D9DD" font-size="11">«посмотреть, остановилось ли» каждые 2 минуты — тромб срывается заново;</text>
 <text x="416" y="572" fill="#F3D9DD" font-size="11">жгут на голень/предплечье — не пережимает артерию между двух костей;</text>
 <text x="416" y="588" fill="#F3D9DD" font-size="11">жгут без записи времени — ампутация через «сколько-то часов»;</text>
-<text x="416" y="604" fill="#F3D9DD" font-size="11">нож/арматуру вынуть — усилит кровотечение; 05-01 · ПОЗИЦИИ: 1 тип · 2 давление · 3 жгут · 4 время · 5 шок и эвакуация</text>
-<text x="416" y="620" fill="#8fa6bf" font-size="11">Wikipedia: Tourniquet, Hemorrhage control — только первая помощь, не «операции себе»</text>
+<text x="416" y="604" fill="#F3D9DD" font-size="10.7">нож/арматуру вынуть — усилит кровотечение; 05-01 · ПОЗИЦИИ: 1 тип · 2 давление ·</text><text x="416" y="620" fill="#F3D9DD" font-size="11">3 жгут · 4 время · 5 шок и эвакуация</text>
+<text x="416" y="632" fill="#8fa6bf" font-size="8.6">Wikipedia: Tourniquet, Hemorrhage control — только первая помощь, не «операции себе»</text>
 </g>
 
 <rect x="700" y="100" width="0" height="0" fill="none"/>

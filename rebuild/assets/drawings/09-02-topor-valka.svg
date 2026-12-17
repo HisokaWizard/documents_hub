@@ -24,7 +24,7 @@
 <path d="M440 130 q-40 -10 -60 -40 M440 150 q40 -14 66 -40 M440 180 q-36 0 -56 -24"/>
 </g>
 <path d="M470 240 q40 40 100 30" stroke="#E07A5F" stroke-width="3" fill="none" marker-end="url(#arw902)"/>
-<text x="560" y="252" fill="#E07A5F" font-size="11">путь отхода 45°</text>
+<text x="560" y="252" fill="#E07A5F" font-size="11">путь отхода</text><text x="560" y="268" fill="#E07A5F" font-size="11">45°</text>
 <path d="M440 100 q-60 60 -70 190" stroke="#FF7B93" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
 <text x="300" y="130" fill="#FF7B93" font-size="11">наклон+ветер =</text>
 <text x="300" y="146" fill="#FF7B93" font-size="11">куда реально упадёт</text>

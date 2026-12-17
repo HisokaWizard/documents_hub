@@ -13,11 +13,11 @@
 <path d="M230 116 L252 186 L272 186 L250 116 Z" fill="#93B5CF" stroke="#D6E3F0" stroke-width="2"/>
 <path d="M262 130 L280 180 L292 176 L276 126 Z" fill="#5c6a72" stroke="#8fa6bf" stroke-width="1.5"/>
 <path d="M240 108 l14 -26 10 6 -12 24 Z" fill="#c99b6a" stroke="#8a6a44" stroke-width="2"/>
-<text x="480" y="110" fill="#8fa6bf" font-size="11">клин · нож · стружколом</text>
-<text x="480" y="128" fill="#8fa6bf" font-size="11">леток (щель) — узкий, 2–3 мм:</text>
-<text x="480" y="144" fill="#8fa6bf" font-size="11">широкий леток = сколы на выходе</text>
-<text x="480" y="164" fill="#8fa6bf" font-size="11">подошва: ровная, без винта —</text>
-<text x="480" y="180" fill="#8fa6bf" font-size="11">проверить по металлической линейке</text>
+<text x="480" y="110" fill="#8fa6bf" font-size="9.7">клин · нож · стружколом</text>
+<text x="480" y="128" fill="#8fa6bf" font-size="11">леток (щель) —</text><text x="480" y="308" fill="#8fa6bf" font-size="11">узкий, 2–3 мм:</text>
+<text x="480" y="144" fill="#8fa6bf" font-size="11">широкий леток =</text><text x="480" y="160" fill="#8fa6bf" font-size="11">сколы на выходе</text>
+<text x="480" y="176" fill="#8fa6bf" font-size="11">подошва: ровная, без</text><text x="480" y="324" fill="#8fa6bf" font-size="11">винта —</text>
+<text x="480" y="192" fill="#8fa6bf" font-size="11">проверить по</text><text x="480" y="208" fill="#8fa6bf" font-size="11">металлической</text><text x="480" y="224" fill="#8fa6bf" font-size="11">линейке</text>
 </g>
 
 <g class="asm-step" data-n="2" data-name="Вылет ножа: бумага не проходит" data-note="Ослабить клин, выставить нож: при взгляде вдоль подошвы кромка видна как тонкая тёмная линия. Проверка: лист бумаги под весом рубанка не режется. Грубая обработка: вылет до 1 мм (стружка-лапша). Финиш: 0,2–0,3 мм (стружка-пыль/вуаль). Перекос ножа = строгает только один угол.">
@@ -58,7 +58,7 @@
 </g>
 <path d="M566 438 l12 48" stroke="#93B5CF" stroke-width="5"/>
 <path d="M666 450 l-2 36" stroke="#93B5CF" stroke-width="5"/>
-<text x="520" y="510" fill="#8fa6bf" font-size="11">шерхебель: овальный нож</text>
+<text x="520" y="510" fill="#8fa6bf" font-size="9.8">шерхебель: овальный нож</text>
 <text x="660" y="510" fill="#8fa6bf" font-size="11">фальцгобель: нож у края</text>
 <text x="800" y="460" fill="#8fa6bf" font-size="11">цикля = финиш</text>
 <text x="800" y="476" fill="#8fa6bf" font-size="11">без наждачки</text>
@@ -78,5 +78,5 @@
 <text x="636" y="142" fill="#D6E3F0" font-size="11">вьющаяся лента — идеал (финишный вылет)</text>
 <text x="636" y="160" fill="#D6E3F0" font-size="11">лапша-ломтики — большой вылет (черновой)</text>
 <text x="636" y="178" fill="#D6E3F0" font-size="11">рвётся кусками — против волокон/тупо</text>
-<text x="636" y="196" fill="#8fa6bf" font-size="11">стружка расскажет всё до того, как увидишь доску</text>
+<text x="636" y="196" fill="#8fa6bf" font-size="10.2">стружка расскажет всё до того, как увидишь доску</text>
 </svg>

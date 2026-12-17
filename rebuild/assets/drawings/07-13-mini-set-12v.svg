@@ -18,14 +18,14 @@
 <g class="asm-step" data-n="2" data-name="Разрядник на вводе" data-note="Мачта и длинная линия ловят молнию и статику: искровой промежуток 1–2 мм на вводе в дом, второй конец — в землю. Дешевле сгоревшего генератора и дома.">
 <path d="M90 300 h30 M120 300 l10 8 M120 308 h30" stroke="#FF7B93" stroke-width="3" fill="none"/>
 <path d="M125 308 v40" stroke="#7BC96F" stroke-width="3"/>
-<text x="140" y="330" fill="#FF7B93" font-size="12">разрядник → земля</text>
+<text x="140" y="336" fill="#FF7B93" font-size="12">разрядник → земля</text>
 </g>
 
 <g class="asm-step" data-n="3" data-name="Запирающий диод / контроллер" data-note="Между генератором и АКБ ОБЯЗАТЕЛЬНО: иначе ночью батарея крутит генератор как мотор и разряжается в реку. Готовый контроллер лучше: ещё и не перезарядит.">
 <rect x="200" y="280" width="90" height="44" rx="6" fill="#0d2038" stroke="#93B5CF" stroke-width="2.5"/>
 <path d="M222 302 l16 -11 v22 Z M252 302 l16 -11 v22 Z" fill="#93B5CF"/>
 <path d="M120 300 H200 M290 302 H340" stroke="#b06a3a" stroke-width="4"/>
-<text x="196" y="348" fill="#93B5CF" font-size="12">диод/контроллер</text>
+<text x="196" y="354" fill="#93B5CF" font-size="12">диод/контроллер</text>
 </g>
 
 <g class="asm-step" data-n="4" data-name="Банка аккумуляторов" data-note="2–4 АКБ 12 В параллельно (+ к +, − к −) = ёмкость ×N. Стоят на доске в проветриваемом ящике ВНЕ жилья (водород + кислота). Клеммы смазаны.">
@@ -65,9 +65,9 @@
 <circle cx="740" cy="200" r="12" fill="#F5D547"/>
 <rect x="798" y="188" width="24" height="24" rx="3" fill="none" stroke="#93B5CF" stroke-width="2.5"/>
 <rect x="866" y="188" width="28" height="24" rx="3" fill="none" stroke="#c99b6a" stroke-width="2.5"/>
-<text x="700" y="170" fill="#F5D547" font-size="11">свет</text>
-<text x="780" y="170" fill="#93B5CF" font-size="11">связь</text>
-<text x="856" y="170" fill="#c99b6a" font-size="11">мастерская</text>
+<text x="700" y="164.5" fill="#F5D547" font-size="11">свет</text>
+<text x="780" y="164.5" fill="#93B5CF" font-size="11">связь</text>
+<text x="856" y="164.5" fill="#c99b6a" font-size="11">мастерская</text>
 <path d="M740 212 v24 M810 212 v24 M880 212 v24" stroke="#F5D547" stroke-width="2" fill="none"/>
 </g>
 
@@ -89,10 +89,10 @@
 <rect x="620" y="60" width="316" height="110" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="634" y="82" fill="#F5D547" font-size="13" font-weight="bold">ПОЗИЦИИ</text>
 <text x="634" y="104" fill="#D6E3F0" font-size="12">1 генератор · 2 разрядник · 3 диод</text>
-<text x="634" y="123" fill="#D6E3F0" font-size="12">4 банка АКБ · 5 гл. предохранитель+рубильник</text>
+<text x="634" y="123" fill="#D6E3F0" font-size="11.2">4 банка АКБ · 5 гл. предохранитель+рубильник</text>
 <text x="634" y="142" fill="#D6E3F0" font-size="12">6 шины · 7 ветки · 8 заземление</text>
 
 <rect x="620" y="560" width="316" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="634" y="579" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-13</text>
-<text x="634" y="597" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Earthing system, Lightning rod)</text>
+<text x="634" y="597" fill="#8fa6bf" font-size="9.3">Источники: Wikipedia (Earthing system, Lightning rod)</text>
 </svg>

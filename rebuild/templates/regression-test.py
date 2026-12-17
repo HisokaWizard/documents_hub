@@ -31,7 +31,7 @@ capture_screenshot = _g.get('capture_screenshot', _stub)
 THEME_DIR = '/Users/hisokawizard/Projects/documents_hub/rebuild'
 REGRESSION_ONLY = _g.get('REGRESSION_ONLY', None)
 
-def J(expr, tries=4):
+def J(expr, tries=8):
     # ретрай на обрывах транспорта браузера («no close frame…»): между попытками
     # соединение обычно восстанавливается само
     for t in range(tries):
@@ -40,7 +40,7 @@ def J(expr, tries=4):
         except Exception as e:
             if t == tries - 1:
                 raise
-            time.sleep(1.5)
+            time.sleep(3.0)
     raise RuntimeError('unreachable')
 
 try:

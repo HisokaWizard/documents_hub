@@ -96,5 +96,5 @@
 
 <rect x="600" y="556" width="336" height="60" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="614" y="578" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-01</text>
-<text x="614" y="598" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Sluice, Flume, Micro hydro)</text>
+<text x="614" y="598" fill="#8fa6bf" font-size="10.7">Источники: Wikipedia (Sluice, Flume, Micro hydro)</text>
 </svg>

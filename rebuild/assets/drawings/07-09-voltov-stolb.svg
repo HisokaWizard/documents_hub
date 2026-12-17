@@ -55,8 +55,8 @@
 <circle cx="500" cy="192" r="16" fill="#F5D547"/>
 <path d="M500 176 l-8 -14 M500 176 l8 -14 M500 176 v-18" stroke="#F5D547" stroke-width="2"/>
 <path d="M500 208 v40 h-270 v252" stroke="#F5D547" stroke-width="3" fill="none"/>
-<text x="530" y="196" fill="#F5D547" font-size="12">нагрузка (LED/телеграф)</text>
-<text x="530" y="216" fill="#8fa6bf" font-size="11">+ от нижней Cu, − от верхней Zn</text>
+<text x="530" y="196" fill="#F5D547" font-size="12">нагрузка</text><text x="530" y="213" fill="#F5D547" font-size="10">(LED/телеграф)</text>
+<text x="530" y="228.080078125" fill="#8fa6bf" font-size="11">+ от нижней</text><text x="530" y="244.080078125" fill="#8fa6bf" font-size="11">Cu, − от</text><text x="530" y="260.080078125" fill="#8fa6bf" font-size="11">верхней Zn</text>
 </g>
 
 <g class="asm-step" data-n="7" data-name="Узел: одна ячейка" data-note="Химия: цинк окисляется (Zn → Zn²⁺ + 2e⁻), электроны уходят в провод; на меди ионы рассола принимают электроны. Разность металлов = разность «жадности» к электронам = напряжение.">
@@ -91,5 +91,5 @@
 
 <rect x="620" y="560" width="316" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="634" y="579" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-09</text>
-<text x="634" y="597" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Voltaic pile), PMC11033868</text>
+<text x="634" y="597" fill="#8fa6bf" font-size="10.2">Источники: Wikipedia (Voltaic pile), PMC11033868</text>
 </svg>

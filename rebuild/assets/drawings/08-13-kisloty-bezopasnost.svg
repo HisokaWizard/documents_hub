@@ -62,7 +62,7 @@
 <text x="306" y="460" fill="#8fa6bf" font-size="11">электролит</text>
 <text x="306" y="478" fill="#8fa6bf" font-size="11">→ упарка →</text>
 <text x="306" y="496" fill="#8fa6bf" font-size="11">концентрат</text>
-<text x="76" y="518" fill="#FF7B93" font-size="11">STOP: пары, на воздухе, свинец в остатке — не в еду!</text>
+<text x="76" y="518" fill="#FF7B93" font-size="10.8">STOP: пары, на воздухе, свинец в остатке — не в еду!</text>
 </g>
 
 <g class="asm-step" data-n="5" data-name="Нейтрализация и первая помощь" data-note="Кислота на коже: смывать ВОДОЙ 15 минут, потом содовая кашица. Щёлочь на коже: вода 15 минут (уксус НЕ применять — тепловая реакция добавит ожог). Глаза: промывка водой 15–20 минут от внутреннего угла, к врачу. Пролито на пол: засыпать содой (кислота) или песком, собрать.">
@@ -83,5 +83,5 @@
 </g>
 
 <rect x="60" y="60" width="360" height="40" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
-<text x="76" y="86" fill="#8fa6bf" font-size="11">08-13 · Источники: Wikipedia (Chlorine, Acetic acid), CDC</text>
+<text x="76" y="86" fill="#8fa6bf" font-size="9.8">08-13 · Источники: Wikipedia (Chlorine, Acetic acid), CDC</text>
 </svg>

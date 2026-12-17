@@ -43,7 +43,7 @@
 <path d="M420 260 L540 320 L420 320 Z" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2.5"/>
 <path d="M540 320 q10 6 16 2" stroke="#FF7B93" stroke-width="2.5" fill="none"/>
 <text x="566" y="326" fill="#FF7B93" font-size="11">заусенец</text>
-<text x="420" y="368" fill="#8fa6bf" font-size="11">снять попеременными проходами — иначе кромка</text>
+<text x="420" y="368" fill="#8fa6bf" font-size="8.8">снять попеременными проходами — иначе кромка</text>
 <text x="420" y="384" fill="#8fa6bf" font-size="11">«рвёт» вместо реза и быстро тупится</text>
 </g>
 

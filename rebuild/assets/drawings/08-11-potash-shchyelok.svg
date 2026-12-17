@@ -42,8 +42,8 @@
 </g>
 <path d="M560 320 h40" stroke="#4FD1C5" stroke-width="2.5" marker-end="url(#arw811)"/>
 <circle cx="640" cy="320" r="26" fill="#8fa6bf" opacity="0.7" stroke="#D6E3F0" stroke-width="2"/>
-<text x="600" y="366" fill="#8fa6bf" font-size="12">поташ (серый порошок)</text>
-<text x="420" y="392" fill="#FF7B93" font-size="12">STOP: щелочные пары — на воздухе, не вдыхать</text>
+<text x="600" y="406" fill="#8fa6bf" font-size="12">поташ (серый порошок)</text>
+<text x="420" y="392" fill="#FF7B93" font-size="12">STOP: щелочные пары — на</text><text x="420" y="409" fill="#FF7B93" font-size="12">воздухе, не вдыхать</text>
 </g>
 
 <g class="asm-step" data-n="5" data-name="Каустизация: поташ + известь = KOH" data-note="Горячий раствор поташа + гашёная известь Ca(OH)₂ (08-05), кипятить 20–30 мин помешивая: Ca(OH)₂ забирает углекислоту, выпадает мел CaCO₃, в растворе остаётся ЕДКОЕ КАЛИ (KOH). Отстоять/процедить — прозрачный раствор щёлочи.">

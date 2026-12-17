@@ -22,7 +22,7 @@
 <text x="80" y="480" fill="#8fa6bf" font-size="12">камень/плотный грунт</text>
 <path d="M470 310 h40 M470 430 h40" stroke="#4FD1C5" stroke-width="1.2"/>
 <path d="M510 310 V430" stroke="#4FD1C5" stroke-width="1.2" marker-start="url(#arw801)" marker-end="url(#arw801)"/>
-<text x="520" y="375" fill="#4FD1C5" font-size="12">слой 0,5–3 м</text>
+<text x="466" y="375" fill="#4FD1C5" font-size="12">слой 0,5–3 м</text>
 </g>
 
 <g class="asm-step" data-n="2" data-name="Тест-колбаска" data-note="Скатай мокрую глину в колбаску Ø10 мм и согни в кольцо. Трещин нет — жирная (годится, но с отощителем). Рвётся сразу — тощая/песчаная (для грубой керамики с шамотом). Кольцо из треснувшей колбаски держится — идеальная середина.">
@@ -30,8 +30,8 @@
 <text x="574" y="222" fill="#4FD1C5" font-size="12" font-weight="bold">ТЕСТ 1 · КОЛБАСКА</text>
 <path d="M600 290 q0 -40 40 -40 q40 0 40 40" fill="none" stroke="#b06a3a" stroke-width="9" stroke-linecap="round"/>
 <path d="M622 262 l4 -6 M640 254 l2 -7 M660 258 l5 -5" stroke="#FF7B93" stroke-width="2.5"/>
-<text x="574" y="316" fill="#8fa6bf" font-size="11">трещины = тощая, жирная —</text>
-<text x="574" y="330" fill="#8fa6bf" font-size="11">гладкое кольцо = пластичная</text>
+<text x="574" y="316" fill="#8fa6bf" font-size="10.6">трещины = тощая, жирная —</text>
+<text x="574" y="324.5" fill="#8fa6bf" font-size="9.8">гладкое кольцо = пластичная</text>
 </g>
 
 <g class="asm-step" data-n="3" data-name="Тест-отстой (банка)" data-note="Взболтай пробу в банке с водой и поставь. Через 1 мин осядет песок, через 5 — ил, глина висит часами. Границы видны слоями. Доля глины &gt;40% — месторождение стоящее.">
@@ -44,7 +44,7 @@
 <path d="M846 250 h40 M846 282 h30 M846 306 h40" stroke="#8fa6bf" stroke-width="1"/>
 <text x="856" y="254" fill="#4FD1C5" font-size="10">глина (часы)</text>
 <text x="834" y="286" fill="#8fa6bf" font-size="10">ил (5 мин)</text>
-<text x="856" y="310" fill="#9a8a5e" font-size="10">песок (1 мин)</text>
+<text x="856" y="310" fill="#9a8a5e" font-size="9.5">песок (1 мин)</text>
 </g>
 
 <g class="asm-step" data-n="4" data-name="Сушка и дробление" data-note="Добытую глину подсуши до корки, разбей молотком на куски с орех. Мокрую не сей — забьёт сито.">
@@ -53,7 +53,7 @@
 <g fill="#b06a3a">
 <rect x="580" y="400" width="22" height="18" rx="3"/><rect x="610" y="404" width="18" height="14" rx="3"/><rect x="636" y="398" width="24" height="20" rx="3"/><rect x="668" y="404" width="16" height="14" rx="3"/><rect x="692" y="400" width="20" height="18" rx="3"/>
 </g>
-<text x="574" y="438" fill="#8fa6bf" font-size="11">подсушить → разбить до ореха</text>
+<text x="574" y="438" fill="#8fa6bf" font-size="9.5">подсушить → разбить до ореха</text>
 </g>
 
 <g class="asm-step" data-n="5" data-name="Замачивание и сцеживание" data-note="Залей куски водой до каши, дай сутки постоять (раскиснет), процеди через ткань/сито 1 мм: корни и камни остаются в сите, чистая глиняная шликерная масса — в дело. Лишнюю воду слей после отстаивания.">
@@ -74,7 +74,7 @@
 </g>
 
 <g class="dim-layer">
-<text x="60" y="580" fill="#4FD1C5" font-size="12">пластичность: кольцо Ø30–40 мм из колбаски Ø10 держится без разрывов — рабочая глина</text>
+<text x="60" y="580" fill="#4FD1C5" font-size="10.6">пластичность: кольцо Ø30–40 мм из колбаски Ø10 держится без разрывов — рабочая глина</text>
 <text x="60" y="600" fill="#4FD1C5" font-size="12">усушка при сушке 5–10%, при обжиге ещё 3–8% — закладывай размеры с запасом</text>
 </g>
 
@@ -85,6 +85,6 @@
 <text x="74" y="162" fill="#D6E3F0" font-size="12">6 выминка + отощитель</text>
 
 <rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
-<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 08 Материалы и химия · лист 08-01</text>
+<text x="614" y="599" fill="#8fa6bf" font-size="10.5">Rebuild · Модуль 08 Материалы и химия · лист 08-01</text>
 <text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Clay), Appropedia</text>
 </svg>

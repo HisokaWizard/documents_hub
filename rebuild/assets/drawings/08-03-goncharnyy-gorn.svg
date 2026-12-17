@@ -34,8 +34,8 @@
 <path d="M250 320 v-30 q22 -16 44 0 v30 Z"/>
 <path d="M400 320 v-30 q22 -16 44 0 v30 Z"/>
 </g>
-<text x="490" y="300" fill="#b06a3a" font-size="12">посуда в ярусах,</text>
-<text x="490" y="316" fill="#b06a3a" font-size="12">стенок не касается</text>
+<text x="490" y="300" fill="#b06a3a" font-size="10.8">посуда в ярусах,</text>
+<text x="490" y="316" fill="#b06a3a" font-size="12">стенок не</text><text x="490" y="333" fill="#b06a3a" font-size="12">касается</text>
 </g>
 
 <g class="asm-step" data-n="4" data-name="Дымоход и шибер (тяга)" data-note="Дымовое окно вверху купола + шибер: открыт = сильная тяга и окислительный обжиг; прикрыт = газы стоят дольше, температура ползёт вверх экономнее. Тяга — твой руль температуры.">
@@ -50,12 +50,12 @@
 <text x="616" y="118" fill="#4FD1C5" font-size="12" font-weight="bold">КРИВАЯ ОБЖИГА (УТИЛЬ)</text>
 <path d="M624 300 L660 292 L700 270 L724 258 L780 200 L830 170 L890 158" fill="none" stroke="#4FD1C5" stroke-width="3"/>
 <circle cx="724" cy="258" r="5" fill="#FF7B93"/>
-<text x="640" y="316" fill="#8fa6bf" font-size="10">0ч</text>
+<text x="640" y="306" fill="#8fa6bf" font-size="9">0ч</text>
 <text x="880" y="316" fill="#8fa6bf" font-size="10">12ч</text>
 <text x="628" y="286" fill="#8fa6bf" font-size="10">100° свеча</text>
 <text x="684" y="248" fill="#8fa6bf" font-size="10">300° дым</text>
 <text x="700" y="234" fill="#FF7B93" font-size="10">573° ТОРМОЗИ</text>
-<text x="836" y="146" fill="#4FD1C5" font-size="10">900–950° · 1–2 ч</text>
+<text x="836" y="146" fill="#4FD1C5" font-size="9.8">900–950° · 1–2 ч</text>
 <text x="616" y="320" fill="#FF7B93" font-size="10">подъём ≤100 °C/ч, через 573 — ≤50 °C/ч</text>
 </g>
 
@@ -69,8 +69,8 @@
 <path d="M160 424 V140" stroke="#4FD1C5" stroke-width="1.2" marker-start="url(#arw803)" marker-end="url(#arw803)"/>
 <text x="70" y="280" fill="#4FD1C5" font-size="12">высота 1,2–1,8 м</text>
 <path d="M160 140 H200 M160 424 H200" stroke="#4FD1C5" stroke-width="1.2"/>
-<text x="60" y="600" fill="#4FD1C5" font-size="12">стенка купола 15–25 см глины с шамотом/соломой · фундамент сухой, не на воде</text>
-<text x="60" y="620" fill="#4FD1C5" font-size="12">расход дров: 3–5 объёмов печи на обжиг · утиль 900–1000 °C, глазурный 1050–1200 °C</text>
+<text x="60" y="600" fill="#4FD1C5" font-size="11.7">стенка купола 15–25 см глины с шамотом/соломой · фундамент сухой, не на воде</text>
+<text x="60" y="620" fill="#4FD1C5" font-size="10.8">расход дров: 3–5 объёмов печи на обжиг · утиль 900–1000 °C, глазурный 1050–1200 °C</text>
 </g>
 
 <rect x="60" y="80" width="290" height="150" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
@@ -83,6 +83,6 @@
 <text x="74" y="219" fill="#FF7B93" font-size="12">STOP: CO и ожоги — обжиг на воздухе</text>
 
 <rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
-<text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 08 Материалы и химия · лист 08-03</text>
+<text x="614" y="599" fill="#8fa6bf" font-size="10.5">Rebuild · Модуль 08 Материалы и химия · лист 08-03</text>
 <text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Kiln, Earthenware)</text>
 </svg>

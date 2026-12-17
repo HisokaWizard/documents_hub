@@ -60,9 +60,9 @@
 <path d="M400 380 v-60 M400 320 l-30 10 M400 320 l30 10" stroke="#8fa6bf" stroke-width="5" fill="none"/>
 <path d="M330 410 q20 26 40 0 q20 -26 40 0 q20 26 40 0" fill="none" stroke="#B8D94F" stroke-width="3.5"/>
 <path d="M520 380 l16 -16 l6 20 Z" fill="#FF7B93"/>
-<text x="300" y="450" fill="#8fa6bf" font-size="11">ворот: рычаги-крестовина, храповая собачка (красная)</text>
-<text x="300" y="468" fill="#8fa6bf" font-size="11">не даёт откатиться; канат укладывается виток к витку</text>
-<text x="300" y="488" fill="#8fa6bf" font-size="11">кабестан = вертикальный ворот: ходят по кругу, тяга ×5–10</text>
+<text x="300" y="482" fill="#8fa6bf" font-size="9.4">ворот: рычаги-крестовина, храповая собачка (красная)</text>
+<text x="300" y="468" fill="#8fa6bf" font-size="9.4">не даёт откатиться; канат укладывается виток к витку</text>
+<text x="300" y="497" fill="#8fa6bf" font-size="11">кабестан = вертикальный ворот: ходят по</text><text x="300" y="513" fill="#8fa6bf" font-size="11">кругу, тяга ×5–10</text>
 </g>
 
 <g class="dim-layer">
@@ -81,7 +81,7 @@
 <text x="616" y="554" fill="#8fa6bf" font-size="11">по 10 см, подкладки, снова рычаг</text>
 <text x="616" y="578" fill="#D6E3F0" font-size="11">ПОЗИЦИИ: 1 якорь ×2 · 2 блоки · 3 Z-риг 3:1/4:1</text>
 <text x="616" y="596" fill="#D6E3F0" font-size="11">4 стопор-прусик · 5 ворот/кабестан</text>
-<text x="616" y="618" fill="#8fa6bf" font-size="11">09-11 · Wikipedia: Pulley, Block and tackle, Winch, Capstan</text>
+<text x="616" y="618" fill="#8fa6bf" font-size="8.8">09-11 · Wikipedia: Pulley, Block and tackle, Winch, Capstan</text>
 </g>
 
 <rect x="600" y="80" width="0" height="0" fill="none"/>

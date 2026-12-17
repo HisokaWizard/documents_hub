@@ -29,7 +29,7 @@
 <use href="#mag708" transform="rotate(270 180 300)"/>
 <use href="#mag708" transform="rotate(300 180 300)"/>
 <use href="#mag708" transform="rotate(330 180 300)"/>
-<text x="120" y="180" fill="#FF7B93" font-size="12">12 магнитов, N-S-N-S</text>
+<text x="120" y="217" fill="#FF7B93" font-size="12">12 магнитов, N-S-N-S</text>
 </g>
 
 <g class="asm-step" data-n="3" data-name="Статор: 9 катушек, 3 фазы" data-note="9 катушек по 200–400 витков эмалированного провода 0,5 мм, залиты эпоксидкой в диск. Катушки группами по 3 = фазы A, B, C. Направление намотки чередовать по фазам.">
@@ -58,7 +58,7 @@
 <text x="700" y="420" fill="#8fa6bf" font-size="12">ротор 2 (полюса напротив)</text>
 </g>
 
-<g class="asm-step" data-n="5" data-name="Вал и подшипники" data-note="Вал Ø12–16 мм, два подшипника со свалки (ступичные). Биение роторов >1 мм убьёт зазор и мощность.">
+<g class="asm-step" data-n="5" data-name="Вал и подшипники" data-note="Вал Ø12–16 мм, два подшипника со свалки (ступичные). Биение роторов &gt;1 мм убьёт зазор и мощность.">
 <rect x="150" y="294" width="640" height="12" rx="5" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="1.5"/>
 <rect x="90" y="284" width="30" height="32" fill="#3d4f63" stroke="#93B5CF" stroke-width="2"/>
 <rect x="860" y="284" width="30" height="32" fill="#3d4f63" stroke="#93B5CF" stroke-width="2"/>

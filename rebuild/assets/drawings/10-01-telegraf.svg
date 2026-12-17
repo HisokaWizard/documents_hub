@@ -26,9 +26,9 @@
 <g stroke="#E07A5F" stroke-width="4" fill="none">
 <path d="M700 120 q20 -16 40 0 q20 16 40 0 q20 -16 40 0"/>
 </g>
-<text x="700" y="160" fill="#8fa6bf" font-size="11">скрутка виток к витку 5+ оборотов,</text>
-<text x="700" y="176" fill="#8fa6bf" font-size="11">пропаять/заизолировать смолой+лентой</text>
-<text x="700" y="200" fill="#B8D94F" font-size="11">медь ≥1 мм · железо ≥3 мм</text>
+<text x="700" y="226" fill="#8fa6bf" font-size="10">скрутка виток к витку 5+ оборотов,</text>
+<text x="700" y="242" fill="#8fa6bf" font-size="10">пропаять/заизолировать смолой+лентой</text>
+<text x="700" y="258" fill="#B8D94F" font-size="10">медь ≥1 мм · железо ≥3 мм</text>
 </g>
 
 <g class="asm-step" data-n="3" data-name="Заземление — второй провод" data-note="Однопроводная схема: ток идёт по линии и возвращается ЧЕРЕЗ ЗЕМЛЮ. Заземление: медная пластина/кусок жести 30×30 см или метровый штырь в ВЛАЖНЫЙ грунт на 1–2 м; сухой грунт полить солёной водой. Плохая земля = слабый сигнал на обоих концах: земля важнее батареи.">
@@ -65,7 +65,7 @@
 </g>
 <path d="M570 366 q30 -10 40 10" fill="none" stroke="#93B5CF" stroke-width="3"/>
 <text x="300" y="446" fill="#8fa6bf" font-size="11">ключ: ход 3–5 мм, пружина возврата</text>
-<text x="540" y="452" fill="#8fa6bf" font-size="11">sounder: катушка</text>
+<text x="540" y="452" fill="#8fa6bf" font-size="9.8">sounder: катушка</text>
 <text x="540" y="468" fill="#8fa6bf" font-size="11">стучит якорьком</text>
 </g>
 
@@ -93,5 +93,5 @@
 <text x="656" y="554" fill="#D6E3F0" font-size="11">медь 1 мм, 30 В: 10–15 км</text>
 <text x="656" y="572" fill="#D6E3F0" font-size="11">железо 3 мм, 30 В: 2–5 км</text>
 <text x="656" y="590" fill="#D6E3F0" font-size="11">релейная станция посередине: ×2</text>
-<text x="656" y="608" fill="#8fa6bf" font-size="11">10-01 · Wikipedia: Electric telegraph, Telegraph key</text>
+<text x="656" y="608" fill="#8fa6bf" font-size="8.8">10-01 · Wikipedia: Electric telegraph, Telegraph key</text>
 </svg>

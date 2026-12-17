@@ -23,9 +23,9 @@
 <text x="460" y="270" fill="#8fa6bf" font-size="11">плёнка, конус камешком,</text>
 <text x="460" y="286" fill="#8fa6bf" font-size="11">края прижаты герметично</text>
 <text x="460" y="310" fill="#4d9fe8" font-size="11">капли → в приёмник</text>
-<text x="460" y="340" fill="#8fa6bf" font-size="11">вокруг — влажный грунт/листва,</text>
-<text x="460" y="356" fill="#8fa6bf" font-size="11">грязная вода — НЕ в приёмник</text>
-<text x="460" y="380" fill="#58A6FF" font-size="11">выход 0,5–1,5 л/сут, пик в полдень</text>
+<text x="460" y="340" fill="#8fa6bf" font-size="11">вокруг — влажный</text><text x="460" y="356" fill="#8fa6bf" font-size="11">грунт/листва,</text>
+<text x="460" y="369" fill="#8fa6bf" font-size="9.1">грязная вода — НЕ в приёмник</text>
+<text x="460" y="380" fill="#58A6FF" font-size="11">выход 0,5–1,5 л/сут,</text><text x="460" y="396" fill="#58A6FF" font-size="11">пик в полдень</text>
 </g>
 
 <g class="asm-step" data-n="2" data-name="Огневой дистиллятор (перегонный куб 08-14)" data-note="Кипячение грязной/солёной/мочевой воды в закрытом кубе, пар по трубке-змеевику в холодную ёмкость — конденсат и есть дистиллят. Производительность: 1–3 л/ч (зависит от огня и охлаждения). Для морской воды: 4 л морской = ~3 л дистиллята (остаток — рапа, вылить). Первые 50–100 мл слить (летучая гадость).">
@@ -63,19 +63,20 @@
 <text x="636" y="412" fill="#D6E3F0" font-size="11">лёд топить: старше снега, выход выше</text>
 <text x="636" y="434" fill="#FF7B93" font-size="11">пить мочу/морскую НАПРЯМУЮ нельзя:</text>
 <text x="636" y="450" fill="#FF7B93" font-size="11">почки добьёшь быстрее, чем жажду утолишь</text>
-<text x="636" y="470" fill="#8fa6bf">хвойные пакеты — смола, воду не пить</text>
+<text x="636" y="470" fill="#8fa6bf" font-size="13.6">хвойные пакеты — смола, воду не пить</text>
 </g>
 
 <g class="dim-layer">
-<rect x="80" y="570" width="876" height="56" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
+<rect x="80" y="570" width="520" height="56" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="96" y="592" fill="#58A6FF" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
-<text x="96" y="612" fill="#D6E3F0" font-size="11">1 солнечный грунтовый · 2 куб 08-14 · 3 убирает/не убирает · 4 экстренные источники · 01-08 · Wikipedia: Solar still, Distillation</text>
+<text x="96" y="608" fill="#D6E3F0" font-size="9.5">1 солнечный грунтовый · 2 куб 08-14 · 3 убирает/не убирает</text>
+<text x="96" y="620" fill="#D6E3F0" font-size="9.5">4 экстренные источники · 01-08 · Wikipedia: Solar still</text>
 </g>
 
 <rect x="620" y="500" width="316" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="636" y="524" fill="#58A6FF" font-size="12" font-weight="bold">СКОРОСТЬ И ЭНЕРГИЯ</text>
 <text x="636" y="546" fill="#D6E3F0" font-size="11">огневая: ~2,5 МДж на литр (дрова 0,3–0,5 кг)</text>
-<text x="636" y="564" fill="#D6E3F0" font-size="11">солнечная: бесплатно, но 0,5–1,5 л/сут/м² плёнки</text>
+<text x="636" y="564" fill="#D6E3F0" font-size="10.2">солнечная: бесплатно, но 0,5–1,5 л/сут/м² плёнки</text>
 <text x="636" y="586" fill="#8fa6bf" font-size="11">вывод: дистилляция — резерв и спецзадача</text>
-<text x="636" y="602" fill="#8fa6bf" font-size="11">(морская вода, химия), а не ежедневный источник</text>
+<text x="636" y="602" fill="#8fa6bf" font-size="10.2">(морская вода, химия), а не ежедневный источник</text>
 </svg>

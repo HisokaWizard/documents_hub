@@ -41,8 +41,8 @@
 <rect x="740" y="120" width="180" height="110" rx="12" fill="#c99b6a" opacity="0.8" stroke="#8a6a44" stroke-width="2.5"/>
 <path d="M750 130 q80 -16 160 0 M750 220 q80 16 160 0" fill="none" stroke="#E07A5F" stroke-width="3" stroke-dasharray="8 6"/>
 <path d="M830 175 q-40 20 -80 10 M830 175 q40 20 80 10" fill="none" stroke="#B8D94F" stroke-width="3.5"/>
-<text x="700" y="272" fill="#8fa6bf" font-size="12">стяжка по краю шнуром,</text>
-<text x="700" y="288" fill="#8fa6bf" font-size="12">обмотка вокруг щиколотки</text>
+<text x="700" y="322" fill="#8fa6bf" font-size="12">стяжка по краю шнуром,</text>
+<text x="700" y="305" fill="#8fa6bf" font-size="12">обмотка вокруг щиколотки</text>
 </g>
 
 <g class="asm-step" data-n="5" data-name="Стелька и утепление" data-note="Сухая трава/сено 1–2 см в обувь = изоляция от земли (вспомни 06-01: земля крадёт тепло). Менять ежедневно. Войлок из шерсти (свалять мокрую шерсть с мылом 08-12) — стельки многоразовые. Мех внутрь — зимний вариант.">
@@ -61,7 +61,7 @@
 <text x="396" y="446" fill="#D6E3F0" font-size="12">подошва: сыромять/шина заплатками</text>
 <text x="396" y="464" fill="#D6E3F0" font-size="12">жировка раз в сезон</text>
 <text x="396" y="486" fill="#FF7B93" font-size="12">мокрую сыромять не тянуть —</text>
-<text x="396" y="502" fill="#FF7B93" font-size="12">сядет на полразмера</text>
+<text x="396" y="494.5" fill="#FF7B93" font-size="10.1">сядет на полразмера</text>
 <rect x="660" y="380" width="276" height="120" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="676" y="404" fill="#E07A5F" font-size="12" font-weight="bold">ПОЗИЦИИ</text>
 <text x="676" y="426" fill="#D6E3F0" font-size="11">1 слепок стопы (+1,5/3 см)</text>
@@ -73,11 +73,11 @@
 <g class="dim-layer">
 <rect x="90" y="520" width="846" height="94" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="106" y="544" fill="#E07A5F" font-size="13" font-weight="bold">ПРОВЕРКИ</text>
-<text x="106" y="566" fill="#D6E3F0" font-size="12">✅ мокасин сел по ноге, пальцы не упираются на спуске · ✅ шов гладкий, не натирает · ✅ в поршнях нога не «гуляет»</text>
+<text x="106" y="566" fill="#D6E3F0" font-size="11.9">✅ мокасин сел по ноге, пальцы не упираются на спуске · ✅ шов гладкий, не натирает · ✅ в поршнях нога не «гуляет»</text>
 <text x="106" y="586" fill="#FF7B93" font-size="12">⚠️ натирает = не те припуски: распороть и перешить СРАЗУ (мозоль в лесу = инфекция-риск, модуль 05)</text>
 <text x="106" y="606" fill="#8fa6bf" font-size="12">первая пара — тренировочная из тряпья/старых джинсов: мокасин шьётся за 4–8 ч, поршни за 1 ч</text>
 </g>
 
 <rect x="24" y="330" width="0" height="0" fill="none"/>
-<text x="700" y="330" fill="#8fa6bf" font-size="11">06-09 · Источники: Wikipedia (Moccasin), выкройки поршней</text>
+<text x="700" y="338" fill="#8fa6bf" font-size="11">06-09 · Источники: Wikipedia</text><text x="700" y="354" fill="#8fa6bf" font-size="11">(Moccasin), выкройки поршней</text>
 </svg>

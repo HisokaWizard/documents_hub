@@ -8,7 +8,7 @@
 <text x="24" y="34" fill="#F5D547" font-size="17" font-weight="bold">07-06 · ВАЛ И ПОДШИПНИК: где умирают мельницы</text>
 <text x="24" y="54" fill="#8fa6bf" font-size="12">вид сбоку + разрез А-А · 90% поломок исторических мельниц — валы и опоры, а не колёса</text>
 
-<g class="asm-step" data-n="1" data-name="Вал (бревно)" data-note="Сухой дуб/лиственница Ø25–35 см, протёсанный до круга в зоне опор. Бьёт (эксцентриситет) >2 мм на метр — вибрация съест подшипник за сезон.">
+<g class="asm-step" data-n="1" data-name="Вал (бревно)" data-note="Сухой дуб/лиственница Ø25–35 см, протёсанный до круга в зоне опор. Бьёт (эксцентриситет) &gt;2 мм на метр — вибрация съест подшипник за сезон.">
 <rect x="60" y="280" width="420" height="40" rx="18" fill="#6b4f2e" stroke="#D6E3F0" stroke-width="2.5"/>
 <text x="120" y="268" fill="#8fa6bf" font-size="12">вал, сухой дуб Ø25–35 см</text>
 </g>
@@ -24,7 +24,7 @@
 <text x="470" y="436" fill="#8fa6bf" font-size="12">подушка (дуб/бакаут)</text>
 </g>
 
-<g class="asm-step" data-n="4" data-name="Карман смазки (сало)" data-note="Канавка над цапвой с войлочным фитилём в сало. Смазка раз в 1–2 недели; тест рукой: терпишь — нормально, обжигает (>60 °C) — стоп, мажь и ровняй.">
+<g class="asm-step" data-n="4" data-name="Карман смазки (сало)" data-note="Канавка над цапвой с войлочным фитилём в сало. Смазка раз в 1–2 недели; тест рукой: терпишь — нормально, обжигает (&gt;60 °C) — стоп, мажь и ровняй.">
 <path d="M520 282 q20 -14 40 0" fill="none" stroke="#F5D547" stroke-width="4"/>
 <circle cx="540" cy="270" r="7" fill="#F5D547"/>
 <text x="560" y="252" fill="#F5D547" font-size="12">сало + фитиль</text>
@@ -44,7 +44,7 @@
 
 <g class="asm-step" data-n="7" data-name="Пыльник" data-note="Кожаный/войлочный чехол над цапвой: пыль + сало = абразивная паста, которая стачивает шейку как наждак.">
 <path d="M486 288 q54 -34 108 0" fill="none" stroke="#c99b6a" stroke-width="5" stroke-dasharray="12 6"/>
-<text x="620" y="240" fill="#c99b6a" font-size="12">пыльник (кожа/войлок)</text>
+<text x="620" y="240" fill="#c99b6a" font-size="12">пыльник</text><text x="612" y="267" fill="#c99b6a" font-size="10">(кожа/войлок)</text>
 </g>
 
 <g class="asm-step" data-n="8" data-name="Разрез А-А" data-note="Смотри сверху по оси вала: цапфа в полукруглом ложе, по бокам зазоры 1–2 мм на тепловое расширение, сверху фитиль с салом.">
@@ -60,7 +60,7 @@
 
 <g class="dim-layer">
 <path d="M480 240 H610" stroke="#F5D547" stroke-width="1.2" marker-start="url(#arw706)" marker-end="url(#arw706)"/>
-<text x="486" y="230" fill="#F5D547" font-size="12">длина шейки 100–130 мм</text>
+<text x="486" y="230" fill="#F5D547" font-size="9.8">длина шейки 100–130 мм</text>
 <text x="60" y="580" fill="#F5D547" font-size="12">биение вала ≤2 мм/м · соосность опор ±2 мм/м · смазка раз в 1–2 недели</text>
 <text x="60" y="600" fill="#F5D547" font-size="12">тест рукой: терпишь = &lt;60 °C = норма</text>
 </g>
@@ -75,5 +75,5 @@
 
 <rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 07 Энергия · лист 07-06</text>
-<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Journal bearing, Mill machinery)</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="9.7">Источники: Wikipedia (Journal bearing, Mill machinery)</text>
 </svg>

@@ -41,12 +41,12 @@
 <text x="76" y="324" fill="#4FD1C5" font-size="12" font-weight="bold">ПОРЯДОК ЗАМЕСА</text>
 <path d="M90 370 q30 -24 60 0 q30 24 60 0" fill="none" stroke="#8fa6bf" stroke-width="4"/>
 <text x="86" y="398" fill="#8fa6bf" font-size="11">1 сухое до</text>
-<text x="86" y="412" fill="#8fa6bf" font-size="11">однородности</text>
+<text x="86" y="424" fill="#8fa6bf" font-size="10">однородности</text>
 <path d="M250 370 h60" stroke="#4FD1C5" stroke-width="2.5" marker-end="url(#arw806)"/>
 <path d="M340 350 q14 20 0 40" fill="none" stroke="#4d9fe8" stroke-width="3"/>
 <path d="M330 340 q24 -8 34 6" fill="none" stroke="#4d9fe8" stroke-width="3"/>
 <text x="322" y="398" fill="#4d9fe8" font-size="11">2 вода порциями,</text>
-<text x="322" y="412" fill="#4d9fe8" font-size="11">перемешивая</text>
+<text x="322" y="424" fill="#4d9fe8" font-size="10">перемешивая</text>
 </g>
 
 <g class="asm-step" data-n="4" data-name="Кладка: шов 10–15 мм" data-note="Полный шов без пустот (раствор выдавливается со всех сторон камня/кирпича). Каждый ряд проверяй уровнем и шнуркой-причалкой. Пустота в шве = точка, откуда пойдёт вода и мороз.">
@@ -82,11 +82,11 @@
 </g>
 
 <g class="dim-layer">
-<text x="60" y="590" fill="#4FD1C5" font-size="12">известковый раствор твердеет ОТ ВОЗДУХА (карбонизация, см. 08-05): в сырой земле/под водой —</text>
-<text x="60" y="610" fill="#4FD1C5" font-size="12">не схватится никогда; цементный — наоборот, гидравлический (под водой работает). Не путать!</text>
+<text x="60" y="590" fill="#4FD1C5" font-size="9.6">известковый раствор твердеет ОТ ВОЗДУХА (карбонизация, см. 08-05): в сырой земле/под водой —</text>
+<text x="60" y="610" fill="#4FD1C5" font-size="9.7">не схватится никогда; цементный — наоборот, гидравлический (под водой работает). Не путать!</text>
 </g>
 
 <rect x="600" y="580" width="336" height="46" fill="#0d2038" stroke="#31506f" stroke-width="1.5" rx="6"/>
 <text x="614" y="599" fill="#8fa6bf" font-size="12">Rebuild · Модуль 08 · лист 08-06</text>
-<text x="614" y="617" fill="#8fa6bf" font-size="12">Источники: Wikipedia (Mortar, Portland cement, Concrete)</text>
+<text x="614" y="617" fill="#8fa6bf" font-size="9.4">Источники: Wikipedia (Mortar, Portland cement, Concrete)</text>
 </svg>

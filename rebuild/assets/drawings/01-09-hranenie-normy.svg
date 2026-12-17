@@ -59,8 +59,8 @@
 <path d="M230 530 q40 -40 80 0" fill="none" stroke="#8a6a44" stroke-width="5"/>
 <rect x="290" y="540" width="24" height="50" rx="4" fill="#3d4a5a" stroke="#93B5CF" stroke-width="2"/>
 <text x="360" y="560" fill="#8fa6bf" font-size="11">бурдюк/туес · ведро-канистра ·</text>
-<text x="360" y="576" fill="#8fa6bf" font-size="11">коромысло: 20 кг = предел дальнего похода</text>
-<text x="360" y="596" fill="#58A6FF" font-size="11">пить часто по глоткам, НЗ не трогать до решения</text>
+<text x="360" y="576" fill="#8fa6bf" font-size="11">коромысло: 20 кг = предел</text><text x="360" y="592" fill="#8fa6bf" font-size="11">дальнего похода</text>
+<text x="360" y="608" fill="#58A6FF" font-size="11">пить часто по глоткам, НЗ не</text><text x="360" y="624" fill="#58A6FF" font-size="11">трогать до решения</text>
 </g>
 
 <g class="dim-layer">
@@ -73,7 +73,7 @@
 <text x="576" y="574" fill="#F3D9DD" font-size="11">③ расход НЗ без решения старшего: на жаре</text>
 <text x="576" y="590" fill="#F3D9DD" font-size="11">без воды человек теряет работоспособность за часы</text>
 <text x="576" y="612" fill="#8fa6bf" font-size="11">признаки обезвоживания: тёмная моча, головокружение —</text>
-<text x="576" y="628" fill="#8fa6bf" font-size="11">стоп-работа, вода, тень (05-medicina)</text>
+<text x="576" y="620.5" fill="#8fa6bf" font-size="10.1">стоп-работа, вода, тень (05-medicina)</text>
 </g>
 
 <rect x="560" y="100" width="0" height="0" fill="none"/>
